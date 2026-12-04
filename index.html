@@ -668,10 +668,10 @@ async function transcribeBlob(blob){
     const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{'Authorization':'Bearer '+VC.openaiKey.trim()},body:fd});
     if(r.ok){const j=await r.json();return String(j.text||'').trim()}
   }
-  if(VC.geminiKey){
+  if(cleanApiKey(VC.geminiKey)){
     const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result||'').split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(blob)});
     const mime=blob.type||'audio/webm';
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(VC.geminiKey.trim()),{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(GEM_MODEL_CACHE||'gemini-2.5-flash')+':generateContent?key='+encodeURIComponent(cleanApiKey(VC.geminiKey)),{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{parts:[{text:'Transcribe ONLY the spoken English words accurately. Return plain text with no commentary.'},{inline_data:{mime_type:mime.split(';')[0],data:b64}}]}]})
     });
@@ -806,30 +806,102 @@ function micUI(){
   if(live)live.textContent=(MIC.text+' '+MIC.partial).trim()||(MIC.mode==='mr'?(lang==='ar'?'🔴 جاري تسجيل صوتك… اضغط ⏹ عند الانتهاء':'🔴 Recording… tap ⏹ when done'):'');
 }
 
-/* ================= Universal AI Adapter (Gemini / OpenAI outside Claude) ================= */
+/* ================= Universal AI Adapter (Gemini Auto-Discovery + OpenAI outside Claude) ================= */
+let GEM_MODEL_CACHE='';
+function cleanApiKey(k){return String(k||'').replace(/[\s\u200B-\u200D\uFEFF"']/g,'').trim()}
+
+function normalizeGeminiContents(msgs){
+  const merged=[];
+  for(const m of msgs){
+    const role=m.role==='assistant'?'model':'user';
+    const text=String(m.content||'').trim();
+    if(!text)continue;
+    if(merged.length&&merged[merged.length-1].role===role){
+      merged[merged.length-1].parts[0].text+='\n\n'+text;
+    }else{
+      merged.push({role,parts:[{text}]});
+    }
+  }
+  return merged.length?merged:[{role:'user',parts:[{text:'Hello'}]}];
+}
+
+async function discoverGeminiModels(key){
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));
+    if(!r.ok)return [];
+    const j=await r.json();
+    const list=(j.models||[])
+      .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+      .map(m=>String(m.name||'').replace(/^models\//,''))
+      .filter(n=>/gemini/i.test(n)&&!/embedding|imagen|veo|tts|audio|robotics|computer-use|image/i.test(n));
+    list.sort((a,b)=>{
+      const score=x=>(/flash/i.test(x)?100:0)+(/2\.5/i.test(x)?40:/2\.0/i.test(x)?30:/1\.5/i.test(x)?20:/3/i.test(x)?35:0)-(/exp|preview|thinking|001/i.test(x)?10:0);
+      return score(b)-score(a);
+    });
+    return list;
+  }catch(e){return []}
+}
+
+async function callGeminiRobust(key,contents){
+  const defaults=['gemini-2.5-flash','gemini-2.0-flash','gemini-2.5-flash-lite','gemini-2.0-flash-lite','gemini-1.5-flash'];
+  const tried=new Set();
+  const queue=GEM_MODEL_CACHE?[GEM_MODEL_CACHE,...defaults]:[...defaults];
+  let lastErr='';
+  const tryModel=async(model)=>{
+    if(!model||tried.has(model))return null;
+    tried.add(model);
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents,generationConfig:{temperature:0.65}})
+    });
+    if(r.ok){
+      const j=await r.json();
+      const parts=j.candidates?.[0]?.content?.parts||[];
+      const text=parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('').trim()||parts.map(p=>p.text||'').join('').trim();
+      if(text){GEM_MODEL_CACHE=model;return text}
+      lastErr='empty_response';
+      return null;
+    }
+    let msg='';
+    try{const ej=await r.json();msg=ej?.error?.message||''}catch(e){}
+    lastErr=`HTTP ${r.status}${msg?': '+msg.slice(0,90):''}`;
+    if(r.status===400&&/API key not valid|API_KEY_INVALID/i.test(msg))throw new Error('INVALID_KEY: '+msg);
+    if(r.status===403&&/disabled|permission|blocked/i.test(msg))throw new Error('FORBIDDEN: '+msg);
+    return null;
+  };
+  for(const m of queue){
+    const res=await tryModel(m);
+    if(res)return res;
+  }
+  const discovered=await discoverGeminiModels(key);
+  for(const m of discovered.slice(0,5)){
+    const res=await tryModel(m);
+    if(res)return res;
+  }
+  throw new Error(lastErr||'Gemini request failed');
+}
+
 function initUniversalAI(){
   if(S._claudeSample){S.sample=S._claudeSample;return}
-  const useGem=(VC.aiProvider==='gemini'||(VC.aiProvider==='auto'&&VC.geminiKey))&&VC.geminiKey;
-  const useOai=(VC.aiProvider==='openai'||(VC.aiProvider==='auto'&&!VC.geminiKey&&VC.openaiKey))&&VC.openaiKey;
+  const gKey=cleanApiKey(VC.geminiKey);
+  const oKey=cleanApiKey(VC.openaiKey);
+  const useGem=(VC.aiProvider==='gemini'||(VC.aiProvider==='auto'&&gKey))&&gKey;
+  const useOai=(VC.aiProvider==='openai'||(VC.aiProvider==='auto'&&!gKey&&oKey))&&oKey;
   if(!useGem&&!useOai){S.sample=null;return}
   const runner=async(input,opts={})=>{
     const msgs=Array.isArray(input)?input:[{role:'user',content:String(input)}];
     let text='';
     if(useGem){
-      const contents=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:String(m.content||'')}]}));
-      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(VC.geminiKey.trim()),{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({contents,generationConfig:{temperature:0.6}})
-      });
-      if(!r.ok)throw new Error('gemini_'+r.status);
-      const j=await r.json();
-      text=String(j.candidates?.[0]?.content?.parts?.[0]?.text||'').trim();
+      text=await callGeminiRobust(gKey,normalizeGeminiContents(msgs));
     }else{
       const r=await fetch('https://api.openai.com/v1/chat/completions',{
-        method:'POST',headers:{'Authorization':'Bearer '+VC.openaiKey.trim(),'Content-Type':'application/json'},
-        body:JSON.stringify({model:'gpt-4o-mini',messages:msgs.map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'')})),temperature:0.6})
+        method:'POST',headers:{'Authorization':'Bearer '+oKey,'Content-Type':'application/json'},
+        body:JSON.stringify({model:'gpt-4o-mini',messages:msgs.map(m=>({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'')})),temperature:0.65})
       });
-      if(!r.ok)throw new Error('openai_'+r.status);
+      if(!r.ok){
+        let em='';try{const ej=await r.json();em=ej?.error?.message||''}catch(e){}
+        throw new Error('OpenAI HTTP '+r.status+(em?': '+em.slice(0,80):''));
+      }
       const j=await r.json();
       text=String(j.choices?.[0]?.message?.content||'').trim();
     }
@@ -956,6 +1028,10 @@ function openVoiceStudio(){
         </select>
       </div>
     </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="btn sm pri" id="vsTestAI">🧪 ${lang==='ar'?'اختبار اتصال المعلّم الذكي':'Test AI Connection'}</button>
+      <span id="vsAiStat" class="small muted"></span>
+    </div>
     <p class="muted small" style="margin:6px 0 0">🔒 ${t('aiKeyNote')}</p>
   </div>
   <div class="vbox" style="margin-top:12px">
@@ -973,11 +1049,18 @@ function openVoiceStudio(){
     VC.provider=$('#vsProv').value;VC.accent=$('#vsAccent').value;VC.voiceName=$('#vsVoice').value;
     VC.rate=parseFloat($('#vsRate').value)||1;VC.openaiKey=$('#vsOai').value.trim();VC.openaiVoice=$('#vsOaiV').value;
     VC.elevenKey=$('#vsElv').value.trim();VC.elevenVoiceId=$('#vsElvV').value.trim()||'21m00Tcm4TlvDq8ikWAM';
-    VC.geminiKey=$('#vsGem').value.trim();VC.aiProvider=$('#vsAiProv').value;
+    VC.geminiKey=cleanApiKey($('#vsGem').value);VC.openaiKey=cleanApiKey($('#vsOai').value);VC.aiProvider=$('#vsAiProv').value;GEM_MODEL_CACHE='';
     saveVC();
   };
   $('#vsAccent').onchange=()=>{VC.accent=$('#vsAccent').value;VC.voiceName='auto';openVoiceStudio()};
   $('#vsTest').onclick=()=>{pull();say("Hi there! Welcome to Learn English with Mr. Robinho. Let's speak naturally and confidently today!",{rate:VC.rate,key:'vtest'})};
+  $('#vsTestAI').onclick=async()=>{
+    pull();const st=$('#vsAiStat');
+    if(!S.sample){st.textContent=lang==='ar'?'❌ الصق مفتاح Gemini أو OpenAI أولًا':'❌ Paste a Gemini or OpenAI key first';return}
+    st.textContent=lang==='ar'?'⏳ جاري الاختبار…':'⏳ Testing…';
+    try{const r=await S.sample('Reply with just: Ready!');st.textContent='✅ '+(lang==='ar'?'متصل بنجاح':'Connected')+(GEM_MODEL_CACHE?' ('+GEM_MODEL_CACHE+')':'')+': '+String(r.text||'OK').slice(0,25)}
+    catch(err){st.textContent='❌ '+String(err&&err.message||err).slice(0,95)}
+  };
   $('#vsExp').onclick=exportBackup;
   $('#vsImp').onclick=importBackup;
   $('#vsSave').onclick=()=>{pull();closeModal();toast(t('save2'));render()};
@@ -1841,7 +1924,7 @@ async function liveTurn(userText){if(LIVE.busy)return;if(userText!=null){const u
  const msgs=[{role:'user',content:liveSys()+'\n\nStart now: greet the learner in your role and ask your first question.'},...LIVE.msgs];LIVE.msgs.push({role:'assistant',content:''});LIVE.busy=true;renderLive();
  try{const r=await S.sample(msgs,{modelTier:'quick',cache:false,onText:({text})=>{const m=LIVE.msgs[LIVE.msgs.length-1];if(m&&m.role==='assistant'){m.content=text||'';updateLiveLog()}}});LIVE.msgs[LIVE.msgs.length-1].content=String(r&&r.text||LIVE.msgs[LIVE.msgs.length-1].content||'');LIVE.busy=false;renderLive();
   if(LIVE.voice&&LIVE.open){const main=LIVE.msgs[LIVE.msgs.length-1].content.split('\n').filter(x=>!x.trim().startsWith('✏️')).join(' ').trim();if(main){LIVE.speaking=true;liveOrb();sayLines([{text:main.slice(0,1900),vi:1,language:'en',id:'v'}],{key:'live'}).finally(()=>{LIVE.speaking=false;liveOrb()})}}}
- catch(e){console.error(e);LIVE.msgs.pop();if(userText!=null){const u=LIVE.msgs.pop();if(u)LIVE.input=u.content}LIVE.busy=false;if(e&&e.code==='not_granted')S.sample=null;toast(t('aiErr'));renderLive()}}
+ catch(e){console.error(e);LIVE.msgs.pop();if(userText!=null){const u=LIVE.msgs.pop();if(u)LIVE.input=u.content}LIVE.busy=false;if(e&&e.code==='not_granted')S.sample=null;const em=String(e&&e.message||'');toast(t('aiErr')+(em?' ('+em.slice(0,65)+')':''));renderLive()}}
 function liveMsgHTML(m,i){if(m.role==='user')return `<div class="msg me">${esc(m.content)}</div>`;const parts=String(m.content||'').split('\n');const fix=parts.filter(x=>x.trim().startsWith('✏️'));const main=parts.filter(x=>!x.trim().startsWith('✏️')).join('\n').trim();return `<div class="msg ai"><span>${esc(main||'…')}</span>${main?` <button class="ibtn sm2" data-psay="${esc(main.slice(0,1900))}" data-pvi="1" aria-label="listen">🔊</button>`:''}${fix.length?`<span class="fix">${esc(fix.join(' '))}</span>`:''}</div>`}
 function updateLiveLog(){const b=document.getElementById('lvlog');if(!b)return;b.innerHTML=LIVE.msgs.map(liveMsgHTML).join('');b.scrollTop=b.scrollHeight}
 function liveOrb(){for(const b of document.querySelectorAll('[data-xmic]')){const on=MIC.key==='xm-'+b.dataset.xmic;b.classList.toggle('rec',on);b.textContent=on?'⏹':'🎤'}const o=document.querySelector('[data-livemic]');const st=document.getElementById('lvstate');if(!o)return;const rec=MIC.key==='live';o.classList.toggle('rec',rec);o.classList.toggle('think',!!LIVE.busy);o.classList.toggle('talk',!!LIVE.speaking&&!rec);o.textContent=rec?'⏹':'🎤';if(st)st.textContent=rec?t('lvListening'):LIVE.busy?t('lvThinking'):LIVE.speaking?t('lvSpeaking'):t('lvTap')}
