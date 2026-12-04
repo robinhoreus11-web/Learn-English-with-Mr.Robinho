@@ -1742,7 +1742,7 @@ const dkey=k=>k.toLowerCase().replace(/[^a-z0-9-]/g,'_').slice(0,60);
 async function askJSON(prompt,tier='default'){let r=null;try{if(S.sample.json)r=await S.sample.json(prompt,{modelTier:tier})}catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited'))throw e}if(!r||typeof r!=='object'){const x=await S.sample(prompt,{modelTier:tier});const m=String(x.text||'').match(/\{[\s\S]*\}/);r=JSON.parse(m?m[0]:'{}')}return r}
 const fromGloss=g=>({w:g.w,pos:g.pos||'',ar:g.ar||'',en:g.en||'',ex:(g.ex||[]).slice(0,2)});
 async function lookupWord(w,ctx){const k=w.toLowerCase();let g=findIn(CUR_GLOSS,k)||findIn(GIDX,k);if(g)return {e:fromGloss(g),src:'gloss'};
- for(const v of variants(k))if(DMEM[v])return {e:DMEM[v],src:'dict'};
+ for(const v of variants(k))if(DMEM[v])return {e:DMEM[v],src:'dict'};  {const c=arCacheGet(k);if(c&&c.ar){DMEM[k]=c;return {e:c,src:'dict'}}}
  if(S.db){try{const s=await S.db.doc('dict/'+dkey(k)).get();const d=docData(s);if(d&&d.ar){DMEM[k]=d;return {e:d,src:'dict'}}}catch(x){}}
  const va=findIn(vocabIdx(),k);
  if(S.sample){try{const r=await askJSON(`You are a learner's English–Arabic dictionary for Arabic-speaking students.
@@ -1752,10 +1752,19 @@ Return ONLY a JSON object: {"lemma": base form, "pos": part of speech in English
   const e={w:String(r.lemma||w),pos:String(r.pos||''),ipa:String(r.ipa||''),ar:String(r.ar||''),en:String(r.en||''),ex:Array.isArray(r.ex)?r.ex.slice(0,2).map(String):[]};
   if(e.ar){DMEM[k]=e;DMEM[e.w.toLowerCase()]=e;if(S.db&&S.me)save('dict/'+dkey(k),{...e,by:S.myId,ts:Date.now()})}return {e,src:'ai'}}catch(x){console.error(x);if(x&&x.code==='not_granted')S.sample=null}}
  if(va)return {e:{w,pos:'',ar:va,en:'',ex:[]},src:'vocab'};
- try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()));
-  if(r.ok){const j=await r.json();const it=j[0];const mn=it?.meanings?.[0];const df=mn?.definitions?.[0];
-   if(df?.definition){const e={w:it.word||w,pos:mn.partOfSpeech||'',ipa:it.phonetic||(it.phonetics||[]).find(x=>x.text)?.text||'',ar:va||'',en:df.definition.slice(0,140),ex:df.example?[df.example]:[]};DMEM[k]=e;return {e,src:'dict'}}}}catch(x){}
- return {e:null,src:'none'}}
+  const arP=trAr(w);let en=null;
+  try{const r=await tfetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()),7000);if(r.ok){const j=await r.json();const it=j[0];const mn=it?.meanings?.[0];const df=mn?.definitions?.[0];if(df?.definition)en={w:it.word||w,pos:mn.partOfSpeech||'',ipa:it.phonetic||(it.phonetics||[]).find(x=>x.text)?.text||'',en:df.definition.slice(0,140),ex:df.example?[df.example]:[]}}}catch(x){}
+  const ar=await arP.catch(()=>'');
+  if(en||ar){const e={w,pos:'',ipa:'',en:'',ex:[],...(en||{}),ar:ar||''};if(!e.ex.length&&ctx){const sn=String(ctx).split(/(?<=[.!?])\s+/).find(x=>x.toLowerCase().includes(k));if(sn&&sn.length<220)e.ex=[sn.trim()]}DMEM[k]=e;if(ar)arCacheSet(k,e);return {e,src:'dict'}}
+  return {e:null,src:'none'}}
+/* free Arabic meaning for words outside the text glossary (public site, no key needed) */
+function tfetch(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||6000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
+function arCacheGet(k){try{const m=JSON.parse(localStorage.getItem('robinho_arcache')||'{}');return m[k]||null}catch(x){return null}}
+function arCacheSet(k,e){try{const m=JSON.parse(localStorage.getItem('robinho_arcache')||'{}');m[k]=e;const ks=Object.keys(m);if(ks.length>600)delete m[ks[0]];localStorage.setItem('robinho_arcache',JSON.stringify(m))}catch(x){}}
+async function trAr(w){const q=encodeURIComponent(String(w).trim());const isAr=t=>/[\u0600-\u06FF]/.test(t);
+  try{const r=await tfetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&dt=bd&q='+q,6000);if(r.ok){const j=await r.json();const main=(j[0]||[]).map(x=>x&&x[0]).filter(Boolean).join('').trim();const alts=[];(j[1]||[]).slice(0,2).forEach(b=>(b[1]||[]).slice(0,3).forEach(a=>alts.push(a)));const out=[...new Set([main,...alts].filter(x=>x&&isAr(x)))].slice(0,4).join('، ');if(out)return out}}catch(x){}
+  try{const r=await tfetch('https://api.mymemory.translated.net/get?langpair=en%7Car&q='+q,6000);if(r.ok){const j=await r.json();const t=String(j?.responseData?.translatedText||'').trim().split(/\s*;\s*/).slice(0,4).join('، ');if(t&&isAr(t))return t}}catch(x){}
+  return ''}
 let POP={open:false};
 function wordAt(x,y){let node,off;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;node=r.startContainer;off=r.startOffset}else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return null;node=p.offsetNode;off=p.offset}else return null;
  if(!node||node.nodeType!==3)return null;const txt=node.textContent;let s=off,e=off;const isW=c=>/[A-Za-z'’-]/.test(c||'');if(!isW(txt[s])&&isW(txt[s-1]))s--,e--;while(s>0&&isW(txt[s-1]))s--;while(e<txt.length&&isW(txt[e]))e++;const w=txt.slice(s,e).replace(/^['’-]+|['’-]+$/g,'');return w.length>1?{w,ctx:(node.parentElement&&node.parentElement.closest('p,li,.tx,.s,.rp')||node.parentElement||{}).textContent||txt}:null}
