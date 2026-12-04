@@ -422,7 +422,8 @@ const NREC={idx:null,p:null,au:null,unlocked:false};
 const NREC_SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 const nrecNorm=t=>String(t).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(t))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
-function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p)NREC.p=fetch('audio/index.json?v=2').then(r=>r.ok?r.json():null).then(j=>(NREC.idx=j&&j.m?j:{f:[],m:{}})).catch(()=>(NREC.idx={f:[],m:{}}));return NREC.p}
+function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,base)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=base,j):null).catch(()=>null);
+ NREC.p=get('index.json?v=2','').then(j=>j||get('audio/index.json?v=2','audio/')).then(j=>(NREC.idx=j||{f:[],m:{}}))}return NREC.p}
 function nrecAudio(){if(!NREC.au){const a=new Audio();a.preload='auto';try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}NREC.au=a}return NREC.au}
 function nrecUnlock(){const a=nrecAudio();if(NREC.unlocked||!a.paused)return;NREC.unlocked=true;try{a.src=NREC_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===NREC_SILENT)a.pause()}).catch(e=>{if(e&&e.name==='NotAllowedError')NREC.unlocked=false})}catch(e){}}
 document.addEventListener('pointerdown',nrecUnlock,{capture:true,passive:true});document.addEventListener('keydown',nrecUnlock,{capture:true});
@@ -443,7 +444,7 @@ function nrecRange(a,file,segs,ids,{tok,rate,onLine}){return new Promise(res=>{
  if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(()=>fin(false))}else go(file)})}
 async function nrecPlay(lines,segs,o){const a=nrecAudio();let i=0;
  while(i<segs.length){if(AU.tok!==o.tok)return segs.length;let j=i;while(j+1<segs.length&&segs[j+1][0]===segs[i][0]&&segs[j+1][1]>=segs[j][2]&&segs[j+1][1]-segs[j][2]<1500)j++;
-  const ok=await nrecRange(a,'audio/'+NREC.idx.f[segs[i][0]],segs.slice(i,j+1),lines.slice(i,j+1).map(l=>l.id),o);if(!ok)return i;i=j+1}
+  const ok=await nrecRange(a,(NREC.base||'')+NREC.idx.f[segs[i][0]],segs.slice(i,j+1),lines.slice(i,j+1).map(l=>l.id),o);if(!ok)return i;i=j+1}
  return segs.length}
 /* returns how many lines were played from recordings (0 = none recorded or switched off) */
 async function nrecTry(lines,tok,rate,onLine){if(VC.useRec===false||!lines.length)return 0;const idx=await nrecLoad();if(AU.tok!==tok)return lines.length;
