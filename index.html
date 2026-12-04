@@ -9,6 +9,19 @@
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkxlYXJuIEVuZ2xpc2ggd2l0aCBNci4gUm9iaW5obyIsCiAgInNob3J0X25hbWUiOiAiTXIuIFJvYmluaG8iLAogICJzdGFydF91cmwiOiAiLi9pbmRleC5odG1sIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGIxMTIwIiwKICAidGhlbWVfY29sb3IiOiAiIzRmNDZlNSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0LXByaW1hcnkiCn0=">
 <title>Learn English with Mr. Robinho</title>
+<meta name="description" content="أكاديمية مجانية لتعلّم الإنجليزية من B1 إلى C1: 126 درسًا تفاعليًا، أصوات طبيعية، تدريب نطق بالميكروفون، قصص وبودكاست ونصوص قراءة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn English with Mr. Robinho">
+<meta property="og:title" content="Learn English with Mr. Robinho — تكلّم الإنجليزية بطلاقة وثقة">
+<meta property="og:description" content="أكاديمية مجانية لتعلّم الإنجليزية من B1 إلى C1: 126 درسًا تفاعليًا، أصوات طبيعية، تدريب نطق بالميكروفون، قصص وبودكاست ونصوص قراءة.">
+<meta property="og:url" content="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/">
+<meta property="og:image" content="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learn English with Mr. Robinho — أكاديمية تفاعلية لتعلّم الإنجليزية">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Baloo+Bhaijaan+2:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -244,6 +257,17 @@ body{font-family:"Cairo",system-ui,-apple-system,sans-serif;-webkit-tap-highligh
 /* merged v5: phone width fixes */
 body{overflow-x:clip}
 .liveintro .pill{white-space:normal;max-width:100%;line-height:1.5}
+
+/* v6: visitor tips, closable banner, phone layout */
+.demo{position:relative;padding-inline-end:40px}
+.demo-x{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:#ffffff33;color:inherit;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px;line-height:26px;padding:0}
+.tipwrap{margin-top:12px}
+.tipcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb,var(--p) 10%,var(--card));border:1px solid color-mix(in srgb,var(--p) 30%,var(--line));border-radius:16px;padding:10px 12px}
+.tiptx{flex:1 1 240px;min-width:0;font-weight:600;line-height:1.6}
+.tipact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.devnote{margin-bottom:14px;background:color-mix(in srgb,#fbbf24 16%,var(--card));border-color:color-mix(in srgb,#fbbf24 45%,var(--line));font-weight:600}
+@media(max-width:760px){#tabs .tab[data-go="home"],#tabs .tab[data-go="classroom"]{display:none}#tabs .tab{min-height:38px;padding:6px 10px;font-size:14px}.demo{font-size:12px;line-height:1.45;padding-block:5px}}
+@media(max-width:600px){.bname{font-size:14px;line-height:1.1}.bname small{display:none}}
 </style>
 </head>
 <body>
@@ -259,6 +283,7 @@ body{overflow-x:clip}
   </div>
   <nav class="wrap tabs" id="tabs"></nav>
 </header>
+<div id="tipBar" class="wrap tipwrap" hidden></div>
 <main id="app" class="wrap" style="padding-block:24px 60px"><p class="muted">…</p></main>
 <footer class="foot"><div class="wrap row" style="justify-content:space-between"><span id="fname" class="muted"></span><span class="muted small">robinhoreus11@gmail.com</span></div></footer>
 <nav class="bnav" id="bnav" aria-label="mobile navigation"></nav>
@@ -614,6 +639,7 @@ async function sayLines(lines,{key=null,rate=AU.rate,onLine=null}={}){
     if(AU.tok!==tok||from>=lines.length)return;
     if(from)lines=lines.slice(from);
     if(!canAudio()){toast(t('audioNA'));return}
+    if(!useCloud)lines=expandMixed(lines);
     if(useCloud){
       for(const l of lines){
         if(AU.tok!==tok)break;
@@ -1143,7 +1169,7 @@ function chrome(){document.documentElement.lang=lang;document.documentElement.di
  const cur=S.view==='course'?'classroom':S.view;
  $('#tabs').innerHTML=tabs.map(k=>`<button class="tab ${cur===k?'on':''}" data-go="${k}">${t(k)}</button>`).join('');
  const mb=$('#meBtn');if(S.me){mb.hidden=false;const st=streakOf(S.me);mb.innerHTML=avatar(S.myId,28)+`<span>${pointsOf(S.myId)} ⭐</span>${st?`<span>🔥${st}</span>`:''}`}else mb.hidden=true;
- const db=$('#demoBar');db.hidden=!S.demo;db.innerHTML=esc(t('demo'));applyCfg();applyTheme();
+ const db=$('#demoBar');db.hidden=!S.demo||lsGet('robinho_demo_x')==='1';db.innerHTML=esc(t('demo'))+'<button class="demo-x" data-demox aria-label="close">✕</button>';applyCfg();applyTheme();updateTips();
  const bn=$('#bnav');if(bn){
   const active=S.view==='course'?(S.course==='c-speaking'?'speak':S.course==='c-writing'&&S.htab['c-writing']==='mywords'?'words':'classroom'):S.view;
   const items=[['home','🏠','bHome','home'],['classroom','📚','bCourses','classroom'],['speak','🎙️','bSpeak','course-c-speaking'],['words','⭐','bWords','mywords'],['profile','👤','bMe','profile']];
@@ -2096,6 +2122,51 @@ document.addEventListener('keydown',e=>{
  if(LIVE.open&&!LIVE.fb&&e.code==='Space'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((document.activeElement||{}).tagName||'')){e.preventDefault();if(!LIVE.busy)micStart('live',said=>{if(!said){toast(t('heardNothing'));return}liveTurn(said)});liveOrb()}});
 addEventListener('hashchange',()=>{closePop();if(LIVE.open)closeLive()});
 addEventListener('resize',()=>{syncTop();if(POP.open)renderPop()});
+
+/* ===== v6: visitor tips (open in browser, iPhone home screen, backup), device-only notes, mixed-language narration ===== */
+T.ar.demo='✨ تقدّمك وكلماتك محفوظة على جهازك · اضغط 🎙️ لضبط الصوت والمعلّم الذكي';T.en.demo='✨ Your progress is saved on this device · Tap 🎙️ for voice & AI tutor settings';
+Object.assign(T.ar,{tipInApp:'أنت تفتح الموقع داخل تطبيق فيسبوك أو إنستغرام. ليعمل الميكروفون ويُحفظ تقدّمك بأمان، افتحه في المتصفح.',tipInAppIOS:'اضغط ⋯ أعلى الشاشة ثم «فتح في المتصفح» (Safari).',tipOpenChrome:'افتح في Chrome',tipCopy:'📋 انسخ الرابط',tipCopied:'تم نسخ الرابط ✅ الصقه في Safari أو Chrome',tipA2HS:'لحفظ تقدّمك على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». يفتح الموقع كتطبيق، ولا تُحذف بياناتك.',tipBackup:'احفظ نسخة احتياطية من تقدّمك (ملف صغير) حتى لا يضيع إذا غيّرت جهازك أو مسحت بيانات المتصفح.',tipBackupBtn:'💾 حفظ الآن',
+devOnly_community:'📱 هذه النسخة المجانية تحفظ منشوراتك على جهازك فقط، ولا يراها الطلاب الآخرون حاليًا.',devOnly_leaderboard:'📱 الترتيب هنا لنقاطك على هذا الجهاز فقط، وليس ترتيبًا بين كل الطلاب.',devOnly_members:'📱 قائمة الأعضاء تعرض حسابك على هذا الجهاز فقط.'});
+Object.assign(T.en,{tipInApp:"You're inside the Facebook or Instagram app. To use the microphone and keep your progress safe, open the site in your browser.",tipInAppIOS:'Tap ⋯ at the top, then "Open in browser" (Safari).',tipOpenChrome:'Open in Chrome',tipCopy:'📋 Copy link',tipCopied:'Link copied ✅ Paste it in Safari or Chrome',tipA2HS:'Keep your progress safe on iPhone: tap Share, then "Add to Home Screen". The site opens like an app and your data stays.',tipBackup:"Save a backup of your progress (a small file) so it isn't lost if you change devices or clear your browser.",tipBackupBtn:'💾 Save now',
+devOnly_community:'📱 This free version keeps your posts on this device only; other students can’t see them yet.',devOnly_leaderboard:'📱 This shows your points on this device only, not a ranking of all students.',devOnly_members:'📱 The members list shows only your profile on this device.'});
+const UA=navigator.userAgent||'';
+const IN_APP=/FBAN|FBAV|FB_IAB|FBIOS|FBSS|Instagram|Messenger|Line\/|TikTok|Snapchat/i.test(UA);
+const IS_ANDROID=/Android/i.test(UA);
+const IS_STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+const TIP_DAY=864e5;
+function progressSize(){const m=S.me||{};let n=0;for(const k in (m.progress||{}))n+=(m.progress[k]||[]).length;return n+((PRIV&&PRIV.words)||[]).length/5+((PRIV&&PRIV.stories)||[]).length*2}
+function pickTip(){
+ if(IN_APP&&!ssGet('tip_inapp_x'))return 'inapp';
+ if(!S.demo)return null;
+ if(IS_IOS&&!IS_STANDALONE&&Date.now()-(+lsGet('tip_a2hs_x')||0)>14*TIP_DAY)return 'a2hs';
+ if(progressSize()>=3&&Date.now()-(+lsGet('robinho_last_backup')||0)>14*TIP_DAY&&Date.now()-(+lsGet('tip_backup_x')||0)>7*TIP_DAY)return 'backup';
+ return null}
+function updateTips(){const el=document.getElementById('tipBar');if(!el)return;const k=pickTip();
+ if(!k){if(!el.hidden){el.hidden=true;el.innerHTML=''}return}
+ if(el.dataset.k===k&&!el.hidden)return;el.dataset.k=k;let body='',acts='';
+ if(k==='inapp'){body='📱 '+esc(t('tipInApp'))+(IS_ANDROID?'':' '+esc(t('tipInAppIOS')));acts=(IS_ANDROID?`<a class="btn sm pri" href="intent://${esc(location.host+location.pathname)}#Intent;scheme=https;package=com.android.chrome;end">${t('tipOpenChrome')}</a>`:'')+`<button class="btn sm" data-tipcopy>${t('tipCopy')}</button>`}
+ else if(k==='a2hs')body='📲 '+esc(t('tipA2HS'));
+ else{body='💾 '+esc(t('tipBackup'));acts=`<button class="btn sm pri" data-tipbackup>${t('tipBackupBtn')}</button>`}
+ el.innerHTML=`<div class="tipcard" role="note"><div class="tiptx">${body}</div><div class="tipact">${acts}<button class="ibtn tipx" data-tipx="${k}" aria-label="close">✕</button></div></div>`;el.hidden=false}
+const _exportBackup=exportBackup;exportBackup=function(){_exportBackup.apply(this,arguments);lsSet('robinho_last_backup',String(Date.now()));updateTips()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tipx],[data-tipcopy],[data-tipbackup],[data-demox]');if(!b)return;const d=b.dataset;
+ if(d.tipx){if(d.tipx==='inapp')ssSet('tip_inapp_x','1');else if(d.tipx==='a2hs')lsSet('tip_a2hs_x',String(Date.now()));else lsSet('tip_backup_x',String(Date.now()));updateTips();return}
+ if(d.tipcopy!==undefined){const u=location.href.split('#')[0];const ok=()=>toast(t('tipCopied'));try{navigator.clipboard.writeText(u).then(ok,()=>prompt(t('tipCopy'),u))}catch(x){prompt(t('tipCopy'),u)}return}
+ if(d.tipbackup!==undefined){exportBackup();return}
+ if(d.demox!==undefined){lsSet('robinho_demo_x','1');const db=document.getElementById('demoBar');if(db)db.hidden=true;return}});
+addEventListener('hashchange',updateTips);
+/* device-only notes on the standalone site */
+for(const k of ['community','leaderboard','members']){const f=V[k];if(typeof f==='function')V[k]=(...a)=>(S.demo?`<div class="card devnote">${t('devOnly_'+k)}</div>`:'')+f(...a)}
+/* mixed Arabic/English lines are read by the matching voice */
+const AR_MIX=/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
+function splitMixed(text){const out=[];let cur=null;for(const ch of String(text)){const sc=AR_MIX.test(ch)?'ar':/[A-Za-z]/.test(ch)?'en':null;if(sc&&cur&&cur.lang&&cur.lang!==sc){out.push(cur);cur=null}if(!cur)cur={lang:sc,text:''};if(sc&&!cur.lang)cur.lang=sc;cur.text+=ch}if(cur)out.push(cur);
+ return out.filter(x=>x.lang&&/[A-Za-z؀-ۿ]/.test(x.text)).map(x=>({lang:x.lang,text:x.text.trim()}))}
+function expandMixed(lines){const out=[];for(const l of lines){const tx=String(l.text||'');const hasAr=AR_MIX.test(tx),hasEn=/[A-Za-z]{2,}/.test(tx);
+  if(!(hasAr&&hasEn)){out.push(hasAr&&!l.language?{...l,language:'ar'}:l);continue}
+  const segs=splitMixed(tx);if(!segs.length){out.push(l);continue}for(const s of segs)out.push({...l,text:s.text,language:s.lang})}
+ return out}
 
 /* ================= boot ================= */
 async function loadCurriculum(){
