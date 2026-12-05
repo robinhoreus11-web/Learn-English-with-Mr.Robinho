@@ -119,8 +119,8 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=20261205100202"></script>
-<script>const BUILD='20261205100202';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261205105719"></script>
+<script>const BUILD='20261205105719';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -426,8 +426,10 @@ function wrapWords(text){return String(text).split(/(\s+)/).map(t=>/\S/.test(t)?
 function kara(el,f){if(!el)return;let ws=el._ws;if(!ws){ws=[...el.querySelectorAll('.wd')];const L=ws.map(w=>w.textContent.length+(/[.,!?;:]$/.test(w.textContent)?3:0)+1);const tot=L.reduce((a,b)=>a+b,0)||1;let c=0;el._cut=L.map(l=>(c+=l)/tot);el._ws=ws}
  const cut=el._cut;let k=cut.findIndex(c=>c>f+1e-6);if(k<0)k=ws.length;for(let i=0;i<ws.length;i++){ws[i].classList.toggle('said',i<k);ws[i].classList.toggle('now',i===k&&f<1)}}
 /* ---------- AI (through the site's own proxy; no key in the page) ---------- */
-async function ai(contents,temp=.5){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),90000);let r;try{r=await fetch(AI_PROXY+'/chat',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,generationConfig:{temperature:temp}})})}catch(e){throw new Error(LANG==='ar'?'المعلّم الذكي لم يرد في الوقت. تأكد من الإنترنت وحاول مرة أخرى.':'The AI did not answer in time. Try again.')}finally{clearTimeout(tm)}
- let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||j.error)throw new Error(r.status===429?(LANG==='ar'?'استخدام كثير، حاول بعد دقائق.':'Too many requests, try again in a few minutes.'):((j&&j.error)||'AI error'));return String(j.text||'').trim()}
+async function ai1(contents,temp=.5){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),90000);let r;try{r=await fetch(AI_PROXY+'/chat',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,generationConfig:{temperature:temp}})})}catch(e){throw new Error(LANG==='ar'?'المعلّم الذكي لم يرد في الوقت. تأكد من الإنترنت وحاول مرة أخرى.':'The AI did not answer in time. Try again.')}finally{clearTimeout(tm)}
+ let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||j.error){const er=new Error(r.status===429?(LANG==='ar'?'المعلّم الذكي عليه ضغط الآن، حاول بعد دقيقة.':'The AI is busy, try again in a minute.'):((j&&j.error)||'AI error'));er.busy=r.status===429;throw er}return String(j.text||'').trim()}
+// when the free AI is busy for a moment, wait and ask again by itself (twice) before showing an error
+async function ai(contents,temp=.5){for(let i=0;;i++){try{return await ai1(contents,temp)}catch(e){if(e.busy&&i<2){await new Promise(r=>setTimeout(r,12000*(i+1)));continue}throw e}}}
 const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
 async function transcribe(blob){const d=await blobB64(blob);return ai([{role:'user',parts:[{text:'Transcribe ONLY the spoken English words accurately. Return plain text with no commentary.'},{inline_data:{mime_type:(blob.type||'audio/webm').split(';')[0],data:d}}]}],0)}
 const MIC={rec:null,chunks:[]};
