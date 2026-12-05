@@ -114,8 +114,8 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="pill" style="background:#c8a24a;color:#1b1b1b">BETA</span><span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=1"></script>
-<script>/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261205090412"></script>
+<script>const BUILD='20261205090412';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -369,21 +369,36 @@ function nrecAudio(){if(!NREC.au){const a=new Audio();a.preload='auto';try{a.pre
 function nrecUnlock(){const a=nrecAudio();if(NREC.unlocked||!a.paused)return;NREC.unlocked=true;try{a.src=NREC_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===NREC_SILENT)a.pause()}).catch(e=>{if(e&&e.name==='NotAllowedError')NREC.unlocked=false})}catch(e){}}
 document.addEventListener('pointerdown',nrecUnlock,{capture:true,passive:true});document.addEventListener('keydown',nrecUnlock,{capture:true});
 function nrecBlob(file){if(!NREC.blob)NREC.blob=new Map();if(NREC.blob.has(file))return NREC.blob.get(file);const p=fetch(file).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b));NREC.blob.set(file,p);p.catch(()=>NREC.blob.delete(file));return p}
-function playSeg(file,a0,a1,tok){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();
- const start=Math.max(0,a0-0.04),end=a1+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false;const t0=Date.now();
- const fin=v=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false;res(v)};
- const go=src=>{a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError'&&!blobbing)fin(false)})};
- const toBlob=()=>{if(blobbing)return;blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(()=>fin(false))};
- const tick=()=>{if(tok!==SP.tok)return fin(true);
+/* plays one or more consecutive recorded segments of the same file in one go (no pause between them, which phones handle badly);
+   resolves with the number of segments finished */
+function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();
+ const a0=segs[0][0],start=Math.max(0,a0-0.04),end=segs[segs.length-1][1]+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false,k=-1;const t0=Date.now();
+ const fin=n=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false;res(n)};
+ const failed=()=>fin(live?Math.max(0,k):0);
+ const go=src=>{a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError'&&!blobbing)failed()})};
+ const toBlob=()=>{if(blobbing)return;blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(failed)};
+ const tick=()=>{if(tok!==SP.tok)return fin(segs.length);
   if(!live){if(a.readyState<1)return;
    if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
-   live=true;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')fin(false)})}return}
-  if(SP.onProg)SP.onProg(Math.max(0,Math.min(1,(a.currentTime-a0)/Math.max(.2,a1-a0))));if(a.currentTime>=end||a.ended)fin(true)};
- to=setTimeout(()=>{if(!live)fin(false)},12000);a.onerror=()=>{if(!blobbing)toBlob();else fin(false)};iv=setInterval(tick,40);
- if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(()=>fin(false))}else go(file)})}
+   live=true;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')failed()})}return}
+  const ct=a.currentTime;while(k+1<segs.length&&ct>=segs[k+1][0]-0.06){k++;cb.onSeg&&cb.onSeg(k)}
+  if(k>=0&&cb.onProg){const [s0,s1]=segs[k];cb.onProg(k,Math.max(0,Math.min(1,(ct-s0)/Math.max(.2,s1-s0))))}
+  if(ct>=end||a.ended)fin(segs.length)};
+ to=setTimeout(()=>{if(!live)failed()},12000);a.onerror=()=>{if(!blobbing)toBlob();else failed()};iv=setInterval(tick,40);
+ if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(failed)}else go(file)})}
+function playSeg(file,a0,a1,tok){return playRange(file,[[a0,a1]],tok,{onProg:(k,f)=>{if(SP.onProg)SP.onProg(f)}}).then(n=>n>0)}
 async function sayLine(text,tok){const idx=await nrecLoad();const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return}if(tok===SP.tok)await ttsSay(text,tok)}
 async function say(text,el){stopSpeech();const tok=SP.tok;setBusy(1);SP.onProg=el&&el.querySelector('.wd')?(f=>kara(el,f)):null;try{await sayLine(text,tok);if(tok===SP.tok&&el)kara(el,1)}finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null}}}
-async function sayLines(lines,onLine,elFor){stopSpeech();const tok=SP.tok;setBusy(1);try{for(let i=0;i<lines.length;i++){if(tok!==SP.tok)break;onLine&&onLine(i);const el=elFor&&elFor(i);SP.onProg=el?(f=>kara(el,f)):null;await sayLine(lines[i],tok);if(tok===SP.tok&&el)kara(el,1)}}finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null;onLine&&onLine(-1)}}}
+async function sayLines(lines,onLine,elFor){stopSpeech();const tok=SP.tok;setBusy(1);const E=i=>elFor&&elFor(i);
+ const tts=async i=>{onLine&&onLine(i);const el=E(i);SP.onProg=el?(f=>kara(el,f)):null;await ttsSay(lines[i],tok);SP.onProg=null;if(tok===SP.tok&&el)kara(el,1)};
+ try{const idx=await nrecLoad();const seg=i=>VC.rec&&idx.m[nrecKey(lines[i])];let i=0;
+  while(i<lines.length&&tok===SP.tok){const s=seg(i);if(!s){await tts(i);i++;continue}
+   let j=i;while(j+1<lines.length){const p=seg(j),t=seg(j+1);if(t&&t[0]===s[0]&&t[1]>=p[2]&&t[1]-p[2]<1500)j++;else break}
+   const segs=[];for(let q=i;q<=j;q++){const m=seg(q);segs.push([m[1]/1000,m[2]/1000])}
+   const base=i;const n=await playRange(NREC.base+idx.f[s[0]],segs,tok,{onSeg:k=>{if(k>0){const pe=E(base+k-1);if(pe)kara(pe,1)}onLine&&onLine(base+k)},onProg:(k,f)=>{const el=E(base+k);if(el)kara(el,f)}});
+   if(tok!==SP.tok)break;for(let q=base;q<base+n;q++){const el=E(q);if(el)kara(el,1)}
+   if(n>=segs.length)i=j+1;else{await tts(base+n);i=base+n+1}}}
+ finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null;onLine&&onLine(-1)}}}
 const wait=(ms,tok)=>new Promise(r=>{const t0=Date.now();const iv=setInterval(()=>{if(tok!==SP.tok||Date.now()-t0>=ms){clearInterval(iv);r()}},50)});
 async function loop3(text){stopSpeech();const tok=SP.tok;setBusy(1);for(let i=0;i<3&&tok===SP.tok;i++){await sayLine(text,tok);await wait(650,tok)}if(tok===SP.tok)setBusy(-1)}
 
@@ -722,7 +737,7 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
  await loadUser(await API.session());S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
 
 /* ===== Free library: stories, listening, conversations, speaking, story studio — open to everyone, no path needed ===== */
-let LIBP=null;const needLib=()=>(LIBP||(LIBP=new Promise((res,rej)=>{if(window.RB_LIB_BASE||window.RB_LIB)return res(window.RB_LIB_BASE||window.RB_LIB);const s=document.createElement('script');s.src='lib.js?v=1';s.onload=()=>res(window.RB_LIB);s.onerror=()=>{LIBP=null;rej(new Error(pick('تعذّر تحميل المكتبة، تأكد من الإنترنت.','Could not load the library.')))};document.head.appendChild(s)}).then(b=>{window.RB_LIB_BASE=window.RB_LIB_BASE||b;return b}))).then(()=>(window.RB_LIB=mergeLib()));
+let LIBP=null;const needLib=()=>(LIBP||(LIBP=new Promise((res,rej)=>{if(window.RB_LIB_BASE||window.RB_LIB)return res(window.RB_LIB_BASE||window.RB_LIB);const s=document.createElement('script');s.src='lib.js?v='+BUILD;s.onload=()=>res(window.RB_LIB);s.onerror=()=>{LIBP=null;rej(new Error(pick('تعذّر تحميل المكتبة، تأكد من الإنترنت.','Could not load the library.')))};document.head.appendChild(s)}).then(b=>{window.RB_LIB_BASE=window.RB_LIB_BASE||b;return b}))).then(()=>(window.RB_LIB=mergeLib()));
 const lvPill=l=>l&&LEVELS.includes(l)?`<span class="pill lv lv-${l}">${l}</span>`:l?`<span class="pill">${esc(l)}</span>`:'';
 const backTo=(h,l)=>`<a href="#${h}" class="sm">← ${esc(l)}</a>`;
 const keepY=fn=>{const y=scrollY;fn();scrollTo(0,y)};
@@ -1104,4 +1119,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
 /* word quiz uses the shared quiz renderer */
 const _origCqa=courseQuizAnswered;courseQuizAnswered=async function(key,box){if(key==='wq:x'){box.innerHTML=quizHtml(key,S.wq.qs);const A=S.lq[key];if(Object.keys(A).length===S.wq.qs.length){S.wq.done=true;const ok=S.wq.qs.filter((q,i)=>A[i]===q.c).length;
   $('#wqres').innerHTML=`<div class="c mt"><div class="flash">${ok}/${S.wq.qs.length}</div><a class="btn pri" href="#wquiz">↻ ${pick('اختبار جديد','New quiz')}</a></div>`;if(S.user){const p=await API.award('exercises','wq:'+today());if(p)bump(p)}}return}return _origCqa(key,box)};
+
+/* make sure every visitor gets the newest version (the web host keeps pages in cache for a few minutes) */
+if(location.protocol==='https:')setTimeout(()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;let k='';try{k=sessionStorage.getItem('rb_rl')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('rb_rl',j.v)}catch(e){}
+ if(!SP.busy&&!document.querySelector('.modal')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.replace(location.pathname+'?v='+j.v+location.hash)}).catch(()=>{}),1500);
 </script></body></html>
