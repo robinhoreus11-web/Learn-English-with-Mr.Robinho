@@ -30,6 +30,6 @@ for x in T:
     for qq in x.get('q', []):
         mix(qq)
 d['reading']['texts'] = T
-d['reading']['v'] = d['reading'].get('v', 1) + 1
+# (library version is not bumped: lib.js is loaded with the build stamp, so browsers always get the new file)
 open(p, 'w').write(pre + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';')
 print('reading texts', len(T), 'graded', sum(1 for x in T if x['track'] == 'graded'))

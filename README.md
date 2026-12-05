@@ -1,0 +1,255 @@
+# LEARN ENGLISH WITH Mr. ROBINHO — developer handover
+
+Live site: https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/
+Test copy (beta): https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/beta/
+Repository: https://github.com/robinhoreus11-web/Learn-English-with-Mr.Robinho
+Owner: Moataz Fathy El-Kady (robinhoreus11@gmail.com). Handover prepared on 5 December 2026.
+
+## ملخص بالعربي
+
+- **المنصة:** موقع ثابت (HTML وCSS وJavaScript) منشور مجانًا على GitHub Pages.
+- **الحسابات والتقدّم والنقاط والمجتمع:** محفوظة في قاعدة بيانات Supabase (خطة مجانية).
+- **المعلّم الذكي والصوت الطبيعي:** يعملان عبر خادم Cloudflare Worker مجاني اسمه robinho-ai، ومفتاح Gemini محفوظ فيه كسرّ.
+- **الأكواد والمحتوى:** كلها في هذا المستودع، ويمكن إعادة بناء الموقع منها بأمر واحد (القسم 9).
+- **لا توجد أي خدمة مدفوعة.** القسم 10 يوضح حدود الخطط المجانية.
+- **الملفات الإضافية:**
+  - `docs/CONTENT.md`: قائمة كاملة بالدروس والقصص.
+  - `docs/ASSETS.md`: الصور والأصوات والخطوط ومصادرها.
+  - `.env.example`: أسماء المفاتيح بدون قيمها.
+
+---
+
+## 1. What is in this repository
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The live site: one page with all HTML, CSS and app JavaScript inlined. **Generated** by `src/build/assemble.py`; do not edit by hand. |
+| `data.js` | Core curriculum (`window.RB_DATA`): 35 units, 175 path lessons, 10 courses with lesson content and quizzes. **Generated** by `src/build/make_data.py`. |
+| `lib.js` | Free library (`window.RB_LIB`): readings, listening, speaking scenarios, writing word sets. Loaded on demand. Updated by `src/build/make_lib.py`. |
+| `supabase.js` | supabase-js v2.120.0 browser bundle (MIT licence), served locally. |
+| `index.json`, `v01.mp3` … `v50.mp3` | Pre-recorded natural voices: 50 MP3 files containing many short clips, and an index that maps each English sentence to a file and a time range. |
+| `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` | Installable web app (PWA). `sw.js` deliberately caches nothing. |
+| `version.json` | Build stamp. Open pages check it and reload when a newer build is published. |
+| `og.jpg`, `cover.jpg` | Share images (`og.jpg` is the current WhatsApp/Facebook preview; `cover.jpg` is the older one, kept). |
+| `beta/` | Same app with a BETA badge and `noindex`, used to test changes before the live site. |
+| `src/build/` | **Source of the site** (see section 4). |
+| `src/db/` | Supabase SQL: schema and updates 02–04, plus local tests. |
+| `worker/` | Cloudflare Worker `robinho-ai` (AI proxy, voice, keep-alive) and its `wrangler.toml`. |
+| `.github/workflows/health-check.yml` | Free GitHub Action that checks the site, the worker and the database every 3 hours and fails (emailing the owner) if one is down. |
+| `docs/` | Handover documents: content inventory and assets. |
+| `.env.example` | Names of the settings and secrets, without values. |
+
+Backup branches: `reference-v1`, `reference-v2` (original site), `reference-v3` (before launch), `reference-v4` (before the privacy/backup update), `reference-v5` (before the A1–A2 lessons). Nothing was deleted from them.
+
+## 2. Curriculum and content
+
+Everything below is plain data inside the repository. The full list, lesson by lesson, is in `docs/CONTENT.md`.
+
+- **Core path (A1 → C2):** 175 lessons in 35 units (`src/build/curriculum.py`). Every lesson has a code (e.g. `A2.3.1`), an English title and an Arabic can-do goal. **105 are ready:** A1 15/15, A2 25/25, B1 17/35, B2 21/35, C1 26/35, C2 1/30. A path lesson is ready when `MAP` in `curriculum.py` points it to a course lesson.
+- **Courses:** defined in `src/build/courses.json`, plus `foundation_*.py`, which `make_data.py` adds as the course `c-foundation` (38 lessons).
+  - The courses are Start here, Foundations A1–A2, Speaking, Listening, Reading, Writing, Grammar, Vocabulary, IELTS and Hotel & Business.
+  - Each lesson has `body` (Markdown-like explanation), `vocab`, `dlg` (dialogue), `ph` (listen-and-repeat phrases), `ex` (multiple choice `mc` or fill-the-gap `gap`) and `task` (`speak` or `write`).
+  - Each course has a final quiz.
+- **Free library (`lib.js`):**
+  - **Reading:** 51 texts with a tap-for-meaning glossary and comprehension questions. They come in 4 tracks:
+    - `stories`: original stories;
+    - `classics`: retellings;
+    - `ielts`: IELTS-style passages;
+    - `graded`: 30 graded A1–C2 retellings of public-domain works, kept in `src/build/lib_open_a.py` and `lib_open_b.py`.
+  - **Listening:** 10 everyday dialogues and 8 weekly topics.
+  - **Speaking:** 13 role-play scenarios.
+  - **Writing:** 6 word sets for the story studio.
+- **Placement test:** 30 questions, A1–C2 (`src/build/placement.js`).
+- **Admin edits:** lessons or library items edited from the admin panel are stored in the database table `lessons` (codes `libx:…` for the library) and override the built-in content. The built-in content in this repository is never changed by those edits.
+
+## 3. Images, icons, fonts and audio
+
+See `docs/ASSETS.md`. In short:
+
+- The images and icons were made for this project.
+- The interface uses system fonts only, so no font files are downloaded.
+- The recorded voices were generated with the open-source Kokoro text-to-speech model.
+- New sentences are voiced on demand by Cloudflare Workers AI (Deepgram Aura); if that is not available, the device's own voice is used.
+
+## 4. How the code is organised
+
+The site is a single-page app with hash routes (`#path`, `#lesson/A1.1.1`, `#library`, `#read/o-lion-mouse`, `#admin/backup` …). There is no framework and no bundler: `assemble.py` concatenates the files below into `index.html`.
+
+| File (src/build) | Responsibility |
+| --- | --- |
+| `style.css` | All styles, light and dark themes, RTL, mobile layout. |
+| `api.js` | Data layer. `makeSupabaseApi()` (real) and `makeMockApi()` (in-memory, used on `localhost?mock=1`) expose the same methods: auth, profile, progress, points, words, stories, community, events, certificates, admin, backup. |
+| `app.js` | Core app: state `S`, router `render()`, translations (Arabic/English), Markdown renderer `md()`, home, sign-in/sign-up, onboarding, placement, path, lesson player, words review, tutor, community, events, profile, certificates, admin. It also holds the audio engine (recorded clips, cloud voice, device voice, word-by-word highlight), the microphone and the `ai()` client. |
+| `libviews.js` | Free library: reading, listening, speaking role-play (live voice mode), story studio (AI model stories with target words highlighted), level/track filters. |
+| `tools.js` | Line players, shadowing, pronunciation check, voice studio, theme, floating stop button. |
+| `phaseb.js` | Members, likes, announcements, upgrade requests, brand settings (logo/colours), library editor, course quizzes and certificates, import from the old site, install tip, auto-update. |
+| `legal.js` | Privacy & terms page (`#privacy`), footer, admin full backup (`#admin/backup`) with a 7-day reminder. |
+| `placement.js` | Placement test questions. |
+| `curriculum.py`, `courses.json`, `foundation_*.py` | Curriculum map and lesson content. |
+| `lib_open_*.py` | Graded library readings. `hubdata.json` is an older snapshot of the library; `lib.js` is the current source. |
+| `make_data.py`, `make_lib.py`, `assemble.py` | Build scripts (see section 9). |
+
+## 5. Accounts, progress, points and certificates
+
+- **Sign-in:** Supabase Auth with email and password (`sb.auth.signUp / signInWithPassword`).
+  - "Confirm email" is currently **off**, because Supabase's built-in mailer only sends 2 emails per hour, and only to project team members.
+  - Password-reset emails will only reach students once a custom SMTP server is connected (free options in section 10).
+- **Roles:** `student` (default), `teacher`, `admin`. The owner's email becomes admin automatically. Roles are checked in the database by Row Level Security (RLS) and in `security definer` functions, not only in the page.
+- **Tables (`src/db/schema.sql`, updates 02–04):**
+  - profiles, lessons (admin overrides), progress, words, stories, points_log, posts, comments, post_likes;
+  - events, event_rsvps, certificates, announcements, upgrade_requests, app_settings.
+  - Every table has RLS. A student can read and change only their own rows, and cannot change their role, plan or points.
+- **Points:** only through the function `award_points(reason, ref)`.
+  - Each reason has a fixed value: lesson 10, reading 8, speaking 8, unit test 15, level test 20, placement 10, story 5, listening 5, exercises 5, post 5, comment 2, word 1.
+  - The same reason and reference can't be counted twice.
+  - Daily limits: 250 points a day in total (Dubai time), plus a limit per kind of activity. The placement test is counted only once.
+  - Streak and `last_active` are updated in the same function.
+- **Progress:** rows in `progress` with codes: path lessons (`A1.1.1`), library lessons (`lib:<course>:<index>`), `read:<id>`, `listen:<id>`, `speak:<id>`, `quiz:<course>`.
+- **Certificates:**
+  - Issued by a teacher or admin (`issue_certificate`).
+  - Anyone can check one by its number on `#verify` (`verify_certificate`).
+  - Course quizzes are graded in the browser.
+- **Backup:** admin → 💾 Backup downloads every table as one JSON file (function `admin_backup()`, admin only).
+- **Browser storage:** the page keeps a cache and settings in `localStorage` (keys starting with `rb_`). Guests can use the free library without an account.
+
+## 6. AI, voice, speaking and writing feedback
+
+All AI calls go to the Cloudflare Worker `robinho-ai` (`worker/worker.js`), never directly to Google, so no key is in the page.
+
+- **`POST /chat`:** forwards a Gemini-style `contents` array to Google Gemini.
+  - It uses the newest available "flash" model.
+  - The thinking pause is turned off for speed.
+  - If Google is busy, it tries the next model, and then a free Workers AI model (`@cf/google/gemma-4-26b-a4b-it`), for text only.
+  - In the page, `ai()` in `app.js` retries twice after a short wait when the service is busy.
+- **Features built on `/chat`:**
+  - AI tutor;
+  - writing correction;
+  - story studio (two model stories using the student's words; the words are highlighted in yellow);
+  - speaking partner with an end-of-session report;
+  - meanings for words that are not in a text's glossary (cached in the browser).
+- **Speech to text:** the microphone records with `MediaRecorder`. The audio is sent as `inline_data` through `/chat` to Gemini, which returns the transcript. Pronunciation check compares the transcript with the target sentence. Recordings are not stored.
+- **`POST /tts`:** natural English voice from Workers AI (`@cf/deepgram/aura-1`, speaker "asteria"), cached at Cloudflare's edge and in the browser.
+- **Order of voices in the page:**
+  1. pre-recorded Kokoro clip (`index.json`);
+  2. `/tts`;
+  3. the device's own voice (`speechSynthesis`).
+- **Limits and protection:**
+  - Only the site's origin (and localhost) is accepted.
+  - 40 chat requests and 120 voice requests per visitor every 10 minutes.
+  - Request size is limited.
+- **Scheduled task:** daily at 03:17 UTC the worker calls the database function `ping` so the free Supabase project does not pause.
+
+## 7. External services, APIs and libraries
+
+| Service | Used for | Where configured |
+| --- | --- | --- |
+| GitHub Pages | Hosting the site | Repository settings → Pages (branch `main`, root) |
+| GitHub Actions | Health check every 3 hours | `.github/workflows/health-check.yml` |
+| Supabase (project `pjwtwuuvilqkybgzzvod`, Frankfurt) | Auth, database, RLS | `src/db/*.sql`; URL and publishable key in `src/build/api.js` |
+| Cloudflare Workers (`robinho-ai`) | AI proxy, voice, daily keep-alive | `worker/`; deployed automatically by Cloudflare Workers Builds on every push to `main` (root directory `/worker`) |
+| Google Gemini API (AI Studio key) | Chat, feedback, transcription | Secret `GEMINI_API_KEY` in Cloudflare |
+| Cloudflare Workers AI | Natural voice; backup chat model | Binding `AI` in `worker/wrangler.toml` |
+| MyMemory translation API | Arabic meaning of unknown words | `app.js` (no key) |
+| Free Dictionary API (dictionaryapi.dev) | English definitions, phonetics | `app.js` (no key) |
+| supabase-js 2.120.0 | Database client | `supabase.js` (MIT) |
+| Links only | YouTube, TED, BBC, Google Meet | Opened in a new tab; nothing is embedded or copied |
+
+## 8. Status: what is finished, what is not, known issues
+
+**Finished and live:**
+- Accounts and roles, onboarding, placement test (30 questions).
+- Path A1–C1 (partly) with the lesson player.
+- Words with spaced review, points, streaks and leaderboard.
+- Community (posts, comments, likes), members, events with RSVP.
+- Certificates and verification.
+- Admin panel: students, requests, announcements, lessons, library editor, brand, events, backup.
+- Free library (reading, listening, speaking, writing, tutor, skills lessons).
+- Natural voices with word-by-word highlight, dark mode, installable app, auto-update.
+- Privacy & terms page, health check.
+
+**Not finished:**
+- 70 path lessons are not written yet: B1 18, B2 14, C1 9, C2 29.
+- End-of-unit and end-of-level tests are not graded on the server, and certificates are not issued automatically.
+- There is no structured speaking path with timed tasks, and students' recordings are not saved.
+- There is no daily goal timer, no weekly challenges, and no pronunciation lessons for sounds that are hard for Arabic speakers (p/b, v/f).
+- The community has no way to report posts or ban accounts.
+- There are no payments; premium is activated manually from upgrade requests.
+
+**Known issues and limits:**
+- Password-reset emails don't reach students until custom SMTP is set up.
+- The worker accepts requests by checking the page origin only. A determined person could use up the free daily AI or voice quota; the site then falls back to the device's voice or a "busy" message. Adding Cloudflare Turnstile (free) would close this.
+- The per-visitor limits are kept in memory, so they apply per Cloudflare server, not globally.
+- Course quizzes and the placement test are graded in the browser.
+- The recorded Kokoro voices cover only the older content. New sentences use `/tts`, whose free daily allowance is about 10–15 new stories; cached sentences don't count again.
+- `sw.js` does not cache, so the site needs an internet connection.
+- The code is written compactly in long lines and is not bundled or minified; `index.html` is about 200 KB.
+- GitHub Pages runs Jekyll on this repository, so Markdown files must not contain two opening curly braces in a row, or an opening curly brace followed by a percent sign.
+
+## 9. Run locally, build, publish
+
+Requirements: Python 3 and Node 18+ (Node only for optional checks). No package install is needed to run the site.
+
+```bash
+git clone https://github.com/robinhoreus11-web/Learn-English-with-Mr.Robinho.git
+cd Learn-English-with-Mr.Robinho
+python3 -m http.server 8765
+# Real site against the real database:  http://localhost:8765/
+# Offline demo with fake in-memory data: http://localhost:8765/index.html?mock=1
+#   (sign up with any email; robinhoreus11@gmail.com becomes admin in the demo)
+```
+
+**Rebuild after changing anything in `src/build/`:**
+
+```bash
+sh src/build.sh            # writes src/root/index.html, src/index.html, src/data.js, src/lib.js, src/version.json
+python3 -m http.server 8765 --directory src   # test the beta build at http://localhost:8765/index.html?mock=1
+```
+
+**Publish (GitHub Pages deploys `main` automatically within about a minute):**
+
+1. Make a backup branch first: `git push origin HEAD:refs/heads/reference-v6` (next free number).
+2. Test on beta: copy `src/index.html` to `beta/index.html`, and `src/data.js`, `src/lib.js`, `src/version.json` into `beta/`. Commit, push, and check `/beta/`.
+3. Go live: copy `src/root/index.html` to `index.html`, and `src/data.js`, `src/lib.js`, `src/version.json` to the repository root. Commit and push. Open pages will reload to the new version by themselves.
+4. To roll back, restore `index.html`, `data.js`, `lib.js` and `version.json` from a `reference-*` branch.
+
+**Worker:** edit `worker/worker.js` and push to `main`. Cloudflare builds and deploys it (`npx wrangler deploy`). To run it locally:
+
+```bash
+cd worker
+cp ../.env.example .dev.vars   # then put your own Gemini key in .dev.vars (never commit it)
+npx wrangler dev
+```
+
+**Database:** run the files in `src/db/` in order (`schema.sql`, then `migration-02.sql`, `03`, `04`) in the Supabase SQL editor of a new project. Each update only adds things. To move to a new Supabase project, change `SB_URL` and `SB_KEY` in `src/build/api.js` and rebuild.
+
+## 10. Free services and possible costs
+
+The current budget is zero. Everything runs on free plans; nothing has a card attached.
+
+| Service | Free plan limits that matter | When it could cost money |
+| --- | --- | --- |
+| GitHub Pages and Actions | 1 GB site, 100 GB/month bandwidth; Actions free for public repositories | Not expected |
+| Supabase Free | 500 MB database, 50,000 monthly active users; pauses after 7 days without activity (prevented by the daily ping); no downloadable automatic backups (use admin → Backup) | Pro plan only if those limits are exceeded |
+| Cloudflare Workers Free | 100,000 requests per day; Workers AI 10,000 "neurons" per day (voice and backup model share this) | Only if you choose the paid Workers plan |
+| Google Gemini (AI Studio, free tier) | Requests per minute and per day are limited; Google may use free-tier data to improve its products (mentioned on the privacy page) | Only if billing is enabled in Google AI Studio |
+| MyMemory, dictionaryapi.dev | Daily request limits per user | Not expected |
+| Custom email (SMTP) | Brevo free: 300 emails/day; Resend free: 3,000/month but needs your own domain | A domain name costs about 10 USD a year (optional) |
+
+## 11. Secrets and access
+
+- No password or secret key is in this repository.
+- The Supabase **publishable** key in `src/build/api.js` is meant to be public; RLS protects the data.
+- The only secret is `GEMINI_API_KEY`, stored in Cloudflare (Workers & Pages → robinho-ai → Settings → Variables and Secrets).
+- See `.env.example` for the names.
+- To give a developer access, the owner adds them as:
+  - a collaborator on GitHub;
+  - a member of the Supabase organisation "Mr Robinho Academy";
+  - a member of the Cloudflare account.
+- Passwords are never shared in files or chat.
+
+## 12. Backup copy
+
+A ZIP of this repository (all files, including the 50 voice files) can be downloaded from GitHub: green **Code** button → **Download ZIP**. The direct address is:
+https://github.com/robinhoreus11-web/Learn-English-with-Mr.Robinho/archive/refs/heads/main.zip
+
+Older versions can be downloaded the same way from the `reference-*` branches. Student data is not in the repository; download it from the admin panel (💾 Backup).

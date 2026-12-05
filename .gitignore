@@ -1,0 +1,13 @@
+src/lib.js
+src/data.js
+src/index.html
+src/root/
+src/version.json
+src/supabase.js
+src/manifest.json
+src/sw.js
+src/icon-*.png
+src/index.json
+src/build/__pycache__/
+worker/.dev.vars
+.env
