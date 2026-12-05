@@ -117,12 +117,14 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 .wd.now{box-shadow:0 0 0 2px var(--pri2)}
 
 .foot{text-align:center;font-size:13px;color:var(--mut);padding:4px 16px 100px;margin-top:-80px}.foot a{color:inherit}
+
+.mdt{margin:8px 0;font-size:15px}.mdt th,.mdt td{padding:6px 10px}
 </style></head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=20261205112459"></script>
-<script>const BUILD='20261205112459';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261205132612"></script>
+<script>const BUILD='20261205132612';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -348,7 +350,7 @@ const LIB=new Map(DATA.lib.map(c=>[c.id,c]));
 function libLesson(cid,i){const c=LIB.get(cid);return c&&c.lessons[i]}
 function pathContent(code){const o=S.overrides.get(code);if(o&&o.data&&Object.keys(o.data).length&&(o.published||isStaff()))return o.data;
  const l=BYCODE.get(code);if(!l||!l.refs.length)return null;const [c,i]=l.refs[0];return libLesson(c,i)}
-const isReady=code=>!!pathContent(code);
+const isReady=code=>{if(String(code).startsWith('lib:')){const [,c,i]=code.split(':');return !!libLesson(c,+i)}return !!pathContent(code)};
 function trackList(tr){if(tr==='core')return PATH.map(l=>({code:l.code,title:l.en,goal:l.goal,level:l.level,unit:l.unit,ord:l.ord}));
  const cid=tr==='hotel'?'c-hotel':'c-ielts';return LIB.get(cid).lessons.map((l,i)=>({code:`lib:${cid}:${i}`,title:l.title_en,goal:l.title,level:l.level,i}))}
 function contentFor(code){if(code.startsWith('lib:')){const [,c,i]=code.split(':');return libLesson(c,+i)}return pathContent(code)}
@@ -444,13 +446,17 @@ async function micToggle(btn,onText,opt={}){if(MIC.rec){MIC.rec.stop();return}st
   if(b.size<2000){opt.onState&&opt.onState('idle');return}btn.disabled=true;opt.onState&&opt.onState('busy');try{await onText(await transcribe(b),b)}catch(e){toast(errMsg(e))}btn.disabled=false;opt.onState&&opt.onState('idle')};r.start()}
 
 /* ---------- tiny markdown (escaped first) ---------- */
-function md(src){const out=[];let list=null;const flush=()=>{if(list){out.push(`</${list}>`);list=null}};
+function md(src){const out=[];let list=null;const flush=()=>{if(list){out.push(list==='table'?'</table></div>':`</${list}>`);list=null}};
  const D=s=>{const a=(s.match(/[\u0600-\u06FF]/g)||[]).length,e=(s.match(/[A-Za-z]/g)||[]).length;return a>e?'rtl':'ltr'};
  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;(.{1,200}?)&quot;/g,'<q>“$1”</q>');
  for(const raw of String(src||'').split('\n')){const l=raw.trimEnd();
   if(/^##\s/.test(l)){flush();const x=l.replace(/^##\s*/,'');out.push(`<h2 dir="${D(x)}">${inl(x)}</h2>`)}
   else if(/^\s*[-•]\s/.test(l)){const x=l.replace(/^\s*[-•]\s/,'');if(list!=='ul'){flush();out.push(`<ul dir="${D(x)}">`);list='ul'}out.push(`<li dir="${D(x)}">${inl(x)}</li>`)}
   else if(/^\s*\d+[.)]\s/.test(l)){const x=l.replace(/^\s*\d+[.)]\s/,'');if(list!=='ol'){flush();out.push(`<ol dir="${D(x)}">`);list='ol'}out.push(`<li dir="${D(x)}">${inl(x)}</li>`)}
+  else if(/^\s*\|.*\|\s*$/.test(l)){const cells=l.trim().slice(1,-1).split('|').map(c=>c.trim());
+   if(cells.every(c=>/^:?-{3,}:?$/.test(c)))continue;
+   if(list!=='table'){flush();out.push(`<div class="tw"><table class="t mdt" dir="${D(cells.join(' '))}">`);list='table';out.push(`<tr>${cells.map(c=>`<th>${inl(c)}</th>`).join('')}</tr>`)}
+   else out.push(`<tr>${cells.map(c=>`<td dir="${D(c)}">${inl(c)}</td>`).join('')}</tr>`)}
   else if(!l.trim())flush();else{flush();out.push(`<p dir="${D(l)}">${inl(l)}</p>`)}}
  flush();return out.join('')}
 const hasAr=s=>/[؀-ۿ]/.test(s);
