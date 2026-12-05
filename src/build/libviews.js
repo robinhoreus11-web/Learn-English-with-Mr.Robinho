@@ -22,9 +22,10 @@ V.library=async()=>{const D=await needLib();
 
 /* ---------- reading ---------- */
 V.read=async(id)=>{const D=await needLib();const T=D.reading.texts;
- if(!id){const f=S.rf||'all';const lst=T.filter(x=>f==='all'||f==='plan'||x.track===f);const names={all:pick('الكل','All'),stories:pick('قصص قصيرة','Short stories'),classics:pick('روايات ومآسٍ','Classics'),ielts:pick('قراءة آيلتس','IELTS reading'),plan:'📅 '+pick('خطة 4 أسابيع','4-week plan')};
+ if(!id){const f=S.rf||'all',lv=S.rl||'all';const lst=T.filter(x=>(f==='all'||f==='plan'||x.track===f)&&(lv==='all'||x.level===lv)).sort((a,b)=>LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level));const names={all:pick('الكل','All'),graded:'🪜 '+pick('متدرّج A1–C2','Graded A1–C2'),stories:pick('قصص قصيرة','Short stories'),classics:pick('روايات ومآسٍ','Classics'),ielts:pick('قراءة آيلتس','IELTS reading'),plan:'📅 '+pick('خطة 4 أسابيع','4-week plan')};
   return set(`${backTo('library',t('library'))}<h1 class="mt">📖 ${pick('القصص والقراءة','Stories & reading')}</h1><p class="mut sm">💡 ${pick('اضغط على أي كلمة لترى معناها، واضغط 🔊 لتسمع الفقرة بصوت طبيعي.','Tap any word for its meaning; 🔊 plays the paragraph.')}</p>
   <div class="seg mb">${Object.keys(names).map(k=>`<button class="${f===k?'on':''}" data-rf="${k}">${names[k]}</button>`).join('')}</div>
+  ${f==='plan'?'':`<div class="seg mb" aria-label="${pick('المستوى','Level')}"><button class="${lv==='all'?'on':''}" data-rl="all">${pick('كل المستويات','All levels')}</button>${LEVELS.map(l=>`<button class="${lv===l?'on':''}" data-rl="${l}">${l} <span class="xs mut">${T.filter(x=>x.level===l&&(f==='all'||x.track===f)).length}</span></button>`).join('')}</div>${S.me?.level&&lv==='all'?`<p class="sm mut">💡 ${pick('مستواك ','Your level is ')}<b>${esc(S.me.level)}</b> — <button class="btn sm ghost" data-rl="${esc(S.me.level)}">${pick('اعرض نصوص مستواك','Show my level')}</button></p>`:''}${lst.length?'':`<div class="card empty">${pick('لا توجد نصوص بهذا المستوى في هذا القسم بعد.','No texts at this level in this section yet.')}</div>`}`}
   ${f==='plan'?readPlan(D):''}<div class="grid g2" ${f==='plan'?'hidden':''}>${lst.map(x=>card('read/'+x.id,x.track==='classics'?'🎭':x.track==='ielts'?'📝':'📖',`<span class="en">${esc(x.title_en)}</span>`,`${esc(x.title)} · ${esc(pick(x.genre_ar,x.genre))}`,`<div class="row mt sm">${lvPill(x.level)}<span class="mut">${x.min} ${pick('د','min')}</span>${x.ch?`<span class="mut">${pick('الفصل','Ch.')} ${x.ch}</span>`:''}${S.done.has('read:'+x.id)?'<span class="okc">✓</span>':''}</div>`)).join('')}</div>`)}
  const x=T.find(v=>v.id===id);if(!x)return go('read');const nx=x.series?T.find(v=>v.series===x.series&&v.ch===x.ch+1):null;
  set(`${backTo('read',pick('القصص والقراءة','Stories'))}<div style="max-width:780px;margin:0 auto"><div class="row mt">${lvPill(x.level)}<span class="mut sm">${esc(pick(x.genre_ar,x.genre))} · ${x.words} ${pick('كلمة','words')} · ${x.min} ${pick('د','min')}</span></div>
@@ -117,6 +118,7 @@ function wPills(x,text){return x.words.map(w=>{const ok=new RegExp('\\b('+[w.w,.
 /* ---------- library actions ---------- */
 document.addEventListener('click',async e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;const r=S.route;
  if(d.rf){S.rf=d.rf;return V.read()}
+ if(d.rl){S.rl=d.rl;return V.read()}
  if(d.lq){const [kind,id]=d.lq.split(':');S.lq[d.lq][d.i]=+d.j;const box=el.closest('[data-quiz]');const D=window.RB_LIB;
   if(kind==='cq'||kind==='wq')return courseQuizAnswered(d.lq,box);const qs=kind==='read'?D.reading.texts.find(v=>v.id===id).q:kind==='pod'?D.listening.topics.find(v=>v.id===id).podcast.q:kind==='rep'?D.listening.topics.find(v=>v.id===id).report.q:D.listening.convos.find(v=>v.id===id).q;
   box.innerHTML=quizHtml(d.lq,qs);
