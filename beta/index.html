@@ -91,7 +91,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 /* phase A tools */
 .tbtn.ic{padding:6px 9px;font-size:15px;line-height:1;min-width:34px;font-weight:700}#topR{flex-wrap:nowrap;gap:6px}
 .btn.on{background:var(--soft);border-color:var(--pri2)}
-.lt{flex:1;min-width:0}.lt .tools{display:flex;gap:6px;margin-top:4px;opacity:.85}.ib.sm2{width:30px;height:30px;font-size:13px}.ib.sm2 b{font-size:11px}.ib.rec{background:#fee2e2;border-color:#ef4444}
+.lt{flex:1;min-width:0;text-align:left}.lt .tools{display:flex;gap:6px;margin-top:4px;opacity:.85}.ib.sm2{width:30px;height:30px;font-size:13px}.ib.sm2 b{font-size:11px}.ib.rec{background:#fee2e2;border-color:#ef4444}
 .rtext,.md,.lines .lt>.en{font-size:var(--rfs,17px)}
 .pronres{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--aibg)}.pw-ok{color:var(--ok);font-weight:600}.pw-bad{color:var(--bad);font-weight:700;text-decoration:underline wavy}
 :root[data-theme=dark] .pw-ok{color:#4ade80}:root[data-theme=dark] .pw-bad{color:#f87171}
@@ -316,7 +316,7 @@ function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return
 function nextLesson(){const from=LEVELS.indexOf(startLevel());const list=PATH.filter(l=>isReady(l.code)&&!S.done.has(l.code));return list.find(l=>LEVELS.indexOf(l.level)>=from)||list[0]||null}
 
 /* ---------- speech: recorded natural voices first, then the browser voice ---------- */
-const NREC={idx:null,p:null,au:null,base:'../'};
+const NREC={idx:null,p:null,au:null,base:'../',unlocked:false};
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,b)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=b,j):null).catch(()=>null);
@@ -331,10 +331,24 @@ const rankVoice=v=>(/natural|neural|online/i.test(v.name)?3:0)+(/google|samantha
 function accentVoices(){const acc=VC.accent.toLowerCase().replace('_','-');const all=enVoices();const m=all.filter(v=>v.lang.toLowerCase().replace('_','-')===acc);return (m.length?m:all).sort((a,b)=>rankVoice(b)-rankVoice(a))}
 function ttsVoice(){const vs=accentVoices();return (VC.voice!=='auto'&&enVoices().find(v=>v.name===VC.voice))||vs[0]}
 function ttsSay(text,tok,rate){return new Promise(res=>{if(!('speechSynthesis' in window))return res();const u=new SpeechSynthesisUtterance(text);const v=ttsVoice();u.lang=v?v.lang:VC.accent;if(v)u.voice=v;u.rate=rate||rateNow();let done=false;const fin=()=>{if(!done){done=true;clearInterval(iv);res()}};u.onend=u.onerror=fin;const iv=setInterval(()=>{if(tok!==SP.tok){try{speechSynthesis.cancel()}catch(e){}fin()}},200);if(tok!==SP.tok)return fin();speechSynthesis.speak(u)})}
-function playSeg(file,a0,a1,tok){return new Promise(res=>{const a=NREC.au||(NREC.au=new Audio());a.playbackRate=rateNow();try{a.preservesPitch=true}catch(e){}let done=false;const fin=ok=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);a.pause();res(ok)};
- const src=new URL(file,location.href).href;const begin=()=>{try{a.currentTime=Math.max(0,a0-0.04)}catch(e){}a.play().catch(()=>fin(false))};
- if(a.src!==src){a.src=src;a.onloadedmetadata=begin}else begin();a.onerror=()=>fin(false);
- const iv=setInterval(()=>{if(tok!==SP.tok)return fin(true);if(a.currentTime>=a1+0.1||a.ended)fin(true)},40);const to=setTimeout(()=>fin(a.currentTime>a0),(a1-a0)/rateNow()*1000+9000)})}
+/* recorded-voice player, ported from the live site: unlocks audio on the first tap (iPhone), starts muted, seeks, and falls back to a full download when the phone cannot seek */
+const NREC_SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function nrecAudio(){if(!NREC.au){const a=new Audio();a.preload='auto';try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}NREC.au=a}return NREC.au}
+function nrecUnlock(){const a=nrecAudio();if(NREC.unlocked||!a.paused)return;NREC.unlocked=true;try{a.src=NREC_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===NREC_SILENT)a.pause()}).catch(e=>{if(e&&e.name==='NotAllowedError')NREC.unlocked=false})}catch(e){}}
+document.addEventListener('pointerdown',nrecUnlock,{capture:true,passive:true});document.addEventListener('keydown',nrecUnlock,{capture:true});
+function nrecBlob(file){if(!NREC.blob)NREC.blob=new Map();if(NREC.blob.has(file))return NREC.blob.get(file);const p=fetch(file).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b));NREC.blob.set(file,p);p.catch(()=>NREC.blob.delete(file));return p}
+function playSeg(file,a0,a1,tok){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();
+ const start=Math.max(0,a0-0.04),end=a1+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false;const t0=Date.now();
+ const fin=v=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false;res(v)};
+ const go=src=>{a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError'&&!blobbing)fin(false)})};
+ const toBlob=()=>{if(blobbing)return;blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(()=>fin(false))};
+ const tick=()=>{if(tok!==SP.tok)return fin(true);
+  if(!live){if(a.readyState<1)return;
+   if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
+   live=true;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')fin(false)})}return}
+  if(a.currentTime>=end||a.ended)fin(true)};
+ to=setTimeout(()=>{if(!live)fin(false)},12000);a.onerror=()=>{if(!blobbing)toBlob();else fin(false)};iv=setInterval(tick,40);
+ if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(()=>fin(false))}else go(file)})}
 async function sayLine(text,tok){const idx=await nrecLoad();const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return}if(tok===SP.tok)await ttsSay(text,tok)}
 async function say(text){stopSpeech();const tok=SP.tok;setBusy(1);try{await sayLine(text,tok)}finally{if(tok===SP.tok)setBusy(-1)}}
 async function sayLines(lines,onLine){stopSpeech();const tok=SP.tok;setBusy(1);try{for(let i=0;i<lines.length;i++){if(tok!==SP.tok)break;onLine&&onLine(i);await sayLine(lines[i],tok)}}finally{if(tok===SP.tok){setBusy(-1);onLine&&onLine(-1)}}}
@@ -662,7 +676,7 @@ function saveUserCache(){if(S.user&&S.me)ls.set('rb_cache_'+S.user.id,{me:S.me,d
 async function fetchUser(u){let me=await API.profile();for(let i=0;!me&&i<3;i++){await new Promise(r=>setTimeout(r,700));me=await API.profile()}const done=new Map();(await API.progress()).forEach(p=>done.set(p.lesson_code,p.score));
  if(!S.user||S.user.id!==u.id)return;S.me=me;S.done=done;saveUserCache()}
 async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
- const ov=ls.get('rb_ovr',null);const ovP=loadOverrides();if(ov)S.overrides=new Map(ov.map(r=>[r.code,r]));else await ovP;
+ const ov=ls.get('rb_ovr',null);const ovP=loadOverrides();if(ov)S.overrides=new Map(ov.map(r=>[r.code,r]));ovP.then(softRerender);
  if(!u)return;const c=ls.get('rb_cache_'+u.id,null);
  if(c&&c.me){S.me=c.me;S.done=new Map(c.done||[]);fetchUser(u).then(softRerender).catch(e=>console.error(e));ovP.then(softRerender);return}
  try{await fetchUser(u)}catch(e){console.error(e)}}
