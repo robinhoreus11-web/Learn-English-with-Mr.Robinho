@@ -110,12 +110,17 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 .wd.now{background:#fde047;color:#111;box-shadow:0 0 0 2px #fde047}
 :root[data-theme=dark] .wd.said{background:rgba(139,136,255,.22);color:#c7c5ff}
 .line.hl{background:var(--soft);box-shadow:inset 4px 0 0 var(--pri2)}
+
+/* target words in model stories */
+.wd.tw{background:#fde68a;color:#7c2d12;font-weight:800;border-radius:5px;padding:0 3px}
+:root[data-theme=dark] .wd.tw{background:#facc15;color:#1c1917}
+.wd.now{box-shadow:0 0 0 2px var(--pri2)}
 </style></head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=20261205094401"></script>
-<script>const BUILD='20261205094401';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261205100202"></script>
+<script>const BUILD='20261205100202';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -387,10 +392,24 @@ function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAud
  to=setTimeout(()=>{if(!live)failed()},12000);a.onerror=()=>{if(!blobbing)toBlob();else failed()};iv=setInterval(tick,40);
  if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(failed)}else go(file)})}
 function playSeg(file,a0,a1,tok){return playRange(file,[[a0,a1]],tok,{onProg:(k,f)=>{if(SP.onProg)SP.onProg(f)}}).then(n=>n>0)}
-async function sayLine(text,tok){const idx=await nrecLoad();const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return}if(tok===SP.tok)await ttsSay(text,tok)}
+/* natural voice from the academy server for sentences that are not pre-recorded (new stories, tutor replies); device voice is the last fallback */
+const CLOUD={mem:new Map(),off:false};
+async function cloudBlob(text){const t=String(text).replace(/\s+/g,' ').trim().slice(0,1500);if(CLOUD.mem.has(t))return CLOUD.mem.get(t);
+ const p=(async()=>{let c=null;try{c=await caches.open('rb-tts');const hit=await c.match('/tts/'+nrecKey(t)+'/'+t.length);if(hit)return URL.createObjectURL(await hit.blob())}catch(e){}
+  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);let r;try{r=await fetch(AI_PROXY+'/tts',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})})}finally{clearTimeout(tm)}
+  if(r.status===501||r.status===404){CLOUD.off=true;throw new Error('off')}if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);
+  const b=await r.blob();try{if(c)await c.put('/tts/'+nrecKey(t)+'/'+t.length,new Response(b,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return URL.createObjectURL(b)})();
+ CLOUD.mem.set(t,p);p.catch(()=>CLOUD.mem.delete(t));return p}
+function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off)cloudBlob(text).catch(()=>{})}
+function playUrl(url,tok,est){return new Promise(res=>{const a=nrecAudio();let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);a.onended=a.onerror=null;try{a.pause()}catch(e){}res(v)};
+ a.muted=false;a.src=url;a.defaultPlaybackRate=a.playbackRate=rateNow();a.onended=()=>{if(SP.onProg)SP.onProg(1);fin(true)};a.onerror=()=>fin(false);
+ const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));const iv=setInterval(()=>{if(tok!==SP.tok)return fin(true);if(SP.onProg){const e=est||3;const d=isFinite(a.duration)&&a.duration>0&&a.duration<e*3+5?a.duration:e;SP.onProg(Math.min(1,a.currentTime/d))}},50)})}
+async function sayLine(text,tok){const idx=await nrecLoad();const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return}
+ if(tok===SP.tok&&VC.cloud!==false&&!CLOUD.off&&/[a-z]/i.test(text)){try{const url=await cloudBlob(text);if(tok!==SP.tok)return;if(await playUrl(url,tok,text.split(/\s+/).length*.4/rateNow()))return}catch(e){}}
+ if(tok===SP.tok)await ttsSay(text,tok)}
 async function say(text,el){stopSpeech();const tok=SP.tok;setBusy(1);SP.onProg=el&&el.querySelector('.wd')?(f=>kara(el,f)):null;try{await sayLine(text,tok);if(tok===SP.tok&&el)kara(el,1)}finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null}}}
 async function sayLines(lines,onLine,elFor){stopSpeech();const tok=SP.tok;setBusy(1);const E=i=>elFor&&elFor(i);
- const tts=async i=>{onLine&&onLine(i);const el=E(i);SP.onProg=el?(f=>kara(el,f)):null;await ttsSay(lines[i],tok);SP.onProg=null;if(tok===SP.tok&&el)kara(el,1)};
+ const tts=async i=>{onLine&&onLine(i);const el=E(i);SP.onProg=el?(f=>kara(el,f)):null;await sayLine(lines[i],tok);SP.onProg=null;if(tok===SP.tok&&el)kara(el,1)};
  try{const idx=await nrecLoad();const seg=i=>VC.rec&&idx.m[nrecKey(lines[i])];let i=0;
   while(i<lines.length&&tok===SP.tok){const s=seg(i);if(!s){await tts(i);i++;continue}
    let j=i;while(j+1<lines.length){const p=seg(j),t=seg(j+1);if(t&&t[0]===s[0]&&t[1]>=p[2]&&t[1]-p[2]<1500)j++;else break}
@@ -845,7 +864,7 @@ V.write=async(id)=>{const D=await needLib();
  
  set(`${backTo('write',pick('ورشة القصة','Story studio'))}<div style="max-width:780px;margin:0 auto"><h1 class="mt">${x.icon} ${esc(pick(x.title,x.title_en))}</h1>
  <div class="card"><h3>${pick('١. تعرّف على كلماتك','1. Your words')}</h3>${x.words.map(w=>`<div class="voc" style="align-items:flex-start"><button class="ib" data-say="${esc(w.w)}">🔊</button><div class="sp"><b class="en">${esc(w.w)}</b> <span class="xs mut en">${esc(w.pos)}</span> — ${esc(w.ar)}<div class="sm mut en">${esc(w.en)}</div>${w.ex?`<div class="sm en tap">“${esc(w.ex)}” <button class="ib" style="width:28px;height:28px;font-size:12px" data-say="${esc(w.ex)}">🔊</button></div>`:''}</div>${S.user?`<button class="btn sm ghost" data-addword="${esc(w.w)}" data-ar="${esc(w.ar)}">＋</button>`:''}</div>`).join('')}</div>
- ${x.dyn?`<div class="row mt"><button class="btn" data-wshuffle>🔀 ${pick('كلمات أخرى','Other words')}</button></div>`:''}<div class="card mt"><h3>${pick('٢. اقرأ قصصًا نموذجية','2. Model stories')}</h3>${x.dyn&&!x.models.length?`<button class="btn pri" data-wgen>✨ ${pick('اكتب لي قصتين نموذجيتين','Write two model stories for me')}</button>`:''}${x.models.map(m=>`<details class="mb"><summary><b class="en">${esc(m.title)}</b></summary><div class="line" style="align-items:flex-start"><button class="ib" data-say="${esc(m.text)}">🔊</button><p class="en tap" style="margin:0">${esc(m.text)}</p></div></details>`).join('')}</div>
+ ${x.dyn?`<div class="row mt"><button class="btn" data-wshuffle>🔀 ${pick('كلمات أخرى','Other words')}</button></div>`:''}<div class="card mt"><h3>${pick('٢. اقرأ قصصًا نموذجية','2. Model stories')}</h3>${x.dyn&&!x.models.length?`<button class="btn pri" data-wgen>✨ ${pick('اكتب لي قصتين نموذجيتين','Write two model stories for me')}</button>`:''}${x.models.map(m=>`<details class="mb" open><summary><b class="en">${esc(m.title)}</b></summary><div class="line" style="align-items:flex-start"><button class="ib" data-say="${esc(m.text)}">🔊</button><p class="en tap kt rtext" style="margin:0;line-height:1.8">${markTargets(m.text,x.words)}</p></div></details>`).join('')+(x.genBusy?`<div class="mut sm">⏳ ${pick('يكتب القصة الثانية…','Writing the second story…')}</div>`:'')}</div>
  <div class="card mt"><h3>${pick('٣. اكتب قصتك','3. Write your story')}</h3><div class="row sm mb" id="wpills">${wPills(x,W.text)}</div>
  <textarea class="inp en" id="wtx" style="min-height:170px" placeholder="${pick('اكتب قصتك هنا باستخدام الكلمات الست… أو اضغط 🎙️ وتكلّم','Write your story using the six words…')}">${esc(W.text)}</textarea>
  <div class="row mt"><button class="btn acc" data-wmic>🎙️ ${t('record')}</button><button class="btn pri" data-wcheck>🤖 ${pick('صحّح قصتي','Correct my story')}</button><span class="sp"></span>${S.user?`<button class="btn" data-wsave>💾 ${pick('احفظ','Save')}</button><button class="btn" data-wshare>📢 ${pick('انشر في المجتمع','Share')}</button>`:`<a href="#auth/up" class="sm">${t('loginNeeded')}</a>`}</div>
@@ -912,6 +931,7 @@ async function pronCheck(btn,target){const box=btn.closest('.lt').querySelector(
 /* voice studio */
 function openVoiceStudio(){const draw=()=>{const vs=accentVoices();m.querySelector('.card').innerHTML=`<div class="row"><h2 style="margin:0">🎙️ ${pick('استوديو الصوت','Voice studio')}</h2><span class="sp"></span><button class="ib" data-x>✕</button></div>
  <label class="row mt" style="font-weight:600"><input type="checkbox" id="vcRec" ${VC.rec?'checked':''}> ${pick('الأصوات الطبيعية المسجّلة (الأفضل)','Recorded natural voices (best)')}</label><p class="xs mut" style="margin:2px 0 10px">${pick('تُستخدم في الدروس والقصص والحوارات المسجّلة. الجمل غير المسجّلة تُقرأ بصوت الجهاز المختار بالأسفل.','Used for recorded lessons and stories; other sentences use the device voice below.')}</p>
+ <label class="row" style="font-weight:600"><input type="checkbox" id="vcCloud" ${VC.cloud!==false?'checked':''}> ${pick('صوت طبيعي للنصوص الجديدة (من خادم الأكاديمية)','Natural voice for new texts (academy server)')}</label><p class="xs mut" style="margin:2px 0 10px">${pick('للقصص التي يكتبها المعلّم الذكي وردوده. يحتاج إنترنت.','For AI-written stories and replies. Needs internet.')}</p>
  <label class="f">${pick('اللكنة','Accent')}<select class="inp" id="vcAcc">${[['en-US','🇺🇸 American (US)'],['en-GB','🇬🇧 British (UK)'],['en-AU','🇦🇺 Australian (AU)']].map(([v,l])=>`<option value="${v}" ${VC.accent===v?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="f mt">${pick('صوت الجهاز','Device voice')}<select class="inp" id="vcVoice"><option value="auto">✨ ${pick('تلقائي (أفضل صوت متاح)','Automatic (best available)')}${vs[0]?' — '+esc(vs[0].name):''}</option>${vs.slice(0,20).map(v=>`<option value="${esc(v.name)}" ${VC.voice===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>
  ${vs.length?'':`<p class="xs mut">${pick('لا توجد أصوات إنجليزية في هذا المتصفح؛ جرّب Chrome أو Safari.','No English voices in this browser; try Chrome or Safari.')}</p>`}
@@ -919,7 +939,7 @@ function openVoiceStudio(){const draw=()=>{const vs=accentVoices();m.querySelect
  <div class="row mt"><button class="btn pri" data-vctest>▶ ${pick('جرّب الصوت','Test voice')}</button><span class="sp"></span><button class="btn" data-x>${t('save')} ✓</button></div>`};
  const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card" style="max-width:520px"></div>';document.body.appendChild(m);draw();
  try{speechSynthesis.onvoiceschanged=()=>{if(m.isConnected)draw()}}catch(e){}
- m.addEventListener('change',e=>{if(e.target.id==='vcRec')VC.rec=e.target.checked;if(e.target.id==='vcAcc'){VC.accent=e.target.value;VC.voice='auto';saveVC();draw()}if(e.target.id==='vcVoice')VC.voice=e.target.value;saveVC()});
+ m.addEventListener('change',e=>{if(e.target.id==='vcRec')VC.rec=e.target.checked;if(e.target.id==='vcCloud')VC.cloud=e.target.checked;if(e.target.id==='vcAcc'){VC.accent=e.target.value;VC.voice='auto';saveVC();draw()}if(e.target.id==='vcVoice')VC.voice=e.target.value;saveVC()});
  m.addEventListener('input',e=>{if(e.target.id==='vcRate'){VC.rate=+e.target.value;$('#vcRv',m).textContent=VC.rate+'×';saveVC()}});
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]')){m.remove();return}if(e.target.closest('[data-vctest]')){stopSpeech();const tok=SP.tok;setBusy(1);ttsSay('Hello! Welcome to Learn English with Mister Robinho. Let\'s practise together.',tok).then(()=>{if(tok===SP.tok)setBusy(-1)})}})}
 
@@ -1093,6 +1113,9 @@ function libEditor(kind,id){const D=window.RB_LIB;const arr={read:D.reading.text
   if(e.target.closest('[data-lbdel]')){if(confirm(pick('إخفاء هذا العنصر من المكتبة؟','Hide this item?')))await savePayload({deleted:true,title:cur.title,title_en:cur.title_en})}
   if(e.target.closest('[data-lbreset]')){await API.delLesson(code);await loadOverrides();m.remove();V.admin('libed')}}catch(err){$('#lbe').textContent=errMsg(err)}}}
 
+function markTargets(text,words){const src=String(text);const ranges=[];
+ for(const w of words||[]){for(const f0 of [w.w,...(w.f||[])].filter(Boolean)){const f=String(f0).replace(/^to\s+/i,'').replace(/^be\s+/i,'').trim();if(!f)continue;const parts=f.split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:s|es|ed|d|ing)?');const re=new RegExp('\\b'+parts.join('\\s+')+'\\b','gi');let m;while((m=re.exec(src)))ranges.push([m.index,m.index+m[0].length])}}
+ let pos=0;return src.split(/(\s+)/).map(t=>{const a=pos,b=pos+t.length;pos=b;if(!/\S/.test(t))return t;const hit=ranges.some(([s,e])=>a<e&&b>s);return `<span class="wd${hit?' tw':''}">${esc(t)}</span>`}).join('')}
 function parseStories(r){const clean=String(r||'').replace(/\r/g,'');const parts=clean.split(/(?:^|\n)[\s#*_]*(?:TITLE|Title|Story\s*\d+)\s*[*_]*\s*[:：-]\s*/).slice(1);
  let out=parts.map(b=>{const lines=b.trim().split('\n');const title=lines.shift().replace(/[*_#"]/g,'').trim();const text=lines.join('\n').replace(/\n\s*(-{3,}|\*{3,})\s*$/,'').replace(/^[\s-]+|[\s-]+$/g,'').trim();return {title:title||'Story',text}}).filter(m=>m.text.length>40);
  if(!out.length)out=clean.split(/\n\s*(?:-{3,}|\*{3,})\s*\n/).map((t,i)=>({title:'Story '+(i+1),text:t.trim()})).filter(m=>m.text.length>40);return out.slice(0,2)}
@@ -1115,9 +1138,12 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
  if(d.libnew)return libEditor(d.libnew,null);
  if(d.libedit){const [k,...r]=d.libedit.split(':');return libEditor(k,r.join(':'))}
  if('wshuffle' in d){const x=getSet(S.ws.id);x.words=shuffleArr(x.pool).slice(0,6).map(w=>({w:w.w,pos:'',ar:w.ar,en:'',ex:'',f:[]}));x.models=[];return V.write(S.ws.id)}
- if('wgen' in d){const x=getSet(S.ws.id);el.disabled=true;el.textContent=pick('جاري الكتابة… قد يستغرق حتى دقيقة ⏳','Writing… up to a minute ⏳');
-  try{const r=await ai([{role:'user',parts:[{text:`Write two different short stories (70–100 words each) for an English learner at level ${startLevel()}. Each story must use ALL these words: ${x.words.map(w=>w.w).join(', ')}. Format exactly:\nTITLE: <title>\n<story>\n---\nTITLE: <title>\n<story>`}]}],.9);
-   x.models=parseStories(r);if(!x.models.length)throw new Error(pick('لم يكتب المعلّم الذكي القصص، حاول مرة أخرى.','No stories returned, try again.'))}catch(err){toast(errMsg(err))}if(S.route==='write/'+x.id)V.write(S.ws.id);return}
+ if('wgen' in d){const x=getSet(S.ws.id);el.disabled=true;el.textContent=pick('جاري الكتابة… ⏳','Writing… ⏳');x.models=[];x.genBusy=true;
+  const words=x.words.map(w=>w.w).join(', ');const themes=['a funny everyday situation','a surprising moment at work or while travelling'];let fails=0;
+  const one=th=>ai([{role:'user',parts:[{text:`Write ONE short story (60–90 words) for an English learner at level ${startLevel()}, about ${th}. Use ALL of these words or phrases naturally: ${words}. First line exactly: TITLE: <a short title>. Then the story. No other text.`}]}],.9)
+   .then(r=>{const m=parseStories(r)[0]||(r&&r.trim().length>40?{title:'Story',text:r.trim()}:null);if(m){x.models.push(m);prefetchVoice(m.text)}else fails++}).catch(err=>{fails++;toast(errMsg(err))})
+   .finally(()=>{x.genBusy=x.models.length+fails<2;if(S.route==='write/'+x.id)keepY(()=>V.write(S.ws.id))});
+  themes.forEach(one);return}
 });
 /* word quiz uses the shared quiz renderer */
 const _origCqa=courseQuizAnswered;courseQuizAnswered=async function(key,box){if(key==='wq:x'){box.innerHTML=quizHtml(key,S.wq.qs);const A=S.lq[key];if(Object.keys(A).length===S.wq.qs.length){S.wq.done=true;const ok=S.wq.qs.filter((q,i)=>A[i]===q.c).length;
