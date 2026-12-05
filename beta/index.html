@@ -67,11 +67,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mu
 .op.good{background:#dcfce7;border-color:#22c55e}.op.bad{background:#fee2e2;border-color:#ef4444}
 .why{font-size:14px;color:var(--mut);margin-top:6px}
 .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;flex:none;display:inline-grid;place-items:center;font-size:16px}
-.ai{background:#f7f8ff;border:1px solid #dfe3fb;border-radius:14px;padding:14px;white-space:pre-wrap}
+.ai{unicode-bidi:plaintext;text-align:start;background:#f7f8ff;border:1px solid #dfe3fb;border-radius:14px;padding:14px;white-space:pre-wrap}
 .pop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px;width:min(320px,92vw)}
 /* community */
 .post{margin-bottom:12px}.post .h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.av{width:38px;height:38px;border-radius:50%;background:#e0e7ff;color:var(--pri);display:grid;place-items:center;font-weight:800;flex:none}
-.post .b{white-space:pre-wrap;word-wrap:break-word}.cm{border-top:1px solid var(--line);padding:8px 0;font-size:14px;white-space:pre-wrap}
+.post .b,.cm{unicode-bidi:plaintext;text-align:start}.post .b{white-space:pre-wrap;word-wrap:break-word}.cm{border-top:1px solid var(--line);padding:8px 0;font-size:14px;white-space:pre-wrap}
 table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}table.t th{color:var(--mut);font-weight:600}
 .tw{overflow-x:auto}
 .cert{max-width:760px;margin:0 auto;background:#fffdf6;border:10px double var(--gold);padding:36px;text-align:center;border-radius:6px}
@@ -144,6 +144,9 @@ function makeSupabaseApi(){
   words:async()=>chk(await sb.from('words').select('*').order('created_at',{ascending:false})),
   saveWord:async(word,data,step,next)=>{const id=await uid();const row={user_id:id,word,data};if(step!=null){row.step=step;row.next_review=next}return chk(await sb.from('words').upsert(row))},
   delWord:async word=>chk(await sb.from('words').delete().eq('word',word)),
+  stories:async()=>chk(await sb.from('stories').select('*').order('created_at',{ascending:false}).limit(30)),
+  addStory:async(title,body,feedback)=>{const id=await uid();return chk(await sb.from('stories').insert({user_id:id,title,body,feedback}).select().single())},
+  delStory:async sid=>chk(await sb.from('stories').delete().eq('id',sid)),
   posts:async()=>chk(await sb.from('posts').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(40)),
   addPost:async body=>{const id=await uid();return chk(await sb.from('posts').insert({user_id:id,body}).select().single())},
   delPost:async pid=>chk(await sb.from('posts').delete().eq('id',pid)),
@@ -197,6 +200,9 @@ function makeMockApi(){
   words:async()=>P(D.words.filter(w=>w.user_id===me())),
   saveWord:async(word,data,step,next)=>{need();let w=D.words.find(x=>x.user_id===me()&&x.word===word);if(!w){w={user_id:me(),word,data,step:0,next_review:new Date(Date.now()+864e5).toISOString().slice(0,10),created_at:new Date().toISOString()};D.words.unshift(w)}w.data=data;if(step!=null){w.step=step;w.next_review=next}save()},
   delWord:async word=>{D.words=D.words.filter(w=>!(w.user_id===me()&&w.word===word));save()},
+  stories:async()=>P((D.stories||[]).filter(x=>x.user_id===me())),
+  addStory:async(title,body,feedback)=>{need();D.stories=D.stories||[];const x={id:id(),user_id:me(),title,body,feedback,created_at:new Date().toISOString()};D.stories.unshift(x);save();return P(x)},
+  delStory:async sid=>{D.stories=(D.stories||[]).filter(x=>x.id!==sid);save()},
   posts:async()=>{need();return P([...D.posts].sort((a,b)=>(b.pinned-a.pinned)||b.created_at.localeCompare(a.created_at)))},
   addPost:async body=>{need();const p={id:id(),user_id:me(),body,pinned:false,created_at:new Date().toISOString()};D.posts.push(p);save();return P(p)},
   delPost:async pid=>{const p=D.posts.find(p=>p.id===pid);if(p&&(p.user_id===me()||staff()))D.posts=D.posts.filter(x=>x!==p);save()},
@@ -235,27 +241,27 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 
 /* ---------- i18n ---------- */
 const TX={
- ar:{path:'مساري',practice:'تدرّب',community:'المجتمع',events:'الفعاليات',me:'حسابي',admin:'الإدارة',signin:'تسجيل الدخول',signup:'إنشاء حساب',signout:'تسجيل الخروج',
+ ar:{path:'مساري',practice:'تدرّب',library:'المكتبة الحرة',home:'الرئيسية',auth:'دخول',community:'المجتمع',events:'الفعاليات',me:'حسابي',admin:'الإدارة',signin:'تسجيل الدخول',signup:'إنشاء حساب',signout:'تسجيل الخروج',
   email:'البريد الإلكتروني',password:'كلمة المرور',name:'الاسم',forgot:'نسيت كلمة المرور؟',haveAcc:'عندي حساب',noAcc:'ليس لديك حساب؟',
   heroT:'تعلّم الإنجليزية خطوة بخطوة، من A1 حتى C2',heroP:'مسار واضح، دروس قصيرة بأصوات طبيعية، تصحيح ذكي لكتابتك وكلامك، ومجتمع يساعدك على الاستمرار.',startFree:'ابدأ مجانًا',
   next:'الدرس التالي',cont:'تابع',start:'ابدأ',done:'تم',soon:'قريبًا',streak:'أيام متتالية',points:'نقطة',lessonsDone:'درس مكتمل',level:'المستوى',
   core:'المسار الأساسي',hotel:'إنجليزية الفنادق',ielts:'الآيلتس',unit:'الوحدة',goal:'الهدف',back:'رجوع',nextStep:'التالي',prev:'السابق',finish:'إنهاء الدرس',
   learn:'الشرح',vocab:'المفردات',listen:'استمع',exercises:'تمارين',task:'المهمة',check:'تحقّق',correct:'صحيح ✓',wrong:'ليست صحيحة',answer:'الإجابة',
   aiFix:'صحّح لي بالذكاء الاصطناعي',record:'سجّل صوتك',stop:'إيقاف',playAll:'تشغيل الكل',addWord:'أضف لكلماتي',added:'أُضيفت ✓',
-  myWords:'كلماتي',review:'مراجعة اليوم',library:'مكتبة المهارات',placement:'اختبار تحديد المستوى',tutor:'المعلّم الذكي',
+  myWords:'كلماتي',review:'مراجعة اليوم',skillsLib:'مكتبة المهارات',placement:'اختبار تحديد المستوى',tutor:'المعلّم الذكي',
   post:'نشر',writePost:'اكتب شيئًا للمجتمع…',comment:'تعليق',leader:'ترتيب الأسبوع',del:'حذف',pin:'تثبيت',unpin:'إلغاء التثبيت',
   rsvp:'سأحضر',going:'مسجّل ✓',join:'رابط الانضمام',noEvents:'لا توجد فعاليات قادمة حاليًا.',save:'حفظ',saved:'تم الحفظ ✓',
   certs:'شهاداتي',verify:'التحقق من شهادة',plan:'الاشتراك',free:'مجاني',pro:'مميز',lang:'English',loginNeeded:'سجّل الدخول لتحفظ تقدّمك وتشارك في المجتمع.',
   checkEmail:'أرسلنا رسالة تأكيد إلى بريدك. افتحها واضغط الرابط، ثم ارجع لتسجيل الدخول.',resetSent:'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك.',newPass:'كلمة مرور جديدة',
   welcome:'أهلًا بك',skip:'تخطَّ',by:'by Moataz Fathy El-Kady'},
- en:{path:'My path',practice:'Practice',community:'Community',events:'Events',me:'Account',admin:'Admin',signin:'Sign in',signup:'Create account',signout:'Sign out',
+ en:{path:'My path',practice:'Practice',library:'Free library',home:'Home',auth:'Sign in',community:'Community',events:'Events',me:'Account',admin:'Admin',signin:'Sign in',signup:'Create account',signout:'Sign out',
   email:'Email',password:'Password',name:'Name',forgot:'Forgot password?',haveAcc:'I have an account',noAcc:'No account yet?',
   heroT:'Learn English step by step, from A1 to C2',heroP:'A clear path, short lessons with natural voices, smart feedback on your writing and speaking, and a community that keeps you going.',startFree:'Start free',
   next:'Next lesson',cont:'Continue',start:'Start',done:'Done',soon:'Coming soon',streak:'day streak',points:'points',lessonsDone:'lessons done',level:'Level',
   core:'Core path',hotel:'Hotel English',ielts:'IELTS',unit:'Unit',goal:'Goal',back:'Back',nextStep:'Next',prev:'Back',finish:'Finish lesson',
   learn:'Learn',vocab:'Vocabulary',listen:'Listen',exercises:'Exercises',task:'Task',check:'Check',correct:'Correct ✓',wrong:'Not quite',answer:'Answer',
   aiFix:'Correct me with AI',record:'Record',stop:'Stop',playAll:'Play all',addWord:'Add to my words',added:'Added ✓',
-  myWords:'My words',review:"Today's review",library:'Skill library',placement:'Placement test',tutor:'AI tutor',
+  myWords:'My words',review:"Today's review",skillsLib:'Skill library',placement:'Placement test',tutor:'AI tutor',
   post:'Post',writePost:'Write something for the community…',comment:'Comment',leader:'This week',del:'Delete',pin:'Pin',unpin:'Unpin',
   rsvp:"I'll attend",going:'Going ✓',join:'Join link',noEvents:'No upcoming events yet.',save:'Save',saved:'Saved ✓',
   certs:'My certificates',verify:'Verify a certificate',plan:'Plan',free:'Free',pro:'Pro',lang:'العربية',loginNeeded:'Sign in to save your progress and join the community.',
@@ -346,21 +352,21 @@ document.addEventListener('click',async e=>{const pop=$('.pop');if(pop&&!pop.con
   ${S.user?`<button class="btn sm mt" data-addword="${esc(w)}" data-ar="${esc(d.ar||'')}">＋ ${t('addWord')}</button>`:''}`});
 
 /* ---------- routing & shell ---------- */
-const NAV=[['path','🧭'],['practice','🎯'],['community','💬'],['events','📅'],['me','👤']];
+const NAV=[['path','🧭'],['library','📚'],['community','💬'],['events','📅'],['me','👤']];
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
- const r=S.route.split('/')[0]||'path';const nav=[...NAV,...(isStaff()?[['admin','🛠️']]:[])];
- $('#tabs').innerHTML=S.user?nav.map(([k])=>`<a href="#${k}" class="${r===k||(k==='path'&&r==='lesson')?'on':''}">${t(k)}</a>`).join(''):'';
- $('#bnav').innerHTML=S.user?nav.map(([k,i])=>`<a href="#${k}" class="${r===k||(k==='path'&&r==='lesson')?'on':''}"><i>${i}</i>${t(k)}</a>`).join(''):'';
- $('#bnav').style.display=S.user?'':'none';
+ const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin','🛠️']]:[])]:[['home','🏠'],['library','📚'],['auth','🔑']];
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['read','listen','speak','write','lib','skills','words','tutor','placement'].includes(r));
+ $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
+ $('#bnav').innerHTML=nav.map(([k,i])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${i}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn" data-lang>${t('lang')}</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 async function render(){stopSpeech();const h=decodeURIComponent(location.hash.slice(1));S.route=h;const [r,...a]=h.split('/');const main=$('#main');
  if(!S.ready){main.innerHTML='<div class="empty">…</div>';return}
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
- if(!S.user&&!['auth','lesson','placement','home',''].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -369,7 +375,7 @@ const set=html=>{$('#main').innerHTML=html};
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{if(S.user)return go('path');const n=PATH.filter(l=>isReady(l.code)).length;
- set(`<div class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big" style="background:#fff;color:var(--pri);border:0" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#placement">${t('placement')}</a></div></div>
+ set(`<div class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big" style="background:#fff;color:var(--pri);border:0" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#placement">${t('placement')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#library">📚 ${t('library')}</a></div></div>
  <div class="grid g3 mt">${[['🧭',pick('مسار واضح من A1 إلى C2','A clear path from A1 to C2'),pick('175 درسًا مرتبة في 35 وحدة، تعرف دائمًا ما هو درسك التالي.','175 lessons in 35 units; you always know your next lesson.')],
   ['🔊',pick('أصوات طبيعية','Natural voices'),pick('استمع لكل حوار بصوت طبيعي، واضغط على أي كلمة لتعرف معناها.','Hear every dialogue in a natural voice and tap any word for its meaning.')],
   ['🤖',pick('تصحيح ذكي','Smart feedback'),pick('اكتب أو سجّل صوتك، والمعلّم الذكي يصحح لك ويشرح بالعربي.','Write or record yourself; the AI tutor corrects you and explains.')],
@@ -462,16 +468,17 @@ V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
 const normAns=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
 
 /* practice hub */
-V.practice=async()=>{const words=await loadWords();const due=words.filter(w=>w.next_review<=today());
+V.practice=()=>go('library');
+V.skills=async()=>{const words=await loadWords();const due=words.filter(w=>w.next_review<=today());
  set(`<div class="grid g2 mb"><a class="card" href="#words" style="text-decoration:none;color:inherit"><h2>📚 ${t('myWords')}</h2><div class="row"><div class="stat"><b>${words.length}</b><span>${pick('كلمة','words')}</span></div><span class="sp"></span><div class="stat"><b>${due.length}</b><span>${t('review')}</span></div></div></a>
  <a class="card" href="#tutor" style="text-decoration:none;color:inherit"><h2>🤖 ${t('tutor')}</h2><p class="mut sm" style="margin:0">${pick('دردش بالإنجليزية واطلب شرح أي قاعدة. يصحح أخطاءك بلطف.','Chat in English and ask about any rule.')}</p></a>
  <a class="card" href="#placement" style="text-decoration:none;color:inherit"><h2>🧪 ${t('placement')}</h2><p class="mut sm" style="margin:0">${pick('أعد قياس مستواك في أي وقت.','Re-check your level anytime.')}</p></a></div>
  <h2>${t('library')}</h2><div class="grid g3">${DATA.lib.filter(c=>c.id!=='c-overview').map(c=>`<a class="card" href="#lib/${c.id}" style="text-decoration:none;color:inherit"><h3>${esc(pick(c.title,c.title_en))}</h3><p class="mut sm" style="margin:0">${c.lessons.length} ${pick('درس','lessons')} · ${S.done?[...S.done.keys()].filter(k=>k.startsWith('lib:'+c.id+':')).length:0} ✓</p></a>`).join('')}</div>`)};
-V.lib=(cid)=>{const c=LIB.get(cid);if(!c)return go('practice');set(`<a href="#practice" class="sm">← ${t('practice')}</a><h1 class="mt">${esc(pick(c.title,c.title_en))}</h1><p class="mut">${esc(pick(c.desc,c.desc_en))}</p><div class="nodes">${c.lessons.map((l,i)=>nodeHtml({code:`lib:${cid}:${i}`,en:pick(l.title,l.title_en),goal:l.level,ord:i+1})).join('')}</div>`)};
+V.lib=(cid)=>{const c=LIB.get(cid);if(!c)return go('library');set(`<a href="#library" class="sm">← ${t('library')}</a><h1 class="mt">${esc(pick(c.title,c.title_en))}</h1><p class="mut">${esc(pick(c.desc,c.desc_en))}</p><div class="nodes">${c.lessons.map((l,i)=>nodeHtml({code:`lib:${cid}:${i}`,en:pick(l.title,l.title_en),goal:l.level,ord:i+1})).join('')}</div>`)};
 const today=()=>new Date().toISOString().slice(0,10);const addDays=d=>new Date(Date.now()+d*864e5).toISOString().slice(0,10);
 async function loadWords(){if(!S.user)return[];if(!S.words)S.words=await API.words();return S.words}
 V.words=async()=>{const words=await loadWords();const due=words.filter(w=>w.next_review<=today());const c=S.card||0;const w=due[c];
- set(`<a href="#practice" class="sm">← ${t('practice')}</a><h1 class="mt">📚 ${t('myWords')}</h1>
+ set(`<a href="#library" class="sm">← ${t('library')}</a><h1 class="mt">📚 ${t('myWords')}</h1>
  ${w?`<div class="card c mb"><div class="mut sm">${t('review')} ${c+1}/${due.length}</div><div class="flash en">${esc(w.word)} <button class="ib" data-say="${esc(w.word)}">🔊</button></div><div id="wback" ${S.flip?'':'hidden'} style="font-size:20px">${esc(w.data?.ar||'')}</div>
   ${S.flip?`<div class="row mt" style="justify-content:center"><button class="btn" data-wrev="0">${pick('لم أتذكرها','Forgot')}</button><button class="btn pri" data-wrev="1">${pick('تذكرتها ✓','Got it ✓')}</button></div>`:`<button class="btn pri mt" data-flip>${pick('اكشف المعنى','Show meaning')}</button>`}</div>`:`<div class="card mb c">${words.length?pick('لا مراجعة اليوم 👏','Nothing to review today 👏'):pick('أضف كلمات من الدروس بالضغط على ＋ أو على أي كلمة إنجليزية.','Add words from lessons with ＋ or by tapping any English word.')}</div>`}
  <div class="card"><form id="wf" class="row"><input class="inp en" name="w" placeholder="word" style="flex:1;min-width:120px" required><input class="inp" name="a" placeholder="${pick('المعنى','meaning')}" style="flex:1;min-width:120px"><button class="btn">＋</button></form>
@@ -480,7 +487,7 @@ V.words=async()=>{const words=await loadWords();const due=words.filter(w=>w.next
 async function addWord(w,ar){if(!S.user)return toast(t('loginNeeded'));if(!w)return;if(!ar){const d=await lookup(w);ar=d.ar||''}
  await API.saveWord(w.toLowerCase(),{ar},0,addDays(1));S.words=null;const p=await API.award('word',w.toLowerCase());if(p)bump(p);toast(t('added'))}
 V.tutor=()=>{const H=S.chat||(S.chat=[]);
- set(`<a href="#practice" class="sm">← ${t('practice')}</a><h1 class="mt">🤖 ${t('tutor')}</h1><div class="card"><div id="chat" class="col">${H.length?H.map(m=>`<div class="${m.role==='user'?'':'ai'} ${hasAr(m.text)?'':'en'}" style="${m.role==='user'?'align-self:flex-end;background:#eef2ff;padding:10px 12px;border-radius:14px;max-width:85%':''}">${esc(m.text)}</div>`).join(''):`<div class="mut">${pick('اكتب بالإنجليزية أو بالعربية. مثال: Can you explain the present perfect?','Write in English or Arabic.')}</div>`}</div>
+ set(`<a href="#library" class="sm">← ${t('library')}</a><h1 class="mt">🤖 ${t('tutor')}</h1><div class="card"><div id="chat" class="col">${H.length?H.map(m=>`<div class="${m.role==='user'?'':'ai'} ${hasAr(m.text)?'':'en'}" style="${m.role==='user'?'align-self:flex-end;background:#eef2ff;padding:10px 12px;border-radius:14px;max-width:85%':''}">${esc(m.text)}</div>`).join(''):`<div class="mut">${pick('اكتب بالإنجليزية أو بالعربية. مثال: Can you explain the present perfect?','Write in English or Arabic.')}</div>`}</div>
  <form id="cf" class="row mt"><input class="inp" name="m" style="flex:1" required autocomplete="off"><button class="btn pri">➤</button><button type="button" class="btn" data-chatmic>🎙️</button></form></div>`);
  $('#cf').onsubmit=async e=>{e.preventDefault();const m=String(new FormData(e.target).get('m')).trim();if(!m)return;H.push({role:'user',text:m});V.tutor();const box=$('#chat');box.insertAdjacentHTML('beforeend','<div class="mut">…</div>');
   const sys=`You are Mr. Robinho's friendly English tutor for Arabic-speaking learners (level ${startLevel()}). Reply in simple English at the learner's level. If the learner makes mistakes, first show the corrected sentence, then a very short explanation in Arabic. Keep replies under 120 words. End with one short question to keep the conversation going.`;
@@ -625,4 +632,144 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
   await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash)))go('path');else render()});
  await loadUser(await API.session());S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
+
+/* ===== Free library: stories, listening, conversations, speaking, story studio — open to everyone, no path needed ===== */
+let LIBP=null;const needLib=()=>LIBP||(LIBP=new Promise((res,rej)=>{if(window.RB_LIB)return res(window.RB_LIB);const s=document.createElement('script');s.src='lib.js?v=1';s.onload=()=>res(window.RB_LIB);s.onerror=()=>{LIBP=null;rej(new Error(pick('تعذّر تحميل المكتبة، تأكد من الإنترنت.','Could not load the library.')))};document.head.appendChild(s)}));
+const lvPill=l=>l&&LEVELS.includes(l)?`<span class="pill lv lv-${l}">${l}</span>`:l?`<span class="pill">${esc(l)}</span>`:'';
+const backTo=(h,l)=>`<a href="#${h}" class="sm">← ${esc(l)}</a>`;
+const keepY=fn=>{const y=scrollY;fn();scrollTo(0,y)};
+S.lq={};S.chats={};S.show={};
+function quizHtml(key,qs){const A=S.lq[key]||(S.lq[key]={});return qs.map((x,i)=>{const a=A[i];return `<div class="ex"><div class="q ${hasAr(x.q)?'':'en'}">${i+1}. ${esc(x.q)}</div>${x.o.map((o,j)=>`<button class="op ${hasAr(o)?'':'en'} ${a===j?(j===x.c?'good':'bad'):''} ${a!=null&&a!==x.c&&j===x.c?'good':''}" data-lq="${esc(key)}" data-i="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${a!=null&&x.why?`<div class="why">${esc(x.why)}</div>`:''}</div>`}).join('')+(Object.keys(A).length===qs.length?`<div class="okc"><b>${qs.filter((x,i)=>A[i]===x.c).length}/${qs.length}</b> ✓</div>`:'')}
+const linesHtml=(lines,hide)=>`<div class="lines">${lines.map(([w,s],i)=>`<div class="line" data-ln="${i}"><button class="ib" data-say="${esc(s)}">🔊</button>${w?`<span class="who en">${esc(w)}</span>`:''}<span class="en tap" ${hide?'style="filter:blur(5px)"':''}>${esc(s)}</span></div>`).join('')}</div>`;
+const card=(href,icon,title,sub,extra='')=>`<a class="card" href="#${href}" style="text-decoration:none;color:inherit;display:block"><div class="row" style="flex-wrap:nowrap"><span style="font-size:30px">${icon}</span><div style="min-width:0"><h3 style="margin:0">${title}</h3><div class="mut sm">${sub}</div></div></div>${extra}</a>`;
+
+V.library=async()=>{const D=await needLib();
+ set(`<h1>📚 ${t('library')}</h1><p class="mut">${pick('ادخل على أي شيء تحبه بدون ترتيب: اقرأ قصة، استمع لبودكاست، تكلّم مع الذكاء الاصطناعي، أو اكتب قصتك. كل شيء هنا مفتوح.','Pick anything you like, no order needed: read, listen, speak or write.')}</p>
+ <div class="grid g2">
+ ${card('read','📖',pick('القصص والقراءة','Stories & reading'),pick(`${D.reading.texts.length} نصًا: قصص، روايات عالمية، قراءة آيلتس`,`${D.reading.texts.length} texts: stories, classics, IELTS`))}
+ ${card('listen','🎧',pick('الاستماع: بودكاست وأخبار','Listening: podcasts & news'),pick(`${D.listening.topics.length} مواضيع بودكاست و${D.listening.convos.length} محادثات يومية`,`${D.listening.topics.length} podcast topics, ${D.listening.convos.length} daily conversations`))}
+ ${card('speak','🗣️',pick('المحادثة مع الذكاء الاصطناعي','Speak with AI'),pick(`${D.speaking.scenarios.length} موقفًا (فندق، مطار، مقابلة، آيلتس…) و${D.mini.length} قصص قصيرة بأسئلة`,`${D.speaking.scenarios.length} role-plays and ${D.mini.length} mini stories`))}
+ ${card('write','✍️',pick('ورشة القصة','Story studio'),pick(`${D.writing.sets.length} مجموعات كلمات: تعلّمها، اقرأ قصصًا نموذجية، واكتب قصتك`,`${D.writing.sets.length} word sets: learn, read models, write your story`))}
+ ${card('tutor','🤖',t('tutor'),pick('دردش بالإنجليزية واسأل عن أي قاعدة','Chat in English and ask anything'))}
+ ${card('words','⭐',t('myWords'),pick('الكلمات التي حفظتها مع مراجعة يومية','Your saved words with daily review'))}
+ ${card('placement','🧪',t('placement'),pick('اعرف مستواك من A1 إلى C2','Find your level A1–C2'))}
+ </div><h2 class="mt">🎓 ${pick('دروس المهارات','Skill lessons')}</h2><div class="grid g3">${DATA.lib.filter(c=>c.id!=='c-overview').map(c=>card('lib/'+c.id,'📘',esc(pick(c.title,c.title_en)),`${c.lessons.length} ${pick('درس','lessons')}`)).join('')}</div>`)};
+
+/* ---------- reading ---------- */
+V.read=async(id)=>{const D=await needLib();const T=D.reading.texts;
+ if(!id){const f=S.rf||'all';const lst=T.filter(x=>f==='all'||x.track===f);const names={all:pick('الكل','All'),stories:pick('قصص قصيرة','Short stories'),classics:pick('روايات ومآسٍ','Classics'),ielts:pick('قراءة آيلتس','IELTS reading')};
+  return set(`${backTo('library',t('library'))}<h1 class="mt">📖 ${pick('القصص والقراءة','Stories & reading')}</h1><p class="mut sm">💡 ${pick('اضغط على أي كلمة لترى معناها، واضغط 🔊 لتسمع الفقرة بصوت طبيعي.','Tap any word for its meaning; 🔊 plays the paragraph.')}</p>
+  <div class="seg mb">${Object.keys(names).map(k=>`<button class="${f===k?'on':''}" data-rf="${k}">${names[k]}</button>`).join('')}</div>
+  <div class="grid g2">${lst.map(x=>card('read/'+x.id,x.track==='classics'?'🎭':x.track==='ielts'?'📝':'📖',`<span class="en">${esc(x.title_en)}</span>`,`${esc(x.title)} · ${esc(pick(x.genre_ar,x.genre))}`,`<div class="row mt sm">${lvPill(x.level)}<span class="mut">${x.min} ${pick('د','min')}</span>${x.ch?`<span class="mut">${pick('الفصل','Ch.')} ${x.ch}</span>`:''}${S.done.has('read:'+x.id)?'<span class="okc">✓</span>':''}</div>`)).join('')}</div>`)}
+ const x=T.find(v=>v.id===id);if(!x)return go('read');const nx=x.series?T.find(v=>v.series===x.series&&v.ch===x.ch+1):null;
+ set(`${backTo('read',pick('القصص والقراءة','Stories'))}<div style="max-width:780px;margin:0 auto"><div class="row mt">${lvPill(x.level)}<span class="mut sm">${esc(pick(x.genre_ar,x.genre))} · ${x.words} ${pick('كلمة','words')} · ${x.min} ${pick('د','min')}</span></div>
+ <h1 class="en mt">${esc(x.title_en)}</h1><div class="mut">${esc(x.title)}${x.ch?` · ${pick('الفصل','Chapter')} ${x.ch}`:''}</div>
+ <div class="row mt mb"><button class="btn pri" data-readall>▶ ${pick('قراءة صوتية','Read aloud')}</button></div>
+ <div class="card" id="paras">${x.paras.map((p,i)=>`<div class="line" data-ln="${i}" style="align-items:flex-start"><button class="ib" data-say="${esc(p)}">🔊</button><p class="en tap" style="margin:0;font-size:18px;line-height:1.75">${esc(p)}</p></div>`).join('')}</div>
+ <p class="xs mut en">${esc(x.source||'')}</p>
+ <div class="card mt"><h3>🔑 ${pick('الكلمات المهمة في النص','Key words')}</h3>${x.gloss.map(g=>`<div class="voc" style="align-items:flex-start"><button class="ib" data-say="${esc(g.w)}">🔊</button><div class="sp"><b class="en">${esc(g.w)}</b> <span class="xs mut en">${esc(g.pos)}</span> — ${esc(g.ar)}<div class="sm mut en">${esc(g.en)}</div>${(g.ex||[]).slice(0,1).map(e=>`<div class="sm en tap">“${esc(e)}”</div>`).join('')}</div>${S.user?`<button class="btn sm ghost" data-addword="${esc(g.w)}" data-ar="${esc(g.ar)}">＋</button>`:''}</div>`).join('')}</div>
+ <div class="card mt"><h3>❓ ${pick('أسئلة الفهم','Comprehension')}</h3><div data-quiz="read:${esc(x.id)}">${quizHtml('read:'+x.id,x.q)}</div></div>
+ ${nx?`<a class="btn pri big mt" href="#read/${nx.id}">${pick('الفصل التالي','Next chapter')} ←</a>`:''}</div>`)};
+
+/* ---------- listening ---------- */
+V.listen=async(kind,id)=>{const D=await needLib();
+ if(!kind)return set(`${backTo('library',t('library'))}<h1 class="mt">🎧 ${pick('الاستماع','Listening')}</h1>
+  <h2>🎙️ ${pick('بودكاست الأسبوع وأخبار تدريبية','Podcasts & practice news')}</h2><div class="grid g2">${D.listening.topics.map(x=>card('listen/t/'+x.id,x.icon,esc(pick(x.title,x.title_en)),`<span class="en">${esc(x.podcast.title)}</span>`,S.done.has('listen:'+x.id)?'<div class="okc sm mt">✓</div>':'')).join('')}</div>
+  <h2 class="mt">☕ ${pick('محادثات يومية','Daily conversations')}</h2><div class="grid g2">${D.listening.convos.map(x=>card('listen/c/'+x.id,x.icon,esc(pick(x.title,x.title_en)),`<span class="en">${esc(x.title_en)}</span>`,`<div class="row mt">${lvPill(x.level)}${S.done.has('listen:'+x.id)?'<span class="okc">✓</span>':''}</div>`)).join('')}</div>`);
+ const hide=S.show.hide;
+ if(kind==='t'){const x=D.listening.topics.find(v=>v.id===id);if(!x)return go('listen');
+  return set(`${backTo('listen',pick('الاستماع','Listening'))}<div style="max-width:780px;margin:0 auto"><h1 class="mt">${x.icon} ${esc(pick(x.title,x.title_en))}</h1><p>${esc(x.intro)}</p>
+  <div class="card"><h3>📌 ${pick('مفردات الموضوع','Topic words')}</h3>${x.vocab.map(([w,a])=>`<div class="voc"><button class="ib" data-say="${esc(w)}">🔊</button><span class="w en">${esc(w)}</span><span class="sp mut">${esc(a)}</span>${S.user?`<button class="btn sm ghost" data-addword="${esc(w)}" data-ar="${esc(a)}">＋</button>`:''}</div>`).join('')}</div>
+  <div class="card mt"><h3>🎧 ${pick('حلقة البودكاست','Podcast')}: <span class="en">${esc(x.podcast.title)}</span></h3><div class="row mb"><button class="btn pri" data-playlines="pod">▶ ${t('playAll')}</button><label class="sm mut row"><input type="checkbox" data-hide ${hide?'checked':''}> ${pick('أخفِ النص','Hide text')}</label></div><div id="pod">${linesHtml(x.podcast.lines,hide)}</div>
+  <h3 class="mt">❓ ${pick('أسئلة','Questions')}</h3><div data-quiz="pod:${x.id}">${quizHtml('pod:'+x.id,x.podcast.q)}</div></div>
+  <div class="card mt"><h3>📰 ${pick('تقرير إخباري تدريبي','Practice news report')}</h3><p class="xs mut">${pick('خبر تدريبي من تأليف الأكاديمية — ليس خبرًا حقيقيًا','A fictional practice report')}</p><button class="btn pri" data-say="${esc(x.report.text)}">▶ ${pick('استمع','Listen')}</button>
+  <p class="en tap mt" ${hide?'style="filter:blur(5px)"':''}>${esc(x.report.text)}</p><div data-quiz="rep:${x.id}">${quizHtml('rep:'+x.id,x.report.q)}</div></div>
+  <div class="card mt"><h3>🗣️ ${pick('دورك الآن','Your turn')}</h3><p class="en">${esc(x.talk)}</p><a class="btn acc" href="#speak/t/${x.id}">🎙️ ${pick('تحدّث عن الموضوع مع الذكاء الاصطناعي','Talk about it with AI')}</a></div></div>`)}
+ const x=D.listening.convos.find(v=>v.id===id);if(!x)return go('listen');
+ set(`${backTo('listen',pick('الاستماع','Listening'))}<div style="max-width:780px;margin:0 auto"><div class="row mt">${lvPill(x.level)}</div><h1>${x.icon} ${esc(pick(x.title,x.title_en))}</h1>
+ <div class="card"><div class="row mb"><button class="btn pri" data-playlines="cv">▶ ${t('playAll')}</button><label class="sm mut row"><input type="checkbox" data-hide ${hide?'checked':''}> ${pick('أخفِ النص','Hide text')}</label></div><div id="cv">${linesHtml(x.lines,hide)}</div></div>
+ <div class="card mt"><h3>📌 ${t('vocab')}</h3>${x.vocab.map(([w,a])=>`<div class="voc"><button class="ib" data-say="${esc(w)}">🔊</button><span class="w en">${esc(w)}</span><span class="sp mut">${esc(a)}</span>${S.user?`<button class="btn sm ghost" data-addword="${esc(w)}" data-ar="${esc(a)}">＋</button>`:''}</div>`).join('')}</div>
+ <div class="card mt"><h3>❓ ${pick('أسئلة','Questions')}</h3><div data-quiz="cv:${x.id}">${quizHtml('cv:'+x.id,x.q)}</div></div>
+ <div class="card mt"><h3>🎭 ${pick('مثّل الموقف','Act it out')}</h3><p class="mut sm">${pick('أنت','You are')}: <span class="en">${esc(x.user_role)}</span></p><a class="btn acc" href="#speak/c/${x.id}">🎙️ ${pick('مثّل الحوار مع الذكاء الاصطناعي','Role-play with AI')}</a></div></div>`)};
+
+/* ---------- speaking: role-plays and mini stories ---------- */
+function rpSpec(D,kind,id){if(kind==='s'){const x=D.speaking.scenarios.find(v=>v.id===id);return x&&{x,icon:x.icon,title:pick(x.title,x.title_en),ai:x.ai_role,user:x.user_role,goal:x.goal,phrases:x.phrases}}
+ if(kind==='c'){const x=D.listening.convos.find(v=>v.id===id);return x&&{x,icon:x.icon,title:pick(x.title,x.title_en),ai:x.ai_role,user:x.user_role,goal:'Practise this everyday situation naturally.',phrases:x.lines.filter((l,i)=>i%2).slice(0,4).map(l=>l[1])}}
+ if(kind==='t'){const x=D.listening.topics.find(v=>v.id===id);return x&&{x,icon:x.icon,title:pick(x.title,x.title_en),ai:'a friendly English-speaking friend who loves talking about '+x.title_en,user:'yourself',goal:x.talk,phrases:x.vocab.slice(0,5).map(v=>v[0])}}}
+V.speak=async(kind,id)=>{const D=await needLib();
+ if(!kind)return set(`${backTo('library',t('library'))}<h1 class="mt">🗣️ ${pick('المحادثة','Speaking')}</h1><p class="mut sm">${pick('تكلّم بصوتك (🎙️) أو اكتب. الذكاء الاصطناعي يرد عليك بصوت مسموع ويصحح أخطاءك، وفي النهاية يعطيك تقريرًا بمستواك.','Speak or type; the AI replies aloud, corrects you and gives a report at the end.')}</p>
+  <h2>🎭 ${pick('مواقف حقيقية','Real situations')}</h2><div class="grid g2">${D.speaking.scenarios.map(x=>card('speak/s/'+x.id,x.icon,esc(pick(x.title,x.title_en)),`<span class="en">${esc(x.title_en)}</span>`,`<div class="row mt">${lvPill(x.level)}${S.done.has('speak:'+x.id)?'<span class="okc">✓</span>':''}</div>`)).join('')}</div>
+  <h2 class="mt">⚡ ${pick('قصص قصيرة: اسمع وأجب','Mini stories: listen & answer')}</h2><div class="grid g2">${D.mini.map(x=>card('speak/m/'+x.id,x.icon,esc(pick(x.title,x.title_en)),`<span class="en">${esc(x.title_en)}</span>`,`<div class="row mt">${lvPill(x.level)}</div>`)).join('')}</div>`);
+ if(kind==='m')return miniView(D,id);
+ const sp=rpSpec(D,kind,id);if(!sp)return go('speak');const key=kind+':'+id;const H=S.chats[key]||(S.chats[key]=[]);
+ const back=kind==='s'?['speak',pick('المحادثة','Speaking')]:[`listen/${kind}/${id}`,sp.title];
+ set(`${backTo(...back)}<div style="max-width:780px;margin:0 auto"><h1 class="mt">${sp.icon} ${esc(sp.title)}</h1>
+ <div class="card mb sm"><div>🤖 ${pick('الذكاء الاصطناعي','AI')}: <span class="en">${esc(sp.ai)}</span></div><div>🧑 ${pick('أنت','You')}: <span class="en">${esc(sp.user)}</span></div><div>🎯 <span class="en">${esc(sp.goal)}</span></div>
+ <div class="row mt">${sp.phrases.map(p=>`<button class="btn sm en" data-say="${esc(p)}">🔊 ${esc(p)}</button>`).join('')}</div></div>
+ <div class="card"><div id="chat" class="col">${H.map(m=>m.role==='user'?`<div dir="auto" style="align-self:flex-end;background:#eef2ff;padding:10px 12px;border-radius:14px;max-width:85%">${esc(m.text)}</div>`:`<div class="ai row" style="align-items:flex-start;flex-wrap:nowrap"><button class="ib" data-say="${esc(m.text.split('✏️')[0].trim())}">🔊</button><div dir="auto" class="tap" style="white-space:pre-wrap">${esc(m.text)}</div></div>`).join('')}${S.rpBusy===key?'<div class="mut">…</div>':''}</div>
+ <form id="rpf" class="row mt"><input class="inp" name="m" style="flex:1" autocomplete="off" placeholder="${pick('اكتب أو اضغط 🎙️ وتكلّم','Type or press 🎙️')}"><button class="btn pri">➤</button><button type="button" class="btn acc" data-rpmic>🎙️</button></form>
+ <div class="row mt"><label class="sm mut row"><input type="checkbox" data-autosay ${ls.get('rb_autosay',true)?'checked':''}> ${pick('اقرأ الردود بصوت مسموع','Read replies aloud')}</label><span class="sp"></span>${H.length>2?`<button class="btn" data-rpend="${key}">🏁 ${pick('إنهاء وتقرير الأداء','Finish & get report')}</button>`:''}</div>
+ ${S.rpReport&&S.rpReport[key]?`<div class="ai mt">${esc(S.rpReport[key])}</div>`:''}</div></div>`);
+ $('#rpf').onsubmit=e=>{e.preventDefault();const m=String(new FormData(e.target).get('m')).trim();if(m)rpSend(key,sp,m)};
+ if(!H.length&&S.rpBusy!==key)rpSend(key,sp,null)};
+function rpSys(sp){return `Role-play for an Arabic-speaking English learner (level ${startLevel()}). You are ${sp.ai}. The learner is ${sp.user}. Goal: ${sp.goal}
+Rules: stay in character; reply in natural spoken English in 1–3 short sentences; ask a question to keep it going. If the learner's last message had a grammar or word mistake, add ONE extra line at the end starting with "✏️ " giving the corrected sentence and a very short explanation in Arabic. Never break character otherwise.`}
+async function rpSend(key,sp,text){const H=S.chats[key];if(text)H.push({role:'user',text});S.rpBusy=key;const here=S.route;const rerender=()=>{if(S.route===here){const [k,i]=key.split(':');keepY(()=>V.speak(k,i))}};rerender();
+ const msgs=[{role:'user',parts:[{text:rpSys(sp)+(H.length?'':'\nStart the conversation now with your first line.')}]},{role:'model',parts:[{text:'OK.'}]},...H.slice(-14).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]}))];
+ if(!H.length)msgs.push({role:'user',parts:[{text:'(start)'}]});
+ try{const r=await ai(msgs,.8);H.push({role:'model',text:r});S.rpBusy=null;rerender();if(ls.get('rb_autosay',true)&&S.route===here)say(r.split('✏️')[0].trim())}catch(e){S.rpBusy=null;H.push({role:'model',text:'⚠️ '+errMsg(e)});rerender()}}
+async function rpEnd(key){const H=S.chats[key];const [k,i]=key.split(':');const tx=H.filter(m=>m.role==='user').map(m=>'- '+m.text).join('\n');
+ S.rpReport=S.rpReport||{};S.rpReport[key]=pick('أكتب التقرير…','Writing report…');keepY(()=>V.speak(k,i));
+ try{S.rpReport[key]=await ai([{role:'user',parts:[{text:`These are an Arabic-speaking learner's messages in an English role-play:\n${tx}\n\nWrite a short performance report IN ARABIC with: fluency /10, grammar /10, vocabulary /10, the 3 most important corrections (show the English corrected sentence), and 3 useful English phrases to learn next. Be encouraging and concise.`}]}],.4);
+  if(S.user){const p=await API.award('speaking','rp:'+key);if(p)bump(p)}S.done.set('speak:'+i,1)}catch(e){S.rpReport[key]=errMsg(e)}
+ if(S.route.startsWith('speak/'+k+'/'+i)||S.route.startsWith('speak/'+k))keepY(()=>V.speak(k,i))}
+function miniView(D,id){const x=D.mini.find(v=>v.id===id);if(!x)return go('speak');const st=S.mini&&S.mini.id===id?S.mini:(S.mini={id,shown:{},ans:{}});
+ set(`${backTo('speak',pick('المحادثة','Speaking'))}<div style="max-width:780px;margin:0 auto"><div class="row mt">${lvPill(x.level)}</div><h1>${x.icon} ${esc(pick(x.title,x.title_en))}</h1>
+ <div class="card"><p class="mut sm">${pick('١) استمع للقصة. ٢) استمع لكل سؤال وأجب بصوتك أو بالكتابة بجملة كاملة. ٣) قارن بالإجابة النموذجية وكرّرها.','1) Listen. 2) Answer each question in a full sentence. 3) Compare with the model and repeat it.')}</p>
+ <div class="line" style="align-items:flex-start"><button class="ib" data-say="${esc(x.stmt)}">🔊</button><p class="en tap" style="margin:0;font-size:18px">${esc(x.stmt)}</p></div></div>
+ ${x.qs.map((q,i)=>`<div class="ex"><div class="row" style="flex-wrap:nowrap"><button class="ib" data-say="${esc(q.q)}">🔊</button><b class="en">${esc(q.q)}</b></div>
+  <div class="row mt"><input class="inp en" style="flex:1" data-mans="${i}" value="${esc(st.ans[i]||'')}" placeholder="Your answer…"><button class="btn acc sm" data-mmic="${i}">🎙️</button><button class="btn sm" data-mshow="${i}">${pick('قارن','Compare')}</button></div>
+  ${st.shown[i]?`<div class="line mt" style="background:#ecfdf5"><button class="ib" data-say="${esc(q.a)}">🔊</button><span class="en">${esc(q.a)}</span></div>`:''}</div>`).join('')}</div>`)}
+
+/* ---------- story studio ---------- */
+V.write=async(id)=>{const D=await needLib();
+ if(!id){let mine=[];if(S.user)mine=await API.stories().catch(()=>[]);
+  return set(`${backTo('library',t('library'))}<h1 class="mt">✍️ ${pick('ورشة القصة','Story studio')}</h1><p class="mut sm">${pick('١) تعرّف على 6 كلمات. ٢) اقرأ قصتين نموذجيتين. ٣) اكتب قصتك بالكلمات. ٤) المعلّم الذكي يصححها وتحفظها أو تنشرها في المجتمع.','Learn 6 words, read two models, write your own story, get feedback.')}</p>
+  <div class="grid g2">${D.writing.sets.map(x=>card('write/'+x.id,x.icon,esc(pick(x.title,x.title_en)),`<span class="en">${x.words.map(w=>esc(w.w)).join(' · ')}</span>`,`<div class="row mt">${lvPill(x.level)}</div>`)).join('')}</div>
+  ${S.user?`<h2 class="mt">📒 ${pick('قصصي','My stories')}</h2>${mine.length?mine.map(s=>`<div class="card mb"><div class="row"><b>${esc(s.title||'')}</b><span class="sp"></span><span class="xs mut">${new Date(s.created_at).toLocaleDateString()}</span><button class="btn sm ghost danger" data-delstory="${s.id}">✕</button></div><p class="en" style="white-space:pre-wrap">${esc(s.body)}</p>${s.feedback&&s.feedback.text?`<details><summary class="sm">🤖 ${pick('التصحيح','Feedback')}</summary><div class="ai">${esc(s.feedback.text)}</div></details>`:''}</div>`).join(''):`<div class="card empty">${pick('لم تحفظ قصصًا بعد.','No stories yet.')}</div>`}`:''}`)}
+ const x=D.writing.sets.find(v=>v.id===id);if(!x)return go('write');const W=S.ws&&S.ws.id===id?S.ws:(S.ws={id,text:'',fb:''});
+ 
+ set(`${backTo('write',pick('ورشة القصة','Story studio'))}<div style="max-width:780px;margin:0 auto"><h1 class="mt">${x.icon} ${esc(pick(x.title,x.title_en))}</h1>
+ <div class="card"><h3>${pick('١. تعرّف على كلماتك','1. Your words')}</h3>${x.words.map(w=>`<div class="voc" style="align-items:flex-start"><button class="ib" data-say="${esc(w.w)}">🔊</button><div class="sp"><b class="en">${esc(w.w)}</b> <span class="xs mut en">${esc(w.pos)}</span> — ${esc(w.ar)}<div class="sm mut en">${esc(w.en)}</div><div class="sm en tap">“${esc(w.ex)}” <button class="ib" style="width:28px;height:28px;font-size:12px" data-say="${esc(w.ex)}">🔊</button></div></div>${S.user?`<button class="btn sm ghost" data-addword="${esc(w.w)}" data-ar="${esc(w.ar)}">＋</button>`:''}</div>`).join('')}</div>
+ <div class="card mt"><h3>${pick('٢. اقرأ قصصًا نموذجية','2. Model stories')}</h3>${x.models.map(m=>`<details class="mb"><summary><b class="en">${esc(m.title)}</b></summary><div class="line" style="align-items:flex-start"><button class="ib" data-say="${esc(m.text)}">🔊</button><p class="en tap" style="margin:0">${esc(m.text)}</p></div></details>`).join('')}</div>
+ <div class="card mt"><h3>${pick('٣. اكتب قصتك','3. Write your story')}</h3><div class="row sm mb" id="wpills">${wPills(x,W.text)}</div>
+ <textarea class="inp en" id="wtx" style="min-height:170px" placeholder="${pick('اكتب قصتك هنا باستخدام الكلمات الست… أو اضغط 🎙️ وتكلّم','Write your story using the six words…')}">${esc(W.text)}</textarea>
+ <div class="row mt"><button class="btn acc" data-wmic>🎙️ ${t('record')}</button><button class="btn pri" data-wcheck>🤖 ${pick('صحّح قصتي','Correct my story')}</button><span class="sp"></span>${S.user?`<button class="btn" data-wsave>💾 ${pick('احفظ','Save')}</button><button class="btn" data-wshare>📢 ${pick('انشر في المجتمع','Share')}</button>`:`<a href="#auth/up" class="sm">${t('loginNeeded')}</a>`}</div>
+ <div id="wfb" class="mt">${W.fb?`<div class="ai">${esc(W.fb)}</div>`:''}</div></div></div>`)};
+
+function wPills(x,text){return x.words.map(w=>{const ok=new RegExp('\\b('+[w.w,...(w.f||[])].map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','i').test(text);return `<span class="pill" style="${ok?'background:#dcfce7;color:#166534':''}">${ok?'✓ ':''}${esc(w.w)}</span>`}).join('')}
+/* ---------- library actions ---------- */
+document.addEventListener('click',async e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;const r=S.route;
+ if(d.rf){S.rf=d.rf;return V.read()}
+ if(d.lq){const [kind,id]=d.lq.split(':');S.lq[d.lq][d.i]=+d.j;const box=el.closest('[data-quiz]');const D=window.RB_LIB;
+  const qs=kind==='read'?D.reading.texts.find(v=>v.id===id).q:kind==='pod'?D.listening.topics.find(v=>v.id===id).podcast.q:kind==='rep'?D.listening.topics.find(v=>v.id===id).report.q:D.listening.convos.find(v=>v.id===id).q;
+  box.innerHTML=quizHtml(d.lq,qs);
+  if(Object.keys(S.lq[d.lq]).length===qs.length&&S.user){const reason=kind==='read'?'reading':'listening';const ref=(kind==='read'?'':kind+':')+id;const p=await API.award(reason,ref);if(p)bump(p);S.done.set((kind==='read'?'read:':'listen:')+id,1)}return}
+ if('readall' in d){const x=window.RB_LIB.reading.texts.find(v=>v.id===r.split('/')[1]);el.disabled=true;await sayLines(x.paras,i=>$$('#paras .line').forEach((n,j)=>n.classList.toggle('hl',j===i)));el.disabled=false;return}
+ if(d.playlines){const box=$('#'+d.playlines);const lines=$$('.line',box).map(n=>n.querySelector('[data-say]').dataset.say);el.disabled=true;await sayLines(lines,i=>$$('.line',box).forEach((n,j)=>n.classList.toggle('hl',j===i)));el.disabled=false;return}
+ if('rpmic' in d){const [,k,i]=r.split('/');const sp=rpSpec(window.RB_LIB,k,i);return micToggle(el,tx=>{if(tx)rpSend(k+':'+i,sp,tx)})}
+ if(d.rpend)return rpEnd(d.rpend);
+ if(d.mmic!=null){return micToggle(el,tx=>{S.mini.ans[d.mmic]=tx;const [, ,id]=r.split('/');keepY(()=>miniView(window.RB_LIB,id))})}
+ if(d.mshow!=null){S.mini.ans[d.mshow]=$(`[data-mans="${d.mshow}"]`).value;S.mini.shown[d.mshow]=true;const id=r.split('/')[2];keepY(()=>miniView(window.RB_LIB,id));
+  const x=window.RB_LIB.mini.find(v=>v.id===id);say(x.qs[d.mshow].a);if(Object.keys(S.mini.shown).length===x.qs.length&&S.user){const p=await API.award('speaking','mini:'+id);if(p)bump(p)}return}
+ if('wmic' in d){return micToggle(el,tx=>{const ta=$('#wtx');ta.value=(ta.value?ta.value+' ':'')+tx;S.ws.text=ta.value})}
+ if('wcheck' in d){const x=window.RB_LIB.writing.sets.find(v=>v.id===S.ws.id);const tx=$('#wtx').value.trim();S.ws.text=tx;if(tx.length<20)return toast(pick('اكتب قصة أطول قليلًا','Write a little more'));el.disabled=true;$('#wfb').innerHTML='<div class="mut">…</div>';
+  try{S.ws.fb=await ai([{role:'user',parts:[{text:`An Arabic-speaking learner (level ${startLevel()}) wrote a short story using these words: ${x.words.map(w=>w.w).join(', ')}.\nStory:\n"""${tx}"""\nReply with:\n1) The corrected story in English.\n2) The main mistakes, each with a short explanation in Arabic.\n3) Which of the target words were used correctly.\n4) One idea to make the story more interesting.\n5) A score out of 10.`}]}],.4);$('#wfb').innerHTML=`<div class="ai">${esc(S.ws.fb)}</div>`}catch(err){$('#wfb').innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}el.disabled=false;return}
+ if('wsave' in d){const tx=$('#wtx').value.trim();if(!tx)return;const x=window.RB_LIB.writing.sets.find(v=>v.id===S.ws.id);el.disabled=true;try{await API.addStory(x.title_en,tx,S.ws.fb?{text:S.ws.fb}:null);const p=await API.award('story',x.id+':'+today());if(p)bump(p);toast(t('saved'))}catch(err){toast(errMsg(err))}el.disabled=false;return}
+ if('wshare' in d){const tx=$('#wtx').value.trim();if(!tx)return;if(!confirm(pick('تنشر قصتك في المجتمع؟','Share your story with the community?')))return;const x=window.RB_LIB.writing.sets.find(v=>v.id===S.ws.id);await API.addPost(`✍️ ${x.title_en}\n\n${tx}`);toast(t('saved'));return}
+ if(d.delstory){if(!confirm(t('del')+'?'))return;await API.delStory(d.delstory);return V.write()}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;if('hide' in d){S.show.hide=e.target.checked;const [r,k,i]=S.route.split('/');keepY(()=>V[r](k,i))}if('autosay' in d)ls.set('rb_autosay',e.target.checked)});
+document.addEventListener('input',e=>{if(e.target.id==='wtx'&&S.ws){S.ws.text=e.target.value;const x=window.RB_LIB.writing.sets.find(v=>v.id===S.ws.id);const p=$('#wpills');if(p&&x)p.innerHTML=wPills(x,S.ws.text)}
+ if(e.target.dataset.mans!=null&&S.mini)S.mini.ans[e.target.dataset.mans]=e.target.value});
 </script></body></html>
