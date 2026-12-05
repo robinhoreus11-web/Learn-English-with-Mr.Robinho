@@ -1,0 +1,33 @@
+import json,sys
+sys.path.insert(0,'.')
+from curriculum import U,L,MAP
+courses=json.load(open('courses.json'))
+# A1–A2 foundation course (original lessons), also shown in the free library
+from foundation_a1 import A1
+from foundation_a2a import A2a
+from foundation_a2b import A2b
+F=A1+A2a+A2b
+qz=[]
+for l in F:
+    for e in l['ex']:
+        if e['t']=='mc' and len(qz)<12 and l['code'].endswith(('.2','.3')) and len(e['o'])==3:
+            qz.append({'q':e['q'],'o':e['o'],'c':e['c'],'id':'c-foundation-q%02d'%(len(qz)+1)}); break
+courses.insert(1,{'id':'c-foundation','title':'الأساسيات من A1 إلى A2','title_en':'Foundations A1–A2','desc':'38 درسًا للمبتدئين: التحية، والروتين، والمدينة، والماضي، والمقارنة، والخطط، والقواعد والنصائح — بمواقف من الخليج ومصر والفنادق.','desc_en':'38 beginner lessons: greetings, routines, the town, the past, comparing, plans, rules and advice.','cover':'overview','quiz':qz,'lessons':F})
+for i,l in enumerate(F,1):
+    assert l['code'] not in MAP or l['code'] in ('A2.1.2','A2.1.4'), l['code']
+    MAP[l['code']]=[('c-foundation',i)]
+cid={c['id']:c for c in courses}
+for l in L:
+    refs=MAP.get(l['code'],[])
+    l['refs']=[[c,i-1] for c,i in refs]
+used={(c,i) for v in MAP.values() for c,i in v}
+lib=[]
+for c in courses:
+    lib.append({'quiz':c.get('quiz',[]),'id':c['id'],'title':c['title'],'title_en':c['title_en'],'desc':c.get('desc',''),'desc_en':c.get('desc_en',''),'cover':c.get('cover',''),'lessons':c['lessons']})
+data={'units':U,'path':L,'lib':lib}
+js='window.RB_DATA='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';'
+open('../data.js','w').write(js)
+ready=sum(1 for l in L if l['refs'])
+print('lessons',len(L),'ready',ready,'bytes',len(js))
+unused=[(c['id'],i+1) for c in courses for i in range(len(c['lessons'])) if (c['id'],i+1) not in used and c['id'] not in('c-hotel','c-ielts','c-overview')]
+print('unused core-lib lessons',unused)
