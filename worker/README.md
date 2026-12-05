@@ -6,3 +6,5 @@
 
 Only the academy site may call it, with a per-visitor limit. The `GEMINI_API_KEY` secret lives in Cloudflare.
 Every push to `main` that changes this folder is deployed by Cloudflare Workers Builds.
+
+Connected to Cloudflare Workers Builds on 2026-12-05.
