@@ -1,0 +1,168 @@
+/*
+  Mr. Robinho — AI tutor proxy (Cloudflare Worker)
+  The Gemini key is stored as a secret named GEMINI_API_KEY in Cloudflare, never in the website.
+  Only the academy website may use it, and each visitor has a request limit.
+  v2: faster answers (no "thinking" pause), natural voice endpoint /tts (Workers AI Deepgram Aura, free daily allowance),
+      a free backup model when Gemini is busy,
+      and a daily keep-alive ping so the free Supabase database does not go to sleep.
+*/
+
+const ALLOWED_ORIGINS = [
+  'https://robinhoreus11-web.github.io',
+];
+const LIMIT_PER_IP = 40;            // requests per visitor...
+const WINDOW_MS = 10 * 60 * 1000;   // ...every 10 minutes
+const MAX_BODY = 4_500_000;         // about 4.5 MB (enough for a short voice recording)
+const MAX_TURNS = 60;
+
+const TTS_LIMIT = 120;              // voice requests per visitor every 10 minutes
+const TTS_MAX_CHARS = 1500;
+const TTS_MODEL = '@cf/deepgram/aura-1';   // natural voice (MeloTTS was retired by Cloudflare on 2026-11-20)
+const TTS_SPEAKER = 'asteria';
+const SUPABASE_URL = 'https://pjwtwuuvilqkybgzzvod.supabase.co';
+const SUPABASE_PUBLIC_KEY = 'sb_publishable_Z8U9SBJiEk29cdy_eFI6Ww_VLPt8E2R'; // public key, safe to keep here
+
+const hits = new Map();             // best-effort limit per Cloudflare server
+const ttsHits = new Map();
+let MODEL = null;                   // cached working model
+let MODEL_LIST = null, MODEL_LIST_AT = 0;
+const BACKUP_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // free Workers AI model, used only when Gemini is busy or down
+
+function cors(origin) {
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin',
+  };
+}
+const json = (obj, status, origin) =>
+  new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
+
+function limited(ip, map = hits, max = LIMIT_PER_IP) {
+  const now = Date.now();
+  const list = (map.get(ip) || []).filter(t => now - t < WINDOW_MS);
+  if (list.length >= max) { map.set(ip, list); return true; }
+  list.push(now); map.set(ip, list);
+  if (map.size > 5000) map.clear();
+  return false;
+}
+async function sha(text) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+
+async function tts(request, env, origin, ctx) {
+  if (!env.AI) return json({ error: 'Voice is not enabled on the server yet.' }, 501, origin);
+  let body; try { body = await request.json(); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
+  const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, TTS_MAX_CHARS);
+  if (!text) return json({ error: 'Bad request.' }, 400, origin);
+  const cacheKey = new Request('https://tts.cache/' + (await sha(TTS_MODEL + '|' + TTS_SPEAKER + '|' + text)));
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) { const h = new Headers(hit.headers); Object.entries(cors(origin)).forEach(([k, v]) => h.set(k, v)); return new Response(hit.body, { headers: h }); }
+  const ip = request.headers.get('CF-Connecting-IP') || 'x';
+  if (limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.' }, 429, origin);
+  let bytes;
+  try {
+    const r = await env.AI.run(TTS_MODEL, { text, speaker: TTS_SPEAKER, encoding: 'mp3' }, { returnRawResponse: true });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 80));
+    bytes = new Uint8Array(await r.arrayBuffer());
+  } catch (e) { return json({ error: 'Voice error: ' + String(e && e.message || e).slice(0, 120) }, 502, origin); }
+  if (!bytes || bytes.length < 200) return json({ error: 'Voice error.' }, 502, origin);
+  const headers = { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000' };
+  ctx && ctx.waitUntil(cache.put(cacheKey, new Response(bytes, { headers })));
+  return new Response(bytes, { headers: { ...headers, ...cors(origin) } });
+}
+
+// When Gemini is busy, answer with a Workers AI model instead (text only; voice clips still need Gemini).
+async function backupAnswer(env, contents, generationConfig) {
+  if (!env.AI) return null;
+  if (contents.some(c => (c.parts || []).some(p => !p.text))) return null;
+  const messages = contents.map(c => ({ role: c.role === 'model' ? 'assistant' : 'user', content: (c.parts || []).map(p => p.text).join('\n') }));
+  try {
+    const r = await env.AI.run(BACKUP_MODEL, { messages, max_tokens: generationConfig.maxOutputTokens, temperature: generationConfig.temperature });
+    const text = String((r && (r.response ?? r.choices?.[0]?.message?.content)) || '').trim();
+    return text || null;
+  } catch (e) { return null; }
+}
+
+async function pickModels(key, env) {
+  if (MODEL_LIST && Date.now() - MODEL_LIST_AT < 6 * 3600 * 1000) return [...new Set([...(env.GEMINI_MODEL ? [env.GEMINI_MODEL] : []), ...(MODEL ? [MODEL] : []), ...MODEL_LIST])];
+  const list = [];
+  if (env.GEMINI_MODEL) list.push(env.GEMINI_MODEL);
+  if (MODEL) list.push(MODEL);
+  list.push('gemini-flash-latest', 'gemini-flash-lite-latest');
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key));
+    if (r.ok) {
+      const j = await r.json();
+      const names = (j.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(n => /gemini/i.test(n) && /flash/i.test(n) && !/image|tts|audio|live|embedding|thinking|exp/i.test(n));
+      names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(a) - /lite/.test(b)) || b.localeCompare(a, 'en', { numeric: true }));
+      list.push(...names.slice(0, 4));
+    }
+  } catch (e) {}
+  MODEL_LIST = [...new Set(list)]; MODEL_LIST_AT = Date.now();
+  return MODEL_LIST;
+}
+
+export default {
+  // daily keep-alive: a tiny read so the free database stays awake
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(fetch(SUPABASE_URL + '/rest/v1/rpc/ping', { method: 'POST', headers: { apikey: SUPABASE_PUBLIC_KEY, 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {}));
+  },
+  async fetch(request, env, ctx) {
+    const origin = request.headers.get('Origin') || '';
+    const allowed = ALLOWED_ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+    const url = new URL(request.url);
+
+    if (request.method === 'GET' && url.pathname === '/') {
+      return new Response('Mr. Robinho AI tutor is running ✅', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
+    if (!allowed) return new Response('Forbidden', { status: 403 });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
+    if (request.method === 'POST' && url.pathname === '/tts') return tts(request, env, origin, ctx);
+    if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);
+
+    const key = env.GEMINI_API_KEY;
+    if (!key) return json({ error: 'The GEMINI_API_KEY secret is missing in Cloudflare.' }, 500, origin);
+
+    const ip = request.headers.get('CF-Connecting-IP') || 'x';
+    if (limited(ip)) return json({ error: 'Too many requests. Please wait a few minutes.' }, 429, origin);
+
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return json({ error: 'Request too large.' }, 413, origin);
+    let body;
+    try { body = JSON.parse(raw); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
+    const contents = Array.isArray(body.contents) ? body.contents.slice(-MAX_TURNS) : null;
+    if (!contents || !contents.length) return json({ error: 'Bad request.' }, 400, origin);
+    const t = Number(body.generationConfig && body.generationConfig.temperature);
+    const generationConfig = { temperature: isFinite(t) ? Math.min(Math.max(t, 0), 1.2) : 0.65, maxOutputTokens: 2048 };
+
+    let lastErr = '';
+    for (const model of await pickModels(key, env)) {
+      const call = cfg => fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents, generationConfig: cfg }),
+      });
+      // answer straight away without a long "thinking" pause; fall back if a model does not accept the setting
+      let r = await call({ ...generationConfig, thinkingConfig: { thinkingBudget: 0 } });
+      if (r.status === 400) r = await call(generationConfig);   // some models refuse the setting: ask again without it
+      if (r.ok) {
+        const j = await r.json();
+        const parts = j.candidates?.[0]?.content?.parts || [];
+        const text = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+        if (text) { MODEL = model; return json({ text, model }, 200, origin); }
+        lastErr = 'Empty answer';
+        continue;
+      }
+      if (r.status === 429) { lastErr = 'busy'; continue; }   // try the next model, it has its own allowance
+      try { const e = await r.json(); lastErr = e?.error?.message || ('HTTP ' + r.status); } catch (e) { lastErr = 'HTTP ' + r.status; }
+    }
+    const backup = await backupAnswer(env, contents, generationConfig);
+    if (backup) return json({ text: backup, model: BACKUP_MODEL }, 200, origin);
+    if (lastErr === 'busy') return json({ error: 'The tutor is busy right now. Please try again in a minute.' }, 429, origin);
+    return json({ error: 'AI error: ' + String(lastErr).slice(0, 120) }, 502, origin);
+  },
+};

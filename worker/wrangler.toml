@@ -1,0 +1,16 @@
+# Cloudflare Worker "robinho-ai": AI tutor proxy, natural voice (/tts) and the daily database keep-alive.
+# Cloudflare builds and deploys this folder automatically on every push to main.
+# The Gemini key is a secret stored in Cloudflare (GEMINI_API_KEY); it is never in this repository.
+name = "robinho-ai"
+main = "worker.js"
+compatibility_date = "2026-12-05"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability]
+enabled = true

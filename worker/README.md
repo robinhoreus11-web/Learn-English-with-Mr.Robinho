@@ -1,0 +1,8 @@
+# robinho-ai (Cloudflare Worker)
+
+- `POST /chat` — the AI tutor (Google Gemini, with a free Workers AI backup model when Gemini is busy).
+- `POST /tts` — natural English voice (Workers AI, Deepgram Aura), cached.
+- Daily at 03:17 UTC — keeps the free Supabase database awake.
+
+Only the academy site may call it, with a per-visitor limit. The `GEMINI_API_KEY` secret lives in Cloudflare.
+Every push to `main` that changes this folder is deployed by Cloudflare Workers Builds.
