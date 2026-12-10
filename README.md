@@ -312,3 +312,7 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - Admin → 🎬 Videos: paste a YouTube or public Facebook link, choose category and level (title and channel come from YouTube oEmbed, no key), optional start/end seconds; "Check links" finds removed or blocked videos. Saved in `app_settings` key `videos` (admin only, readable by all; no migration needed).
 - Points: a finished video quiz with 60% or more gives listening points (`video:<id>`), the speaking task gives speaking points.
 - Nothing is downloaded or copied: every video plays from its original channel and the channel name links to it.
+
+## 18. Free month (until 10 January 2027)
+- `PROMO_UNTIL` in `src/build/app.js` (`2027-01-10T23:59:59+04:00`). While it is in the future: a banner on Home and My path; every signed-in learner sees the plan as Pro "free until …" and no upgrade request box; guests can open only Home, Sign in, Privacy and the Placement test, and any other link sends them to sign-up and brings them back to that page afterwards.
+- After the date everything returns by itself to the normal rules (guests can browse lessons and the library again; plans from the database).
