@@ -298,3 +298,9 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - **Model vs me**: under each result, the model voice and the learner's voice are drawn as waves with their melody lines, with both durations.
 - **Listen & repeat**: one button plays each say-it sentence and opens the mic by itself, three in a row.
 - **Sound pairs game** `#pairs` (ship/sheep, think/sink, fan/van …), linked from the daily challenge; 7/10 or better gives speaking points once a day.
+
+## 16. Brand v10 (December 2026)
+- Logo "Voice R" (chosen by the owner from three): an R with two orange sound waves. Sources: `/home/claude/brand/logos.py` and `make.py`; SVG in `favicon.svg`.
+- Files: `icon-512.png`, `icon-192.png` (full-bleed for phones), `apple-touch-icon.png`, `favicon.svg`, `favicon.ico`, header mark inline in `assemble.py`.
+- Share image `og.jpg` (and `cover.jpg`), 1200×630, 91 KB: "Speak English with confidence" plus one line each in English, Arabic and Bengali with EN · ع · বাং tags, and the A1→C2 route. Linked as `og.jpg?v=2` so WhatsApp/Facebook fetch the new picture.
+- `manifest.json` colours are sand `#f8f1e4`.
