@@ -338,3 +338,4 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - My path shows only today's lesson, the stats, today's speaking challenge, a review reminder when sentences are due, and (first 3 days) one tip from the library.
 - The free library holds everything else in sections: Speak, Listen & watch, Read & write, Play & practise, Courses & live classes, with a "something for today" card on top.
 - The last onboarding step asks: start my path, or explore the free library. Old links all still work.
+- v16b: the free library is store-style: a banner that changes every 5 seconds, "continue where you left off", rows you swipe sideways (life topics, speak, question stories, videos, podcasts, play/read/write, courses) with "see all", and a sheet that slides up with a short description and a Start button.
