@@ -198,14 +198,18 @@ document.addEventListener('click',async e=>{const pop=$('.pop');if(pop&&!pop.con
   ${S.user?`<button class="btn sm mt" data-addword="${esc(w)}" data-ar="${esc(d.ar||'')}">＋ ${t('addWord')}</button>`:''}`});
 
 /* ---------- routing & shell ---------- */
-const NAV=[['path','🧭'],['library','📚'],['community','💬'],['events','📅'],['me','👤']];
+const ICO={path:'<path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="1.7"/><circle cx="20" cy="7" r="1.7"/>',library:'<path d="M4 5c3-1 6-1 8 1v13c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v13c2-2 5-2 8-1z"/>',
+ community:'<path d="M4 5h16v11H9l-5 4z"/>',events:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ admin:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',auth:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
+const NAV=[['path'],['library'],['community'],['events'],['me']];
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
- const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin','🛠️']]:[])]:[['home','🏠'],['library','📚'],['auth','🔑']];
+ const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
  const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['read','listen','speak','write','lib','skills','words','tutor','placement'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
- $('#bnav').innerHTML=nav.map(([k,i])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${i}</i>${t(k)}</a>`).join('');
+ $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(location.hash.slice(1));S.route=h;const [r,...a]=h.split('/');const main=$('#main');
  if(!S.ready){main.innerHTML='<div class="empty">…</div>';return}

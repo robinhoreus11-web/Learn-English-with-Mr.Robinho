@@ -50,3 +50,20 @@ Reply in exactly this format, short:
   try{const fb=await ai([{role:'user',parts:[{text:prompt}]}],.4);ls.set('rb_daily',{day:today(),fb});
    out.innerHTML=`<div class="xs mut en">${pick('سمعتُ','Heard')}: “${esc(said)}”</div><div class="ai mt">${esc(fb)}</div><button class="btn sm mt" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button>`;
    if(S.user){const p=await API.award('speaking','daily:'+today());if(p)bump(p)}}catch(err){out.innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}},{max:60,silence:3500})});
+
+/* ---------- design v8: drawn line icons instead of emoji in the interface (lesson text, chat and posts keep theirs) ---------- */
+Object.assign(ICO,{spk:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ slow:'<path d="M3 17h13a4 4 0 0 0 4-4 6 6 0 0 0-12 0v4"/><circle cx="20" cy="9" r="1"/>',flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 2-1-2-1-5 0-7z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+ hotel:'<path d="M4 21V5l8-2 8 2v16M9 21v-4h6v4M8 8h1M15 8h1M8 12h1M15 12h1"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+ moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',phones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',talk:'<circle cx="9" cy="9" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M17 6a5 5 0 0 1 0 6M19.5 3.5a8.5 8.5 0 0 1 0 11"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>',note:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',play:'<path d="M8 5l11 7-11 7z"/>'});
+const EMO={'🔊':'spk','🎤':'mic','🎙️':'mic','🎙':'mic','🐢':'slow','🔥':'flame','⭐':'star','🧭':'path','🤖':'spark','🏨':'hotel','💬':'community','🏆':'trophy','📚':'library','🌙':'moon','☀️':'sun','⏹':'stop','▶':'play','📖':'library','🎧':'phones','🗣️':'talk','🗣':'talk','✍️':'pen','✍':'pen','📝':'note'};
+const EMO_RE=new RegExp('('+Object.keys(EMO).sort((a,b)=>b.length-a.length).join('|')+')\\uFE0F?','g');
+function iconize(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{EMO_RE.lastIndex=0;if(!EMO_RE.test(n.data))return NodeFilter.FILTER_REJECT;
+  const p=n.parentElement;return !p||p.closest('.md,.ai,.post,.cmt,textarea,input,option,script,style,svg,[data-noico]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ for(const n of list){const f=document.createDocumentFragment();let last=0;n.data.replace(EMO_RE,(m,e,i)=>{if(i>last)f.append(n.data.slice(last,i));const s=document.createElement('span');s.className='icw';s.innerHTML=ico(EMO[e]);f.append(s);last=i+m.length;return m});
+  if(last<n.data.length)f.append(n.data.slice(last));n.replaceWith(f)}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)iconize(n);else if(n.nodeType===3&&n.parentElement)iconize(n.parentElement)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:false});
+addEventListener('DOMContentLoaded',()=>iconize(document.body));
