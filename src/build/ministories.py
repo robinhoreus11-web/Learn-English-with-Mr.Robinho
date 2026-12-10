@@ -10,8 +10,10 @@ def S(id, lv, title, ar, bn, beats, pov_title, pov):
         else:
             q, acc, ans = [p.strip() for p in rest.split('|')]
             out.append({'t': 'q', 'x': q, 'ok': [a.strip().lower() for a in acc.split('/')], 'a': ans})
-    return {'id': id, 'lv': lv, 'title': title, 'ar': ar, 'bn': bn, 'beats': out, 'pov_title': pov_title, 'pov': pov}
+    return {'id': id, 'tag': TAGS.get(id, ''), 'lv': lv, 'title': title, 'ar': ar, 'bn': bn, 'beats': out, 'pov_title': pov_title, 'pov': pov}
 
+TAGS = {'cat-guest': 'hotel', 'talking-bus': 'study', 'giant-mango': 'food', 'alarm-clock': 'work', 'snow-guest': 'hotel', 'interview': 'work', 'lost-tourist': 'travel',
+        'hundred-teas': 'food', 'singing-lift': 'hotel', 'passport': 'travel', 'parrot-fan': 'football', 'grandma-online': 'family'}
 STORIES = [
  S('cat-guest', 'A2', 'The cat who booked a room', 'القطة اللي حجزت أوضة', 'যে বিড়াল ঘর বুক করল', [
   's: Karim is a receptionist at a big hotel in Dubai.',

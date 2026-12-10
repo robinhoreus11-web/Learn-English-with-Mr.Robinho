@@ -110,6 +110,46 @@ V.review=()=>{const due=revDue();const all=ls.get('rb_rev',[]);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-revsay]');if(!b)return;const s=b.dataset.revsay;const box=b.closest('.say-it').querySelector('.pr');
  micToggle(b,async(said,wav)=>{const sc=pronCompare(s,said).score;box.innerHTML=_prh(s,said,wav,null);const q=ls.get('rb_rev',[]);const it=q.find(x=>x.s===s);if(!it)return;
   if(sc>=80){it.step++;it.due=Date.now()+(REV_DAYS[it.step]||30)*864e5}else{it.due=Date.now()+864e5}ls.set('rb_rev',q)},{auto:true,max:20})});
-function coachRow(){const n=revDue().length;return `<div class="coachrow mb"><a class="card cbox" href="#ms"><b>🎧 ${pick('قصص بالأسئلة','Question stories','প্রশ্নের গল্প')}</b><span class="xs mut">${pick('اسمع وجاوب بصوتك','Listen and answer out loud','শুনুন, মুখে উত্তর দিন')}</span></a>
+let coachRow=function(){const n=revDue().length;return `<div class="coachrow mb"><a class="card cbox" href="#ms"><b>🎧 ${pick('قصص بالأسئلة','Question stories','প্রশ্নের গল্প')}</b><span class="xs mut">${pick('اسمع وجاوب بصوتك','Listen and answer out loud','শুনুন, মুখে উত্তর দিন')}</span></a>
  <a class="card cbox" href="#talk"><b>💬 ${pick('حصة محادثة','Conversation lesson','কথোপকথন ক্লাস')}</b><span class="xs mut">${pick('10 دقايق مع المدرس','10 minutes with the teacher','শিক্ষকের সাথে ১০ মিনিট')}</span></a>
- <a class="card cbox ${n?'due':''}" href="#review"><b>🔁 ${pick('راجع جملك','Review','রিভিউ')}${n?` <span class="pill">${n}</span>`:''}</b><span class="xs mut">${pick('الجمل الصعبة بترجعلك','Hard sentences come back','কঠিন বাক্য ফিরে আসে')}</span></a></div>`}
+ <a class="card cbox ${n?'due':''}" href="#review"><b>🔁 ${pick('راجع جملك','Review','রিভিউ')}${n?` <span class="pill">${n}</span>`:''}</b><span class="xs mut">${pick('الجمل الصعبة بترجعلك','Hard sentences come back','কঠিন বাক্য ফিরে আসে')}</span></a></div>`};
+
+/* ---------- interests: stories and conversation topics follow what the learner likes ---------- */
+const INTERESTS=[['hotel','🏨',()=>pick('الفنادق','Hotels','হোটেল')],['football','⚽',()=>pick('الكورة','Football','ফুটবল')],['food','🍲',()=>pick('الأكل','Food','খাবার')],['travel','✈️',()=>pick('السفر','Travel','ভ্রমণ')],
+ ['work','💼',()=>pick('الشغل','Work','কাজ')],['family','👨‍👩‍👧',()=>pick('العيلة','Family','পরিবার')],['study','📚',()=>pick('الدراسة','Study','পড়াশোনা')]];
+const myInterests=()=>ls.get('rb_interests',[]);
+function interestChips(){const m=myInterests();return `<div class="chips" id="intChips">${INTERESTS.map(([k,e,n])=>`<button class="chip ${m.includes(k)?'on':''}" data-int="${k}">${e} ${n()}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;let m=myInterests();const k=b.dataset.int;m=m.includes(k)?m.filter(x=>x!==k):[...m,k];ls.set('rb_interests',m);b.classList.toggle('on',m.includes(k))});
+const _msList=V.ms;V.ms=(id)=>{if(id)return _msList(id);const m=myInterests();MS.sort((a,b)=>(m.includes(b.tag)?1:0)-(m.includes(a.tag)?1:0));_msList();
+ const h=$('#main h1');if(h)h.insertAdjacentHTML('afterend',`<div class="card mb"><b>${pick('اهتماماتك','Your interests','আপনার আগ্রহ')}</b><p class="xs mut">${pick('القصص اللي تهمك بتظهر الأول، والمدرس بيتكلم معاك عنها.','Stories you like come first, and the teacher talks with you about them.','আপনার পছন্দের গল্প আগে আসে।')}</p>${interestChips()}</div>`)};
+TOPICS.splice(4,0,['hotel',pick('الفندق','The hotel','হোটেল'),'working in a hotel: guests, check-in, complaints, small talk with guests'],['football',pick('الكورة','Football','ফুটবল'),'football: teams, matches, favourite players']);
+const _talk=V.talk;V.talk=()=>{_talk();const m=myInterests();const pref=TOPICS.find(x=>m.includes(x[0]));if(pref){$$('#tkTop .chip').forEach(c=>c.classList.toggle('on',c.dataset.tktop===pref[0]))}};
+
+/* ---------- 20 minutes of listening a day: recorded dialogues, stories and readings at your level, one after another ---------- */
+async function listenPlan(){const idx=await nrecLoad();const lv=startLevel();const day=Math.floor(Date.now()/864e5);const items=[];
+ const add=(title,lines)=>{const segs=lines.map(t=>idx.m[nrecKey(t)]).filter(Boolean);if(segs.length>=2)items.push({title,segs,sec:segs.reduce((s,x)=>s+(x[2]-x[1])/1000+0.6,0)})};
+ const lessons=PATH.filter(l=>l.level===lv&&isReady(l.code));lessons.forEach(l=>{const L=contentFor(l.code);if(L){const {d}=lessonLines(L);add(l.code+' · '+(L.title_en||''),d)}});
+ MS.filter(s=>s.lv===lv||(lv<'A2'&&s.lv==='A2')||(lv>'B1'&&s.lv==='B1')).forEach(s=>add('🎧 '+s.title,s.beats.flatMap(b=>b.t==='q'?[b.x,b.a]:[b.x])));
+ try{const D=await needLib();(D.reading.texts||[]).filter(x=>x.level===lv).forEach(x=>add('📖 '+(x.title_en||x.title||''),(x.paras||x.p||[]).map(p=>typeof p==='string'?p:p.en||'').filter(Boolean)))}catch(e){}
+ // rotate by day, take about 20 minutes
+ const start=items.length?day%items.length:0;const out=[];let tot=0;for(let i=0;i<items.length&&tot<1200;i++){const it=items[(start+i)%items.length];out.push(it);tot+=it.sec}return {list:out,sec:Math.round(tot)}}
+function runsOf(segs,files){const s=[...segs].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const runs=[];for(const x of s){const r=runs[runs.length-1];if(r&&r.f===x[0]&&x[1]/1000-r.segs[r.segs.length-1][1]<2.5)r.segs.push([x[1]/1000,x[2]/1000]);else runs.push({f:x[0],segs:[[x[1]/1000,x[2]/1000]]})}return runs}
+V.listen20=async()=>{const P=S.l20=S.l20||{i:0,playing:false};if(!P.plan)P.plan=await listenPlan();const L=P.plan.list;
+ set(`<div class="mspage"><h1>🎧 ${pick('اسمع كتير: 20 دقيقة النهارده','Listen a lot: today\'s 20 minutes','বেশি শুনুন: আজকের ২০ মিনিট')}</h1><p class="mut">${pick('حوارات وقصص وقراءات على قد مستواك، ورا بعض. سيبها شغالة وانت ماشي أو بتطبخ. ودنك بتتعلم حتى لو مش مركز 100%.','Dialogues, stories and readings at your level, one after another. Let it play while you walk or cook.','আপনার লেভেলের সংলাপ, গল্প আর পাঠ, একটার পর একটা।')} · ${startLevel()} · ${Math.round(P.plan.sec/60)} ${pick('دقيقة','min','মিনিট')}</p>
+  <div class="card c"><div class="row" style="justify-content:center;gap:14px"><button class="bigmic" data-l20play aria-label="play">${P.playing?'⏸':'▶'}</button><button class="btn" data-l20next>${pick('التالي','Next','পরের')} ⏭</button></div>
+   <p class="mt en" id="l20now">${L[P.i]?esc(L[P.i].title):''}</p><div class="steps mt"><i class="on" style="flex:${P.i||.01}"></i><i style="flex:${Math.max(.01,L.length-P.i)}"></i></div></div>
+  <div class="card mt">${L.map((x,i)=>`<div class="row l20row ${i===P.i?'hl':''}" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="xs mut">${i+1}</span><span class="en sm" style="flex:1">${esc(x.title)}</span><span class="xs mut">${Math.max(1,Math.round(x.sec/60))} ${pick('د','min','মি')}</span></div>`).join('')||`<div class="empty">${t('soon')}</div>`}</div>
+  <p class="xs mut mt">${pick('الأصوات بتتحفظ على جهازك، فتقدر تسمع بعدين من غير نت.','Voices are kept on your device, so you can listen later without internet.','কণ্ঠগুলো ডিভাইসে থাকে, পরে ইন্টারনেট ছাড়াই শুনতে পারবেন।')}</p></div>`)};
+async function l20Loop(){const P=S.l20;const idx=await nrecLoad();const L=P.plan.list;
+ if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('pause',()=>l20Stop());navigator.mediaSession.setActionHandler('play',()=>{if(!P.playing)l20Start()});navigator.mediaSession.setActionHandler('nexttrack',()=>{P.skip=true;stopSpeech()})}
+ while(P.playing&&P.i<L.length){const it=L[P.i];const tok=++SP.tok;
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'Mr. Robinho',album:pick('اسمع كتير','Listen a lot','বেশি শুনুন')});navigator.mediaSession.playbackState='playing'}
+  P.skip=false;for(const r of runsOf(it.segs)){if(!P.playing||P.skip||tok!==SP.tok)break;await playRange(NREC.base+idx.f[r.f],r.segs,tok)}
+  if(!P.playing)break;if(tok!==SP.tok&&!P.skip)break;P.i++;if(S.route==='listen20')V.listen20();await new Promise(r=>setTimeout(r,700))}
+ if(P.i>=L.length){P.playing=false;if(S.user)API.award('listening','l20:'+today()).then(p=>p&&bump(p)).catch(()=>{});if(S.route==='listen20')V.listen20()}}
+function l20Start(){const P=S.l20;if(!P||!P.plan)return;nrecUnlock&&nrecUnlock();P.playing=true;if(P.i>=P.plan.list.length)P.i=0;if(S.route==='listen20')V.listen20();l20Loop()}
+function l20Stop(){const P=S.l20;if(!P)return;P.playing=false;stopSpeech();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';if(S.route==='listen20')V.listen20()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l20play],[data-l20next]');if(!b||!S.l20)return;
+ if('l20play' in b.dataset)return S.l20.playing?l20Stop():l20Start();
+ if('l20next' in b.dataset){if(S.l20.playing){S.l20.skip=true;stopSpeech();S.l20.i++;S.l20.playing=false;setTimeout(l20Start,150)}else{S.l20.i=Math.min(S.l20.i+1,S.l20.plan.list.length-1);V.listen20()}}});
+const _coachRow=coachRow;coachRow=()=>_coachRow().replace('</div>$','')+`<a class="card cbox l20box mb" href="#listen20"><b>🎧 ${pick('اسمع كتير: 20 دقيقة','Listen a lot: 20 minutes','বেশি শুনুন: ২০ মিনিট')}</b><span class="xs mut">${pick('حوارات وقصص على قد مستواك، ورا بعض، وتشتغل من غير نت','Dialogues and stories at your level, one after another, offline too','আপনার লেভেলের সংলাপ ও গল্প, অফলাইনেও')}</span></a>`;

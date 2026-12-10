@@ -323,3 +323,5 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - **Sentence review** `#review`: better sentences from lessons and any sentence said below 70% come back after 1, 3, 7 and 14 days.
 - The three are on My path under the daily challenge. Code: `src/build/coach.js`.
 - The method (short stories with many questions, point-of-view retelling, recasting, lesson summaries) is a common teaching technique; no text from any other course or company is used.
+- **Interests** (v13b): the learner picks interests (hotels, football, food, travel, work, family, study) on the stories page; matching stories come first and the conversation lesson starts on a matching topic (new topics: the hotel, football).
+- **Listen a lot** `#listen20`: about 20 minutes a day of recorded dialogues, question stories and readings at the learner's level, played back to back, rotating every day; lock-screen controls through the Media Session API; works offline once the voices are on the device; listening points when finished.

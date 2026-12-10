@@ -134,3 +134,4 @@ a{color:var(--pri)}
 .msl .who{flex:none}.msl.qu{border-color:var(--pri);background:var(--soft)}.msl.me{align-self:flex-end;background:var(--sunbg);border-color:var(--sun)}
 .msl.an{border-color:var(--line)}.msl .tx.blur{filter:blur(6px)}.tkbar{position:sticky;bottom:90px;background:var(--bg);padding:8px 0}
 .tkfix{border-top:1px dashed var(--line);padding:8px 0}.talkpage .stat{display:flex;flex-direction:column;align-items:center;flex:1}
+.l20box{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;padding:12px;border-inline-start:5px solid var(--sun)}.l20row.hl{background:var(--soft)}
