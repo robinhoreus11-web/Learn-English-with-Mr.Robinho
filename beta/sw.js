@@ -2,6 +2,7 @@
    and still speak offline. Pages and data are never cached here, so updates still appear at once.
    Change VOICE when the bundle contents change (v2 = louder remaster of December 2026). */
 const VOICE = 'rb-voice-v2', FONTS = 'rb-fonts-v1';
+const INFLIGHT = new Map();
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (![VOICE, FONTS].includes(k)) await caches.delete(k);
@@ -13,9 +14,10 @@ async function voice(req) {
   const u = new URL(req.url); const key = u.origin + u.pathname;
   const c = await caches.open(VOICE); let hit = await c.match(key);
   if (!hit) {
-    const r = await fetch(key);                       // whole file once (no Range), then keep it
-    if (!r.ok) return r;
-    await c.put(key, r.clone()); hit = r;
+    // not on the device yet: answer straight from the network (Range kept, so the first sentence starts at once)
+    // and keep the whole file in the background for next time
+    if (!INFLIGHT.has(key)) INFLIGHT.set(key, fetch(key).then(r => r.ok ? c.put(key, r) : null).catch(() => null).finally(() => INFLIGHT.delete(key)));
+    return fetch(req);
   }
   const range = req.headers.get('range');
   if (!range) return hit;

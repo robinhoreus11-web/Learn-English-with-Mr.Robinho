@@ -101,17 +101,18 @@ document.addEventListener('pointerdown',nrecUnlock,{capture:true,passive:true});
 function nrecBlob(file){if(!NREC.blob)NREC.blob=new Map();if(NREC.blob.has(file))return NREC.blob.get(file);const p=fetch(file).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b));NREC.blob.set(file,p);p.catch(()=>NREC.blob.delete(file));return p}
 /* plays one or more consecutive recorded segments of the same file in one go (no pause between them, which phones handle badly);
    resolves with the number of segments finished */
-function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();
+function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();const me=NREC.own=(NREC.own||0)+1;const mine=()=>NREC.own===me;
  const a0=segs[0][0],start=Math.max(0,a0-0.04),end=segs[segs.length-1][1]+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false,k=-1;const t0=Date.now();
- const fin=n=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false;res(n)};
+ const fin=n=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);if(mine()){a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false}res(n)};
  const failed=()=>fin(live?Math.max(0,k):0);
  const go=src=>{a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError'&&!blobbing)failed()})};
  const toBlob=()=>{if(blobbing)return;blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(failed)};
- const tick=()=>{if(tok!==SP.tok)return fin(segs.length);
+ const tick=()=>{if(!mine())return fin(0);if(tok!==SP.tok)return fin(segs.length);
   if(!live){if(a.readyState<1)return;
    if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
    live=true;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')failed()})}return}
-  const ct=a.currentTime;while(k+1<segs.length&&ct>=segs[k+1][0]-0.06){k++;cb.onSeg&&cb.onSeg(k)}
+  const ct=a.currentTime;if(ct<start-0.35&&!a.seeking){a.muted=true;live=false;last=0;try{a.currentTime=start}catch(e){}return}
+  while(k+1<segs.length&&ct>=segs[k+1][0]-0.06){k++;cb.onSeg&&cb.onSeg(k)}
   if(k>=0&&cb.onProg){const [s0,s1]=segs[k];cb.onProg(k,Math.max(0,Math.min(1,(ct-s0)/Math.max(.2,s1-s0))))}
   if(ct>=end||a.ended)fin(segs.length)};
  to=setTimeout(()=>{if(!live)failed()},12000);a.onerror=()=>{if(!blobbing)toBlob();else failed()};iv=setInterval(tick,40);
