@@ -167,7 +167,7 @@ Reply with JSON only: {"done":true|false,"stars":1-5,"mistakes":[{"said":"...","
   J=JSON.parse(String(raw).replace(/^[^{]*/,'').replace(/[^}]*$/,''))}catch(e){}
  const mins=Math.max(1,Math.round((Date.now()-C.t0)/60000));
  if(!J){box.innerHTML=`<p>${pick(`مكالمة ${mins} دقيقة، وقلت ${C.me.length} جمل. التقرير التفصيلي مش متاح دلوقتي.`,`A ${mins}-minute call with ${C.me.length} answers. The detailed report isn't available right now.`,'রিপোর্ট এখন পাওয়া যাচ্ছে না।')}</p>`;return}
- (J.mistakes||[]).forEach(m=>m&&m.better&&revAdd(m.better));(J.phrases||[]).forEach(p=>p&&revAdd(p));
+ (J.mistakes||[]).forEach(m=>{if(m&&m.better){revAdd(m.better);if(typeof errAdd==='function')errAdd(m.said,m.better,'call','')}});(J.phrases||[]).forEach(p=>p&&revAdd(p));
  const st=Math.max(1,Math.min(5,+J.stars||3));if(S.user)API.award('speaking','call:'+c.id+':'+today()).then(p=>p&&bump(p)).catch(()=>{});
  const H=ls.get('rb_calls',{});H[c.id]=Math.max(H[c.id]||0,st);ls.set('rb_calls',H);
  box.innerHTML=`<h2>📋 ${pick('تقرير المكالمة','Call report','কল রিপোর্ট')}</h2><div class="cstars">${'★'.repeat(st)}${'☆'.repeat(5-st)}</div>

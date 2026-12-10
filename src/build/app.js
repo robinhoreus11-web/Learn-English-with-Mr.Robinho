@@ -82,7 +82,7 @@ const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,b)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=b,j):null).catch(()=>null);
- const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=7',B).then(j=>j||get(B+'audio/index.json?v=5',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
+ const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=8',B).then(j=>j||get(B+'audio/index.json?v=5',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
 setTimeout(nrecLoad,800);
 const VC=Object.assign({accent:'en-US',voice:'auto',rate:1,rec:true},ls.get('rb_vc',{}));const saveVC=()=>ls.set('rb_vc',VC);
 const SP={tok:0,slow:false,busy:0};const rateNow=()=>VC.rate*(SP.slow?.75:1);
@@ -208,7 +208,7 @@ function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','listen20','pairs','events'].includes(r));
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','listen20','pairs','events'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
@@ -218,7 +218,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
  if(!S.user&&promoOn()&&!['auth','home','','privacy','placement'].includes(r)){ls.set('rb_after_login',location.hash);toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms','listen20','topics','topic','tsub','tvid','wrapped'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms','listen20','topics','topic','tsub','tvid','wrapped','sounds'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&!S.backOnce&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}

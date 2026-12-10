@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-echo]');if
 /* --- sound-pair game: hear one word, pick which one it was (ship / sheep …) --- */
 const PAIRS=[['ship','sheep'],['live','leave'],['sit','seat'],['bed','bad'],['men','man'],['think','sink'],['thank','tank'],['three','tree'],['mouth','mouse'],
  ['fan','van'],['vest','west'],['pack','back'],['pull','bull'],['cap','cab'],['very','ferry']].filter(p=>p[0]!==p[1]);
-V.pairs=async()=>{const idx=await nrecLoad();const ok=PAIRS.filter(p=>p.every(w=>idx.m[nrecKey(w)]));if(!S.pg||S.pg.done)S.pg={n:0,right:0,q:null,ans:null,done:false};const G=S.pg;
+V.pairs=async(g)=>{const idx=await nrecLoad();const src=(g&&typeof PRON_GROUPS!=='undefined'&&PRON_GROUPS[g])?PRON_GROUPS[g].pairs:PAIRS;const ok0=src.filter(p=>p.every(w=>idx.m[nrecKey(w)]));const ok=ok0.length?ok0:PAIRS.filter(p=>p.every(w=>idx.m[nrecKey(w)]));if(!S.pg||S.pg.done||S.pg.g!==g)S.pg={n:0,right:0,q:null,ans:null,done:false,g};const G=S.pg;
  if(!G.q){const p=ok[Math.floor(Math.random()*ok.length)];G.q={p:Math.random()<.5?p:[p[1],p[0]],w:p[Math.random()<.5?0:1]};G.ans=null}
  const total=10;set(`<div style="max-width:560px;margin:0 auto"><a href="#lib/c-pron" class="sm">← ${pick('دورة النطق','Pronunciation course','উচ্চারণ কোর্স')}</a>
   <h1 class="mt">${pick('لعبة الأصوات المتشابهة','Sound pairs','একই রকম শব্দের খেলা')}</h1><p class="mut">${pick('اسمع الكلمة واختار اللي سمعتها. ودنك هتتعلم تفرّق بين الأصوات.','Listen and choose the word you heard. Your ear learns to tell the sounds apart.','শব্দটি শুনে যেটা শুনেছেন সেটা বেছে নিন।')}</p>
@@ -75,8 +75,8 @@ V.pairs=async()=>{const idx=await nrecLoad();const ok=PAIRS.filter(p=>p.every(w=
   <div class="xs mut c mt">${G.right} ✓ · ${G.n}/${total}</div></div>`);
  if(!G.ans&&G.n<total&&!G.played){G.played=true;setTimeout(()=>say(G.q.w),350)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pgplay],[data-pgpick],[data-pgnext],[data-pgagain]');if(!b||!S.pg)return;const G=S.pg,d=b.dataset;
- if('pgplay' in d)say(G.q.w);else if(d.pgpick){G.ans=d.pgpick;G.n++;if(G.ans===G.q.w)G.right++;V.pairs();if(G.n>=10&&S.user&&G.right>=7)API.award('speaking','pairs:'+today()).then(p=>p&&bump(p)).catch(()=>{})}
- else if('pgnext' in d){G.q=null;G.played=false;V.pairs()}else if('pgagain' in d){S.pg=null;V.pairs()}});
+ if('pgplay' in d)say(G.q.w);else if(d.pgpick){G.ans=d.pgpick;G.n++;if(G.ans===G.q.w)G.right++;V.pairs(S.pg&&S.pg.g);if(G.n>=10&&S.user&&G.right>=7)API.award('speaking','pairs:'+today()).then(p=>p&&bump(p)).catch(()=>{})}
+ else if('pgnext' in d){G.q=null;G.played=false;V.pairs(S.pg&&S.pg.g)}else if('pgagain' in d){S.pg=null;V.pairs(S.pg&&S.pg.g)}});
 
 /* --- smart preloading: when a lesson opens, fetch its voice bundle(s) quietly so the first tap plays at once --- */
 async function preloadVoice(code){try{if(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')))return;

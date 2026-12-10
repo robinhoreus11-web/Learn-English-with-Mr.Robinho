@@ -260,3 +260,10 @@ details.card summary{cursor:pointer;list-style:none}
 .callpg .creport{color:var(--ink,#1f2a2a);background:var(--card,#fffaf1)}
 .cstars{direction:ltr}
 .cert .xs{word-break:break-all}
+
+/* v18 week 1 */
+.errrow.ok{opacity:.7}.errs s{color:var(--bad,#c0392b)}.errpat{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.sndc{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit}.sndi{font-size:26px}.pill.okp{background:#1f9d55;color:#fff}
+.silc{display:flex;align-items:center;gap:8px}.silc .silent{color:var(--pri);text-decoration:line-through;opacity:.75}
+.shline{font-size:1.25rem;font-weight:700;margin:14px 0;min-height:2.4em;line-height:1.4}.shprog{font-size:.85rem;opacity:.7}
+.shbtn{margin-inline-start:6px}

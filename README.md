@@ -347,3 +347,10 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - 📱 Install: offered once after the first lesson, and in Account; the service worker keeps the last copy of the app for offline use (network first).
 - 📞 Calls: phone-call role-plays (#call/<id>) in the library row "Calls" and a "Call" button in every life subtopic; report with stars, fixes and phrases added to review.
 - QR codes: qrcode-generator (MIT, Kazuhiko Arase), inlined.
+
+## 23. v18 "this week" (Dec 2026)
+- 📒 Mistakes notebook (`#review/errors`): mistakes from conversations, calls, pronunciation and shadowing are collected automatically; say the right sentence (≥80%) to mark it fixed; AI pattern analysis.
+- 👄 Arabic & Bengali pronunciation pack (`#sounds`, `#pairs/<group>`): 7 sound groups + 12 silent-letter words (voice bundle v216).
+- 🎯 Scored shadowing: a button next to every "play all"; scores each line, lines under 70% go to the notebook.
+- 🧊 Streak freeze: one missed day a week is forgiven (needs `src/db/migration-07.sql` run once in Supabase).
+- 📊 Optional GoatCounter analytics (no cookies): the admin enters the site code in the admin overview; the privacy page explains it.
