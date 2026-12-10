@@ -3,6 +3,10 @@ import re
 from topics_hotel import HOTEL
 from topics_health import HEALTH
 from topics_travel import TRAVEL
+from topics_me_work import ME, WORK
+from topics_food_shop import FOOD, SHOP
+from topics_emerg_sport import EMERGENCY, SPORT
+READY = [HOTEL, HEALTH, TRAVEL, ME, WORK, FOOD, SHOP, EMERGENCY, SPORT]
 import topic_videos
 
 SOON = [
@@ -83,18 +87,20 @@ def _pick(bank, tags, n, lo):
 def build():
     vids = topic_videos.parse()
     topics, stories = [], []
-    for T in (HOTEL, HEALTH, TRAVEL):
+    for T in READY:
         subs = []
         for s in T['subs']:
             ex, wd = _exprs(s['exprs']), _words(s['words'])
             vs = []
-            for v in vids[s['id']]:
+            for v in vids.get(s['id'], []):
                 vs.append(dict(v, ex=_pick(ex, v['tags'], 22, 16), wd=_pick(wd, v['tags'], 12, 10)))
             st = _story(s['story'], T['id']); stories.append(st)
             subs.append(dict(id=s['id'], ar=s['ar'], en=s['en'], bn=s['bn'], lv=s['lv'], ex=ex, wd=wd, dlg=_dialogue(s['dialogue']),
                              story=st['id'], talk=s['talk'], task=s['task'], videos=vs))
         topics.append(dict(id=T['id'], icon=T['icon'], ar=T['ar'], en=T['en'], bn=T['bn'], why=T['why'], ready=True, subs=subs))
+    ready = {T['id'] for T in READY}
     for id, icon, ar, en, bn, subs in SOON:
+        if id in ready: continue
         topics.append(dict(id=id, icon=icon, ar=ar, en=en, bn=bn, ready=False, soon=subs))
     order = ['hotel', 'health', 'travel', 'work', 'food', 'me', 'shop', 'emergency', 'sport', 'weather', 'home', 'tech', 'study', 'films', 'feelings', 'news', 'planet', 'events', 'papers', 'future']
     topics.sort(key=lambda t: order.index(t['id']))
