@@ -57,6 +57,8 @@ function limited(ip, map = hits, max = LIMIT_PER_IP) {
   if (map.size > 5000) map.clear();
   return false;
 }
+// Workers AI gives a fresh free allowance every day at 00:00 UTC
+function secsToUtcMidnight() { const n = new Date(); return Math.max(60, Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime()) / 1000)); }
 function globalBusy() {
   const now = Date.now();
   while (globalHits.length && now - globalHits[0] > WINDOW_MS) globalHits.shift();
@@ -94,13 +96,17 @@ async function tts(request, env, origin, ctx) {
   const hit = await cache.match(cacheKey);
   if (hit) { const h = new Headers(hit.headers); Object.entries(cors(origin)).forEach(([k, v]) => h.set(k, v)); return new Response(hit.body, { headers: h }); }
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
-  if (globalBusy() || limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.' }, 429, origin);
+  if (globalBusy() || limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.', retry: 90 }, 429, origin);
   let bytes;
   try {
     const r = await env.AI.run(TTS_MODEL, { text, speaker: TTS_SPEAKER, encoding: 'mp3' }, { returnRawResponse: true });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 80));
     bytes = new Uint8Array(await r.arrayBuffer());
-  } catch (e) { return json({ error: 'Voice error: ' + String(e && e.message || e).slice(0, 120) }, 502, origin); }
+  } catch (e) {
+    const m = String(e && e.message || e);
+    if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Natural voice is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
+    return json({ error: 'Voice error: ' + m.slice(0, 120), retry: 0 }, 502, origin);
+  }
   if (!bytes || bytes.length < 200) return json({ error: 'Voice error.' }, 502, origin);
   const headers = { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000' };
   ctx && ctx.waitUntil(cache.put(cacheKey, new Response(bytes, { headers })));
@@ -125,7 +131,8 @@ async function stt(request, env, origin) {
     return json({ text, words: words.slice(0, 400), dur: r && r.transcription_info && r.transcription_info.duration, model: STT_MODEL }, 200, origin);
   } catch (e) {
     const m = String(e && e.message || e);
-    return json({ error: 'Speech error: ' + m.slice(0, 120) }, /limit|quota|exceed|4006|capacity/i.test(m) ? 429 : 502, origin);
+    if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Speech recognition is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
+    return json({ error: 'Speech error: ' + m.slice(0, 120), retry: 0 }, /limit|exceed|capacity/i.test(m) ? 429 : 502, origin);
   }
 }
 

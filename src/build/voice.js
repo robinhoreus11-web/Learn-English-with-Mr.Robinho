@@ -77,7 +77,7 @@ async function transcribe(blob){const d=await blobB64(blob);STT.last=null;
  if(!STT.off&&Date.now()>=STT.until){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),25000);
   try{const r=await fetch(AI_PROXY+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:d})});
    if(r.ok){const j=await r.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}}
-   else if(r.status===501||r.status===404)STT.off=true;else if(r.status===429)STT.until=Date.now()+5*60*1000}
+   else if(r.status===501||r.status===404)STT.off=true;else if(r.status===429){let s=120;try{const j=await r.json();if(j&&+j.retry>0)s=Math.min(+j.retry,6*3600)}catch(e){}STT.until=Date.now()+s*1000}}
   catch(e){}finally{clearTimeout(tm)}}
  const tx=await ai([{role:'user',parts:[{text:'Write down exactly the English words spoken in this recording, word for word, including any grammar mistakes or wrong words. Do not correct anything, do not translate, do not add anything. If nothing is spoken, reply with an empty line.'},{inline_data:{mime_type:(blob.type||'audio/wav').split(';')[0],data:d}}]}],0);
  return cleanHeard(tx)}
@@ -124,12 +124,21 @@ const near=(a,b)=>{if(a===b)return true;if(a.length<4||b.length<4)return false;
  if((ra.length===1&&rb.length===0)||(ra.length===0&&rb.length===1))return !(j===0&&/^[sd]$/.test(ra+rb));   // a dropped final s / d (brothers, liked) is a real mistake
  return ra.length===1&&rb.length===1&&['sc','cs','sz','zs'].includes(ra+rb)};
 /* compare the target sentence with what was heard: per word ok / missed, a score, and the words to practise */
-function pronCompare(target,said){const T=spokenWords(target),H=spokenWords(said);const n=T.length,m=H.length;
+/* names (a capital letter inside the sentence: Sara, Omar, Cairo) are spelled many ways by speech recognition
+   (Sara/Sarah, Lina/Lena, Mohamed/Mohammed): one or two letters may differ, so a learner is not marked wrong for that */
+function editDist(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;
+ for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const nearName=(a,b)=>a===b||(a.length>=3&&b.length>=3&&editDist(a,b)<=(Math.max(a.length,b.length)>5?2:1));
+/* compare the target sentence with what was heard: per word ok / missed, a score, and the words to practise */
+function pronCompare(target,said){const words=String(target).split(/\s+/).filter(Boolean);const T=[],P=[];
+ words.forEach((w,wi)=>{const prev=wi?words[wi-1]:'.';const name=wi>0&&/^["'“(]*[A-Z][a-z]/.test(w)&&!/[.!?:]["'”)]*$/.test(prev)&&!/^["'“(]*I\b/.test(w);
+  spokenWords(w).forEach(x=>{T.push(x);P.push(name)})});
+ const H=spokenWords(said);const n=T.length,m=H.length;const eq=(i,j)=>P[i]?nearName(T[i],H[j]):near(T[i],H[j]);
  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=near(T[i],H[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(near(T[i],H[j])){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
- const words=String(target).split(/\s+/);let k=0;const marked=words.map(w=>{const c=spokenWords(w);if(!c.length)return {w,ok:true};const good=c.every(()=>ok[k++]);return {w,ok:good}});
- const extra=Math.max(0,m-ok.filter(Boolean).length-(n-ok.filter(Boolean).length));
- return {score:n?Math.round(ok.filter(Boolean).length/n*100):0,marked,extra}}
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=eq(i,j)?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(eq(i,j)){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ let k=0;const marked=words.map(w=>{const c=spokenWords(w);if(!c.length)return {w,ok:true};const good=c.every(()=>ok[k++]);return {w,ok:good}});
+ const hit=ok.filter(Boolean).length;const extra=Math.max(0,m-hit-(n-hit));
+ return {score:n?Math.round(hit/n*100):0,marked,extra}}
 /* speaking pace compared with the recorded model voice */
 async function paceOf(target,speechMs){try{const idx=await nrecLoad();const s=idx.m[nrecKey(target)];if(!s||!speechMs)return null;const r=speechMs/(s[2]-s[1]);return r>1.8?'slow':r<0.6?'fast':'ok'}catch(e){return null}}

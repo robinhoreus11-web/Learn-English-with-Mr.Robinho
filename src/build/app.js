@@ -121,8 +121,15 @@ function playSeg(file,a0,a1,tok){return playRange(file,[[a0,a1]],tok,{onProg:(k,
 const CLOUD={mem:new Map(),off:false,until:0};
 async function cloudBlob(text){if(Date.now()<CLOUD.until)throw new Error('tts paused');const t=String(text).replace(/\s+/g,' ').trim().slice(0,1500);if(CLOUD.mem.has(t))return CLOUD.mem.get(t);
  const p=(async()=>{let c=null;try{c=await caches.open('rb-tts');const hit=await c.match('/tts/'+nrecKey(t)+'/'+t.length);if(hit)return URL.createObjectURL(await hit.blob())}catch(e){}
-  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);let r;try{r=await fetch(AI_PROXY+'/tts',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})})}finally{clearTimeout(tm)}
-  if(r.status===501||r.status===404){CLOUD.off=true;throw new Error('off')}if(r.status===429||r.status===502)CLOUD.until=Date.now()+5*60*1000;if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);
+  // one hiccup of the voice server must not switch the learner to the robotic device voice: try again at once, and
+  // rest only for as long as the server says (90 s when busy, until 00:00 UTC when the free daily allowance is used up)
+  const once=async()=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);try{return await fetch(AI_PROXY+'/tts',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})})}finally{clearTimeout(tm)}};
+  let r;try{r=await once()}catch(e){r=null}
+  if(!r||r.status>=500){await new Promise(z=>setTimeout(z,700));try{r=await once()}catch(e){CLOUD.fails=(CLOUD.fails||0)+1;if(CLOUD.fails>=3)CLOUD.until=Date.now()+20000;throw e}}
+  if(r.status===501||r.status===404){CLOUD.off=true;throw new Error('off')}
+  if(r.status===429){let s=90;try{const j=await r.clone().json();if(j&&+j.retry>0)s=Math.min(+j.retry,6*3600)}catch(e){}CLOUD.until=Date.now()+s*1000}
+  else if(r.status>=500){CLOUD.fails=(CLOUD.fails||0)+1;if(CLOUD.fails>=3){CLOUD.until=Date.now()+20000;CLOUD.fails=0}}
+  if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);CLOUD.fails=0;
   const b=await r.blob();try{if(c)await c.put('/tts/'+nrecKey(t)+'/'+t.length,new Response(b,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return URL.createObjectURL(b)})();
  CLOUD.mem.set(t,p);p.catch(()=>CLOUD.mem.delete(t));return p}
 function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off&&Date.now()>=CLOUD.until)cloudBlob(text).catch(()=>{})}
