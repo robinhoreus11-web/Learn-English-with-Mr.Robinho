@@ -11,3 +11,10 @@ src/index.json
 src/build/__pycache__/
 worker/.dev.vars
 .env
+src/v*.mp3
+src/_fonts/
+src/apple-touch-icon.png
+src/favicon.*
+src/data_bn.js
+src/og.jpg
+src/cover.jpg
