@@ -153,3 +153,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-l20play],[
  if('l20play' in b.dataset)return S.l20.playing?l20Stop():l20Start();
  if('l20next' in b.dataset){if(S.l20.playing){S.l20.skip=true;stopSpeech();S.l20.i++;S.l20.playing=false;setTimeout(l20Start,150)}else{S.l20.i=Math.min(S.l20.i+1,S.l20.plan.list.length-1);V.listen20()}}});
 const _coachRow=coachRow;coachRow=()=>_coachRow().replace('</div>$','')+`<a class="card cbox l20box mb" href="#listen20"><b>🎧 ${pick('اسمع كتير: 20 دقيقة','Listen a lot: 20 minutes','বেশি শুনুন: ২০ মিনিট')}</b><span class="xs mut">${pick('حوارات وقصص على قد مستواك، ورا بعض، وتشتغل من غير نت','Dialogues and stories at your level, one after another, offline too','আপনার লেভেলের সংলাপ ও গল্প, অফলাইনেও')}</span></a>`;
+
+/* leaving a page stops what it was playing or recording: a story, a conversation lesson or the 20-minute listening
+   must not keep talking (or open the microphone) on another page */
+addEventListener('hashchange',()=>{const r=(location.hash.slice(1)||'').split('/')[0];
+ let hit=false;
+ if(S.msRun&&r!=='ms'){S.msRun.stop=true;S.msRun=null;hit=true}
+ if(S.talk&&!S.talk.done&&r!=='talk'){S.talk.end=true;hit=true}
+ if(S.l20&&r!=='listen20'){if(S.l20.playing)hit=true;S.l20.playing=false;if('mediaSession' in navigator){navigator.mediaSession.playbackState='none';['play','pause','nexttrack'].forEach(a=>{try{navigator.mediaSession.setActionHandler(a,null)}catch(e){}})}}
+ if(hit){stopSpeech();if(MIC.rec)MIC.rec.stop('user')}});

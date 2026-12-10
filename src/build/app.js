@@ -107,7 +107,7 @@ function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAud
  const failed=()=>fin(live?Math.max(0,k):0);
  const go=src=>{a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError'&&!blobbing)failed()})};
  const toBlob=()=>{if(blobbing)return;blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(failed)};
- const tick=()=>{if(!mine())return fin(0);if(tok!==SP.tok)return fin(segs.length);
+ const tick=()=>{if(!mine())return fin(segs.length);if(tok!==SP.tok)return fin(segs.length);
   if(!live){if(a.readyState<1)return;
    if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
    live=true;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!=='AbortError')failed()})}return}
