@@ -74,11 +74,13 @@ const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=
 const STT={off:false,until:0,last:null};
 /* recognition: free Whisper on the academy server first, Gemini as a backup; both write exactly what was said */
 async function transcribe(blob){const d=await blobB64(blob);STT.last=null;
- if(!STT.off&&Date.now()>=STT.until){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),25000);
+ // Whisper answers in 1–3 s; a stuck request is dropped after 9 s and tried once more before the slower Gemini backup
+ const once=async()=>{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);
   try{const r=await fetch(AI_PROXY+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:d})});
-   if(r.ok){const j=await r.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}}
-   else if(r.status===501||r.status===404)STT.off=true;else if(r.status===429){let s=120;try{const j=await r.json();if(j&&+j.retry>0)s=Math.min(+j.retry,6*3600)}catch(e){}STT.until=Date.now()+s*1000}}
-  catch(e){}finally{clearTimeout(tm)}}
+   if(r.ok){const j=await r.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}return null}
+   if(r.status===501||r.status===404)STT.off=true;else if(r.status===429){let s=120;try{const j=await r.json();if(j&&+j.retry>0)s=Math.min(+j.retry,6*3600)}catch(e){}STT.until=Date.now()+s*1000}
+   return r.status>=500?undefined:null}catch(e){return undefined}finally{clearTimeout(tm)}};
+ if(!STT.off&&Date.now()>=STT.until){let t=await once();if(t===undefined&&!STT.off&&Date.now()>=STT.until)t=await once();if(typeof t==='string')return t}
  const tx=await ai([{role:'user',parts:[{text:'Write down exactly the English words spoken in this recording, word for word, including any grammar mistakes or wrong words. Do not correct anything, do not translate, do not add anything. If nothing is spoken, reply with an empty line.'},{inline_data:{mime_type:(blob.type||'audio/wav').split(';')[0],data:d}}]}],0);
  return cleanHeard(tx)}
 // Whisper sometimes "hears" a stock phrase in near-silence; drop those

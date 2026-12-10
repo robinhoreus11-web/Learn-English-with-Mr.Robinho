@@ -124,7 +124,8 @@ async function stt(request, env, origin) {
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
   if (globalBusy() || limited(ip, sttHits, STT_LIMIT)) return json({ error: 'Too many recordings. Please wait a few minutes.' }, 429, origin);
   try {
-    const r = await env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: 'en' });
+    // a stuck model call must not keep the learner waiting: give up after 8 s (the browser then tries again)
+    const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: 'en' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
     const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
     const words = [];
     for (const sg of (r && r.segments) || []) for (const w of sg.words || []) words.push([String(w.word || '').trim(), +w.start || 0, +w.end || 0]);
@@ -132,7 +133,7 @@ async function stt(request, env, origin) {
   } catch (e) {
     const m = String(e && e.message || e);
     if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Speech recognition is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
-    return json({ error: 'Speech error: ' + m.slice(0, 120), retry: 0 }, /limit|exceed|capacity/i.test(m) ? 429 : 502, origin);
+    return json({ error: 'Speech error: ' + m.slice(0, 120), retry: 0 }, /limit|exceed|capacity/i.test(m) ? 429 : m === 'timeout' ? 504 : 502, origin);
   }
 }
 
