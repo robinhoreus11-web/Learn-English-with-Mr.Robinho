@@ -161,3 +161,16 @@ a{color:var(--pri)}
 details.card summary{cursor:pointer;list-style:none}
 .tpweek{text-decoration:none;color:inherit;display:block}
 .tpbadge{background:linear-gradient(90deg,rgba(255,200,80,.25),transparent)}
+
+/* v16 organisation */
+.card.slim{display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit}
+.card.slim.tip{background:linear-gradient(90deg,rgba(0,150,140,.10),transparent)}
+.libsec{margin-top:18px}
+.libsec h2{margin:0 0 8px}
+.lcard{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;min-height:74px}
+.lcard .lci{font-size:30px;line-height:1;flex:none}
+.libtoday{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--pri)}
+.libtoday .lti{font-size:34px}
+.onbpick .onbc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;text-align:center;padding:18px}
+.onbpick .onbc.pri{border:2px solid var(--pri)}
+.onbpick .onbi{font-size:40px}

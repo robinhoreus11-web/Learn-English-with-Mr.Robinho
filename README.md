@@ -332,3 +332,9 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - 103 YouTube videos (10–13 per subtopic), embedded by link only. Before each video: its key expressions and words, key moments that jump into the video, meaning questions and a speaking question.
 - Day 8 plays 20 minutes of the topic only; day 10 is a test and a 2-minute talk, then a badge.
 - Data: `src/build/topics_*.py`, `topic_videos.py`; voices v121–v215.
+
+## 21. Organisation (v16)
+- Bottom menu: My path · Free library · Review · Community · Account.
+- My path shows only today's lesson, the stats, today's speaking challenge, a review reminder when sentences are due, and (first 3 days) one tip from the library.
+- The free library holds everything else in sections: Speak, Listen & watch, Read & write, Play & practise, Courses & live classes, with a "something for today" card on top.
+- The last onboarding step asks: start my path, or explore the free library. Old links all still work.

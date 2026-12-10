@@ -203,12 +203,12 @@ const ICO={path:'<path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="
  community:'<path d="M4 5h16v11H9l-5 4z"/>',events:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
  admin:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',auth:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2"/>'};
 const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
-const NAV=[['path'],['library'],['community'],['events'],['me']];
+const NAV=[['path'],['library'],['review'],['community'],['me']];
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['videos','video','read','listen','speak','write','lib','skills','words','tutor','placement'].includes(r));
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','listen20','pairs','events'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
@@ -262,7 +262,9 @@ V.onboard=(step)=>{const st=+step||0;const me=S.me||{};const goals=[['work',pick
  if(st===2)return set(`<div class="card" style="max-width:620px;margin:10px auto">${dots}<h2>${pick('كم دقيقة تستطيع يوميًا؟','How many minutes a day?')}</h2><div class="grid g3">${[[10,pick('خفيف','Light')],[20,pick('منتظم','Regular')],[30,pick('جاد','Serious')],[45,pick('مكثّف','Intensive')]].map(([m,l])=>`<button class="node" data-mins="${m}"><span class="dot">${m}</span><span class="t">${l}<br><span class="g">${m} ${pick('دقيقة','min')}</span></span></button>`).join('')}</div></div>`);
  const n=nextLesson();
  set(`<div class="card" style="max-width:620px;margin:10px auto">${dots}<h1>🎉 ${pick('جاهز!','All set!')}</h1><p>${pick('مستواك','Your level')}: <span class="pill lv lv-${esc(me.level)}">${esc(me.level)}</span></p>
-  ${n?`<div class="card next mt"><div class="mut sm">${t('next')}</div><h2 class="en">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn mt" href="#lesson/${n.code}">${t('start')} ${LANG==='ar'?'←':'→'}</a></div>`:''}<a class="btn mt" href="#path">${t('path')}</a></div>`)};
+  <h2 class="mt">${pick('تحب تبدأ إزاي؟','How would you like to start?','কীভাবে শুরু করবেন?')}</h2><div class="grid g2 mt onbpick">
+  <a class="card onbc pri" href="${n?'#lesson/'+n.code:'#path'}" data-firstday><span class="onbi">🏠</span><b>${pick('ابدأ مساري','Start my path','আমার পথ শুরু')}</b><span class="sm mut">${n?esc(fixT(n.en)):''}${n?' · ':''}${pick('درس واحد كل يوم، خطوة بخطوة','One lesson a day, step by step','প্রতিদিন একটি পাঠ')}</span></a>
+  <a class="card onbc" href="#library" data-firstday><span class="onbi">📚</span><b>${pick('اتفرّج في المكتبة الحرة','Explore the free library','ফ্রি লাইব্রেরি দেখুন')}</b><span class="sm mut">${pick('بودكاست، فيديوهات، مواضيع الحياة، محادثة','Podcasts, videos, life topics, conversation','পডকাস্ট, ভিডিও, বিষয়, কথা')}</span></a></div></div>`)};
 
 V.placement=(from)=>{const A=S.pans||(S.pans={});const done=Object.keys(A).length;
  if(S.pres){const r=S.pres;return set(`<div class="card" style="max-width:640px;margin:0 auto"><h2>${pick('نتيجتك','Your result')}</h2><div class="row"><span class="flash">${r.score}/${PLACE.length}</span><div>${pick('مستواك المقترح','Suggested level')}: <span class="pill lv lv-${r.level}" style="font-size:16px">${r.level}</span></div></div>
@@ -287,7 +289,7 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  ${promoBanner()}${dailyCard()}${coachRow()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${promoBanner()}${dailyCard()}${pathExtras()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
