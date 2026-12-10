@@ -136,7 +136,9 @@ def _sec(t):
 def parse():
     out = {}
     from topic_videos2 import RAW2
-    for sub, blk in {**RAW, **RAW2}.items():
+    from topic_videos3 import RAW3
+    from topic_videos4 import RAW4
+    for sub, blk in {**RAW, **RAW2, **RAW3, **RAW4}.items():
         rows = []
         for line in blk.strip().splitlines():
             f = [x.strip() for x in line.split('|')]

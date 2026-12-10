@@ -6,7 +6,10 @@ from topics_travel import TRAVEL
 from topics_me_work import ME, WORK
 from topics_food_shop import FOOD, SHOP
 from topics_emerg_sport import EMERGENCY, SPORT
-READY = [HOTEL, HEALTH, TRAVEL, ME, WORK, FOOD, SHOP, EMERGENCY, SPORT]
+from topics_b3a import WEATHER, HOME, TECH
+from topics_b3b import STUDY, FILMS, FEELINGS
+from topics_b4 import NEWS, PLANET, EVENTS, PAPERS, FUTURE
+READY = [HOTEL, HEALTH, TRAVEL, ME, WORK, FOOD, SHOP, EMERGENCY, SPORT, WEATHER, HOME, TECH, STUDY, FILMS, FEELINGS, NEWS, PLANET, EVENTS, PAPERS, FUTURE]
 import topic_videos
 
 SOON = [
