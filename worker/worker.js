@@ -22,6 +22,8 @@ const TTS_SPEAKER = 'asteria';
 const SUPABASE_URL = 'https://pjwtwuuvilqkybgzzvod.supabase.co';
 const SUPABASE_PUBLIC_KEY = 'sb_publishable_Z8U9SBJiEk29cdy_eFI6Ww_VLPt8E2R'; // public key, safe to keep here
 
+const GLOBAL_LIMIT = 900;           // all visitors together, every 10 minutes, per server (protects the free daily allowance)
+const globalHits = [];
 const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
 let MODEL = null;                   // cached working model
@@ -48,11 +50,36 @@ function limited(ip, map = hits, max = LIMIT_PER_IP) {
   if (map.size > 5000) map.clear();
   return false;
 }
+function globalBusy() {
+  const now = Date.now();
+  while (globalHits.length && now - globalHits[0] > WINDOW_MS) globalHits.shift();
+  if (globalHits.length >= GLOBAL_LIMIT) return true;
+  globalHits.push(now); return false;
+}
+// read the request body but stop as soon as it is larger than allowed (does not buffer huge uploads)
+async function readLimited(request, max) {
+  const len = Number(request.headers.get('Content-Length') || 0);
+  if (len > max) return null;
+  if (!request.body) return '';
+  const reader = request.body.getReader(); const chunks = []; let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > max) { try { await reader.cancel(); } catch (e) {} return null; }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(total); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return new TextDecoder().decode(all);
+}
 async function sha(text) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 
 async function tts(request, env, origin, ctx) {
   if (!env.AI) return json({ error: 'Voice is not enabled on the server yet.' }, 501, origin);
-  let body; try { body = await request.json(); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
+  const rawTts = await readLimited(request, 8000);
+  if (rawTts === null) return json({ error: 'Request too large.' }, 413, origin);
+  let body; try { body = JSON.parse(rawTts); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
+  if (!body || typeof body !== 'object') return json({ error: 'Bad request.' }, 400, origin);
   const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, TTS_MAX_CHARS);
   if (!text) return json({ error: 'Bad request.' }, 400, origin);
   const cacheKey = new Request('https://tts.cache/' + (await sha(TTS_MODEL + '|' + TTS_SPEAKER + '|' + text)));
@@ -60,7 +87,7 @@ async function tts(request, env, origin, ctx) {
   const hit = await cache.match(cacheKey);
   if (hit) { const h = new Headers(hit.headers); Object.entries(cors(origin)).forEach(([k, v]) => h.set(k, v)); return new Response(hit.body, { headers: h }); }
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
-  if (limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.' }, 429, origin);
+  if (globalBusy() || limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.' }, 429, origin);
   let bytes;
   try {
     const r = await env.AI.run(TTS_MODEL, { text, speaker: TTS_SPEAKER, encoding: 'mp3' }, { returnRawResponse: true });
@@ -129,14 +156,14 @@ export default {
     if (!key) return json({ error: 'The GEMINI_API_KEY secret is missing in Cloudflare.' }, 500, origin);
 
     const ip = request.headers.get('CF-Connecting-IP') || 'x';
-    if (limited(ip)) return json({ error: 'Too many requests. Please wait a few minutes.' }, 429, origin);
+    if (globalBusy() || limited(ip)) return json({ error: 'Too many requests. Please wait a few minutes.' }, 429, origin);
 
-    const raw = await request.text();
-    if (raw.length > MAX_BODY) return json({ error: 'Request too large.' }, 413, origin);
+    const raw = await readLimited(request, MAX_BODY);
+    if (raw === null) return json({ error: 'Request too large.' }, 413, origin);
     let body;
     try { body = JSON.parse(raw); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
     const contents = Array.isArray(body.contents) ? body.contents.slice(-MAX_TURNS) : null;
-    if (!contents || !contents.length) return json({ error: 'Bad request.' }, 400, origin);
+    if (!contents || !contents.length || contents.some(c => !c || !Array.isArray(c.parts))) return json({ error: 'Bad request.' }, 400, origin);
     const t = Number(body.generationConfig && body.generationConfig.temperature);
     const generationConfig = { temperature: isFinite(t) ? Math.min(Math.max(t, 0), 1.2) : 0.65, maxOutputTokens: 2048 };
 

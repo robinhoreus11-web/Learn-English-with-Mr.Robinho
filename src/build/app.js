@@ -43,7 +43,10 @@ const doneCount=()=>[...S.done.keys()].filter(k=>!/^(quiz|read|listen|speak):/.t
 const isStaff=()=>['teacher','admin'].includes(S.me?.role),isAdmin=()=>S.me?.role==='admin';
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 const errMsg=e=>{const m=String(e?.message||e||'');const map={'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة','Email not confirmed':'لم يتم تأكيد البريد بعد. افتح رسالة التأكيد.','User already registered':'هذا البريد مسجّل بالفعل. سجّل الدخول.'};
- if(LANG==='ar'){for(const k in map)if(m.includes(k))return map[k];if(/at least 6/.test(m))return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';if(/rate limit/i.test(m))return 'محاولات كثيرة، انتظر قليلًا ثم حاول.'}return m||'خطأ'};
+ if(LANG==='ar'){for(const k in map)if(m.includes(k))return map[k];if(/at least 6/.test(m))return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';if(/rate limit/i.test(m))return 'محاولات كثيرة، انتظر قليلًا ثم حاول.';if(/failed to fetch|networkerror|network down|load failed|network request failed|timeout|aborted/i.test(m)||(typeof navigator!=='undefined'&&navigator.onLine===false))return 'تعذّر الاتصال بالإنترنت. تأكد من الشبكة وحاول مرة أخرى.';if(/jwt|not authenticated|permission denied|row-level security/i.test(m))return 'انتهت الجلسة أو لا تملك الصلاحية. سجّل الدخول من جديد.';if(/^[\x00-\x7f]*$/.test(m)&&m.length>3)return 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل.'}else if(/failed to fetch|network down|load failed/i.test(m))return 'Could not connect. Check your internet and try again.';return m||(LANG==='ar'?'حدث خطأ':'Something went wrong')};
+/* stability: one action at a time per key (stops double taps) and a friendly message instead of a silent failure */
+const BUSY=new Set();async function once(key,fn){if(BUSY.has(key))return;BUSY.add(key);try{return await fn()}catch(e){console.error(e);toast(errMsg(e))}finally{BUSY.delete(key)}}
+window.addEventListener('unhandledrejection',e=>{try{e.preventDefault();console.error(e.reason);const m=String(e.reason?.message||e.reason||'');if(/abort|^off$|^tts/i.test(m))return;toast(errMsg(e.reason))}catch(_){}});
 
 /* ---------- lessons ---------- */
 const PATH=DATA.path,BYCODE=new Map(PATH.map(l=>[l.code,l]));
@@ -100,14 +103,14 @@ function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAud
  if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(failed)}else go(file)})}
 function playSeg(file,a0,a1,tok){return playRange(file,[[a0,a1]],tok,{onProg:(k,f)=>{if(SP.onProg)SP.onProg(f)}}).then(n=>n>0)}
 /* natural voice from the academy server for sentences that are not pre-recorded (new stories, tutor replies); device voice is the last fallback */
-const CLOUD={mem:new Map(),off:false};
-async function cloudBlob(text){const t=String(text).replace(/\s+/g,' ').trim().slice(0,1500);if(CLOUD.mem.has(t))return CLOUD.mem.get(t);
+const CLOUD={mem:new Map(),off:false,until:0};
+async function cloudBlob(text){if(Date.now()<CLOUD.until)throw new Error('tts paused');const t=String(text).replace(/\s+/g,' ').trim().slice(0,1500);if(CLOUD.mem.has(t))return CLOUD.mem.get(t);
  const p=(async()=>{let c=null;try{c=await caches.open('rb-tts');const hit=await c.match('/tts/'+nrecKey(t)+'/'+t.length);if(hit)return URL.createObjectURL(await hit.blob())}catch(e){}
   const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);let r;try{r=await fetch(AI_PROXY+'/tts',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})})}finally{clearTimeout(tm)}
-  if(r.status===501||r.status===404){CLOUD.off=true;throw new Error('off')}if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);
+  if(r.status===501||r.status===404){CLOUD.off=true;throw new Error('off')}if(r.status===429||r.status===502)CLOUD.until=Date.now()+5*60*1000;if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);
   const b=await r.blob();try{if(c)await c.put('/tts/'+nrecKey(t)+'/'+t.length,new Response(b,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return URL.createObjectURL(b)})();
  CLOUD.mem.set(t,p);p.catch(()=>CLOUD.mem.delete(t));return p}
-function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off)cloudBlob(text).catch(()=>{})}
+function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off&&Date.now()>=CLOUD.until)cloudBlob(text).catch(()=>{})}
 function playUrl(url,tok,est){return new Promise(res=>{const a=nrecAudio();let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);a.onended=a.onerror=null;try{a.pause()}catch(e){}res(v)};
  a.muted=false;a.src=url;a.defaultPlaybackRate=a.playbackRate=rateNow();a.onended=()=>{if(SP.onProg)SP.onProg(1);fin(true)};a.onerror=()=>fin(false);
  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));const iv=setInterval(()=>{if(tok!==SP.tok)return fin(true);if(SP.onProg){const e=est||3;const d=isFinite(a.duration)&&a.duration>0&&a.duration<e*3+5?a.duration:e;SP.onProg(Math.min(1,a.currentTime/d))}},50)})}
@@ -311,7 +314,7 @@ V.words=async()=>{const words=await loadWords();const due=words.filter(w=>w.next
   ${S.flip?`<div class="row mt" style="justify-content:center"><button class="btn" data-wrev="0">${pick('لم أتذكرها','Forgot')}</button><button class="btn pri" data-wrev="1">${pick('تذكرتها ✓','Got it ✓')}</button></div>`:`<button class="btn pri mt" data-flip>${pick('اكشف المعنى','Show meaning')}</button>`}</div>`:`<div class="card mb c">${words.length?pick('لا مراجعة اليوم 👏','Nothing to review today 👏'):pick('أضف كلمات من الدروس بالضغط على ＋ أو على أي كلمة إنجليزية.','Add words from lessons with ＋ or by tapping any English word.')}</div>`}
  <div class="card"><form id="wf" class="row"><input class="inp en" name="w" placeholder="word" style="flex:1;min-width:120px" required><input class="inp" name="a" placeholder="${pick('المعنى','meaning')}" style="flex:1;min-width:120px"><button class="btn">＋</button></form>
  <div class="mt">${words.map(x=>`<div class="voc"><button class="ib" data-say="${esc(x.word)}">🔊</button><span class="w en">${esc(x.word)}</span><span class="sp mut">${esc(x.data?.ar||'')}</span><span class="xs mut">${esc(x.next_review)}</span><button class="btn sm ghost danger" data-delword="${esc(x.word)}">✕</button></div>`).join('')}</div></div>`);
- $('#wf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await addWord(String(f.get('w')).trim(),String(f.get('a')).trim());V.words()}};
+ $('#wf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);return once('word',async()=>{await addWord(String(f.get('w')).trim(),String(f.get('a')).trim());V.words()})}};
 async function addWord(w,ar){if(!S.user)return toast(t('loginNeeded'));if(!w)return;if(!ar){const d=await lookup(w);ar=d.ar||''}
  await API.saveWord(w.toLowerCase(),{ar},0,addDays(1));S.words=null;const p=await API.award('word',w.toLowerCase());if(p)bump(p);toast(t('added'))}
 V.tutor=()=>{const H=S.chat||(S.chat=[]);
@@ -334,8 +337,8 @@ V.community=async(tab)=>{tab=tab||'feed';const seg=`<div class="seg mb"><button 
   <div class="row mt"><span class="likeslot"></span>${isStaff()?`<button class="btn sm ghost" data-pin="${p.id}" data-v="${p.pinned?0:1}">${p.pinned?t('unpin'):t('pin')}</button>`:''}${p.user_id===S.user.id||isStaff()?`<button class="btn sm ghost danger" data-delpost="${p.id}">${t('del')}</button>`:''}</div>
   ${cms.filter(c=>c.post_id===p.id).map(c=>`<div class="cm"><div class="row sm">${who(c.user_id)}<span class="sp"></span>${c.user_id===S.user.id||isStaff()?`<button class="btn sm ghost danger" data-delcm="${c.id}">✕</button>`:''}</div><div dir="auto">${esc(c.body)}</div></div>`).join('')}
   <form class="row mt" data-cmf="${p.id}"><input class="inp" name="c" maxlength="2000" placeholder="${t('comment')}…" required style="flex:1"><button class="btn sm">${t('comment')}</button></form></div>`).join(''):`<div class="card empty">${pick('كن أول من يكتب في المجتمع 👋','Be the first to post 👋')}</div>`}`);
- $('#pf').onsubmit=async e=>{e.preventDefault();const b=String(new FormData(e.target).get('b')).trim();if(!b)return;await API.addPost(b);const p=await API.award('post',new Date().toISOString().slice(0,13));if(p)bump(p);V.community()};
- $$('[data-cmf]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const c=String(new FormData(f).get('c')).trim();if(!c)return;const r=await API.addComment(f.dataset.cmf,c);const p=await API.award('comment',r?.id||'');if(p)bump(p);V.community()})};
+ $('#pf').onsubmit=e=>{e.preventDefault();const b=String(new FormData(e.target).get('b')).trim();if(!b)return;return once('post',async()=>{await API.addPost(b);const p=await API.award('post',new Date().toISOString().slice(0,13));if(p)bump(p);V.community()})};
+ $$('[data-cmf]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const c=String(new FormData(f).get('c')).trim();if(!c)return;return once('cm'+f.dataset.cmf,async()=>{const r=await API.addComment(f.dataset.cmf,c);const p=await API.award('comment',r?.id||'');if(p)bump(p);V.community()})})};
 
 /* events */
 V.events=async()=>{const evs=await API.events();const mine=new Set((await API.myRsvps()).map(r=>r.event_id));
@@ -343,7 +346,7 @@ V.events=async()=>{const evs=await API.events();const mine=new Set((await API.my
  set(`<h1>📅 ${t('events')}</h1>${isStaff()?`<details class="card mb"><summary><b>＋ ${pick('فعالية جديدة','New event')}</b></summary><form id="ef" class="col mt"><input class="inp" name="title" required placeholder="${pick('العنوان','Title')}"><textarea class="inp" name="description" placeholder="${pick('الوصف','Description')}"></textarea><div class="row"><input class="inp" type="datetime-local" name="at" required style="flex:1"><input class="inp" type="number" name="minutes" value="60" min="15" max="300" style="width:110px"></div><input class="inp en" name="link" type="url" placeholder="https://meet.google.com/..."><button class="btn pri">${t('save')}</button></form></details>`:''}
  ${evs.length?evs.map(e=>`<div class="card mb"><div class="row"><h3 style="margin:0">${esc(e.title)}</h3><span class="sp"></span><span class="pill">${e.minutes} ${pick('دقيقة','min')}</span></div><div class="mut sm">🕒 ${fmt(e.starts_at)}</div>${e.description?`<p style="white-space:pre-wrap">${esc(e.description)}</p>`:''}
   <div class="row mt"><button class="btn ${mine.has(e.id)?'acc':'pri'}" data-rsvp="${e.id}" data-v="${mine.has(e.id)?0:1}">${mine.has(e.id)?t('going'):t('rsvp')}</button>${e.link&&/^https:\/\//.test(e.link)?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">🔗 ${t('join')}</a>`:''}<span class="sp"></span>${isStaff()?`<button class="btn sm ghost danger" data-delev="${e.id}">${t('del')}</button>`:''}</div></div>`).join(''):`<div class="card empty">${t('noEvents')}</div>`}`);
- const f=$('#ef');if(f)f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f);await API.addEvent({title:d.get('title'),description:d.get('description')||null,starts_at:new Date(d.get('at')).toISOString(),minutes:+d.get('minutes')||60,link:d.get('link')||null});toast(t('saved'));V.events()}};
+ const f=$('#ef');if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);return once('event',async()=>{await API.addEvent({title:d.get('title'),description:d.get('description')||null,starts_at:new Date(d.get('at')).toISOString(),minutes:+d.get('minutes')||60,link:d.get('link')||null});toast(t('saved'));V.events()})}};
 
 /* account */
 V.me=async()=>{const me=S.me;const certs=await API.myCerts().catch(()=>[]);
@@ -356,7 +359,7 @@ V.me=async()=>{const me=S.me;const certs=await API.myCerts().catch(()=>[]);
  <div class="card"><h3>🏅 ${t('certs')}</h3>${certs.length?certs.map(c=>`<a class="btn sm" href="#cert/${c.id}">${c.level} ✓</a>`).join(' '):`<p class="mut sm">${pick('تحصل على شهادة عند اجتياز اختبار المستوى.','You get a certificate when you pass a level test.')}</p>`}</div>
  <div class="card"><h3>🔊 ${pick('الصوت والمظهر','Voice & look')}</h3><div class="row"><button class="btn" data-studio>🎙️ ${pick('استوديو الصوت','Voice studio')}</button><button class="btn" data-themetog>🌓 ${pick('داكن / فاتح','Dark / light')}</button></div></div>
  <button class="btn danger" data-signout>${t('signout')}</button></div></div>`);
- $('#mf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.daily_minutes=+d.daily_minutes;S.me=await API.updateProfile(d);toast(t('saved'))};
+ $('#mf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.daily_minutes=+d.daily_minutes;return once('profile',async()=>{S.me=await API.updateProfile(d);toast(t('saved'))})};
  };
 
 /* certificates */
@@ -410,14 +413,14 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
   await API.saveWord(w.word,w.data,st,addDays(d.wrev==='1'?steps[st]:1));S.words=null;S.flip=false;S.card=0;return V.words()}
  /* onboarding */
  if('onblv' in d){$('#lvpick').hidden=false;return}
- if(d.setlv){S.me=await API.updateProfile({level:d.setlv});return go('onboard/1')}
- if(d.goal){S.me=await API.updateProfile({goal:d.goal});if(d.goal==='work'||d.goal==='ielts'){S.track=d.goal==='work'?'hotel':'ielts';ls.set('rb_track',S.track)}return go('onboard/2')}
- if(d.mins){S.me=await API.updateProfile({daily_minutes:+d.mins});return go('onboard/3')}
+ if(d.setlv)return once('onb',async()=>{S.me=await API.updateProfile({level:d.setlv});go('onboard/1')});
+ if(d.goal)return once('onb',async()=>{S.me=await API.updateProfile({goal:d.goal});if(d.goal==='work'||d.goal==='ielts'){S.track=d.goal==='work'?'hotel':'ielts';ls.set('rb_track',S.track)}go('onboard/2')});
+ if(d.mins)return once('onb',async()=>{S.me=await API.updateProfile({daily_minutes:+d.mins});go('onboard/3')});
  /* placement */
  if(d.pq!=null){S.pans[d.pq]=+d.pj;const y=scrollY;V.placement(S.route.split('/')[1]);scrollTo(0,y);return}
  if(d.psubmit!=null){gradePlace();scrollTo(0,0);return V.placement(d.psubmit)}
  if('pretry' in d){S.pans={};S.pres=null;return V.placement(S.route.split('/')[1])}
- if(d.pdone!=null){S.me=await API.updateProfile({level:S.pres.level});const p=await API.award('placement',today());if(p)bump(p);S.pans={};S.pres=null;return go(d.pdone==='onb'?'onboard/1':'path')}
+ if(d.pdone!=null)return once('onb',async()=>{S.me=await API.updateProfile({level:S.pres.level});const p=await API.award('placement',today());if(p)bump(p);S.pans={};S.pres=null;go(d.pdone==='onb'?'onboard/1':'path')});
  /* lesson player */
  if(d.step!=null){S.player.i=Math.max(0,+d.step);stopSpeech();const y=0;V.lesson(S.player.code);scrollTo(0,y);return}
  if('playall' in d){const L=contentFor(S.player.code);const lines=(L.dlg||L.lis.lines).map(x=>x[1]);el.disabled=true;await sayLines(lines,i=>{$$('#lines .line').forEach((n,j)=>n.classList.toggle('hl',j===i))});el.disabled=false;return}
