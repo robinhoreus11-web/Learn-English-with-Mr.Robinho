@@ -304,3 +304,11 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - Files: `icon-512.png`, `icon-192.png` (full-bleed for phones), `apple-touch-icon.png`, `favicon.svg`, `favicon.ico`, header mark inline in `assemble.py`.
 - Share image `og.jpg` (and `cover.jpg`), 1200×630, 91 KB: "Speak English with confidence" plus one line each in English, Arabic and Bengali with EN · ع · বাং tags, and the A1→C2 route. Linked as `og.jpg?v=2` so WhatsApp/Facebook fetch the new picture.
 - `manifest.json` colours are sand `#f8f1e4`.
+
+## 17. Video library v11 (December 2026)
+- Route `#videos` (also a card in the Free library and "Video of the day" on My path); `#video/<id>` is a video lesson; `#video/<id>?list=<playlist>` plays a playlist.
+- 25 YouTube videos in 8 categories (grammar, everyday podcasts, idioms, pronunciation, hotel English, IELTS, stories, easy news), all checked for embedding with the IFrame API; 6 are full lessons (words with Arabic/Bengali meanings, question stops inside the video, 5 questions with explanations, 2 say-it sentences with the voice checker, a 1-minute speaking task with AI feedback, a 3-language summary). Data: `src/build/videos_data.py` → `window.RB_VIDEOS`. Code: `src/build/videos.js`.
+- Player: thumbnail first, the real player loads only on tap, from `youtube-nocookie.com`; 0.75×/1× and "back 5 s"; vertical player for Shorts/Reels; clear message if the owner blocked embedding. Facebook: public videos through the official video plugin.
+- Admin → 🎬 Videos: paste a YouTube or public Facebook link, choose category and level (title and channel come from YouTube oEmbed, no key), optional start/end seconds; "Check links" finds removed or blocked videos. Saved in `app_settings` key `videos` (admin only, readable by all; no migration needed).
+- Points: a finished video quiz with 60% or more gives listening points (`video:<id>`), the speaking task gives speaking points.
+- Nothing is downloaded or copied: every video plays from its original channel and the channel name links to it.
