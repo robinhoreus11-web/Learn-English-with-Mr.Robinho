@@ -253,3 +253,11 @@ A ZIP of this repository (all files, including the 50 voice files) can be downlo
 https://github.com/robinhoreus11-web/Learn-English-with-Mr.Robinho/archive/refs/heads/main.zip
 
 Older versions can be downloaded the same way from the `reference-*` branches. Student data is not in the repository; download it from the admin panel (💾 Backup).
+
+## 10. Stability update (inspection v5)
+
+- Double taps on post, comment, event, announcement, profile, word and onboarding buttons are blocked (`once()` in `app.js`); failed saves now show a clear Arabic message.
+- Cloud voice pauses for 5 minutes when the free allowance runs out, then device voice is used.
+- Worker: bodies are size-checked while reading, a global request cap protects the free allowance, input shape is validated.
+- Database `src/db/migration-05.sql` (already applied): removed TRUNCATE/TRIGGER/REFERENCES grants from visitors and students, progress score range and row cap.
+- Backup branch before this update: `reference-v6`.
