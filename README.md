@@ -287,3 +287,14 @@ Older versions can be downloaded the same way from the `reference-*` branches. S
 - `src/build/theme.css` is layered over `style.css`; delete it from `assemble.py` to return to the old look. Backup branch: `reference-v9`.
 - Interface emoji are drawn as line icons at runtime (`iconize()` in `extras.js`); lesson text, AI replies and posts keep their emoji.
 - The path is a dotted route with stations; the current lesson glows orange; the bottom bar floats.
+
+## 15. Audio engineering v9 (December 2026)
+Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sound 500–660 ms; Whisper accurate 100% on clean, noisy (SNR about 5 dB) and very quiet speech, typical 1–3 s, but one stuck request made a learner wait 33 s; tutor replies about 1 s.
+- **Louder voices**: all 113 bundles remastered to about -18.5 LUFS with a timing-neutral limiter (`/home/claude/tts/remaster.py`); every file keeps its exact length and lag 0, so `index.json` is unchanged.
+- **On-device voices**: `sw.js` keeps voice bundles (cache `rb-voice-v2`, answers Range requests with 206) and fonts; a cached sentence starts in about 40 ms and lessons speak offline. Change `VOICE` in `sw.js` if bundle contents change again.
+- **Preloading**: opening a lesson quietly fetches its bundles (skipped on Save-Data / 2G).
+- **Recognition**: client gives up on a stuck `/stt` after 9 s and tries once more; the worker stops a model call after 8 s (504).
+- **Intonation**: `voice2.js` tracks pitch (autocorrelation, 70–400 Hz, median-smoothed) and says whether the learner's voice rose or fell at the end, against the grammar rule (yes/no question up, wh-question and statement down). The recorded Kokoro voices do not always lift yes/no questions, so the rule comes first.
+- **Model vs me**: under each result, the model voice and the learner's voice are drawn as waves with their melody lines, with both durations.
+- **Listen & repeat**: one button plays each say-it sentence and opens the mic by itself, three in a row.
+- **Sound pairs game** `#pairs` (ship/sheep, think/sink, fan/van …), linked from the daily challenge; 7/10 or better gives speaking points once a day.
