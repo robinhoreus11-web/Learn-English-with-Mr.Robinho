@@ -261,3 +261,12 @@ Older versions can be downloaded the same way from the `reference-*` branches. S
 - Worker: bodies are size-checked while reading, a global request cap protects the free allowance, input shape is validated.
 - Database `src/db/migration-05.sql` (already applied): removed TRUNCATE/TRIGGER/REFERENCES grants from visitors and students, progress score range and row cap.
 - Backup branch before this update: `reference-v6`.
+
+## 11. Bengali version and the complete path (v6)
+
+- Language menu at the top: عربي / English / বাংলা. Bengali is LTR, uses the Noto Sans Bengali font, and falls back to English (never Arabic) when a text has no Bengali yet.
+- Interface text: `src/build/ui_bn.py` (key = the English text). Lesson goals and unit titles: `path_bn.py`. A1–A2 explanations: `lessons_bn_a*.py`.
+- The 70 lessons that showed "coming soon" (B1–C2) are written in `advanced_*.py` with Arabic and Bengali side by side (`advanced_kit.py`). All 175 path lessons are now ready.
+- `make_bn.py` builds `data_bn.js`, loaded only for Bengali learners. `check_bn.py` checks every Bengali lesson (counts match, no Arabic letters, nothing empty).
+- Still English-only in Bengali mode: the 65 older lessons from courses.json and the free-library texts (they show a "Bengali coming soon" note).
+- Backup branch before this update: `reference-v7`.
