@@ -123,3 +123,5 @@ a{color:var(--pri)}
 .vq{border:2px solid var(--sun)}.vwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .vword{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 8px}.vword span{color:var(--mut);font-size:14px}
 .vtoday{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.promo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--sunbg);border:2px solid var(--sun);border-radius:18px;padding:14px 16px}
+.promo b{font-family:var(--fd);font-weight:400;font-size:20px;color:var(--ink)}.promo span{flex:1 1 260px;font-size:14px}.promo .btn{background:var(--sun);border-color:var(--sun);color:#fff}

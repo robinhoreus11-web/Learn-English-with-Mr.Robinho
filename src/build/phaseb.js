@@ -74,7 +74,7 @@ const _me=V.me;V.me=async()=>{await _me();const me=S.me;const form=$('#mf');if(!
  form.querySelector('button.pri').insertAdjacentHTML('beforebegin',`<label class="f">${pick('صورتك الرمزية','Your avatar')}<div class="row" id="avs">${AVATARS.map(a=>`<button type="button" class="ib ${me.avatar===a?'on':''}" style="${me.avatar===a?'border-color:var(--pri);background:var(--soft)':''}" data-av="${a}">${a}</button>`).join('')}</div></label>
  <label class="f">${pick('نبذة قصيرة عنك','Short bio')}<textarea class="inp" name="bio" maxlength="300" dir="auto" style="min-height:70px">${esc(me.bio||'')}</textarea></label><input type="hidden" name="avatar" value="${esc(me.avatar||'')}">`);
  if(!('bio' in me))form.querySelectorAll('[name=bio],[name=avatar],#avs').forEach(x=>x.closest('label')?x.closest('label').remove():x.remove());
- if(me.plan!=='pro'){const r=await safe(()=>API.myRequest(),undefined);if(r!==undefined){const box=document.createElement('div');box.className='card';
+ if(me.plan!=='pro'&&!promoOn()){const r=await safe(()=>API.myRequest(),undefined);if(r!==undefined){const box=document.createElement('div');box.className='card';
   box.innerHTML=`<h3>💎 ${pick('الاشتراك المميز','Pro membership')}</h3>${r&&r.status==='pending'?`<p class="okc">${pick('طلبك وصل للإدارة ✓ وسيتم التواصل معك.','Your request was sent ✓')}</p>`:r&&r.status==='declined'?`<p class="mut">${pick('تم الرد على طلبك السابق. تواصل مع الإدارة لمزيد من التفاصيل.','Your last request was answered.')}</p>`:`<p class="sm mut">${pick('الاشتراك المميز يفتح كل الدروس والمسارات الخاصة. اطلبه وسيتواصل معك Mr. Robinho.','Pro unlocks every lesson and track.')}</p><button class="btn acc" data-upreq>💎 ${pick('اطلب الاشتراك المميز','Request Pro')}</button>`}`;
   $('#main .col').prepend(box)}}};
 

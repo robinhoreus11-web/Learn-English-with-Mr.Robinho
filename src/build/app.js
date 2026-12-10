@@ -216,8 +216,9 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
+ if(!S.user&&promoOn()&&!['auth','home','','privacy','placement'].includes(r)){ls.set('rb_after_login',location.hash);toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
  if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video'].includes(r)){return go('home')}
- if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
+ if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&!S.backOnce&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
 const set=html=>{$('#main').innerHTML=html};
@@ -225,7 +226,7 @@ const set=html=>{$('#main').innerHTML=html};
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{if(S.user)return go('path');const n=PATH.filter(l=>isReady(l.code)).length;
- set(`<div class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big" style="background:#fff;color:var(--pri);border:0" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#placement">${t('placement')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#library">📚 ${t('library')}</a></div></div>
+ set(`${promoBanner()}<div class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big" style="background:#fff;color:var(--pri);border:0" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#placement">${t('placement')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#library">📚 ${t('library')}</a></div></div>
  <div class="grid g3 mt">${[['🧭',pick('مسار واضح من A1 إلى C2','A clear path from A1 to C2'),pick('175 درسًا مرتبة في 35 وحدة، تعرف دائمًا ما هو درسك التالي.','175 lessons in 35 units; you always know your next lesson.')],
   ['🔊',pick('أصوات طبيعية','Natural voices'),pick('استمع لكل حوار بصوت طبيعي، واضغط على أي كلمة لتعرف معناها.','Hear every dialogue in a natural voice and tap any word for its meaning.')],
   ['🤖',pick('تصحيح ذكي','Smart feedback'),pick('اكتب أو سجّل صوتك، والمعلّم الذكي يصحح لك ويشرح بالعربي.','Write or record yourself; the AI tutor corrects you and explains.')],
@@ -276,11 +277,16 @@ function gradePlace(){const by={};LEVELS.forEach(l=>by[l]=0);let score=0;PLACE.f
 /* my path */
 function nodeHtml(l){const ready=isReady(l.code),done=S.done.has(l.code),n=S._next===l.code;
  return `<a class="node ${done?'done':''} ${ready?'':'soon'} ${n?'cur':''}" href="#lesson/${l.code}" style="text-decoration:none;color:inherit"><span class="dot">${done?'✓':ready?l.ord||'▶':'…'}</span><span><span class="t ${hasAr(l.en||l.title)?'':'en'}" style="display:block">${esc(fixT(l.en||l.title))}</span><span class="g">${esc(goalOf(l))}${ready?'':' · '+t('soon')}</span></span></a>`}
+/* ---------- free month: everything open to every signed-in learner until PROMO_UNTIL ---------- */
+let PROMO_UNTIL='2027-01-10T23:59:59+04:00';
+const promoOn=()=>Date.now()<new Date(PROMO_UNTIL).getTime();
+const promoDate=()=>new Date(PROMO_UNTIL).toLocaleDateString(LANG==='ar'?'ar-EG':LANG==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+function promoBanner(){if(!promoOn())return '';return `<div class="promo mb"><b>🎁 ${pick('المنصة كلها مجانًا لمدة شهر!','The whole platform is free for a month!','পুরো প্ল্যাটফর্ম এক মাস বিনামূল্যে!')}</b><span>${pick('كل الدروس والفيديوهات والمدرس الذكي وتدريب النطق، لحد','All lessons, videos, the AI tutor and speaking practice, until','সব পাঠ, ভিডিও, AI শিক্ষক আর উচ্চারণ অনুশীলন, পর্যন্ত')} ${promoDate()}. ${pick('الشرط الوحيد: سجّل دخولك.','The only condition: sign in.','একমাত্র শর্ত: সাইন ইন করুন।')}</span>${S.user?'':`<a class="btn" href="#auth/up">${pick('سجّل مجانًا','Sign up free','বিনামূল্যে সাইন আপ')}</a>`}</div>`}
 V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;const doneN=doneCount();
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  ${dailyCard()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${promoBanner()}${dailyCard()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
@@ -389,7 +395,7 @@ V.me=async()=>{const me=S.me;const certs=await API.myCerts().catch(()=>[]);
  <label class="f">${t('goal')}<select class="inp" name="goal">${[['work',pick('العمل والفنادق','Work & hotels')],['travel',pick('السفر','Travel')],['ielts','IELTS'],['general',pick('عام','General')]].map(([k,l])=>`<option value="${k}" ${me.goal===k?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="f">${pick('الدقائق اليومية','Daily minutes')}<input class="inp" type="number" name="daily_minutes" min="5" max="120" value="${me.daily_minutes||20}"></label><button class="btn pri">${t('save')}</button></form></div>
  <div class="col"><div class="card"><div class="row"><div class="stat"><b>⭐ ${me.points}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>🔥 ${me.streak}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>${doneCount()}</b><span>${t('lessonsDone')}</span></div></div>
-  <p class="sm mut">${t('plan')}: <b>${me.plan==='pro'?t('pro'):t('free')}</b>${me.role!=='student'?` · <span class="pill">${esc(me.role)}</span>`:''} · <span class="en">${esc(S.user.email||'')}</span></p></div>
+  <p class="sm mut">${t('plan')}: <b>${me.plan==='pro'?t('pro'):promoOn()?t('pro')+' 🎁 '+pick('مجانًا لحد','free until','বিনামূল্যে')+' '+promoDate():t('free')}</b>${me.role!=='student'?` · <span class="pill">${esc(me.role)}</span>`:''} · <span class="en">${esc(S.user.email||'')}</span></p></div>
  <div class="card"><h3>🏅 ${t('certs')}</h3>${certs.length?certs.map(c=>`<a class="btn sm" href="#cert/${c.id}">${c.level} ✓</a>`).join(' '):`<p class="mut sm">${pick('تحصل على شهادة عند اجتياز اختبار المستوى.','You get a certificate when you pass a level test.')}</p>`}</div>
  <div class="card"><h3>🔊 ${pick('الصوت والمظهر','Voice & look')}</h3><div class="row"><button class="btn" data-studio>🎙️ ${pick('استوديو الصوت','Voice studio')}</button><button class="btn" data-themetog>🌓 ${pick('داكن / فاتح','Dark / light')}</button></div></div>
  <button class="btn danger" data-signout>${t('signout')}</button></div></div>`);
@@ -514,5 +520,5 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
  if(c&&c.me){S.me=c.me;S.done=new Map(c.done||[]);fetchUser(u).then(softRerender).catch(e=>console.error(e));ovP.then(softRerender);return}
  try{await fetchUser(u)}catch(e){console.error(e)}}
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
-  await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash)))go('path');else render()});
+  await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash))){const back=ls.get('rb_after_login','');ls.set('rb_after_login','');if(back&&!/^#(auth|home)/.test(back)){S.backOnce=true;location.hash=back}else go('path')}else render()});
  await loadUser(await API.session());if(LANG==='bn')await loadBnContent();S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
