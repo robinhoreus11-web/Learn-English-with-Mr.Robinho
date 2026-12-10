@@ -105,7 +105,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 
 /* ---------- brand settings ---------- */
 const BRAND=Object.assign({l1:'LEARN ENGLISH WITH',l2:'Mr. ROBINHO',l3:'by Moataz Fathy El-Kady',pri:'',acc:''},ls.get('rb_brand',{}));
-function applyBrand(){const b=$('.brand');if(b){const [x,y,z]=b.children;x.textContent=BRAND.l1;const parts=BRAND.l2.split(' ');y.innerHTML=parts.length>1?`${esc(parts.slice(0,-1).join(' '))} <b>${esc(parts.at(-1))}</b>`:`<b>${esc(BRAND.l2)}</b>`;z.textContent=BRAND.l3}
+function applyBrand(){const b=$('.brand .bt')||$('.brand');if(b){const [x,y,z]=b.children;x.textContent=BRAND.l1;const parts=BRAND.l2.split(' ');y.innerHTML=parts.length>1?`${esc(parts.slice(0,-1).join(' '))} <b>${esc(parts.at(-1))}</b>`:`<b>${esc(BRAND.l2)}</b>`;z.textContent=BRAND.l3}
  const r=document.documentElement.style;if(/^#[0-9a-f]{6}$/i.test(BRAND.pri))r.setProperty('--pri',BRAND.pri);else r.removeProperty('--pri');if(/^#[0-9a-f]{6}$/i.test(BRAND.acc))r.setProperty('--acc',BRAND.acc);else r.removeProperty('--acc')}
 applyBrand();safe(()=>API.settings(),[]).then(rows=>{const b=(rows||[]).find(r=>r.key==='brand');if(b){Object.assign(BRAND,b.value);ls.set('rb_brand',BRAND);applyBrand()}});
 
