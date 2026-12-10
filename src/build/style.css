@@ -113,3 +113,9 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 .foot{text-align:center;font-size:13px;color:var(--mut);padding:4px 16px 100px;margin-top:-80px}.foot a{color:inherit}
 
 .mdt{margin:8px 0;font-size:15px}.mdt th,.mdt td{padding:6px 10px}
+/* language menu and Bengali script */
+.langm{position:fixed;z-index:60;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;min-width:150px}
+.langm button{background:none;border:0;padding:10px 12px;text-align:start;font-size:16px;border-radius:8px;color:var(--ink);cursor:pointer}
+.langm button.on{background:var(--soft,#eef);font-weight:700}
+.langm button[lang=bn],html[lang=bn] body{font-family:"Noto Sans Bengali","Kohinoor Bangla","Bangla Sangam MN","Nirmala UI",system-ui,sans-serif}
+html[lang=bn] body{line-height:1.75}
