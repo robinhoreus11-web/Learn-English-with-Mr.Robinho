@@ -339,3 +339,11 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - The free library holds everything else in sections: Speak, Listen & watch, Read & write, Play & practise, Courses & live classes, with a "something for today" card on top.
 - The last onboarding step asks: start my path, or explore the free library. Old links all still work.
 - v16b: the free library is store-style: a banner that changes every 5 seconds, "continue where you left off", rows you swipe sideways (life topics, speak, question stories, videos, podcasts, play/read/write, courses) with "see all", and a sheet that slides up with a short description and a Start button.
+
+## 22. Premium-feel features (v17)
+- 🏆 League: Community ← League. Five leagues (Bronze → Legend); your group is the 20 learners closest to you in this week's points; top places move up, bottom 3 move down at the start of the next week. A small line on My path.
+- 🎓 Certificates: finishing a life topic's 10 days gives a certificate with a QR code (#verify/<id>) and a share image. Needs `src/db/migration-06.sql` (claim_topic_certificate) to be run once in Supabase.
+- 📊 My week: #wrapped, five story screens and a share image; a card on My path on Friday/Saturday only.
+- 📱 Install: offered once after the first lesson, and in Account; the service worker keeps the last copy of the app for offline use (network first).
+- 📞 Calls: phone-call role-plays (#call/<id>) in the library row "Calls" and a "Call" button in every life subtopic; report with stars, fixes and phrases added to review.
+- QR codes: qrcode-generator (MIT, Kazuhiko Arase), inlined.

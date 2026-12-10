@@ -218,7 +218,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
  if(!S.user&&promoOn()&&!['auth','home','','privacy','placement'].includes(r)){ls.set('rb_after_login',location.hash);toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms','listen20','topics','topic','tsub','tvid'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms','listen20','topics','topic','tsub','tvid','wrapped'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&!S.backOnce&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -369,7 +369,7 @@ V.tutor=()=>{const H=S.chat||(S.chat=[]);
   if(S.route==='tutor')V.tutor()}};
 
 /* community */
-V.community=async(tab)=>{tab=tab||'feed';const seg=`<div class="seg mb"><button class="${tab==='feed'?'on':''}" data-go="community">${t('community')}</button><button class="${tab==='top'?'on':''}" data-go="community/top">🏆 ${t('leader')}</button><button class="${tab==='members'?'on':''}" data-go="community/members">👥 ${pick('الأعضاء','Members')}</button></div>`;
+V.community=async(tab)=>{tab=tab||'feed';const seg=`<div class="seg mb"><button class="${tab==='feed'?'on':''}" data-go="community">${t('community')}</button><button class="${tab==='top'?'on':''}" data-go="community/top">🏆 ${t('leader')}</button><button class="${tab==='members'?'on':''}" data-go="community/members">👥 ${pick('الأعضاء','Members')}</button><button class="${tab==='league'?'on':''}" data-go="community/league">🏆 ${pick('الدوري','League','লিগ')}</button></div>`;if(tab==='league')return V.league(seg);
  if(tab==='members')return V.membersTab(seg);
  if(tab==='top'){const lb=await API.leaderboard();return set(seg+`<div class="card"><table class="t"><tbody>${lb.length?lb.map((r,i)=>`<tr><td style="width:40px"><b>${['🥇','🥈','🥉'][i]||i+1}</b></td><td>${esc(r.name||'—')}</td><td><b>⭐ ${r.pts}</b></td></tr>`).join(''):`<tr><td class="empty">${pick('لا نقاط هذا الأسبوع بعد. ابدأ درسًا!','No points this week yet.')}</td></tr>`}</tbody></table></div>`)}
  const posts=await API.posts();const cms=await API.comments(posts.map(p=>p.id));const ids=[...new Set([...posts,...cms].map(x=>x.user_id))];const nm=new Map((await API.names(ids)).map(n=>[n.id,n]));
@@ -399,7 +399,7 @@ V.me=async()=>{const me=S.me;const certs=await API.myCerts().catch(()=>[]);
  <label class="f">${pick('الدقائق اليومية','Daily minutes')}<input class="inp" type="number" name="daily_minutes" min="5" max="120" value="${me.daily_minutes||20}"></label><button class="btn pri">${t('save')}</button></form></div>
  <div class="col"><div class="card"><div class="row"><div class="stat"><b>⭐ ${me.points}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>🔥 ${me.streak}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>${doneCount()}</b><span>${t('lessonsDone')}</span></div></div>
   <p class="sm mut">${t('plan')}: <b>${me.plan==='pro'?t('pro'):promoOn()?t('pro')+' 🎁 '+pick('مجانًا لحد','free until','বিনামূল্যে')+' '+promoDate():t('free')}</b>${me.role!=='student'?` · <span class="pill">${esc(me.role)}</span>`:''} · <span class="en">${esc(S.user.email||'')}</span></p></div>
- <div class="card"><h3>🏅 ${t('certs')}</h3>${certs.length?certs.map(c=>`<a class="btn sm" href="#cert/${c.id}">${c.level} ✓</a>`).join(' '):`<p class="mut sm">${pick('تحصل على شهادة عند اجتياز اختبار المستوى.','You get a certificate when you pass a level test.')}</p>`}</div>
+ <div class="card"><h3>🏅 ${t('certs')}</h3>${certs.length?certs.map(c=>`<a class="btn sm" href="#cert/${c.id}">${esc(certName(c.level))} ✓</a>`).join(' '):`<p class="mut sm">${pick('تحصل على شهادة عند اجتياز اختبار المستوى.','You get a certificate when you pass a level test.')}</p>`}</div>
  <div class="card"><h3>🔊 ${pick('الصوت والمظهر','Voice & look')}</h3><div class="row"><button class="btn" data-studio>🎙️ ${pick('استوديو الصوت','Voice studio')}</button><button class="btn" data-themetog>🌓 ${pick('داكن / فاتح','Dark / light')}</button></div></div>
  <button class="btn danger" data-signout>${t('signout')}</button></div></div>`);
  $('#mf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.daily_minutes=+d.daily_minutes;return once('profile',async()=>{S.me=await API.updateProfile(d);toast(t('saved'))})};
@@ -408,11 +408,11 @@ V.me=async()=>{const me=S.me;const certs=await API.myCerts().catch(()=>[]);
 /* certificates */
 V.cert=async(id)=>{shell();const c=await API.verifyCert(id);if(!c)return set(`<div class="card empty">${pick('لم نجد هذه الشهادة.','Certificate not found.')}</div>`);
  set(`<div class="cert"><div class="en" style="letter-spacing:.2em;font-size:12px">LEARN ENGLISH WITH Mr. ROBINHO</div><h1 class="en">Certificate of Achievement</h1><div class="en mut">This certifies that</div><div class="nm">${esc(c.name)}</div>
- <div class="en">has successfully completed level <b style="font-size:22px">${esc(c.level)}</b> (CEFR)</div><div class="en mut mt">${new Date(c.issued_at).toLocaleDateString('en-GB',{dateStyle:'long'})}</div>
+ <div class="en">${certWhat(c.level)}</div><div class="en mut mt">${new Date(c.issued_at).toLocaleDateString('en-GB',{dateStyle:'long'})}</div>
  <div class="en mt" style="font-family:Georgia,serif;font-size:20px;font-style:italic">Moataz Fathy El-Kady</div><div class="xs mut en">Certificate ID: ${esc(id)}<br>Verify: ${esc(location.origin+location.pathname)}#verify/${esc(id)}</div></div>
- <div class="row mt noprint" style="justify-content:center"><button class="btn pri" onclick="print()">🖨️ PDF</button></div>`)};
+ <div class="row mt noprint" style="justify-content:center"><button class="btn pri" onclick="print()">🖨️ PDF</button>${typeof certShareBtns==='function'?certShareBtns(id,c):''}</div>`);if(typeof certQR==='function')certQR(id)};
 V.verify=async(id)=>{shell();if(!id){return set(`<div class="card" style="max-width:480px;margin:0 auto"><h2>${t('verify')}</h2><form id="vf" class="row"><input class="inp en" name="id" required style="flex:1"><button class="btn pri">✓</button></form></div>`),$('#vf').onsubmit=e=>{e.preventDefault();go('verify/'+new FormData(e.target).get('id').trim())}}
- const c=await API.verifyCert(id).catch(()=>null);set(`<div class="card c" style="max-width:520px;margin:0 auto">${c?`<div style="font-size:44px">✅</div><h2>${pick('شهادة صحيحة','Valid certificate')}</h2><p><b>${esc(c.name)}</b> · ${esc(c.level)} · ${new Date(c.issued_at).toLocaleDateString()}</p><a class="btn" href="#cert/${esc(id)}">${pick('عرض الشهادة','View')}</a>`:`<div style="font-size:44px">❌</div><h2>${pick('لم نجد شهادة بهذا الرقم','No certificate with this ID')}</h2>`}</div>`)};
+ const c=await API.verifyCert(id).catch(()=>null);set(`<div class="card c" style="max-width:520px;margin:0 auto">${c?`<div style="font-size:44px">✅</div><h2>${pick('شهادة صحيحة','Valid certificate')}</h2><p><b>${esc(c.name)}</b> · ${esc(certName(c.level))} · ${new Date(c.issued_at).toLocaleDateString()}</p><a class="btn" href="#cert/${esc(id)}">${pick('عرض الشهادة','View')}</a>`:`<div style="font-size:44px">❌</div><h2>${pick('لم نجد شهادة بهذا الرقم','No certificate with this ID')}</h2>`}</div>`)};
 
 /* admin */
 V.admin=async(tab)=>{if(!isStaff())return go('path');tab=tab||'home';

@@ -93,6 +93,7 @@ V.library=async()=>{const D=await needLib();const lv=startLevel();
  ${shRow('↩️',pick('كمّل من حيث وقفت','Continue where you left off','যেখানে ছিলেন'),'',rec)}
  ${shRow('🗣️',pick('مواضيع الحياة','Life topics','জীবনের বিষয়'),'topics',topics)}
  ${shRow('💬',pick('اتكلم','Speak','কথা বলুন'),'',speak)}
+ ${typeof callRow==='function'?shRow('📞',pick('مكالمات','Phone calls','ফোন কল'),'',callRow()):''}
  ${shRow('🎧',pick('قصص بالأسئلة','Question stories','প্রশ্নের গল্প'),'ms',stories)}
  ${shRow('🎬',pick('فيديوهات','Videos','ভিডিও'),'videos',vids)}
  ${shRow('🎙️',pick('بودكاست وأخبار','Podcasts & news','পডকাস্ট ও খবর'),'listen',pods)}
