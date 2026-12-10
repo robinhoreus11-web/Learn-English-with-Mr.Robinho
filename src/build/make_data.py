@@ -16,6 +16,18 @@ courses.insert(1,{'id':'c-foundation','title':'الأساسيات من A1 إلى
 for i,l in enumerate(F,1):
     assert l['code'] not in MAP or l['code'] in ('A2.1.2','A2.1.4'), l['code']
     MAP[l['code']]=[('c-foundation',i)]
+# B1–C2 lessons written for the gaps in the path ("coming soon"), also shown in the free library
+import glob,importlib,pathlib,re
+ADV=[]
+for f in sorted(glob.glob('advanced_[bc][12]*.py')):
+    m=importlib.import_module(pathlib.Path(f).stem)
+    ADV+= [x for v in vars(m).values() if isinstance(v,list) and v and isinstance(v[0],dict) and 'code' in v[0] for x in v]
+ADV.sort(key=lambda l:[int(x) if x.isdigit() else x for x in re.split(r'[.]',l['code'])])
+if ADV:
+    courses.insert(2,{'id':'c-advanced','title':'المسار المتقدم من B1 إلى C2','title_en':'Advanced path B1–C2','desc':'دروس أصلية تكمّل مسارك من B1 حتى C2: قصص، وعمل، ونقاش، وأسلوب.','desc_en':'Original lessons that complete your path from B1 to C2: stories, work, debate and style.','cover':'overview','quiz':[],'lessons':ADV})
+    for i,l in enumerate(ADV,1):
+        assert l['code'] not in MAP, ('already has a lesson', l['code'])
+        MAP[l['code']]=[('c-advanced',i)]
 cid={c['id']:c for c in courses}
 for l in L:
     refs=MAP.get(l['code'],[])
