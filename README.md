@@ -325,3 +325,10 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - The method (short stories with many questions, point-of-view retelling, recasting, lesson summaries) is a common teaching technique; no text from any other course or company is used.
 - **Interests** (v13b): the learner picks interests (hotels, football, food, travel, work, family, study) on the stories page; matching stories come first and the conversation lesson starts on a matching topic (new topics: the hotel, football).
 - **Listen a lot** `#listen20`: about 20 minutes a day of recorded dialogues, question stories and readings at the learner's level, played back to back, rotating every day; lock-screen controls through the Media Session API; works offline once the voices are on the device; listening points when finished.
+
+## 20. Life topics (v15)
+- `#topics`: 20 topics of everyday life; hotel, health and travel are complete, the other 17 are listed as coming soon.
+- Each topic is lived for 10 days (`#topic/<id>`): three subtopics, each with 32–41 expressions (Arabic meaning, our own example sentence, recorded voice), 20 words (IPA, easy Arabic pronunciation, voice), a dialogue, a question story, a conversation lesson and a speaking task.
+- 103 YouTube videos (10–13 per subtopic), embedded by link only. Before each video: its key expressions and words, key moments that jump into the video, meaning questions and a speaking question.
+- Day 8 plays 20 minutes of the topic only; day 10 is a test and a 2-minute talk, then a badge.
+- Data: `src/build/topics_*.py`, `topic_videos.py`; voices v121–v138.

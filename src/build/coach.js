@@ -146,7 +146,7 @@ async function l20Loop(){const P=S.l20;const idx=await nrecLoad();const L=P.plan
   if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'Mr. Robinho',album:pick('اسمع كتير','Listen a lot','বেশি শুনুন')});navigator.mediaSession.playbackState='playing'}
   P.skip=false;for(const r of runsOf(it.segs)){if(!P.playing||P.skip||tok!==SP.tok)break;await playRange(NREC.base+idx.f[r.f],r.segs,tok)}
   if(!P.playing)break;if(tok!==SP.tok&&!P.skip)break;P.i++;if(S.route==='listen20')V.listen20();await new Promise(r=>setTimeout(r,700))}
- if(P.i>=L.length){P.playing=false;if(S.user)API.award('listening','l20:'+today()).then(p=>p&&bump(p)).catch(()=>{});if(S.route==='listen20')V.listen20()}}
+ if(P.i>=L.length){P.playing=false;if(P.topic&&typeof tpMark==='function'){const d=tpDay(P.topic);if(TPD.plan.find(x=>x.d===d&&x.steps.includes('listen20')))tpMark(P.topic,d,'listen20')}if(S.user)API.award('listening','l20:'+today()).then(p=>p&&bump(p)).catch(()=>{});if(S.route==='listen20')V.listen20()}}
 function l20Start(){const P=S.l20;if(!P||!P.plan)return;nrecUnlock&&nrecUnlock();P.playing=true;if(P.i>=P.plan.list.length)P.i=0;if(S.route==='listen20')V.listen20();l20Loop()}
 function l20Stop(){const P=S.l20;if(!P)return;P.playing=false;stopSpeech();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';if(S.route==='listen20')V.listen20()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-l20play],[data-l20next]');if(!b||!S.l20)return;

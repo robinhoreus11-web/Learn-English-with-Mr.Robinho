@@ -3,11 +3,12 @@ BUILD=time.strftime('%Y%m%d%H%M%S')
 b=pathlib.Path(__file__).parent
 import importlib as _il,sys as _sys;_sys.path.insert(0,str(b));_vd=_il.import_module('videos_data')
 _ms=_il.import_module('ministories')
-VIDJS='window.RB_MS='+__import__('json').dumps(_ms.STORIES,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n'+'window.RB_VIDEOS='+__import__('json').dumps({'videos':_vd.VIDEOS,'cats':_vd.CATS,'lists':_vd.PLAYLISTS},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n'
+_tp=_il.import_module('topics_data');_TPD,_TPS=_tp.build()
+VIDJS='window.RB_TOPICS='+__import__('json').dumps(_TPD,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n'+'window.RB_MS='+__import__('json').dumps(_ms.STORIES+_TPS,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n'+'window.RB_VIDEOS='+__import__('json').dumps({'videos':_vd.VIDEOS,'cats':_vd.CATS,'lists':_vd.PLAYLISTS},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n'
 css=(b/'style.css').read_text()+'\n'+(b/'theme.css').read_text();api=(b/'api.js').read_text();import json as _j,importlib.util as _iu;_sp=_iu.spec_from_file_location('ui_bn',b/'ui_bn.py');_u=_iu.module_from_spec(_sp);_sp.loader.exec_module(_u)
 _UI=dict(_u.UI);_UI['__soon_body']='এই পাঠের বাংলা ব্যাখ্যা শীঘ্রই আসছে। এখন ইংরেজি অংশগুলো দিয়ে অনুশীলন করুন।'
 bnjs=(b/'i18n_bn.js').read_text().replace('__BN_UI__',_j.dumps(_UI,ensure_ascii=False)).replace('__BN_TX__',_j.dumps(_u.TX,ensure_ascii=False))
-app=VIDJS+bnjs+'\n'+(b/'app.js').read_text()+'\n'+(b/'voice.js').read_text()+'\n'+(b/'extras.js').read_text()+'\n'+(b/'voice2.js').read_text()+'\n'+(b/'videos.js').read_text()+'\n'+(b/'coach.js').read_text()+'\n'+(b/'libviews.js').read_text()+'\n'+(b/'tools.js').read_text()+'\n'+(b/'phaseb.js').read_text()+'\n'+(b/'legal.js').read_text();pl=(b/'placement.js').read_text()
+app=VIDJS+bnjs+'\n'+(b/'app.js').read_text()+'\n'+(b/'voice.js').read_text()+'\n'+(b/'extras.js').read_text()+'\n'+(b/'voice2.js').read_text()+'\n'+(b/'videos.js').read_text()+'\n'+(b/'coach.js').read_text()+'\n'+(b/'topics.js').read_text()+'\n'+(b/'libviews.js').read_text()+'\n'+(b/'tools.js').read_text()+'\n'+(b/'phaseb.js').read_text()+'\n'+(b/'legal.js').read_text();pl=(b/'placement.js').read_text()
 html=f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEARN ENGLISH WITH Mr. ROBINHO — by Moataz Fathy El-Kady</title>

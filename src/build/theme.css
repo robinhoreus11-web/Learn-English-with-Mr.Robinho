@@ -135,3 +135,29 @@ a{color:var(--pri)}
 .msl.an{border-color:var(--line)}.msl .tx.blur{filter:blur(6px)}.tkbar{position:sticky;bottom:90px;background:var(--bg);padding:8px 0}
 .tkfix{border-top:1px dashed var(--line);padding:8px 0}.talkpage .stat{display:flex;flex-direction:column;align-items:center;flex:1}
 .l20box{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;padding:12px;border-inline-start:5px solid var(--sun)}.l20row.hl{background:var(--soft)}
+
+/* v15 life topics */
+.tpc{text-decoration:none;color:inherit;display:block}
+.tpc.soon{opacity:.6}
+.tpc.cur{outline:2px solid var(--pri)}
+.tpi{font-size:30px;line-height:1;margin-inline-end:10px}
+.tpwhy p{margin:.4em 0 0}
+.tpsub{text-decoration:none;color:inherit}
+.tpday{margin-bottom:10px}
+.tpday.now{outline:2px solid var(--pri)}
+.tpday.done{opacity:.75}
+.tpstep{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2,rgba(0,0,0,.04));margin-top:6px;text-decoration:none;color:inherit}
+.tpstep.ok{opacity:.7}
+.tptabs{overflow-x:auto;flex-wrap:nowrap}
+.tptabs button{white-space:nowrap}
+.tpex{padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+.tpex .tpar{margin:4px 0 4px 44px;font-size:.95em}
+[dir=rtl] .tpex .tpar{margin:4px 44px 4px 0}
+.tpex .tpexs{opacity:.85}
+.tpwd{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.tpeasy{background:var(--accSoft,rgba(255,170,60,.18));border-radius:6px;padding:0 6px}
+.tpmom{margin:4px}
+.tpprep summary,.tpprep+details summary{cursor:pointer}
+details.card summary{cursor:pointer;list-style:none}
+.tpweek{text-decoration:none;color:inherit;display:block}
+.tpbadge{background:linear-gradient(90deg,rgba(255,200,80,.25),transparent)}
