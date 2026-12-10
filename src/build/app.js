@@ -82,7 +82,7 @@ const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,b)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=b,j):null).catch(()=>null);
- const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=2',B).then(j=>j||get(B+'audio/index.json?v=2',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
+ const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=3',B).then(j=>j||get(B+'audio/index.json?v=3',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
 setTimeout(nrecLoad,800);
 const VC=Object.assign({accent:'en-US',voice:'auto',rate:1,rec:true},ls.get('rb_vc',{}));const saveVC=()=>ls.set('rb_vc',VC);
 const SP={tok:0,slow:false,busy:0};const rateNow=()=>VC.rate*(SP.slow?.75:1);

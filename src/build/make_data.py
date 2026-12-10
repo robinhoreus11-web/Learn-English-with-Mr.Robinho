@@ -28,6 +28,16 @@ if ADV:
     for i,l in enumerate(ADV,1):
         assert l['code'] not in MAP, ('already has a lesson', l['code'])
         MAP[l['code']]=[('c-advanced',i)]
+# explanations for the older exercises that had none
+from old_why import WHY as OLD_WHY
+for c in courses:
+    for les in c['lessons']:
+        for i, e in enumerate(les.get('ex') or []):
+            k = f"{c['id'][2:5]}.{les.get('id')}.{i}"
+            if not (e.get('why') or '').strip() and k in OLD_WHY: e['why'] = OLD_WHY[k]
+# pronunciation course (library only)
+from pron_course import COURSE as PRON_COURSE
+courses.insert(3 if ADV else 2, PRON_COURSE)
 # the older course lessons and quizzes were written with the right answer first: give every question a varied,
 # stable position (the foundation and B1–C2 lessons already do this when they are written)
 import hashlib
@@ -37,7 +47,7 @@ def mixq(qq, salt):
     k = int(hashlib.md5((salt + '|' + qq.get('q', '')).encode()).hexdigest(), 16) % (len(wrong) + 1)
     qq['o'] = wrong[:k] + [right] + wrong[k:]; qq['c'] = qq['o'].index(right)
 for c in courses:
-    if c['id'] in ('c-foundation', 'c-advanced'): continue
+    if c['id'] in ('c-foundation', 'c-advanced', 'c-pron'): continue
     for les in c['lessons']:
         for e in (les.get('ex') or []) + ((les.get('lis') or {}).get('q') or []):
             if e.get('t', 'mc') == 'mc': mixq(e, c['id'] + les.get('id', ''))
@@ -58,7 +68,7 @@ def hide_answers(body):
         out.append(line)
     return '\n'.join(out)
 for c in courses:
-    if c['id'] in ('c-foundation','c-advanced'): continue
+    if c['id'] in ('c-foundation','c-advanced','c-pron'): continue
     for les in c['lessons']:
         if les.get('body'): les['body']=hide_answers(les['body'])
 cid={c['id']:c for c in courses}
@@ -74,5 +84,5 @@ js='window.RB_DATA='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';
 open('../data.js','w').write(js)
 ready=sum(1 for l in L if l['refs'])
 print('lessons',len(L),'ready',ready,'bytes',len(js))
-unused=[(c['id'],i+1) for c in courses for i in range(len(c['lessons'])) if (c['id'],i+1) not in used and c['id'] not in('c-hotel','c-ielts','c-overview')]
+unused=[(c['id'],i+1) for c in courses for i in range(len(c['lessons'])) if (c['id'],i+1) not in used and c['id'] not in('c-hotel','c-ielts','c-overview','c-pron')]
 print('unused core-lib lessons',unused)

@@ -270,3 +270,12 @@ Older versions can be downloaded the same way from the `reference-*` branches. S
 - `make_bn.py` builds `data_bn.js`, loaded only for Bengali learners. `check_bn.py` checks every Bengali lesson (counts match, no Arabic letters, nothing empty).
 - Still English-only in Bengali mode: the 65 older lessons from courses.json and the free-library texts (they show a "Bengali coming soon" note).
 - Backup branch before this update: `reference-v7`.
+
+## 13. Voice engine, speaking practice and new lessons (v7, December 2026)
+- **Speech recognition**: the worker has `POST /stt` (Workers AI `whisper-large-v3-turbo`, free tier). The browser records with echo cancellation, detects speech (noise-floor voice activity detection), stops by itself after silence, removes rumble below 80 Hz, trims silence, normalises the level and sends a 16 kHz mono WAV. Gemini is the backup. Per-visitor limit 90 recordings / 10 min.
+- **Fair scoring** (`src/build/voice.js`): words are compared after expanding contractions and numbers; British/American spelling is accepted; a dropped final s/d is marked; names may differ by a letter or two (Sara/Sarah).
+- **New practice**: "Say it aloud" (3 sentences per lesson), word-order and dictation exercises, a unit test after every unit (10 questions, pass 80%, +15 points), and a daily 1-minute speaking challenge with feedback (+8 points).
+- **Pronunciation course** `c-pron` (library, Arabic + Bengali): p/b, f/v/w, th, short and long vowels, word stress, intonation (`src/build/pron_course.py`).
+- **Older lessons**: practice answers are hidden until tapped (‖answer‖ in the body), every exercise of the path courses has an explanation (`old_why.py`), and the right answer is no longer always the first option.
+- **Recorded voices**: a second recording pass (Kokoro, levelled to about -20 dBFS speech, -1.5 dB peak ceiling) packed by `bundle2.py` into `v51.mp3`… Each bundle is encoded once, so the times in `index.json` are exact (checked automatically).
+- **Natural voice fallback**: one failed request to `/tts` is retried at once; the server says how long to rest (90 s when busy, until 00:00 UTC when the free daily allowance is used up), so learners rarely hear the device voice.

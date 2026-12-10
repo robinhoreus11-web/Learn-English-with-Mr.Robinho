@@ -152,8 +152,8 @@ html[lang=bn] body{line-height:1.75}
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="pill" style="background:#c8a24a;color:#1b1b1b">BETA</span><span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=20261210124907"></script>
-<script>const BUILD='20261210124907';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261210160723"></script>
+<script>const BUILD='20261210160723';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -442,7 +442,7 @@ const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,b)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=b,j):null).catch(()=>null);
- const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=2',B).then(j=>j||get(B+'audio/index.json?v=2',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
+ const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=3',B).then(j=>j||get(B+'audio/index.json?v=3',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
 setTimeout(nrecLoad,800);
 const VC=Object.assign({accent:'en-US',voice:'auto',rate:1,rec:true},ls.get('rb_vc',{}));const saveVC=()=>ls.set('rb_vc',VC);
 const SP={tok:0,slow:false,busy:0};const rateNow=()=>VC.rate*(SP.slow?.75:1);
