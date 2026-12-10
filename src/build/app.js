@@ -82,7 +82,7 @@ const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function nrecLoad(){if(NREC.idx)return Promise.resolve(NREC.idx);if(!NREC.p){const get=(u,b)=>fetch(u).then(r=>r.ok?r.json():null).then(j=>j&&j.m&&j.f?(NREC.base=b,j):null).catch(()=>null);
- const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=3',B).then(j=>j||get(B+'audio/index.json?v=3',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
+ const B=IN_BETA?'../':'';NREC.p=get(B+'index.json?v=4',B).then(j=>j||get(B+'audio/index.json?v=4',B+'audio/')).then(j=>NREC.idx=j||{f:[],m:{}})}return NREC.p}
 setTimeout(nrecLoad,800);
 const VC=Object.assign({accent:'en-US',voice:'auto',rate:1,rec:true},ls.get('rb_vc',{}));const saveVC=()=>ls.set('rb_vc',VC);
 const SP={tok:0,slow:false,busy:0};const rateNow=()=>VC.rate*(SP.slow?.75:1);
@@ -218,7 +218,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
  if(!S.user&&promoOn()&&!['auth','home','','privacy','placement'].includes(r)){ls.set('rb_after_login',location.hash);toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&!S.backOnce&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -287,7 +287,7 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  ${promoBanner()}${dailyCard()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${promoBanner()}${dailyCard()}${coachRow()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;

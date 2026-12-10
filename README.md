@@ -316,3 +316,10 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 ## 18. Free month (until 10 January 2027)
 - `PROMO_UNTIL` in `src/build/app.js` (`2027-01-10T23:59:59+04:00`). While it is in the future: a banner on Home and My path; every signed-in learner sees the plan as Pro "free until …" and no upgrade request box; guests can open only Home, Sign in, Privacy and the Placement test, and any other link sends them to sign-up and brings them back to that page afterwards.
 - After the date everything returns by itself to the normal rules (guests can browse lessons and the library again; plans from the database).
+
+## 19. Coach v13: question stories, conversation lessons, sentence review (December 2026)
+- **Question stories** `#ms` (12 original stories, A2–B1, written for our learners: a receptionist in Dubai, a student in Alexandria, a chef in Dhaka …). The teacher tells the story line by line and asks many quick questions; the learner answers out loud (or just listens), hears the full answer, then hears the same story from another point of view (past, future or first person) and retells it for AI feedback. All 281 lines are recorded (`v114–v120.mp3`). Content: `src/build/ministories.py`.
+- **Conversation lesson** `#talk` (5 or 10 minutes, choose a topic): the AI teacher asks about the learner's life, keeps its turns short so the learner talks most, and corrects by recasting; at the end a summary with what went well, better sentences, 5 new words (one tap to save) and a next step. Past lessons are listed with minutes, words and words per minute.
+- **Sentence review** `#review`: better sentences from lessons and any sentence said below 70% come back after 1, 3, 7 and 14 days.
+- The three are on My path under the daily challenge. Code: `src/build/coach.js`.
+- The method (short stories with many questions, point-of-view retelling, recasting, lesson summaries) is a common teaching technique; no text from any other course or company is used.
