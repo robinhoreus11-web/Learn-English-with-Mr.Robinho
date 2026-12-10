@@ -279,3 +279,11 @@ Older versions can be downloaded the same way from the `reference-*` branches. S
 - **Older lessons**: practice answers are hidden until tapped (‖answer‖ in the body), every exercise of the path courses has an explanation (`old_why.py`), and the right answer is no longer always the first option.
 - **Recorded voices**: a second recording pass (Kokoro, levelled to about -20 dBFS speech, -1.5 dB peak ceiling) packed by `bundle2.py` into `v51.mp3`… Each bundle is encoded once, so the times in `index.json` are exact (checked automatically).
 - **Natural voice fallback**: one failed request to `/tts` is retried at once; the server says how long to rest (90 s when busy, until 00:00 UTC when the free daily allowance is used up), so learners rarely hear the device voice.
+
+## 14. Design v8: "The Journey" (December 2026)
+- Chosen by the owner from three directions (teacher's notebook, hotel lobby, journey).
+- Palette: sand `#f8f1e4`, deep teal `#0f6e6a`, sunset `#e2743c`, night `#1e3433`; dark mode uses a night-teal set.
+- Fonts (Google Fonts, free): Lalezar for headings, IBM Plex Sans Arabic for Arabic text, Inter for English, Hind Siliguri for Bengali.
+- `src/build/theme.css` is layered over `style.css`; delete it from `assemble.py` to return to the old look. Backup branch: `reference-v9`.
+- Interface emoji are drawn as line icons at runtime (`iconize()` in `extras.js`); lesson text, AI replies and posts keep their emoji.
+- The path is a dotted route with stations; the current lesson glows orange; the bottom bar floats.
