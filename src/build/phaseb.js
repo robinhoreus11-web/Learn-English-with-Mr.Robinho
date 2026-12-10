@@ -110,10 +110,11 @@ function applyBrand(){const b=$('.brand .bt')||$('.brand');if(b){const [x,y,z]=b
 applyBrand();safe(()=>API.settings(),[]).then(rows=>{const b=(rows||[]).find(r=>r.key==='brand');if(b){Object.assign(BRAND,b.value);ls.set('rb_brand',BRAND);applyBrand()}});
 
 /* ---------- admin: announcements, upgrade requests, library editor, brand ---------- */
-const ADMIN_TABS=()=>[['home',pick('نظرة عامة','Overview')],['students',pick('الطلاب','Students')],['requests','💎 '+pick('الطلبات','Requests')],['ann','📢 '+pick('الإعلانات','News')],['lessons',pick('الدروس','Lessons')],['libed','📚 '+pick('المكتبة','Library')],['brand','🎨 '+pick('الهوية','Brand')],['backup','💾 '+pick('نسخة احتياطية','Backup')],['events',t('events')]];
+const ADMIN_TABS=()=>[['home',pick('نظرة عامة','Overview')],['students',pick('الطلاب','Students')],['requests','💎 '+pick('الطلبات','Requests')],['ann','📢 '+pick('الإعلانات','News')],['lessons',pick('الدروس','Lessons')],['libed','📚 '+pick('المكتبة','Library')],['brand','🎨 '+pick('الهوية','Brand')],['videos','🎬 '+pick('الفيديوهات','Videos')],['backup','💾 '+pick('نسخة احتياطية','Backup')],['events',t('events')]];
 const _admin=V.admin;V.admin=async(tab)=>{if(!isStaff())return go('path');tab=tab||'home';const seg=`<h1>🛠️ ${pick('لوحة الإدارة','Admin dashboard')}</h1><div class="seg mb">${ADMIN_TABS().map(([k,l])=>`<button class="${tab===k?'on':''}" data-go="admin/${k}">${l}</button>`).join('')}</div>`;
  const fixSeg=()=>{const old=$('#main .seg');if(old){old.outerHTML=seg.slice(seg.indexOf('<div class="seg'));}};
- if(!['requests','ann','libed','brand'].includes(tab)){await _admin(tab);fixSeg();return}
+ if(!['requests','ann','libed','brand','videos'].includes(tab)){await _admin(tab);fixSeg();return}
+ if(tab==='videos')return set(seg+await vidAdmin());
  const need=`<div class="card empty">${pick('هذا القسم يحتاج تحديث قاعدة البيانات (ملف migration-02). شغّله مرة واحدة في Supabase.','Needs the database update (migration-02).')}</div>`;
  if(tab==='ann'){const ann=await safe(()=>API.announcements(),null);if(!ann)return set(seg+need);
   set(seg+`<div class="card mb"><form id="annf" class="col"><textarea class="inp" name="b" maxlength="1000" dir="auto" required placeholder="${pick('اكتب إعلانًا يظهر لكل الطلاب في صفحة «مساري»…','Write an announcement…')}"></textarea><button class="btn pri">📢 ${pick('انشر الإعلان','Publish')}</button></form></div>

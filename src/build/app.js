@@ -207,7 +207,7 @@ function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||(S.user?'path':'home');const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['read','listen','speak','write','lib','skills','words','tutor','placement'].includes(r));
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['videos','video','read','listen','speak','write','lib','skills','words','tutor','placement'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
@@ -216,7 +216,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -280,7 +280,7 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  ${dailyCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${dailyCard()}${vidTodayCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
