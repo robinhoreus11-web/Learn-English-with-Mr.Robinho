@@ -15,20 +15,21 @@ async function shadow(box){const rows=$$('.line',box);if(!rows.length)return;sto
   while(tok===SP.tok&&Date.now()-t0<ms){show(i,'repeat',Math.round((Date.now()-t0)/ms*100));await wait(120,tok)}}
  if(tok===SP.tok){setBusy(-1);rows.forEach(n=>n.classList.remove('hl'));st.innerHTML=`<div class="okc sm"><b>✓ ${pick('أحسنت! أنهيت جولة الظل','Well done! Shadowing complete')}</b></div>`;setTimeout(()=>st.remove(),3500);if(S.user){const p=await API.award('speaking','shadow:'+S.route);if(p)bump(p)}}}
 
-/* pronunciation: compare what was heard with the target, word by word */
-const pw=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
-function pronCompare(target,said){const T=pw(target),H=pw(said);const n=T.length,m=H.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=T[i]===H[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(T[i]===H[j]){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
- const words=String(target).split(/\s+/);let k=0;const marked=words.map(w=>{const c=pw(w);if(!c.length)return {w,ok:true};const good=c.every(()=>ok[k++]);return {w,ok:good}});
- return {score:n?Math.round(ok.filter(Boolean).length/n*100):0,marked}}
+/* pronunciation: word matching is in voice.js (pronCompare) */
 async function pronCheck(btn,target){const box=btn.closest('.lt').querySelector('.pr');
- await micToggle(btn,async(said,blob)=>{const url=URL.createObjectURL(blob);if(!said){box.innerHTML=`<div class="err sm">${pick('لم أسمع كلامًا واضحًا، حاول مرة أخرى.','I did not catch that, try again.')}</div>`;return}
-  const r=pronCompare(target,said);const col=r.score>=85?'var(--ok)':r.score>=60?'#b45309':'var(--bad)';
-  box.innerHTML=`<div class="pronres"><div class="row sm"><b style="color:${col}">${r.score}%</b><span>${r.score>=85?pick('ممتاز! 🌟','Excellent! 🌟'):r.score>=60?pick('جيد، حسّن الكلمات الحمراء','Good, fix the red words'):pick('استمع مرة أخرى وكرّر','Listen again and repeat')}</span><span class="sp"></span><button class="btn sm" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button></div>
-   <div class="en mt">${r.marked.map(x=>`<span class="${x.ok?'pw-ok':'pw-bad'}">${esc(x.w)}</span>`).join(' ')}</div><div class="xs mut en mt">${pick('سمعتُ','Heard')}: “${esc(said)}”</div></div>`;
-  if(r.score>=60&&S.user){const p=await API.award('speaking','pron:'+today());if(p)bump(p)}},{keep:true,onState:st=>{btn.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
-
+ await micToggle(btn,async(said,wav)=>{box.innerHTML=pronResultHtml(target,said,wav,await paceOf(target,wav.speechMs));
+  const r=pronCompare(target,said);if(r.score>=60&&S.user){const p=await API.award('speaking','pron:'+today());if(p)bump(p)}},
+  {keep:true,auto:true,max:20,onState:st=>{btn.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
+/* the shared result card: score, every word green or red, words to practise, pace, and the learner's own voice */
+function pronResultHtml(target,said,wav,pace){const url=URL.createObjectURL(wav);
+ if(!said)return `<div class="err sm">${pick('لم أسمع كلامًا واضحًا، حاول مرة أخرى.','I did not catch that, try again.')}</div><button class="btn sm mt" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button>`;
+ const r=pronCompare(target,said);const col=r.score>=85?'var(--ok)':r.score>=60?'#b45309':'var(--bad)';
+ const bad=[...new Set(r.marked.filter(x=>!x.ok).map(x=>x.w.replace(/[^A-Za-z'’-]/g,'')).filter(Boolean))].slice(0,4);
+ const paceTx=pace==='slow'?pick('🐢 حاول تتكلم أسرع شوية','🐢 Try to speak a little faster','🐢 আরেকটু দ্রুত বলার চেষ্টা করুন'):pace==='fast'?pick('🐇 هدّي شوية ووضّح الكلمات','🐇 Slow down a little and say every word clearly','🐇 একটু ধীরে, প্রতিটি শব্দ স্পষ্ট করে বলুন'):pace==='ok'?pick('⏱️ سرعتك طبيعية','⏱️ Natural speed','⏱️ স্বাভাবিক গতি'):'';
+ return `<div class="pronres"><div class="row sm"><b style="color:${col};font-size:18px">${r.score}%</b><span>${r.score>=85?pick('ممتاز! 🌟','Excellent! 🌟'):r.score>=60?pick('جيد، حسّن الكلمات الحمراء','Good, fix the red words'):pick('استمع مرة أخرى وكرّر','Listen again and repeat')}</span><span class="sp"></span><button class="btn sm" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button></div>
+  <div class="en mt" style="font-size:17px">${r.marked.map(x=>`<span class="${x.ok?'pw-ok':'pw-bad'}">${esc(x.w)}</span>`).join(' ')}</div>
+  ${bad.length?`<div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="xs mut">${pick('تدرّب على:','Practise:','অনুশীলন করুন:')}</span>${bad.map(w=>`<button class="btn sm ghost en" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`:''}
+  ${paceTx?`<div class="xs mut mt">${paceTx}</div>`:''}<div class="xs mut en mt">${pick('سمعتُ','Heard')}: “${esc(said)}”</div></div>`}
 /* voice studio */
 function openVoiceStudio(){const draw=()=>{const vs=accentVoices();m.querySelector('.card').innerHTML=`<div class="row"><h2 style="margin:0">🎙️ ${pick('استوديو الصوت','Voice studio')}</h2><span class="sp"></span><button class="ib" data-x>✕</button></div>
  <label class="row mt" style="font-weight:600"><input type="checkbox" id="vcRec" ${VC.rec?'checked':''}> ${pick('الأصوات الطبيعية المسجّلة (الأفضل)','Recorded natural voices (best)')}</label><p class="xs mut" style="margin:2px 0 10px">${pick('تُستخدم في الدروس والقصص والحوارات المسجّلة. الجمل غير المسجّلة تُقرأ بصوت الجهاز المختار بالأسفل.','Used for recorded lessons and stories; other sentences use the device voice below.')}</p>

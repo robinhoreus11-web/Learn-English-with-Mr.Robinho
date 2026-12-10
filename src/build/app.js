@@ -61,6 +61,17 @@ const isReady=code=>{if(String(code).startsWith('lib:')){const [,c,i]=code.split
 function trackList(tr){if(tr==='core')return PATH.map(l=>({code:l.code,title:l.en,goal:l.goal,level:l.level,unit:l.unit,ord:l.ord}));
  const cid=tr==='hotel'?'c-hotel':'c-ielts';return LIB.get(cid).lessons.map((l,i)=>({code:`lib:${cid}:${i}`,title:l.title_en,goal:l.title,level:l.level,i}))}
 function contentFor(code){let L;if(code.startsWith('lib:')){const [,c,i]=code.split(':');L=libLesson(c,+i)}else L=pathContent(code);return L&&LANG==='bn'?bnLesson(L,code):L}
+/* every lesson also gets practice built from its own lines: say it aloud, put the words in order, listen and write */
+const strH=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
+const wcount=s=>String(s).trim().split(/\s+/).length;
+const plainEn=s=>/[a-z]/i.test(s)&&!/_{2,}|[\u0600-\u06FF\u0980-\u09FF]/.test(s);
+function lessonLines(L){return {d:(L.dlg||(L.lis&&L.lis.lines)||[]).map(x=>x[1]),p:[...new Set(L.ph||[])]}}
+function sayItems(L){if(!L)return[];const {d,p}=lessonLines(L);const out=[];for(const s of [...p,...d])if(plainEn(s)&&wcount(s)>=2&&wcount(s)<=12&&!out.includes(s)){out.push(s);if(out.length===3)break}return out}
+function lessonExs(L,code){if(!L)return[];const base=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];
+ const {d,p}=lessonLines(L);const say=sayItems(L);const pool=[...d,...p].filter(s=>plainEn(s)&&wcount(s)>=4&&wcount(s)<=10&&!say.includes(s));if(!pool.length)return base;
+ const h=strH(code);const a=pool[h%pool.length];const rest=pool.filter(s=>s!==a);const b=rest.length?rest[(h>>>7)%rest.length]:null;
+ const toks=a.trim().split(/\s+/);const ord=toks.map((w,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(strH(code+':'+i))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}if(ord.every((v,i)=>v===i))ord.reverse();
+ const out=[...base,{t:'ord',text:a.trim(),w:ord.map(i=>toks[i])}];if(b)out.push({t:'dict',text:b.trim()});return out}
 function titleFor(code){if(code.startsWith('lib:')){const l=contentFor(code);return l?pick(l.title,l.title_en):code}const l=BYCODE.get(code);return l?l.en:code}
 const goalOf=l=>LANG!=='bn'?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
 function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return LEVELS.includes(lv)?lv:'A1'}
@@ -144,19 +155,12 @@ async function ai1(contents,temp=.5){const ac=new AbortController();const tm=set
  let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||j.error){const er=new Error(r.status===429?pick('المعلّم الذكي عليه ضغط الآن، حاول بعد دقيقة.','The AI is busy, try again in a minute.','AI শিক্ষক এখন ব্যস্ত, এক মিনিট পর চেষ্টা করুন।'):((j&&j.error)||'AI error'));er.busy=r.status===429;throw er}return String(j.text||'').trim()}
 // when the free AI is busy for a moment, wait and ask again by itself (twice) before showing an error
 async function ai(contents,temp=.5){for(let i=0;;i++){try{return await ai1(contents,temp)}catch(e){if(e.busy&&i<2){await new Promise(r=>setTimeout(r,12000*(i+1)));continue}throw e}}}
-const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
-async function transcribe(blob){const d=await blobB64(blob);return ai([{role:'user',parts:[{text:'Transcribe ONLY the spoken English words accurately. Return plain text with no commentary.'},{inline_data:{mime_type:(blob.type||'audio/webm').split(';')[0],data:d}}]}],0)}
-const MIC={rec:null,chunks:[]};
-async function micToggle(btn,onText,opt={}){if(MIC.rec){MIC.rec.stop();return}stopSpeech();
- let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(pick('اسمح للموقع باستخدام الميكروفون','Allow microphone access','সাইটটিকে মাইক্রোফোন ব্যবহারের অনুমতি দিন'));return}
- const r=new MediaRecorder(st);MIC.rec=r;MIC.chunks=[];r.ondataavailable=e=>e.data.size&&MIC.chunks.push(e.data);MIC.btn=btn;const lbl=btn.innerHTML;if(!opt.keep)btn.textContent='⏹ '+t('stop');btn.classList.add('rec');opt.onState&&opt.onState('rec');
- r.onstop=async()=>{st.getTracks().forEach(x=>x.stop());MIC.rec=null;if(!opt.keep)btn.innerHTML=lbl;btn.classList.remove('rec');const b=new Blob(MIC.chunks,{type:r.mimeType});
-  if(b.size<2000){opt.onState&&opt.onState('idle');return}btn.disabled=true;opt.onState&&opt.onState('busy');try{await onText(await transcribe(b),b)}catch(e){toast(errMsg(e))}btn.disabled=false;opt.onState&&opt.onState('idle')};r.start()}
+/* recording, recognition and word matching live in voice.js */
 
 /* ---------- tiny markdown (escaped first) ---------- */
 function md(src){const out=[];let list=null;const flush=()=>{if(list){out.push(list==='table'?'</table></div>':`</${list}>`);list=null}};
  const D=s=>{const a=(s.match(/[\u0600-\u06FF]/g)||[]).length,e=(s.match(/[A-Za-z]/g)||[]).length;return a>e?'rtl':'ltr'};
- const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;(.{1,200}?)&quot;/g,'<q>“$1”</q>');
+ const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;(.{1,200}?)&quot;/g,'<q>“$1”</q>').replace(/‖(.{1,200}?)‖/g,(m,v)=>`<span class="spoil" role="button" tabindex="0" title="${esc(pick('اضغط لترى الإجابة','Tap to see the answer','উত্তর দেখতে চাপুন'))}">${v}</span>`);
  for(const raw of String(src||'').split('\n')){const l=raw.trimEnd();
   if(/^##\s/.test(l)){flush();const x=l.replace(/^##\s*/,'');out.push(`<h2 dir="${D(x)}">${inl(x)}</h2>`)}
   else if(/^\s*[-•]\s/.test(l)){const x=l.replace(/^\s*[-•]\s/,'');if(list!=='ul'){flush();out.push(`<ul dir="${D(x)}">`);list='ul'}out.push(`<li dir="${D(x)}">${inl(x)}</li>`)}
@@ -201,7 +205,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -265,30 +269,45 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  <div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${dailyCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
   const units=[...new Set(ls_.map(l=>l.unit))];const open=lv===curLv||(n&&n.level===lv);
   html+=`<details class="card mb" ${open?'open':''}><summary class="lvhead" style="cursor:pointer;margin:0"><span class="pill lv lv-${lv}" style="font-size:15px">${lv}</span><b>${pick('المستوى','Level')} ${lv}</b><span class="sp"></span><span class="mut sm">${dn}/${ls_.length} · ${rd} ${pick('جاهز','ready')}</span></summary>
   <div class="prog mb mt"><i style="width:${dn/ls_.length*100}%"></i></div>
-  ${units.map(u=>`<div class="unit"><h3><span class="mut sm">${t('unit')} ${u}</span> ${esc(unitT(lv+'.'+u))}</h3><div class="nodes">${ls_.filter(l=>l.unit===u).map(nodeHtml).join('')}</div></div>`).join('')}</details>`}
+  ${units.map(u=>`<div class="unit"><h3><span class="mut sm">${t('unit')} ${u}</span> ${esc(unitT(lv+'.'+u))}</h3><div class="nodes">${ls_.filter(l=>l.unit===u).map(nodeHtml).join('')}</div>${uqBtn(lv+'.'+u)}</div>`).join('')}</details>`}
  set(head+html)};
 
+document.addEventListener('click',e=>{const sp=e.target.closest('.spoil');if(sp)sp.classList.add('show')});
+document.addEventListener('keydown',e=>{const sp=e.target.closest&&e.target.closest('.spoil');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sp.classList.add('show')}});
 /* lesson player */
 V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
  if(!L){return set(`<div class="card" style="max-width:640px;margin:0 auto"><a href="#path" class="sm">← ${t('back')}</a><h2 class="en mt">${esc(meta?meta.en:code)}</h2><p>${esc(meta?goalOf(meta):'')}</p><div class="empty">🛠️ ${t('soon')} — ${pick('هذا الدرس قيد الإعداد وسيضاف قريبًا.','This lesson is being prepared.')}</div></div>`)}
  const steps=[['learn',1]];if(L.vocab&&L.vocab.length)steps.push(['vocab',1]);if((L.dlg&&L.dlg.length)||(L.lis&&L.lis.lines))steps.push(['listen',1]);steps.push(['exercises',1]);if(L.task)steps.push(['task',1]);
  const P=S.player&&S.player.code===code?S.player:(S.player={code,i:0,ans:{},ok:{}});const k=steps[Math.min(P.i,steps.length-1)][0];
- const lines=L.dlg?L.dlg.map(([w,s])=>[w,s]):(L.lis?L.lis.lines:[]);const exs=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];
+ const lines=L.dlg?L.dlg.map(([w,s])=>[w,s]):(L.lis?L.lis.lines:[]);const exs=lessonExs(L,code);
  let body='';
  if(k==='learn')body=`<div class="md tap">${md(L.body)}</div>${(L.ph||[]).length?`<h3 class="mt">🗣️ ${pick('اسمع وكرّر','Listen and repeat')}</h3><div class="row mb"><button class="btn sm" data-shadow="phl">🗣️ ${pick('وضع الظل','Shadowing')}</button></div><div id="phl">${lineList([...new Set(L.ph)].slice(0,8).map(p=>['',p]))}</div>`:''}`;
  if(k==='vocab')body=L.vocab.map(([w,a])=>`<div class="voc"><button class="ib" data-say="${esc(w)}">🔊</button><span class="w en">${esc(w)}</span><span class="sp mut">${esc(a)}</span>${S.user?`<button class="btn sm ghost" data-addword="${esc(w)}" data-ar="${esc(a)}">＋</button>`:''}</div>`).join('');
  if(k==='listen')body=`<div class="row mb"><button class="btn pri" data-playlines="lines">▶ ${t('playAll')}</button><button class="btn" data-shadow="lines">🗣️ ${pick('وضع الظل','Shadowing')}</button><label class="sm mut row"><input type="checkbox" id="hideTx" ${P.hide?'checked':''}> ${pick('أخفِ النص','Hide text')}</label></div>
   <div id="lines">${lineList(lines,P.hide)}</div>`;
  if(k==='exercises')body=exs.map((x,i)=>{const a=P.ans[i],ok=P.ok[i];
+  if(x.t==='ord'){const sel=(P.ord&&P.ord[i])||[];const done=ok!=null;
+   return `<div class="ex"><div class="q">${i+1}. 🧩 ${pick('رتّب الكلمات لتكوّن الجملة','Put the words in order','শব্দগুলো সাজিয়ে বাক্য বানান')}</div>
+    <div class="ordline en">${sel.length?sel.map(q=>`<span class="chip on">${esc(x.w[q])}</span>`).join(''):'<span class="mut sm">…</span>'}</div>
+    <div class="chips">${x.w.map((w,q)=>`<button class="chip en" data-ord="${i}" data-k="${q}" ${sel.includes(q)||done?'disabled':''}>${esc(w)}</button>`).join('')}${sel.length&&!done?`<button class="btn sm ghost" data-ordreset="${i}" aria-label="reset">↺</button>`:''}</div>
+    ${done?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b>${ok?'':` — <span class="en">${esc(x.text)}</span>`} <button class="ib sm2" data-say="${esc(x.text)}">🔊</button></div>`:''}</div>`}
+  if(x.t==='dict'){const res=P.dict&&P.dict[i];
+   return `<div class="ex"><div class="q">${i+1}. ✍️ ${pick('اسمع واكتب الجملة','Listen and write the sentence','শুনে বাক্যটি লিখুন')}</div><div class="row"><button class="btn sm" data-say="${esc(x.text)}">🔊 ${pick('اسمع','Listen','শুনুন')}</button><button class="btn sm" data-slowsay="${esc(x.text)}">🐢 ${pick('ببطء','Slow')}</button></div>
+    <div class="row mt"><input class="inp en" style="flex:1;min-width:160px" data-dictin="${i}" value="${esc(a||'')}" ${ok!=null?'disabled':''} autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn" data-dict="${i}" ${ok!=null?'disabled':''}>${t('check')}</button></div>
+    ${ok!=null?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b> — <span class="en">${res?res.map(m=>`<span class="${m.ok?'pw-ok':'pw-bad'}">${esc(m.w)}</span>`).join(' '):esc(x.text)}</span></div>`:''}</div>`}
   if(x.t==='mc')return `<div class="ex"><div class="q ${hasAr(x.q)?'':'en'}">${i+1}. ${esc(x.q)}</div>${x.o.map((o,j)=>`<button class="op ${hasAr(o)?'':'en'} ${a===j?(ok?'good':'bad'):''} ${a!=null&&!ok&&j===x.c?'good':''}" data-mc="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${a!=null&&x.why?`<div class="why">${esc(x.why)}</div>`:''}</div>`;
   return `<div class="ex"><div class="q en">${i+1}. ${esc(x.q)}</div><div class="row"><input class="inp en" style="flex:1;min-width:160px" data-gapin="${i}" value="${esc(a||'')}" ${ok!=null?'disabled':''} autocapitalize="off" autocomplete="off"><button class="btn" data-gap="${i}" ${ok!=null?'disabled':''}>${t('check')}</button></div>${ok!=null?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b>${ok?'':` — ${t('answer')}: <span class="en">${esc(x.a[0])}</span>`}${x.why?' · '+esc(x.why):''}</div>`:''}</div>`}).join('');
+ if(k==='exercises'){const SI=sayItems(L);if(SI.length){const good=Object.values(P.say||{}).filter(r=>r.score>=60).length;
+  body+=`<div class="sayit"><h3>🗣️ ${pick('قولها بصوتك','Say it aloud','জোরে বলুন')}</h3><p class="mut sm">${pick('اسمع الجملة، اضغط 🎤 وقولها. هقف لوحدي لما تخلّص، وهقارن كلامك كلمة بكلمة.','Listen, tap 🎤 and say it. I stop by myself when you finish and compare your words one by one.','শুনুন, 🎤 চাপুন এবং বলুন। আপনি থামলে আমি নিজেই থামব আর প্রতিটি শব্দ মিলিয়ে দেখব।')}</p>
+   ${SI.map((s,q)=>{const r=P.say&&P.say[q];return `<div class="say-it line"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><button class="ib" data-say="${esc(s)}" aria-label="listen">🔊</button><span class="en tap kt" style="flex:1">${wrapWords(s)}</span><button class="btn sm mic" data-sayit="${q}" aria-label="record">🎤</button></div><div class="pr">${r?r.html:''}</div></div>`}).join('')}
+   <div class="xs mut mt">${pick('نطقت صح','Said well','ঠিকভাবে বলা হয়েছে')}: <b class="cnt">${good}/${SI.length}</b></div></div>`}}
  if(k==='task'){const tk=L.task;body=`<p><b>${esc(pick(tk.ar,tk.en))}</b></p><p class="en mut sm">${esc(tk.en)}</p>
   ${tk.type==='speak'?`<button class="btn acc" data-mic>🎙️ ${t('record')}</button><p class="mut xs">${pick('سجّل ثم سنحوّل كلامك إلى نص ونصحّحه لك.','Record, then we transcribe and correct you.')}</p>`:''}
   <textarea class="inp en mt" id="taskTx" placeholder="${tk.type==='speak'?'…':'Write here…'}">${esc(P.text||'')}</textarea><button class="btn pri mt" data-aifix>🤖 ${t('aiFix')}</button><div id="aiout" class="mt">${P.fb?`<div class="ai">${esc(P.fb)}</div>`:''}</div>`}
@@ -325,7 +344,7 @@ V.tutor=()=>{const H=S.chat||(S.chat=[]);
  set(`<a href="#library" class="sm">← ${t('library')}</a><h1 class="mt">🤖 ${t('tutor')}</h1><div class="card"><div id="chat" class="col">${H.length?H.map(m=>`<div class="${m.role==='user'?'ubub':'ai'} ${hasAr(m.text)?'':'en'}" style="">${esc(m.text)}</div>`).join(''):`<div class="mut">${pick('اكتب بالإنجليزية أو بالعربية. مثال: Can you explain the present perfect?','Write in English or Arabic.')}</div>`}</div>
  <form id="cf" class="row mt"><input class="inp" name="m" style="flex:1" required autocomplete="off"><button class="btn pri">➤</button><button type="button" class="btn" data-chatmic>🎙️</button></form></div>`);
  $('#cf').onsubmit=async e=>{e.preventDefault();const m=String(new FormData(e.target).get('m')).trim();if(!m)return;H.push({role:'user',text:m});V.tutor();const box=$('#chat');box.insertAdjacentHTML('beforeend','<div class="mut">…</div>');
-  const sys=`You are Mr. Robinho's friendly English tutor for ${LLN()}-speaking learners (level ${startLevel()}). Reply in simple English at the learner's level. If the learner makes mistakes, first show the corrected sentence, then a very short explanation in ${LLN()}. Keep replies under 120 words. End with one short question to keep the conversation going.`;
+  const sys=`You are Mr. Robinho, a friendly English teacher. The person writing to you is your student: a ${LLN()}-speaking learner at level ${startLevel()} (never call the student Mr. Robinho). Reply in simple English at the student's level${/^A/.test(startLevel())?', in short sentences':''}. If the student makes mistakes, first show the corrected sentence, then a very short explanation in ${LLN()}. Keep replies under ${/^A/.test(startLevel())?80:120} words. End with one short question to keep the conversation going.`;
   try{const r=await ai([{role:'user',parts:[{text:sys}]},{role:'model',parts:[{text:'OK.'}]},...H.slice(-12).map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]}))],.7);H.push({role:'model',text:r})}catch(err){H.push({role:'model',text:errMsg(err)})}
   if(S.route==='tutor')V.tutor()}};
 
@@ -429,17 +448,28 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
  /* lesson player */
  if(d.step!=null){S.player.i=Math.max(0,+d.step);stopSpeech();const y=0;V.lesson(S.player.code);scrollTo(0,y);return}
  if('playall' in d){const L=contentFor(S.player.code);const lines=(L.dlg||L.lis.lines).map(x=>x[1]);el.disabled=true;await sayLines(lines,i=>{$$('#lines .line').forEach((n,j)=>n.classList.toggle('hl',j===i))});el.disabled=false;return}
- if(d.mc!=null){const L=contentFor(S.player.code);const x=[...(L.ex||[]),...(L.lis&&L.lis.q||[])][d.mc];S.player.ans[d.mc]=+d.j;S.player.ok[d.mc]=+d.j===x.c;const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if(d.gap!=null){const L=contentFor(S.player.code);const x=[...(L.ex||[]),...(L.lis&&L.lis.q||[])][d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if('mic' in d){return micToggle(el,tx=>{const ta=$('#taskTx');ta.value=(ta.value?ta.value+' ':'')+tx;S.player.text=ta.value})}
+ if(d.mc!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.mc];S.player.ans[d.mc]=+d.j;S.player.ok[d.mc]=+d.j===x.c;const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if(d.ord!=null){const P=S.player,i=+d.ord;P.ord=P.ord||{};const sel=P.ord[i]=(P.ord[i]||[]).concat(+d.k);const x=lessonExs(contentFor(P.code),P.code)[i];
+  if(sel.length===x.w.length){const said=sel.map(q=>x.w[q]).join(' ');P.ans[i]=said;P.ok[i]=said===x.text.replace(/\s+/g,' ')}
+  const y=scrollY;V.lesson(P.code);scrollTo(0,y);return}
+ if(d.ordreset!=null){S.player.ord[+d.ordreset]=[];const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if(d.dict!=null){const P=S.player,i=+d.dict;const v=$(`[data-dictin="${i}"]`).value;if(!v.trim())return;const x=lessonExs(contentFor(P.code),P.code)[i];const r=pronCompare(x.text,v);
+  P.ans[i]=v;P.ok[i]=r.score>=90;P.dict=P.dict||{};P.dict[i]=r.marked;const y=scrollY;V.lesson(P.code);scrollTo(0,y);return}
+ if(d.sayit!=null){const P=S.player,q=+d.sayit;const s=sayItems(contentFor(P.code))[q];const box=el.closest('.say-it').querySelector('.pr');
+  return micToggle(el,async(said,wav)=>{const html=pronResultHtml(s,said,wav,await paceOf(s,wav.speechMs));const r=pronCompare(s,said||'');P.say=P.say||{};P.say[q]={score:said?r.score:0,html};if(box)box.innerHTML=html;
+   const good=Object.values(P.say).filter(x=>x.score>=60).length;const cnt=$('.sayit .cnt');if(cnt)cnt.textContent=good+'/'+sayItems(contentFor(P.code)).length;
+   if(good>=2&&S.user&&!P.sayDone){P.sayDone=true;const p=await API.award('speaking','say:'+P.code);if(p)bump(p)}},{keep:true,auto:true,max:20,onState:st=>{el.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
+ if(d.gap!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if('mic' in d){return micToggle(el,tx=>{if(!tx)return;const ta=$('#taskTx');ta.value=(ta.value?ta.value+' ':'')+tx;S.player.text=ta.value},{max:60,silence:4000})}
+ if('chatmic' in d){return micToggle(el,tx=>{const f=$('#cf');if(!tx||!f)return;f.m.value=tx;f.requestSubmit()},{auto:true,silence:2000,max:45})}
  if('aifix' in d){const L=contentFor(S.player.code);const tx=$('#taskTx').value.trim();S.player.text=tx;if(!tx)return;el.disabled=true;$('#aiout').innerHTML='<div class="mut">…</div>';
   const prompt=`You are an English teacher for an ${LLN()}-speaking learner at level ${startLevel()}. Task: "${L.task.en}". Learner's answer:\n"""${tx}"""\nGive feedback in this format:\n1) Corrected version (English).\n2) The main mistakes, each with a very short explanation in ${LLN()}.\n3) One tip to sound more natural.\n4) A score out of 10.\nBe kind and concise.`;
   try{S.player.fb=await ai([{role:'user',parts:[{text:prompt}]}],.4);$('#aiout').innerHTML=`<div class="ai">${esc(S.player.fb)}</div>`;if(S.user){const p=await API.award(L.task.type==='speak'?'speaking':'story',S.player.code);if(p)bump(p)}}catch(err){$('#aiout').innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}el.disabled=false;return}
- if(d.finish){const code=d.finish;const L=contentFor(code);const exs=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];const ok=Object.values(S.player.ok).filter(Boolean).length;const score=exs.length?Math.round(ok/exs.length*100):100;
+ if(d.finish){const code=d.finish;const L=contentFor(code);const exs=lessonExs(L,code);const sayGood=Object.values((S.player&&S.player.say)||{}).filter(r=>r.score>=60).length,sayAll=sayItems(L).length;const ok=Object.values(S.player.ok).filter(Boolean).length;const score=exs.length?Math.round(ok/exs.length*100):100;
   if(!S.user){toast(t('loginNeeded'));return go('auth/up')}
   el.disabled=true;try{await API.saveProgress(code,score);S.done.set(code,score);const p=await API.award('lesson',code);if(p)bump(p);S.me=await API.profile();saveUserCache()}catch(err){toast(errMsg(err));el.disabled=false;return}
   S.player=null;const n=code.startsWith('lib:')?null:nextLesson();
-  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p>${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b></p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
+  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p>${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b>${sayAll?` · 🗣️ ${pick('النطق','Speaking','উচ্চারণ')}: <b>${sayGood}/${sayAll}</b>`:''}</p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
  /* community & events */
  if(d.delpost){if(!confirm(t('del')+'?'))return;await API.delPost(d.delpost);return V.community()}
  if(d.delcm){await API.delComment(d.delcm);return V.community()}

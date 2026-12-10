@@ -28,6 +28,39 @@ if ADV:
     for i,l in enumerate(ADV,1):
         assert l['code'] not in MAP, ('already has a lesson', l['code'])
         MAP[l['code']]=[('c-advanced',i)]
+# the older course lessons and quizzes were written with the right answer first: give every question a varied,
+# stable position (the foundation and B1–C2 lessons already do this when they are written)
+import hashlib
+def mixq(qq, salt):
+    if not isinstance(qq.get('o'), list) or not isinstance(qq.get('c'), int) or qq.get('tf'): return
+    right = qq['o'][qq['c']]; wrong = [o for i, o in enumerate(qq['o']) if i != qq['c']]
+    k = int(hashlib.md5((salt + '|' + qq.get('q', '')).encode()).hexdigest(), 16) % (len(wrong) + 1)
+    qq['o'] = wrong[:k] + [right] + wrong[k:]; qq['c'] = qq['o'].index(right)
+for c in courses:
+    if c['id'] in ('c-foundation', 'c-advanced'): continue
+    for les in c['lessons']:
+        for e in (les.get('ex') or []) + ((les.get('lis') or {}).get('q') or []):
+            if e.get('t', 'mc') == 'mc': mixq(e, c['id'] + les.get('id', ''))
+    for q in c.get('quiz') or []: mixq(q, c['id'])
+# practice blocks in the older lessons printed the answer right after the question ("→ saw"): keep it, but hidden
+# (‖answer‖ is shown blurred until the learner taps it), so they try first
+import re as _re
+def hide_answers(body):
+    out=[];prac=False
+    for line in body.split('\n'):
+        if _re.match(r'^#+\s',line): prac=bool(_re.match(r'(?i)^#+\s*(practice|try it|exercise|your turn|quick check|check)',line))
+        elif prac and '‖' not in line:
+            m=_re.match(r'^(.*\?)\s*\(([^()]+)\)\s*$',line)
+            if m: line=f'{m.group(1)} ‖{m.group(2)}‖'
+            else:
+                m=_re.match(r'^(.*?\S)\s*(?:→|->)\s*([^→]+?)\s*$',line)
+                if m and ('___' in m.group(1) or '?' in m.group(1) or '"' in m.group(1)): line=f'{m.group(1)} → ‖{m.group(2)}‖'
+        out.append(line)
+    return '\n'.join(out)
+for c in courses:
+    if c['id'] in ('c-foundation','c-advanced'): continue
+    for les in c['lessons']:
+        if les.get('body'): les['body']=hide_answers(les['body'])
 cid={c['id']:c for c in courses}
 for l in L:
     refs=MAP.get(l['code'],[])

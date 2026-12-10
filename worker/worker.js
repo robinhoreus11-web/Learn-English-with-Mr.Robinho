@@ -2,6 +2,8 @@
   Mr. Robinho — AI tutor proxy (Cloudflare Worker)
   The Gemini key is stored as a secret named GEMINI_API_KEY in Cloudflare, never in the website.
   Only the academy website may use it, and each visitor has a request limit.
+  v4: speech recognition /stt (Workers AI Whisper large-v3-turbo, about 200 free minutes a day), the fast model first
+      with a time limit per model, so a slow model can no longer keep a learner waiting.
   v2: faster answers (no "thinking" pause), natural voice endpoint /tts (Workers AI Deepgram Aura, free daily allowance),
       a free backup model when Gemini is busy,
       and a daily keep-alive ping so the free Supabase database does not go to sleep.
@@ -15,6 +17,10 @@ const WINDOW_MS = 10 * 60 * 1000;   // ...every 10 minutes
 const MAX_BODY = 4_500_000;         // about 4.5 MB (enough for a short voice recording)
 const MAX_TURNS = 60;
 
+const STT_LIMIT = 90;               // recognitions per visitor every 10 minutes
+const STT_MAX_B64 = 2_800_000;      // about 60 seconds of 16 kHz mono WAV, base64
+const STT_MODEL = '@cf/openai/whisper-large-v3-turbo';
+const MODEL_TIMEOUT_MS = 15000;     // give up on one model after this and try the next
 const TTS_LIMIT = 120;              // voice requests per visitor every 10 minutes
 const TTS_MAX_CHARS = 1500;
 const TTS_MODEL = '@cf/deepgram/aura-1';   // natural voice (MeloTTS was retired by Cloudflare on 2026-11-20)
@@ -26,6 +32,7 @@ const GLOBAL_LIMIT = 900;           // all visitors together, every 10 minutes, 
 const globalHits = [];
 const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
+const sttHits = new Map();
 let MODEL = null;                   // cached working model
 let MODEL_LIST = null, MODEL_LIST_AT = 0;
 const BACKUP_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // free Workers AI model, used only when Gemini is busy or down
@@ -100,6 +107,28 @@ async function tts(request, env, origin, ctx) {
   return new Response(bytes, { headers: { ...headers, ...cors(origin) } });
 }
 
+// speech to text: the browser sends a cleaned 16 kHz mono WAV as base64; Whisper writes down exactly what was said
+async function stt(request, env, origin) {
+  if (!env.AI) return json({ error: 'Speech recognition is not enabled on the server yet.' }, 501, origin);
+  const raw = await readLimited(request, STT_MAX_B64 + 2000);
+  if (raw === null) return json({ error: 'Recording too long.' }, 413, origin);
+  let body; try { body = JSON.parse(raw); } catch (e) { return json({ error: 'Bad request.' }, 400, origin); }
+  const audio = body && typeof body.audio === 'string' ? body.audio : '';
+  if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return json({ error: 'Bad request.' }, 400, origin);
+  const ip = request.headers.get('CF-Connecting-IP') || 'x';
+  if (globalBusy() || limited(ip, sttHits, STT_LIMIT)) return json({ error: 'Too many recordings. Please wait a few minutes.' }, 429, origin);
+  try {
+    const r = await env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: 'en' });
+    const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
+    const words = [];
+    for (const sg of (r && r.segments) || []) for (const w of sg.words || []) words.push([String(w.word || '').trim(), +w.start || 0, +w.end || 0]);
+    return json({ text, words: words.slice(0, 400), dur: r && r.transcription_info && r.transcription_info.duration, model: STT_MODEL }, 200, origin);
+  } catch (e) {
+    const m = String(e && e.message || e);
+    return json({ error: 'Speech error: ' + m.slice(0, 120) }, /limit|quota|exceed|4006|capacity/i.test(m) ? 429 : 502, origin);
+  }
+}
+
 // When Gemini is busy, answer with a Workers AI model instead (text only; voice clips still need Gemini).
 async function backupAnswer(env, contents, generationConfig) {
   if (!env.AI) return null;
@@ -113,11 +142,11 @@ async function backupAnswer(env, contents, generationConfig) {
 }
 
 async function pickModels(key, env) {
-  if (MODEL_LIST && Date.now() - MODEL_LIST_AT < 6 * 3600 * 1000) return [...new Set([...(env.GEMINI_MODEL ? [env.GEMINI_MODEL] : []), ...(MODEL ? [MODEL] : []), ...MODEL_LIST])];
-  const list = [];
-  if (env.GEMINI_MODEL) list.push(env.GEMINI_MODEL);
-  if (MODEL) list.push(MODEL);
-  list.push('gemini-flash-latest', 'gemini-flash-lite-latest');
+  // the light model always goes first (it answers a learner in 1–5 s); the last model that worked comes next
+  const head = [...(env.GEMINI_MODEL ? [env.GEMINI_MODEL] : []), 'gemini-flash-lite-latest', ...(MODEL ? [MODEL] : [])];
+  if (MODEL_LIST && Date.now() - MODEL_LIST_AT < 6 * 3600 * 1000) return [...new Set([...head, ...MODEL_LIST])];
+  const list = [...head];
+  list.push('gemini-flash-latest');
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key));
     if (r.ok) {
@@ -126,7 +155,7 @@ async function pickModels(key, env) {
         .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
         .map(m => String(m.name || '').replace(/^models\//, ''))
         .filter(n => /gemini/i.test(n) && /flash/i.test(n) && !/image|tts|audio|live|embedding|thinking|exp/i.test(n));
-      names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(a) - /lite/.test(b)) || b.localeCompare(a, 'en', { numeric: true }));
+      names.sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(b) - /lite/.test(a)) || b.localeCompare(a, 'en', { numeric: true }));
       list.push(...names.slice(0, 4));
     }
   } catch (e) {}
@@ -150,6 +179,7 @@ export default {
     if (!allowed) return new Response('Forbidden', { status: 403 });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method === 'POST' && url.pathname === '/tts') return tts(request, env, origin, ctx);
+    if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin);
     if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);
 
     const key = env.GEMINI_API_KEY;
@@ -169,13 +199,19 @@ export default {
 
     let lastErr = '';
     for (const model of await pickModels(key, env)) {
-      const call = cfg => fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents, generationConfig: cfg }),
-      });
+      const call = async cfg => {
+        const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), MODEL_TIMEOUT_MS);
+        try {
+          return await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac.signal,
+            body: JSON.stringify({ contents, generationConfig: cfg }),
+          });
+        } catch (e) { return null; } finally { clearTimeout(tm); }
+      };
       // answer straight away without a long "thinking" pause; fall back if a model does not accept the setting
       let r = await call({ ...generationConfig, thinkingConfig: { thinkingBudget: 0 } });
-      if (r.status === 400) r = await call(generationConfig);   // some models refuse the setting: ask again without it
+      if (r && r.status === 400) r = await call(generationConfig);   // some models refuse the setting: ask again without it
+      if (!r) { lastErr = 'busy'; continue; }                       // too slow or unreachable: the next model is usually quick
       if (r.ok) {
         const j = await r.json();
         const parts = j.candidates?.[0]?.content?.parts || [];

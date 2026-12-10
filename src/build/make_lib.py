@@ -29,6 +29,15 @@ def mix(qq):
 for x in T:
     for qq in x.get('q', []):
         mix(qq)
+# listening quizzes were written with the right answer first: give them varied, stable positions too
+def walk(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('o'), list) and isinstance(o.get('c'), int) and 'q' in o and not o.get('_mixed'):
+            mix(o); o['_mixed'] = 1
+        for v in o.values(): walk(v)
+    elif isinstance(o, list):
+        for v in o: walk(v)
+walk(d['listening'])
 d['reading']['texts'] = T
 # (library version is not bumped: lib.js is loaded with the build stamp, so browsers always get the new file)
 open(p, 'w').write(pre + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';')

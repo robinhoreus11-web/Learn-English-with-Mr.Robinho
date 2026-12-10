@@ -125,12 +125,35 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 .langm button.on{background:var(--soft,#eef);font-weight:700}
 .langm button[lang=bn],html[lang=bn] body{font-family:"Noto Sans Bengali","Kohinoor Bangla","Bangla Sangam MN","Nirmala UI",system-ui,sans-serif}
 html[lang=bn] body{line-height:1.75}
+/* voice engine: live level ring on the mic button while recording */
+.rec{--lv:0;box-shadow:0 0 0 calc(2px + var(--lv)*10px) rgba(220,38,38,calc(.18 + var(--lv)*.35))!important;transition:box-shadow 60ms linear}
+.rec.arm{opacity:.75}
+.bigmic.rec{box-shadow:0 0 0 calc(4px + var(--lv)*22px) rgba(220,38,38,calc(.15 + var(--lv)*.35))!important}
+/* generated practice: put the words in order, say it aloud */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:15px;cursor:pointer}
+.chip:disabled{opacity:.35;cursor:default}
+.chip.on{background:var(--soft,#eef2ff);border-color:var(--pri);opacity:1}
+.ordline{min-height:40px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1px dashed var(--line);border-radius:10px;margin-top:6px}
+.sayit{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.sayit h3{margin:0 0 4px}
+.say-it{padding:8px 0;border-bottom:1px solid var(--line)}
+.say-it .btn.mic{min-width:44px}
+.pronres{margin-top:6px}
+.say-it.line{display:block;padding:10px 0}
+.say-it .pr{margin-top:4px}
+.say-it .kt{font-size:17px;line-height:1.5}
+.uqbtn{margin-top:10px}
+.daily .ai{white-space:pre-wrap}
+.spoil{filter:blur(5px);cursor:pointer;background:var(--soft,#eef2f7);border-radius:6px;padding:0 6px;transition:filter .2s;user-select:none}
+.spoil.show{filter:none;user-select:auto}
+.spoil:focus-visible{outline:2px solid var(--pri,#2563eb);outline-offset:2px}
 </style></head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></div>
 <span class="pill" style="background:#c8a24a;color:#1b1b1b">BETA</span><span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="supabase.js"></script><script src="data.js?v=20261210115436"></script>
-<script>const BUILD='20261210115436';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
+<script src="supabase.js"></script><script src="data.js?v=20261210124356"></script>
+<script>const BUILD='20261210124356';/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
 ["A1","___ you from Egypt?",["Is","Am","Are"],2],
@@ -398,6 +421,17 @@ const isReady=code=>{if(String(code).startsWith('lib:')){const [,c,i]=code.split
 function trackList(tr){if(tr==='core')return PATH.map(l=>({code:l.code,title:l.en,goal:l.goal,level:l.level,unit:l.unit,ord:l.ord}));
  const cid=tr==='hotel'?'c-hotel':'c-ielts';return LIB.get(cid).lessons.map((l,i)=>({code:`lib:${cid}:${i}`,title:l.title_en,goal:l.title,level:l.level,i}))}
 function contentFor(code){let L;if(code.startsWith('lib:')){const [,c,i]=code.split(':');L=libLesson(c,+i)}else L=pathContent(code);return L&&LANG==='bn'?bnLesson(L,code):L}
+/* every lesson also gets practice built from its own lines: say it aloud, put the words in order, listen and write */
+const strH=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
+const wcount=s=>String(s).trim().split(/\s+/).length;
+const plainEn=s=>/[a-z]/i.test(s)&&!/_{2,}|[\u0600-\u06FF\u0980-\u09FF]/.test(s);
+function lessonLines(L){return {d:(L.dlg||(L.lis&&L.lis.lines)||[]).map(x=>x[1]),p:[...new Set(L.ph||[])]}}
+function sayItems(L){if(!L)return[];const {d,p}=lessonLines(L);const out=[];for(const s of [...p,...d])if(plainEn(s)&&wcount(s)>=2&&wcount(s)<=12&&!out.includes(s)){out.push(s);if(out.length===3)break}return out}
+function lessonExs(L,code){if(!L)return[];const base=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];
+ const {d,p}=lessonLines(L);const say=sayItems(L);const pool=[...d,...p].filter(s=>plainEn(s)&&wcount(s)>=4&&wcount(s)<=10&&!say.includes(s));if(!pool.length)return base;
+ const h=strH(code);const a=pool[h%pool.length];const rest=pool.filter(s=>s!==a);const b=rest.length?rest[(h>>>7)%rest.length]:null;
+ const toks=a.trim().split(/\s+/);const ord=toks.map((w,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(strH(code+':'+i))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}if(ord.every((v,i)=>v===i))ord.reverse();
+ const out=[...base,{t:'ord',text:a.trim(),w:ord.map(i=>toks[i])}];if(b)out.push({t:'dict',text:b.trim()});return out}
 function titleFor(code){if(code.startsWith('lib:')){const l=contentFor(code);return l?pick(l.title,l.title_en):code}const l=BYCODE.get(code);return l?l.en:code}
 const goalOf=l=>LANG!=='bn'?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
 function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return LEVELS.includes(lv)?lv:'A1'}
@@ -481,19 +515,12 @@ async function ai1(contents,temp=.5){const ac=new AbortController();const tm=set
  let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||j.error){const er=new Error(r.status===429?pick('المعلّم الذكي عليه ضغط الآن، حاول بعد دقيقة.','The AI is busy, try again in a minute.','AI শিক্ষক এখন ব্যস্ত, এক মিনিট পর চেষ্টা করুন।'):((j&&j.error)||'AI error'));er.busy=r.status===429;throw er}return String(j.text||'').trim()}
 // when the free AI is busy for a moment, wait and ask again by itself (twice) before showing an error
 async function ai(contents,temp=.5){for(let i=0;;i++){try{return await ai1(contents,temp)}catch(e){if(e.busy&&i<2){await new Promise(r=>setTimeout(r,12000*(i+1)));continue}throw e}}}
-const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
-async function transcribe(blob){const d=await blobB64(blob);return ai([{role:'user',parts:[{text:'Transcribe ONLY the spoken English words accurately. Return plain text with no commentary.'},{inline_data:{mime_type:(blob.type||'audio/webm').split(';')[0],data:d}}]}],0)}
-const MIC={rec:null,chunks:[]};
-async function micToggle(btn,onText,opt={}){if(MIC.rec){MIC.rec.stop();return}stopSpeech();
- let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(pick('اسمح للموقع باستخدام الميكروفون','Allow microphone access','সাইটটিকে মাইক্রোফোন ব্যবহারের অনুমতি দিন'));return}
- const r=new MediaRecorder(st);MIC.rec=r;MIC.chunks=[];r.ondataavailable=e=>e.data.size&&MIC.chunks.push(e.data);MIC.btn=btn;const lbl=btn.innerHTML;if(!opt.keep)btn.textContent='⏹ '+t('stop');btn.classList.add('rec');opt.onState&&opt.onState('rec');
- r.onstop=async()=>{st.getTracks().forEach(x=>x.stop());MIC.rec=null;if(!opt.keep)btn.innerHTML=lbl;btn.classList.remove('rec');const b=new Blob(MIC.chunks,{type:r.mimeType});
-  if(b.size<2000){opt.onState&&opt.onState('idle');return}btn.disabled=true;opt.onState&&opt.onState('busy');try{await onText(await transcribe(b),b)}catch(e){toast(errMsg(e))}btn.disabled=false;opt.onState&&opt.onState('idle')};r.start()}
+/* recording, recognition and word matching live in voice.js */
 
 /* ---------- tiny markdown (escaped first) ---------- */
 function md(src){const out=[];let list=null;const flush=()=>{if(list){out.push(list==='table'?'</table></div>':`</${list}>`);list=null}};
  const D=s=>{const a=(s.match(/[\u0600-\u06FF]/g)||[]).length,e=(s.match(/[A-Za-z]/g)||[]).length;return a>e?'rtl':'ltr'};
- const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;(.{1,200}?)&quot;/g,'<q>“$1”</q>');
+ const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;(.{1,200}?)&quot;/g,'<q>“$1”</q>').replace(/‖(.{1,200}?)‖/g,(m,v)=>`<span class="spoil" role="button" tabindex="0" title="${esc(pick('اضغط لترى الإجابة','Tap to see the answer','উত্তর দেখতে চাপুন'))}">${v}</span>`);
  for(const raw of String(src||'').split('\n')){const l=raw.trimEnd();
   if(/^##\s/.test(l)){flush();const x=l.replace(/^##\s*/,'');out.push(`<h2 dir="${D(x)}">${inl(x)}</h2>`)}
   else if(/^\s*[-•]\s/.test(l)){const x=l.replace(/^\s*[-•]\s/,'');if(list!=='ul'){flush();out.push(`<ul dir="${D(x)}">`);list='ul'}out.push(`<li dir="${D(x)}">${inl(x)}</li>`)}
@@ -538,7 +565,7 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
- if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy'].includes(r)){return go('home')}
+ if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
  try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
@@ -602,30 +629,45 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
-  <div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
+  ${dailyCard()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
  const curLv=startLevel();let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
   const units=[...new Set(ls_.map(l=>l.unit))];const open=lv===curLv||(n&&n.level===lv);
   html+=`<details class="card mb" ${open?'open':''}><summary class="lvhead" style="cursor:pointer;margin:0"><span class="pill lv lv-${lv}" style="font-size:15px">${lv}</span><b>${pick('المستوى','Level')} ${lv}</b><span class="sp"></span><span class="mut sm">${dn}/${ls_.length} · ${rd} ${pick('جاهز','ready')}</span></summary>
   <div class="prog mb mt"><i style="width:${dn/ls_.length*100}%"></i></div>
-  ${units.map(u=>`<div class="unit"><h3><span class="mut sm">${t('unit')} ${u}</span> ${esc(unitT(lv+'.'+u))}</h3><div class="nodes">${ls_.filter(l=>l.unit===u).map(nodeHtml).join('')}</div></div>`).join('')}</details>`}
+  ${units.map(u=>`<div class="unit"><h3><span class="mut sm">${t('unit')} ${u}</span> ${esc(unitT(lv+'.'+u))}</h3><div class="nodes">${ls_.filter(l=>l.unit===u).map(nodeHtml).join('')}</div>${uqBtn(lv+'.'+u)}</div>`).join('')}</details>`}
  set(head+html)};
 
+document.addEventListener('click',e=>{const sp=e.target.closest('.spoil');if(sp)sp.classList.add('show')});
+document.addEventListener('keydown',e=>{const sp=e.target.closest&&e.target.closest('.spoil');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sp.classList.add('show')}});
 /* lesson player */
 V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
  if(!L){return set(`<div class="card" style="max-width:640px;margin:0 auto"><a href="#path" class="sm">← ${t('back')}</a><h2 class="en mt">${esc(meta?meta.en:code)}</h2><p>${esc(meta?goalOf(meta):'')}</p><div class="empty">🛠️ ${t('soon')} — ${pick('هذا الدرس قيد الإعداد وسيضاف قريبًا.','This lesson is being prepared.')}</div></div>`)}
  const steps=[['learn',1]];if(L.vocab&&L.vocab.length)steps.push(['vocab',1]);if((L.dlg&&L.dlg.length)||(L.lis&&L.lis.lines))steps.push(['listen',1]);steps.push(['exercises',1]);if(L.task)steps.push(['task',1]);
  const P=S.player&&S.player.code===code?S.player:(S.player={code,i:0,ans:{},ok:{}});const k=steps[Math.min(P.i,steps.length-1)][0];
- const lines=L.dlg?L.dlg.map(([w,s])=>[w,s]):(L.lis?L.lis.lines:[]);const exs=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];
+ const lines=L.dlg?L.dlg.map(([w,s])=>[w,s]):(L.lis?L.lis.lines:[]);const exs=lessonExs(L,code);
  let body='';
  if(k==='learn')body=`<div class="md tap">${md(L.body)}</div>${(L.ph||[]).length?`<h3 class="mt">🗣️ ${pick('اسمع وكرّر','Listen and repeat')}</h3><div class="row mb"><button class="btn sm" data-shadow="phl">🗣️ ${pick('وضع الظل','Shadowing')}</button></div><div id="phl">${lineList([...new Set(L.ph)].slice(0,8).map(p=>['',p]))}</div>`:''}`;
  if(k==='vocab')body=L.vocab.map(([w,a])=>`<div class="voc"><button class="ib" data-say="${esc(w)}">🔊</button><span class="w en">${esc(w)}</span><span class="sp mut">${esc(a)}</span>${S.user?`<button class="btn sm ghost" data-addword="${esc(w)}" data-ar="${esc(a)}">＋</button>`:''}</div>`).join('');
  if(k==='listen')body=`<div class="row mb"><button class="btn pri" data-playlines="lines">▶ ${t('playAll')}</button><button class="btn" data-shadow="lines">🗣️ ${pick('وضع الظل','Shadowing')}</button><label class="sm mut row"><input type="checkbox" id="hideTx" ${P.hide?'checked':''}> ${pick('أخفِ النص','Hide text')}</label></div>
   <div id="lines">${lineList(lines,P.hide)}</div>`;
  if(k==='exercises')body=exs.map((x,i)=>{const a=P.ans[i],ok=P.ok[i];
+  if(x.t==='ord'){const sel=(P.ord&&P.ord[i])||[];const done=ok!=null;
+   return `<div class="ex"><div class="q">${i+1}. 🧩 ${pick('رتّب الكلمات لتكوّن الجملة','Put the words in order','শব্দগুলো সাজিয়ে বাক্য বানান')}</div>
+    <div class="ordline en">${sel.length?sel.map(q=>`<span class="chip on">${esc(x.w[q])}</span>`).join(''):'<span class="mut sm">…</span>'}</div>
+    <div class="chips">${x.w.map((w,q)=>`<button class="chip en" data-ord="${i}" data-k="${q}" ${sel.includes(q)||done?'disabled':''}>${esc(w)}</button>`).join('')}${sel.length&&!done?`<button class="btn sm ghost" data-ordreset="${i}" aria-label="reset">↺</button>`:''}</div>
+    ${done?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b>${ok?'':` — <span class="en">${esc(x.text)}</span>`} <button class="ib sm2" data-say="${esc(x.text)}">🔊</button></div>`:''}</div>`}
+  if(x.t==='dict'){const res=P.dict&&P.dict[i];
+   return `<div class="ex"><div class="q">${i+1}. ✍️ ${pick('اسمع واكتب الجملة','Listen and write the sentence','শুনে বাক্যটি লিখুন')}</div><div class="row"><button class="btn sm" data-say="${esc(x.text)}">🔊 ${pick('اسمع','Listen','শুনুন')}</button><button class="btn sm" data-slowsay="${esc(x.text)}">🐢 ${pick('ببطء','Slow')}</button></div>
+    <div class="row mt"><input class="inp en" style="flex:1;min-width:160px" data-dictin="${i}" value="${esc(a||'')}" ${ok!=null?'disabled':''} autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn" data-dict="${i}" ${ok!=null?'disabled':''}>${t('check')}</button></div>
+    ${ok!=null?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b> — <span class="en">${res?res.map(m=>`<span class="${m.ok?'pw-ok':'pw-bad'}">${esc(m.w)}</span>`).join(' '):esc(x.text)}</span></div>`:''}</div>`}
   if(x.t==='mc')return `<div class="ex"><div class="q ${hasAr(x.q)?'':'en'}">${i+1}. ${esc(x.q)}</div>${x.o.map((o,j)=>`<button class="op ${hasAr(o)?'':'en'} ${a===j?(ok?'good':'bad'):''} ${a!=null&&!ok&&j===x.c?'good':''}" data-mc="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${a!=null&&x.why?`<div class="why">${esc(x.why)}</div>`:''}</div>`;
   return `<div class="ex"><div class="q en">${i+1}. ${esc(x.q)}</div><div class="row"><input class="inp en" style="flex:1;min-width:160px" data-gapin="${i}" value="${esc(a||'')}" ${ok!=null?'disabled':''} autocapitalize="off" autocomplete="off"><button class="btn" data-gap="${i}" ${ok!=null?'disabled':''}>${t('check')}</button></div>${ok!=null?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b>${ok?'':` — ${t('answer')}: <span class="en">${esc(x.a[0])}</span>`}${x.why?' · '+esc(x.why):''}</div>`:''}</div>`}).join('');
+ if(k==='exercises'){const SI=sayItems(L);if(SI.length){const good=Object.values(P.say||{}).filter(r=>r.score>=60).length;
+  body+=`<div class="sayit"><h3>🗣️ ${pick('قولها بصوتك','Say it aloud','জোরে বলুন')}</h3><p class="mut sm">${pick('اسمع الجملة، اضغط 🎤 وقولها. هقف لوحدي لما تخلّص، وهقارن كلامك كلمة بكلمة.','Listen, tap 🎤 and say it. I stop by myself when you finish and compare your words one by one.','শুনুন, 🎤 চাপুন এবং বলুন। আপনি থামলে আমি নিজেই থামব আর প্রতিটি শব্দ মিলিয়ে দেখব।')}</p>
+   ${SI.map((s,q)=>{const r=P.say&&P.say[q];return `<div class="say-it line"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><button class="ib" data-say="${esc(s)}" aria-label="listen">🔊</button><span class="en tap kt" style="flex:1">${wrapWords(s)}</span><button class="btn sm mic" data-sayit="${q}" aria-label="record">🎤</button></div><div class="pr">${r?r.html:''}</div></div>`}).join('')}
+   <div class="xs mut mt">${pick('نطقت صح','Said well','ঠিকভাবে বলা হয়েছে')}: <b class="cnt">${good}/${SI.length}</b></div></div>`}}
  if(k==='task'){const tk=L.task;body=`<p><b>${esc(pick(tk.ar,tk.en))}</b></p><p class="en mut sm">${esc(tk.en)}</p>
   ${tk.type==='speak'?`<button class="btn acc" data-mic>🎙️ ${t('record')}</button><p class="mut xs">${pick('سجّل ثم سنحوّل كلامك إلى نص ونصحّحه لك.','Record, then we transcribe and correct you.')}</p>`:''}
   <textarea class="inp en mt" id="taskTx" placeholder="${tk.type==='speak'?'…':'Write here…'}">${esc(P.text||'')}</textarea><button class="btn pri mt" data-aifix>🤖 ${t('aiFix')}</button><div id="aiout" class="mt">${P.fb?`<div class="ai">${esc(P.fb)}</div>`:''}</div>`}
@@ -662,7 +704,7 @@ V.tutor=()=>{const H=S.chat||(S.chat=[]);
  set(`<a href="#library" class="sm">← ${t('library')}</a><h1 class="mt">🤖 ${t('tutor')}</h1><div class="card"><div id="chat" class="col">${H.length?H.map(m=>`<div class="${m.role==='user'?'ubub':'ai'} ${hasAr(m.text)?'':'en'}" style="">${esc(m.text)}</div>`).join(''):`<div class="mut">${pick('اكتب بالإنجليزية أو بالعربية. مثال: Can you explain the present perfect?','Write in English or Arabic.')}</div>`}</div>
  <form id="cf" class="row mt"><input class="inp" name="m" style="flex:1" required autocomplete="off"><button class="btn pri">➤</button><button type="button" class="btn" data-chatmic>🎙️</button></form></div>`);
  $('#cf').onsubmit=async e=>{e.preventDefault();const m=String(new FormData(e.target).get('m')).trim();if(!m)return;H.push({role:'user',text:m});V.tutor();const box=$('#chat');box.insertAdjacentHTML('beforeend','<div class="mut">…</div>');
-  const sys=`You are Mr. Robinho's friendly English tutor for ${LLN()}-speaking learners (level ${startLevel()}). Reply in simple English at the learner's level. If the learner makes mistakes, first show the corrected sentence, then a very short explanation in ${LLN()}. Keep replies under 120 words. End with one short question to keep the conversation going.`;
+  const sys=`You are Mr. Robinho, a friendly English teacher. The person writing to you is your student: a ${LLN()}-speaking learner at level ${startLevel()} (never call the student Mr. Robinho). Reply in simple English at the student's level${/^A/.test(startLevel())?', in short sentences':''}. If the student makes mistakes, first show the corrected sentence, then a very short explanation in ${LLN()}. Keep replies under ${/^A/.test(startLevel())?80:120} words. End with one short question to keep the conversation going.`;
   try{const r=await ai([{role:'user',parts:[{text:sys}]},{role:'model',parts:[{text:'OK.'}]},...H.slice(-12).map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]}))],.7);H.push({role:'model',text:r})}catch(err){H.push({role:'model',text:errMsg(err)})}
   if(S.route==='tutor')V.tutor()}};
 
@@ -766,17 +808,28 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
  /* lesson player */
  if(d.step!=null){S.player.i=Math.max(0,+d.step);stopSpeech();const y=0;V.lesson(S.player.code);scrollTo(0,y);return}
  if('playall' in d){const L=contentFor(S.player.code);const lines=(L.dlg||L.lis.lines).map(x=>x[1]);el.disabled=true;await sayLines(lines,i=>{$$('#lines .line').forEach((n,j)=>n.classList.toggle('hl',j===i))});el.disabled=false;return}
- if(d.mc!=null){const L=contentFor(S.player.code);const x=[...(L.ex||[]),...(L.lis&&L.lis.q||[])][d.mc];S.player.ans[d.mc]=+d.j;S.player.ok[d.mc]=+d.j===x.c;const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if(d.gap!=null){const L=contentFor(S.player.code);const x=[...(L.ex||[]),...(L.lis&&L.lis.q||[])][d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if('mic' in d){return micToggle(el,tx=>{const ta=$('#taskTx');ta.value=(ta.value?ta.value+' ':'')+tx;S.player.text=ta.value})}
+ if(d.mc!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.mc];S.player.ans[d.mc]=+d.j;S.player.ok[d.mc]=+d.j===x.c;const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if(d.ord!=null){const P=S.player,i=+d.ord;P.ord=P.ord||{};const sel=P.ord[i]=(P.ord[i]||[]).concat(+d.k);const x=lessonExs(contentFor(P.code),P.code)[i];
+  if(sel.length===x.w.length){const said=sel.map(q=>x.w[q]).join(' ');P.ans[i]=said;P.ok[i]=said===x.text.replace(/\s+/g,' ')}
+  const y=scrollY;V.lesson(P.code);scrollTo(0,y);return}
+ if(d.ordreset!=null){S.player.ord[+d.ordreset]=[];const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if(d.dict!=null){const P=S.player,i=+d.dict;const v=$(`[data-dictin="${i}"]`).value;if(!v.trim())return;const x=lessonExs(contentFor(P.code),P.code)[i];const r=pronCompare(x.text,v);
+  P.ans[i]=v;P.ok[i]=r.score>=90;P.dict=P.dict||{};P.dict[i]=r.marked;const y=scrollY;V.lesson(P.code);scrollTo(0,y);return}
+ if(d.sayit!=null){const P=S.player,q=+d.sayit;const s=sayItems(contentFor(P.code))[q];const box=el.closest('.say-it').querySelector('.pr');
+  return micToggle(el,async(said,wav)=>{const html=pronResultHtml(s,said,wav,await paceOf(s,wav.speechMs));const r=pronCompare(s,said||'');P.say=P.say||{};P.say[q]={score:said?r.score:0,html};if(box)box.innerHTML=html;
+   const good=Object.values(P.say).filter(x=>x.score>=60).length;const cnt=$('.sayit .cnt');if(cnt)cnt.textContent=good+'/'+sayItems(contentFor(P.code)).length;
+   if(good>=2&&S.user&&!P.sayDone){P.sayDone=true;const p=await API.award('speaking','say:'+P.code);if(p)bump(p)}},{keep:true,auto:true,max:20,onState:st=>{el.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
+ if(d.gap!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
+ if('mic' in d){return micToggle(el,tx=>{if(!tx)return;const ta=$('#taskTx');ta.value=(ta.value?ta.value+' ':'')+tx;S.player.text=ta.value},{max:60,silence:4000})}
+ if('chatmic' in d){return micToggle(el,tx=>{const f=$('#cf');if(!tx||!f)return;f.m.value=tx;f.requestSubmit()},{auto:true,silence:2000,max:45})}
  if('aifix' in d){const L=contentFor(S.player.code);const tx=$('#taskTx').value.trim();S.player.text=tx;if(!tx)return;el.disabled=true;$('#aiout').innerHTML='<div class="mut">…</div>';
   const prompt=`You are an English teacher for an ${LLN()}-speaking learner at level ${startLevel()}. Task: "${L.task.en}". Learner's answer:\n"""${tx}"""\nGive feedback in this format:\n1) Corrected version (English).\n2) The main mistakes, each with a very short explanation in ${LLN()}.\n3) One tip to sound more natural.\n4) A score out of 10.\nBe kind and concise.`;
   try{S.player.fb=await ai([{role:'user',parts:[{text:prompt}]}],.4);$('#aiout').innerHTML=`<div class="ai">${esc(S.player.fb)}</div>`;if(S.user){const p=await API.award(L.task.type==='speak'?'speaking':'story',S.player.code);if(p)bump(p)}}catch(err){$('#aiout').innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}el.disabled=false;return}
- if(d.finish){const code=d.finish;const L=contentFor(code);const exs=[...(L.ex||[]),...(L.lis&&L.lis.q||[])];const ok=Object.values(S.player.ok).filter(Boolean).length;const score=exs.length?Math.round(ok/exs.length*100):100;
+ if(d.finish){const code=d.finish;const L=contentFor(code);const exs=lessonExs(L,code);const sayGood=Object.values((S.player&&S.player.say)||{}).filter(r=>r.score>=60).length,sayAll=sayItems(L).length;const ok=Object.values(S.player.ok).filter(Boolean).length;const score=exs.length?Math.round(ok/exs.length*100):100;
   if(!S.user){toast(t('loginNeeded'));return go('auth/up')}
   el.disabled=true;try{await API.saveProgress(code,score);S.done.set(code,score);const p=await API.award('lesson',code);if(p)bump(p);S.me=await API.profile();saveUserCache()}catch(err){toast(errMsg(err));el.disabled=false;return}
   S.player=null;const n=code.startsWith('lib:')?null:nextLesson();
-  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p>${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b></p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
+  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p>${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b>${sayAll?` · 🗣️ ${pick('النطق','Speaking','উচ্চারণ')}: <b>${sayGood}/${sayAll}</b>`:''}</p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
  /* community & events */
  if(d.delpost){if(!confirm(t('del')+'?'))return;await API.delPost(d.delpost);return V.community()}
  if(d.delcm){await API.delComment(d.delcm);return V.community()}
@@ -812,6 +865,195 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
   await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash)))go('path');else render()});
  await loadUser(await API.session());if(LANG==='bn')await loadBnContent();S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
+
+/* ===== Voice engine: clean recording for speech recognition on every phone =====
+   The microphone is captured as raw audio (no MediaRecorder codecs, so iPhone and Android behave the same).
+   While recording: a live level meter on the button, automatic stop after the learner finishes (voice activity
+   detection), a time limit. After recording: low-cut filter, silence trim, level normalisation, resampling to
+   16 kHz mono WAV. Recognition: Whisper on the academy server first, Gemini as a backup. */
+const VOX={rate:16000};
+const VOX_WORKLET=`class RbCap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0}
+process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0}}}return true}}
+registerProcessor('rb-cap',RbCap)`;
+const dbOf=x=>20*Math.log10(Math.max(x,1e-9));
+
+/* start capturing; returns {stop(reason), done:Promise<{pcm,sr,reason,speechMs}>} */
+async function voxStart(opt={}){
+ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+ const AC=window.AudioContext||window.webkitAudioContext;let ctx;
+ try{ctx=new AC();if(ctx.state==='suspended')await ctx.resume().catch(()=>{})}catch(e){stream.getTracks().forEach(t=>t.stop());throw e}
+ const src=ctx.createMediaStreamSource(stream);const mute=ctx.createGain();mute.gain.value=0;mute.connect(ctx.destination);
+ const chunks=[];let node,stopped=false,resolve;const done=new Promise(r=>resolve=r);
+ const sr=ctx.sampleRate,t0=Date.now();
+ // voice activity: adaptive noise floor, speech = clearly above it
+ let floor=null,started=false,above=0,silentMs=0,speechMs=0,lastT=Date.now(),peakSeen=0;
+ const maxMs=(opt.max||60)*1000,waitMs=opt.wait||7000,quietMs=opt.silence||(opt.auto?1300:0);
+ const onData=f=>{if(stopped)return;chunks.push(f);let s=0,p=0;for(let k=0;k<f.length;k++){const v=f[k];s+=v*v;if(v>p)p=v;else if(-v>p)p=-v}
+  const db=dbOf(Math.sqrt(s/f.length));const now=Date.now(),dt=now-lastT;lastT=now;peakSeen=Math.max(peakSeen,p);
+  const el0=now-t0;if(el0<260){floor=floor===null?db:Math.min(floor,db)}                // calibrate on the room before the learner speaks
+  const thr=Math.max((floor===null?-60:floor)+11,-52),sp=db>thr;
+  if(el0>=260){if(db<floor)floor=floor*0.7+db*0.3;else floor=Math.min(floor+dt*(sp?0.0004:0.003),-25)}   // falls fast, rises slowly, almost never while speaking
+  if(sp){above+=dt;if(above>90){if(!started)started=true;silentMs=0}speechMs+=started?dt:0}else{above=0;if(started)silentMs+=dt}
+  opt.onLevel&&opt.onLevel(Math.max(0,Math.min(1,(db+60)/45)));
+  const el=now-t0;opt.onTick&&opt.onTick(el);
+  if(el>maxMs)stop('max');else if(!started&&el>waitMs&&opt.auto)stop('nospeech');else if(quietMs&&started&&silentMs>quietMs)stop('auto')};
+ try{const url=URL.createObjectURL(new Blob([VOX_WORKLET],{type:'application/javascript'}));await ctx.audioWorklet.addModule(url);URL.revokeObjectURL(url);
+  node=new AudioWorkletNode(ctx,'rb-cap');node.port.onmessage=e=>onData(e.data)}
+ catch(e){node=ctx.createScriptProcessor(4096,1,1);node.onaudioprocess=e=>onData(new Float32Array(e.inputBuffer.getChannelData(0)))}
+ src.connect(node);node.connect(mute);
+ function stop(reason){if(stopped)return;stopped=true;try{src.disconnect();node.disconnect()}catch(e){}
+  stream.getTracks().forEach(t=>t.stop());try{ctx.close()}catch(e){}   // releasing the mic returns phone audio to the loudspeaker
+  let n=0;chunks.forEach(c=>n+=c.length);const pcm=new Float32Array(n);let o=0;chunks.forEach(c=>{pcm.set(c,o);o+=c.length});
+  resolve({pcm,sr,reason:reason||'user',speechMs,started})}
+ return {stop,done}}
+
+/* low-cut 80 Hz, trim silence, normalise, resample to 16 kHz */
+function voxClean(pcm,sr){if(!pcm.length)return null;
+ const x=new Float32Array(pcm.length);const a=1/(1+2*Math.PI*80/sr);let py=0,px=0;            // one-pole high-pass
+ for(let i=0;i<pcm.length;i++){const y=a*(py+pcm[i]-px);px=pcm[i];py=y;x[i]=y}
+ const fr=Math.round(sr*0.02),nf=Math.floor(x.length/fr);if(nf<5)return null;const db=new Float32Array(nf);
+ for(let f=0;f<nf;f++){let s=0;for(let k=f*fr;k<(f+1)*fr;k++)s+=x[k]*x[k];db[f]=dbOf(Math.sqrt(s/fr))}
+ const sorted=[...db].sort((p,q)=>p-q);const floor=sorted[Math.floor(nf*0.15)],top=sorted[Math.floor(nf*0.97)];
+ const thr=Math.max(floor+8,top-35,-55);let f0=-1,f1=-1;for(let f=0;f<nf;f++)if(db[f]>thr){if(f0<0)f0=f;f1=f}
+ if(f0<0)return null;const s0=Math.max(0,(f0-10)*fr),s1=Math.min(x.length,(f1+15)*fr);let y=x.subarray(s0,s1);
+ let pk=0,act=0,na=0;for(let i=0;i<y.length;i++){const v=Math.abs(y[i]);if(v>pk)pk=v}
+ for(let f=f0;f<=f1;f++)if(db[f]>thr){act+=Math.pow(10,db[f]/10);na++}
+ const speechDb=10*Math.log10(act/Math.max(1,na)),g=Math.min(10,Math.max(1,0.89/Math.max(pk,1e-6)));   // peak to -1 dBFS, at most +20 dB
+ const out=new Float32Array(y.length);for(let i=0;i<y.length;i++)out[i]=y[i]*g;
+ return {pcm:voxResample(out,sr,VOX.rate),sr:VOX.rate,speechMs:(f1-f0+1)*20,quiet:speechDb<-42,clipped:pk>0.985}}
+
+/* anti-alias low-pass (windowed sinc) then linear interpolation */
+function voxResample(x,from,to){if(from===to)return x;const ratio=from/to;
+ const fc=0.45*to/from,N=31,M=(N-1)/2,h=new Float32Array(N);let sum=0;
+ for(let i=0;i<N;i++){const t=i-M;const w=0.42-0.5*Math.cos(2*Math.PI*i/(N-1))+0.08*Math.cos(4*Math.PI*i/(N-1));h[i]=(t===0?2*fc:Math.sin(2*Math.PI*fc*t)/(Math.PI*t))*w;sum+=h[i]}
+ for(let i=0;i<N;i++)h[i]/=sum;
+ const n=Math.floor(x.length/ratio),out=new Float32Array(n);
+ const lp=k=>{let s=0;for(let j=0;j<N;j++){const q=k+j-M;if(q>=0&&q<x.length)s+=x[q]*h[j]}return s};
+ for(let i=0;i<n;i++){const p=i*ratio,k=Math.floor(p),fr=p-k;out[i]=lp(k)*(1-fr)+lp(k+1)*fr}
+ return out}
+
+function voxWav(pcm,sr){const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+ for(let i=0;i<pcm.length;i++){const s=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true)}
+ return new Blob([b],{type:'audio/wav'})}
+
+const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
+const STT={off:false,until:0,last:null};
+/* recognition: free Whisper on the academy server first, Gemini as a backup; both write exactly what was said */
+async function transcribe(blob){const d=await blobB64(blob);STT.last=null;
+ if(!STT.off&&Date.now()>=STT.until){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),25000);
+  try{const r=await fetch(AI_PROXY+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:d})});
+   if(r.ok){const j=await r.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}}
+   else if(r.status===501||r.status===404)STT.off=true;else if(r.status===429)STT.until=Date.now()+5*60*1000}
+  catch(e){}finally{clearTimeout(tm)}}
+ const tx=await ai([{role:'user',parts:[{text:'Write down exactly the English words spoken in this recording, word for word, including any grammar mistakes or wrong words. Do not correct anything, do not translate, do not add anything. If nothing is spoken, reply with an empty line.'},{inline_data:{mime_type:(blob.type||'audio/wav').split(';')[0],data:d}}]}],0);
+ return cleanHeard(tx)}
+// Whisper sometimes "hears" a stock phrase in near-silence; drop those
+const cleanHeard=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return /^(thank you\.?|thanks for watching!?|you\.?|bye\.?|\[.*\]|\(.*\))$/i.test(t)?'':t};
+
+const MIC={rec:null};
+/* micToggle keeps its old contract: onText(text, wavBlob). opt: keep (button keeps its label), onState(rec|busy|idle),
+   auto (stop by itself after the learner finishes), max (seconds), silence (ms of quiet that ends the recording) */
+async function micToggle(btn,onText,opt={}){
+ if(MIC.rec){MIC.rec.stop('user');return}
+ stopSpeech();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(pick('المتصفح ده لا يدعم الميكروفون. جرّب Chrome أو Safari.','This browser cannot use the microphone. Try Chrome or Safari.','এই ব্রাউজারে মাইক্রোফোন চলে না। Chrome বা Safari ব্যবহার করুন।'));return}
+ const lbl=btn.innerHTML;let r;
+ btn.classList.add('rec','arm');
+ try{r=await voxStart({auto:opt.auto,max:opt.max||60,silence:opt.silence,wait:opt.wait,
+  onLevel:v=>btn.style.setProperty('--lv',v.toFixed(2)),
+  onTick:ms=>{if(!opt.keep&&ms>4000){const s=Math.floor(ms/1000);btn.textContent=`⏹ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}}})}
+ catch(e){btn.classList.remove('rec','arm');btn.style.removeProperty('--lv');
+  const denied=e&&/NotAllowed|Permission|Security/i.test(e.name+e.message);
+  toast(denied?pick('اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح','Allow microphone access in your browser settings','ব্রাউজারের সেটিংসে মাইক্রোফোনের অনুমতি দিন'):pick('مش قادر أفتح الميكروفون. اقفل أي تطبيق تاني بيستخدمه وجرّب تاني.','Could not open the microphone. Close other apps using it and try again.','মাইক্রোফোন চালু করা যায়নি। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।'));return}
+ btn.classList.remove('arm');MIC.rec=r;MIC.btn=btn;if(!opt.keep)btn.textContent='⏹ '+t('stop');opt.onState&&opt.onState('rec');
+ const res=await r.done;MIC.rec=null;btn.classList.remove('rec');btn.style.removeProperty('--lv');if(!opt.keep)btn.innerHTML=lbl;
+ const c=res.started||res.reason==='user'?voxClean(res.pcm,res.sr):null;
+ if(!c||c.speechMs<250){opt.onState&&opt.onState('idle');toast(pick('ما سمعتش صوتك. اضغط الزر وبعدين اتكلم بوضوح.','I did not hear you. Tap the button, then speak clearly.','আপনার কণ্ঠ শোনা যায়নি। বোতাম চেপে স্পষ্ট করে বলুন।'));return}
+ if(c.quiet)toast(pick('صوتك واطي شوية، قرّب الموبايل من بُقّك.','Your voice is quiet; hold the phone closer.','আপনার কণ্ঠ একটু নিচু; ফোনটা মুখের কাছে ধরুন।'));
+ const wav=voxWav(c.pcm,c.sr);wav.speechMs=c.speechMs;
+ btn.disabled=true;opt.onState&&opt.onState('busy');
+ try{await onText(await transcribe(wav),wav)}catch(e){toast(errMsg(e))}
+ btn.disabled=false;opt.onState&&opt.onState('idle')}
+
+/* ---------- word matching for speaking practice ---------- */
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function numWords(n){n=+n;if(n<20)return NUMW[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?' '+NUMW[n%10]:'');if(n<1000)return NUMW[Math.floor(n/100)]+' hundred'+(n%100?' '+numWords(n%100):'');if(n<10000)return numWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numWords(n%1000):'');return String(n)}
+const CONTR=[[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will'],[/'d\b/g,' would'],[/'m\b/g,' am'],[/\blet's\b/g,'let us'],[/'s\b/g,' s']];
+function spokenWords(s){let t=String(s).toLowerCase().replace(/[’‘`]/g,"'");CONTR.forEach(([a,b])=>t=t.replace(a,b));
+ t=t.replace(/(\d+):(\d+)/g,'$1 $2').replace(/(\d+)%/g,'$1 percent').replace(/\d+/g,m=>numWords(m)).replace(/-/g,' ');
+ return t.replace(/[^a-z' ]+/g,' ').replace(/'/g,'').split(/\s+/).filter(Boolean)}
+const near=(a,b)=>{if(a===b)return true;if(a.length<4||b.length<4)return false;
+ // forgive only spelling differences between British and American English: one letter more or less (colour/color,
+ // travelled/traveled) or s/c, s/z (practise/practice, organise/organize). A different sound (Amar/Omar) stays wrong.
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+ const ra=a.slice(i,a.length-j),rb=b.slice(i,b.length-j);
+ if((ra.length===1&&rb.length===0)||(ra.length===0&&rb.length===1))return !(j===0&&/^[sd]$/.test(ra+rb));   // a dropped final s / d (brothers, liked) is a real mistake
+ return ra.length===1&&rb.length===1&&['sc','cs','sz','zs'].includes(ra+rb)};
+/* compare the target sentence with what was heard: per word ok / missed, a score, and the words to practise */
+function pronCompare(target,said){const T=spokenWords(target),H=spokenWords(said);const n=T.length,m=H.length;
+ const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=near(T[i],H[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(near(T[i],H[j])){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ const words=String(target).split(/\s+/);let k=0;const marked=words.map(w=>{const c=spokenWords(w);if(!c.length)return {w,ok:true};const good=c.every(()=>ok[k++]);return {w,ok:good}});
+ const extra=Math.max(0,m-ok.filter(Boolean).length-(n-ok.filter(Boolean).length));
+ return {score:n?Math.round(ok.filter(Boolean).length/n*100):0,marked,extra}}
+/* speaking pace compared with the recorded model voice */
+async function paceOf(target,speechMs){try{const idx=await nrecLoad();const s=idx.m[nrecKey(target)];if(!s||!speechMs)return null;const r=speechMs/(s[2]-s[1]);return r>1.8?'slow':r<0.6?'fast':'ok'}catch(e){return null}}
+
+/* ===== Unit tests and the daily speaking challenge ===== */
+
+/* ---------- unit test: 10 questions from the five lessons of a unit, pass mark 80% ---------- */
+function unitQuestions(id){const out=[];const lessons=PATH.filter(l=>l.level+'.'+l.unit===id&&isReady(l.code));
+ for(const l of lessons){const L=contentFor(l.code);if(!L)continue;const qs=[...(L.ex||[]),...(L.lis&&L.lis.q||[])].filter(x=>x.t==='mc'||x.t==='gap');
+  const h=strH(id+l.code);const pickN=Math.min(2,qs.length);const used=new Set();
+  for(let k=0;used.size<pickN&&k<20;k++)used.add((h+k*7)%qs.length);
+  [...used].forEach(i=>out.push({...qs[i],from:l.code}))}
+ return out.sort((a,b)=>strH(id+a.q)-strH(id+b.q)).slice(0,10)}
+function uqBtn(id){const qs=PATH.filter(l=>l.level+'.'+l.unit===id&&isReady(l.code)).length;if(qs<3)return '';const sc=S.done.get('quiz:unit:'+id);
+ return `<a class="btn sm ${sc!=null?'ghost':''} uqbtn" href="#unitquiz/${id}">📝 ${pick('اختبار الوحدة','Unit test','ইউনিট টেস্ট')}${sc!=null?` · ✓ ${sc}%`:''}</a>`}
+V.unitquiz=(id)=>{const qs=unitQuestions(id);if(!S.uq||S.uq.id!==id)S.uq={id,ans:{},ok:{}};const Q=S.uq;const [lv,u]=id.split('.');
+ const answered=Object.keys(Q.ans).length,okN=Object.values(Q.ok).filter(Boolean).length,score=qs.length?Math.round(okN/qs.length*100):0;
+ const body=qs.map((x,i)=>{const a=Q.ans[i],ok=Q.ok[i];
+  if(x.t==='mc')return `<div class="ex"><div class="q ${hasAr(x.q)?'':'en'}">${i+1}. ${esc(x.q)}</div>${x.o.map((o,j)=>`<button class="op ${hasAr(o)?'':'en'} ${a===j?(ok?'good':'bad'):''} ${a!=null&&!ok&&j===x.c?'good':''}" data-uqmc="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${a!=null&&x.why?`<div class="why">${esc(x.why)}</div>`:''}</div>`;
+  return `<div class="ex"><div class="q en">${i+1}. ${esc(x.q)}</div><div class="row"><input class="inp en" style="flex:1;min-width:160px" data-uqin="${i}" value="${esc(a||'')}" ${ok!=null?'disabled':''} autocapitalize="off" autocomplete="off"><button class="btn" data-uqgap="${i}" ${ok!=null?'disabled':''}>${t('check')}</button></div>${ok!=null?`<div class="why"><b class="${ok?'okc':'err'}">${ok?t('correct'):t('wrong')}</b>${ok?'':` — ${t('answer')}: <span class="en">${esc(x.a[0])}</span>`}</div>`:''}</div>`}).join('');
+ const done=answered===qs.length&&qs.length>0;
+ set(`<div style="max-width:760px;margin:0 auto"><a href="#path" class="sm">← ${t('path')}</a>
+  <h1 class="mt">📝 ${pick('اختبار الوحدة','Unit test','ইউনিট টেস্ট')} <span class="pill lv lv-${lv}">${lv}</span> <span class="mut sm">${t('unit')} ${u}</span></h1>
+  <div class="mut">${esc(unitT(id))} · ${qs.length} ${pick('أسئلة من دروس الوحدة. النجاح من 80%.','questions from the unit lessons. Pass mark 80%.','টি প্রশ্ন, ইউনিটের পাঠ থেকে। পাস নম্বর ৮০%।')}</div>
+  <div class="steps mt"><i class="on" style="flex:${Math.max(answered,0.01)}"></i><i style="flex:${Math.max(qs.length-answered,0.01)}"></i></div>
+  <div class="card mt">${body||`<div class="empty">${t('soon')}</div>`}</div>
+  ${done?`<div class="card mt c"><div style="font-size:44px">${score>=80?'🏅':'💪'}</div><h2>${score}%</h2><p>${score>=80?pick('ممتاز! نجحت في اختبار الوحدة.','Great! You passed the unit test.','চমৎকার! আপনি ইউনিট টেস্টে পাস করেছেন।'):pick('قرّبت! راجع الدروس وجرّب تاني.','Almost! Review the lessons and try again.','প্রায় হয়ে গেছে! পাঠগুলো রিভিউ করে আবার চেষ্টা করুন।')}</p>
+   <div class="row" style="justify-content:center"><button class="btn" data-uqretry>↻ ${pick('إعادة الاختبار','Retake','আবার দিন')}</button><a class="btn pri" href="#path">${t('path')}</a></div></div>`:''}</div>`);
+ if(done&&!Q.saved){Q.saved=true;if(S.user)(async()=>{try{if(score>=80){await API.saveProgress('quiz:unit:'+id,score);S.done.set('quiz:unit:'+id,score);const p=await API.award('unit_test',id);if(p)bump(p)}}catch(e){toast(errMsg(e))}})();else toast(t('loginNeeded'))}};
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el||!S.uq)return;const d=el.dataset;
+ if(d.uqmc!=null){const x=unitQuestions(S.uq.id)[d.uqmc];S.uq.ans[d.uqmc]=+d.j;S.uq.ok[d.uqmc]=+d.j===x.c;keepY(()=>V.unitquiz(S.uq.id));return}
+ if(d.uqgap!=null){const x=unitQuestions(S.uq.id)[d.uqgap];const v=$(`[data-uqin="${d.uqgap}"]`).value;if(!v.trim())return;S.uq.ans[d.uqgap]=v;S.uq.ok[d.uqgap]=x.a.some(a=>normAns(a)===normAns(v));keepY(()=>V.unitquiz(S.uq.id));return}
+ if('uqretry' in d){const id=S.uq.id;S.uq=null;V.unitquiz(id);scrollTo(0,0)}});
+
+/* ---------- daily speaking challenge: one question a day, answer by voice, short feedback ---------- */
+const DAILY={
+ A:["What did you eat for breakfast today?","Describe your bedroom.","What do you usually do on Fridays?","Tell me about your best friend.","What is your favourite food, and why?","What time do you usually get up, and what do you do first?","Describe your city in three sentences.","What did you do last weekend?","What is the weather like today?","Who is in your family?","What do you like doing in your free time?","Describe your job or your school.","What is your favourite place in your town?","What are you going to do tomorrow?","How do you go to work or school?","What did you buy last week?","Tell me about a good holiday.","What is your favourite season, and why?","What can you cook?","Describe your morning routine."],
+ B:["Tell me about a time you helped someone.","What would you change about your city?","Describe a difficult day at work and what you learned from it.","Is it better to work for a big company or a small one?","Tell me about a person who inspired you.","What do you think about working from home?","Describe the best meal you have ever had.","How has your life changed in the last five years?","What advice would you give a new hotel employee?","Talk about a problem in your country and a possible solution.","Do you prefer travelling alone or with friends? Why?","Describe a guest or customer you will never forget.","What makes a good manager?","Tell me about a skill you want to learn, and why.","Should everyone learn more than one foreign language?","Describe a tradition in your country.","What would you do if you won a free trip anywhere?","How do you deal with stress?","Tell me about a mistake that taught you something.","Describe your dream job."],
+ C:["Is tourism good or bad for local culture?","How will artificial intelligence change customer service?","What does success mean to you?","Should hotels be judged by their staff or by their buildings?","Describe a decision you would make differently today.","Is social media making people more or less connected?","What is the most important quality in a leader, and why?","How can a city balance growth and heritage?","Do online reviews help or hurt small businesses?","What responsibilities do companies have to their workers?","Is it better to be a specialist or a generalist?","How should schools prepare young people for work?","What is one thing your culture could teach the world?","Should luxury be about things or about experiences?","How do you persuade someone who disagrees with you?","What would you say to your younger self?","Is it possible to be truly fluent in a second language?","What makes a story memorable?","How has migration shaped your community?","Describe a moment when you had to be diplomatic."]};
+function dailyQ(){const g=startLevel()[0];const list=DAILY[g]||DAILY.A;const d=Math.floor(Date.now()/86400000);return list[d%list.length]}
+function dailyCard(){const q=dailyQ();const st=ls.get('rb_daily',{});const done=st.day===today();
+ return `<div class="card mb daily"><div class="row"><b>🎙️ ${pick('تحدّي الكلام اليوم','Today\'s speaking challenge','আজকের কথা বলার চ্যালেঞ্জ')}</b><span class="sp"></span><span class="xs mut">${pick('دقيقة واحدة','1 minute','১ মিনিট')}</span></div>
+  <div class="row mt" style="flex-wrap:nowrap;align-items:flex-start"><button class="ib" data-say="${esc(q)}" aria-label="listen">🔊</button><div class="en" style="font-size:18px;font-weight:600;flex:1">${esc(q)}</div></div>
+  <div class="row mt"><button class="btn ${done?'':'pri'}" data-daily>${done?'🔁 '+pick('جاوب تاني','Answer again','আবার উত্তর দিন'):'🎤 '+pick('جاوب بصوتك','Answer by voice','কণ্ঠে উত্তর দিন')}</button><span class="xs mut">${pick('اتكلم لحد دقيقة. لما تسكت 3 ثواني هوقف لوحدي.','Speak for up to a minute. I stop when you are quiet for 3 seconds.','এক মিনিট পর্যন্ত বলুন। ৩ সেকেন্ড চুপ থাকলে আমি থামব।')}</span></div>
+  <div id="dailyOut" class="mt">${done&&st.fb?`<div class="ai">${esc(st.fb)}</div>`:''}</div></div>`}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-daily]');if(!el)return;const q=dailyQ();const out=$('#dailyOut');
+ return micToggle(el,async(said,wav)=>{if(!said){out.innerHTML=`<div class="err sm">${pick('لم أسمع كلامًا واضحًا، حاول مرة أخرى.','I did not catch that, try again.')}</div>`;return}
+  const url=URL.createObjectURL(wav);out.innerHTML=`<div class="xs mut en">${pick('سمعتُ','Heard')}: “${esc(said)}”</div><div class="mut mt">💭 …</div>`;
+  const prompt=`You are Mr. Robinho, a warm English teacher. Your student (level ${startLevel()}, first language ${LLN()}) answered this speaking question by voice: "${q}". Transcript from speech recognition (it may contain small recognition errors): """${said}"""
+Reply in exactly this format, short:
+✅ Better version: (their answer rewritten in natural, correct English at their level, at most 3 sentences)
+💡 Tip: (one short tip in ${LLN()} about their biggest mistake or how to sound more natural)
+⭐ Score: x/10`;
+  try{const fb=await ai([{role:'user',parts:[{text:prompt}]}],.4);ls.set('rb_daily',{day:today(),fb});
+   out.innerHTML=`<div class="xs mut en">${pick('سمعتُ','Heard')}: “${esc(said)}”</div><div class="ai mt">${esc(fb)}</div><button class="btn sm mt" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button>`;
+   if(S.user){const p=await API.award('speaking','daily:'+today());if(p)bump(p)}}catch(err){out.innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}},{max:60,silence:3500})});
 
 /* ===== Free library: stories, listening, conversations, speaking, story studio — open to everyone, no path needed ===== */
 let LIBP=null;const needLib=()=>(LIBP||(LIBP=new Promise((res,rej)=>{if(window.RB_LIB_BASE||window.RB_LIB)return res(window.RB_LIB_BASE||window.RB_LIB);const s=document.createElement('script');s.src='lib.js?v='+BUILD;s.onload=()=>res(window.RB_LIB);s.onerror=()=>{LIBP=null;rej(new Error(pick('تعذّر تحميل المكتبة، تأكد من الإنترنت.','Could not load the library.')))};document.head.appendChild(s)}).then(b=>{window.RB_LIB_BASE=window.RB_LIB_BASE||b;return b}))).then(()=>(window.RB_LIB=mergeLib()));
@@ -888,7 +1130,7 @@ V.speak=async(kind,id)=>{const D=await needLib();
  <div class="card mb sm"><div>🤖 ${pick('الذكاء الاصطناعي','AI')}: <span class="en">${esc(sp.ai)}</span></div><div>🧑 ${pick('أنت','You')}: <span class="en">${esc(sp.user)}</span></div><div>🎯 <span class="en">${esc(sp.goal)}</span></div>
  <div class="row mt">${sp.phrases.map(p=>`<button class="btn sm en" data-say="${esc(p)}">🔊 ${esc(p)}</button>`).join('')}</div></div>
  <div class="card"><div id="chat" class="col">${H.map(m=>m.role==='user'?`<div dir="auto" class="ubub">${esc(m.text)}</div>`:`<div class="ai row" style="align-items:flex-start;flex-wrap:nowrap"><button class="ib" data-say="${esc(m.text.split('✏️')[0].trim())}">🔊</button><div dir="auto" class="tap" style="white-space:pre-wrap">${esc(m.text)}</div></div>`).join('')}${S.rpBusy===key?'<div class="mut">…</div>':''}</div>
- ${S.liveOn?`<div class="livebox"><button class="bigmic ${S.liveState==='rec'?'rec':''}" data-livemic aria-label="mic">🎙️</button><div class="mut sm" id="liveStat">${liveLabel()}</div><div class="xs mut">${pick('اضغط للتحدث، واضغط مرة أخرى عند الانتهاء (أو زر المسافة على الكمبيوتر)','Tap to talk, tap again when done (or Space)')}</div></div>`:''}
+ ${S.liveOn?`<div class="livebox"><button class="bigmic ${S.liveState==='rec'?'rec':''}" data-livemic aria-label="mic">🎙️</button><div class="mut sm" id="liveStat">${liveLabel()}</div><div class="xs mut">${pick('اضغط وتكلّم؛ لما تسكت ثانيتين هبعت كلامك لوحدي (أو اضغط تاني، أو زر المسافة)','Tap and speak; when you pause for two seconds I send it by myself (or tap again, or Space)','চেপে কথা বলুন; দুই সেকেন্ড থামলে আমি নিজেই পাঠিয়ে দেব (বা আবার চাপুন, বা Space)')}</div></div>`:''}
  <form id="rpf" class="row mt"><input class="inp" name="m" style="flex:1" autocomplete="off" placeholder="${pick('اكتب أو اضغط 🎙️ وتكلّم','Type or press 🎙️')}"><button class="btn pri">➤</button><button type="button" class="btn acc" data-rpmic>🎙️</button></form>
  <div class="row mt"><label class="sm mut row"><input type="checkbox" data-autosay ${ls.get('rb_autosay',true)?'checked':''}> ${pick('اقرأ الردود بصوت مسموع','Read replies aloud')}</label><label class="sm mut row"><input type="checkbox" data-liveon ${S.liveOn?'checked':''}> ${pick('الوضع الصوتي الكامل','Voice-only mode')}</label><span class="sp"></span>${H.length>2?`<button class="btn" data-rpend="${key}">🏁 ${pick('إنهاء وتقرير الأداء','Finish & get report')}</button>`:''}</div>
  ${S.rpReport&&S.rpReport[key]?`<div class="ai mt">${esc(S.rpReport[key])}</div>`:''}</div></div>`);
@@ -940,19 +1182,19 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
   if(Object.keys(S.lq[d.lq]).length===qs.length&&S.user){const reason=kind==='read'?'reading':'listening';const ref=(kind==='read'?'':kind+':')+id;const p=await API.award(reason,ref);if(p)bump(p);const dc=(kind==='read'?'read:':'listen:')+id;const sc=Math.round(qs.filter((q,i)=>S.lq[d.lq][i]===q.c).length/qs.length*100);S.done.set(dc,sc);safe(()=>API.saveProgress(dc,sc));saveUserCache()}return}
  if('readall' in d){const x=window.RB_LIB.reading.texts.find(v=>v.id===r.split('/')[1]);el.disabled=true;await sayLines(x.paras,i=>$$('#paras .line').forEach((n,j)=>{n.classList.toggle('hl',j===i);if(j===i)n.scrollIntoView({block:'center',behavior:'smooth'})}),i=>$$('#paras .kt')[i]);el.disabled=false;return}
  if(d.playlines){const box=$('#'+d.playlines);const lines=$$('.line',box).map(n=>n.querySelector('[data-say]').dataset.say);el.disabled=true;await sayLines(lines,i=>$$('.line',box).forEach((n,j)=>n.classList.toggle('hl',j===i)),i=>$$('.line',box)[i]&&$$('.line',box)[i].querySelector('.kt'));el.disabled=false;return}
- if('rpmic' in d||'livemic' in d){const [,k,i]=r.split('/');const sp=rpSpec(window.RB_LIB,k,i);return micToggle(el,tx=>{if(tx)rpSend(k+':'+i,sp,tx)},{keep:'livemic' in d,onState:st=>{S.liveState=st==='rec'?'rec':st==='busy'?'busy':'idle';const l=$('#liveStat');if(l)l.textContent=liveLabel()}})}
+ if('rpmic' in d||'livemic' in d){const [,k,i]=r.split('/');const sp=rpSpec(window.RB_LIB,k,i);return micToggle(el,tx=>{if(tx)rpSend(k+':'+i,sp,tx)},{keep:'livemic' in d,auto:'livemic' in d,silence:'livemic' in d?2000:2500,max:45,onState:st=>{S.liveState=st==='rec'?'rec':st==='busy'?'busy':'idle';const l=$('#liveStat');if(l)l.textContent=liveLabel()}})}
  if(d.rpend)return rpEnd(d.rpend);
- if(d.mmic!=null){return micToggle(el,tx=>{S.mini.ans[d.mmic]=tx;const [, ,id]=r.split('/');keepY(()=>miniView(window.RB_LIB,id))})}
+ if(d.mmic!=null){return micToggle(el,tx=>{if(!tx)return;S.mini.ans[d.mmic]=tx;const [, ,id]=r.split('/');keepY(()=>miniView(window.RB_LIB,id))},{auto:true,silence:1800,max:30})}
  if(d.mshow!=null){S.mini.ans[d.mshow]=$(`[data-mans="${d.mshow}"]`).value;S.mini.shown[d.mshow]=true;const id=r.split('/')[2];keepY(()=>miniView(window.RB_LIB,id));
   const x=window.RB_LIB.mini.find(v=>v.id===id);say(x.qs[d.mshow].a);if(Object.keys(S.mini.shown).length===x.qs.length&&S.user){const p=await API.award('speaking','mini:'+id);if(p)bump(p)}return}
- if('wmic' in d){return micToggle(el,tx=>{const ta=$('#wtx');ta.value=(ta.value?ta.value+' ':'')+tx;S.ws.text=ta.value})}
+ if('wmic' in d){return micToggle(el,tx=>{if(!tx)return;const ta=$('#wtx');ta.value=(ta.value?ta.value+' ':'')+tx;S.ws.text=ta.value},{max:60,silence:4000})}
  if('wcheck' in d){const x=getSet(S.ws.id);const tx=$('#wtx').value.trim();S.ws.text=tx;if(tx.length<20)return toast(pick('اكتب قصة أطول قليلًا','Write a little more'));el.disabled=true;$('#wfb').innerHTML='<div class="mut">…</div>';
   try{S.ws.fb=await ai([{role:'user',parts:[{text:`An ${LLN()}-speaking learner (level ${startLevel()}) wrote a short story using these words: ${x.words.map(w=>w.w).join(', ')}.\nStory:\n"""${tx}"""\nReply with:\n1) The corrected story in English.\n2) The main mistakes, each with a short explanation in ${LLN()}.\n3) Which of the target words were used correctly.\n4) One idea to make the story more interesting.\n5) A score out of 10.`}]}],.4);$('#wfb').innerHTML=`<div class="ai">${esc(S.ws.fb)}</div>`}catch(err){$('#wfb').innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}el.disabled=false;return}
  if('wsave' in d){const tx=$('#wtx').value.trim();if(!tx)return;const x=getSet(S.ws.id);el.disabled=true;try{await API.addStory(x.title_en,tx,S.ws.fb?{text:S.ws.fb}:null);const p=await API.award('story',x.id+':'+today());if(p)bump(p);toast(t('saved'))}catch(err){toast(errMsg(err))}el.disabled=false;return}
  if('wshare' in d){const tx=$('#wtx').value.trim();if(!tx)return;if(!confirm(pick('تنشر قصتك في المجتمع؟','Share your story with the community?')))return;const x=getSet(S.ws.id);return once('post',async()=>{await API.addPost(`✍️ ${x.title_en}\n\n${tx}`);toast(t('saved'))})}
  if(d.delstory){if(!confirm(t('del')+'?'))return;await API.delStory(d.delstory);return V.write()}
 });
-function liveLabel(){return {rec:pick('🔴 أستمع إليك… اضغط مرة أخرى عند الانتهاء','🔴 Listening… tap again when done'),busy:pick('💭 يفكّر…','💭 Thinking…'),speak:pick('🔊 يتحدث…','🔊 Speaking…')}[S.liveState]||pick('اضغط 🎙️ وتكلّم','Tap 🎙️ and speak')}
+function liveLabel(){return {rec:pick('🔴 أستمع إليك… هوقف لوحدي لما تخلّص','🔴 Listening… I stop by myself when you finish','🔴 শুনছি… আপনি থামলে আমি নিজেই থামব'),busy:pick('💭 يفكّر…','💭 Thinking…'),speak:pick('🔊 يتحدث…','🔊 Speaking…')}[S.liveState]||pick('اضغط 🎙️ وتكلّم','Tap 🎙️ and speak')}
 document.addEventListener('change',e=>{const d=e.target.dataset;if('liveon' in d){S.liveOn=e.target.checked;if(S.liveOn){ls.set('rb_autosay',true)}const [r,k,i]=S.route.split('/');return keepY(()=>V[r](k,i))}if('hide' in d){S.show.hide=e.target.checked;const [r,k,i]=S.route.split('/');keepY(()=>V[r](k,i))}if('autosay' in d)ls.set('rb_autosay',e.target.checked)});
 document.addEventListener('input',e=>{if(e.target.id==='wtx'&&S.ws){S.ws.text=e.target.value;const x=getSet(S.ws.id);const p=$('#wpills');if(p&&x)p.innerHTML=wPills(x,S.ws.text)}
  if(e.target.dataset.mans!=null&&S.mini)S.mini.ans[e.target.dataset.mans]=e.target.value});
@@ -974,20 +1216,21 @@ async function shadow(box){const rows=$$('.line',box);if(!rows.length)return;sto
   while(tok===SP.tok&&Date.now()-t0<ms){show(i,'repeat',Math.round((Date.now()-t0)/ms*100));await wait(120,tok)}}
  if(tok===SP.tok){setBusy(-1);rows.forEach(n=>n.classList.remove('hl'));st.innerHTML=`<div class="okc sm"><b>✓ ${pick('أحسنت! أنهيت جولة الظل','Well done! Shadowing complete')}</b></div>`;setTimeout(()=>st.remove(),3500);if(S.user){const p=await API.award('speaking','shadow:'+S.route);if(p)bump(p)}}}
 
-/* pronunciation: compare what was heard with the target, word by word */
-const pw=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
-function pronCompare(target,said){const T=pw(target),H=pw(said);const n=T.length,m=H.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=T[i]===H[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(T[i]===H[j]){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
- const words=String(target).split(/\s+/);let k=0;const marked=words.map(w=>{const c=pw(w);if(!c.length)return {w,ok:true};const good=c.every(()=>ok[k++]);return {w,ok:good}});
- return {score:n?Math.round(ok.filter(Boolean).length/n*100):0,marked}}
+/* pronunciation: word matching is in voice.js (pronCompare) */
 async function pronCheck(btn,target){const box=btn.closest('.lt').querySelector('.pr');
- await micToggle(btn,async(said,blob)=>{const url=URL.createObjectURL(blob);if(!said){box.innerHTML=`<div class="err sm">${pick('لم أسمع كلامًا واضحًا، حاول مرة أخرى.','I did not catch that, try again.')}</div>`;return}
-  const r=pronCompare(target,said);const col=r.score>=85?'var(--ok)':r.score>=60?'#b45309':'var(--bad)';
-  box.innerHTML=`<div class="pronres"><div class="row sm"><b style="color:${col}">${r.score}%</b><span>${r.score>=85?pick('ممتاز! 🌟','Excellent! 🌟'):r.score>=60?pick('جيد، حسّن الكلمات الحمراء','Good, fix the red words'):pick('استمع مرة أخرى وكرّر','Listen again and repeat')}</span><span class="sp"></span><button class="btn sm" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button></div>
-   <div class="en mt">${r.marked.map(x=>`<span class="${x.ok?'pw-ok':'pw-bad'}">${esc(x.w)}</span>`).join(' ')}</div><div class="xs mut en mt">${pick('سمعتُ','Heard')}: “${esc(said)}”</div></div>`;
-  if(r.score>=60&&S.user){const p=await API.award('speaking','pron:'+today());if(p)bump(p)}},{keep:true,onState:st=>{btn.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
-
+ await micToggle(btn,async(said,wav)=>{box.innerHTML=pronResultHtml(target,said,wav,await paceOf(target,wav.speechMs));
+  const r=pronCompare(target,said);if(r.score>=60&&S.user){const p=await API.award('speaking','pron:'+today());if(p)bump(p)}},
+  {keep:true,auto:true,max:20,onState:st=>{btn.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
+/* the shared result card: score, every word green or red, words to practise, pace, and the learner's own voice */
+function pronResultHtml(target,said,wav,pace){const url=URL.createObjectURL(wav);
+ if(!said)return `<div class="err sm">${pick('لم أسمع كلامًا واضحًا، حاول مرة أخرى.','I did not catch that, try again.')}</div><button class="btn sm mt" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button>`;
+ const r=pronCompare(target,said);const col=r.score>=85?'var(--ok)':r.score>=60?'#b45309':'var(--bad)';
+ const bad=[...new Set(r.marked.filter(x=>!x.ok).map(x=>x.w.replace(/[^A-Za-z'’-]/g,'')).filter(Boolean))].slice(0,4);
+ const paceTx=pace==='slow'?pick('🐢 حاول تتكلم أسرع شوية','🐢 Try to speak a little faster','🐢 আরেকটু দ্রুত বলার চেষ্টা করুন'):pace==='fast'?pick('🐇 هدّي شوية ووضّح الكلمات','🐇 Slow down a little and say every word clearly','🐇 একটু ধীরে, প্রতিটি শব্দ স্পষ্ট করে বলুন'):pace==='ok'?pick('⏱️ سرعتك طبيعية','⏱️ Natural speed','⏱️ স্বাভাবিক গতি'):'';
+ return `<div class="pronres"><div class="row sm"><b style="color:${col};font-size:18px">${r.score}%</b><span>${r.score>=85?pick('ممتاز! 🌟','Excellent! 🌟'):r.score>=60?pick('جيد، حسّن الكلمات الحمراء','Good, fix the red words'):pick('استمع مرة أخرى وكرّر','Listen again and repeat')}</span><span class="sp"></span><button class="btn sm" data-playme="${url}">▶ ${pick('اسمع صوتك','Hear yourself')}</button></div>
+  <div class="en mt" style="font-size:17px">${r.marked.map(x=>`<span class="${x.ok?'pw-ok':'pw-bad'}">${esc(x.w)}</span>`).join(' ')}</div>
+  ${bad.length?`<div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="xs mut">${pick('تدرّب على:','Practise:','অনুশীলন করুন:')}</span>${bad.map(w=>`<button class="btn sm ghost en" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`:''}
+  ${paceTx?`<div class="xs mut mt">${paceTx}</div>`:''}<div class="xs mut en mt">${pick('سمعتُ','Heard')}: “${esc(said)}”</div></div>`}
 /* voice studio */
 function openVoiceStudio(){const draw=()=>{const vs=accentVoices();m.querySelector('.card').innerHTML=`<div class="row"><h2 style="margin:0">🎙️ ${pick('استوديو الصوت','Voice studio')}</h2><span class="sp"></span><button class="ib" data-x>✕</button></div>
  <label class="row mt" style="font-weight:600"><input type="checkbox" id="vcRec" ${VC.rec?'checked':''}> ${pick('الأصوات الطبيعية المسجّلة (الأفضل)','Recorded natural voices (best)')}</label><p class="xs mut" style="margin:2px 0 10px">${pick('تُستخدم في الدروس والقصص والحوارات المسجّلة. الجمل غير المسجّلة تُقرأ بصوت الجهاز المختار بالأسفل.','Used for recorded lessons and stories; other sentences use the device voice below.')}</p>

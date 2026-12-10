@@ -119,3 +119,26 @@ body.speaking .stopfab{display:block}@media (min-width:821px){.stopfab{bottom:24
 .langm button.on{background:var(--soft,#eef);font-weight:700}
 .langm button[lang=bn],html[lang=bn] body{font-family:"Noto Sans Bengali","Kohinoor Bangla","Bangla Sangam MN","Nirmala UI",system-ui,sans-serif}
 html[lang=bn] body{line-height:1.75}
+/* voice engine: live level ring on the mic button while recording */
+.rec{--lv:0;box-shadow:0 0 0 calc(2px + var(--lv)*10px) rgba(220,38,38,calc(.18 + var(--lv)*.35))!important;transition:box-shadow 60ms linear}
+.rec.arm{opacity:.75}
+.bigmic.rec{box-shadow:0 0 0 calc(4px + var(--lv)*22px) rgba(220,38,38,calc(.15 + var(--lv)*.35))!important}
+/* generated practice: put the words in order, say it aloud */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:15px;cursor:pointer}
+.chip:disabled{opacity:.35;cursor:default}
+.chip.on{background:var(--soft,#eef2ff);border-color:var(--pri);opacity:1}
+.ordline{min-height:40px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1px dashed var(--line);border-radius:10px;margin-top:6px}
+.sayit{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.sayit h3{margin:0 0 4px}
+.say-it{padding:8px 0;border-bottom:1px solid var(--line)}
+.say-it .btn.mic{min-width:44px}
+.pronres{margin-top:6px}
+.say-it.line{display:block;padding:10px 0}
+.say-it .pr{margin-top:4px}
+.say-it .kt{font-size:17px;line-height:1.5}
+.uqbtn{margin-top:10px}
+.daily .ai{white-space:pre-wrap}
+.spoil{filter:blur(5px);cursor:pointer;background:var(--soft,#eef2f7);border-radius:6px;padding:0 6px;transition:filter .2s;user-select:none}
+.spoil.show{filter:none;user-select:auto}
+.spoil:focus-visible{outline:2px solid var(--pri,#2563eb);outline-offset:2px}
