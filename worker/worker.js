@@ -171,10 +171,26 @@ async function pickModels(key, env) {
   return MODEL_LIST;
 }
 
+// v19: "expression of the day" in the owner's own Telegram channel. Runs only when the owner has added
+// TG_TOKEN (a secret, from @BotFather) and TG_CHAT (the channel, e.g. @robinho_english) in Cloudflare.
+const SITE = 'https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/';
+const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function postDaily(env) {
+  if (!env.TG_TOKEN || !env.TG_CHAT) return;
+  const L = await (await fetch(SITE + 'say/daily.json', { cf: { cacheTtl: 3600 } })).json();
+  if (!Array.isArray(L) || !L.length) return;
+  const day = Math.floor((Date.now() + 4 * 3600e3) / 864e5);          // the same day number as the admin tool (Muscat time)
+  const x = L[day % L.length];
+  const text = `🗣️ <b>تعبير اليوم</b>\n\n<b>${escH(x.en)}</b>\nيعني: ${escH(x.ar)}\n\nمثال: <i>${escH(x.ex)}</i>\n\n🔊 اسمع النطق واتدرّب ببلاش:\n${SITE}say/${x.slug}.html`;
+  await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: false }) });
+}
+
 export default {
   // daily keep-alive: a tiny read so the free database stays awake
   async scheduled(event, env, ctx) {
     ctx.waitUntil(fetch(SUPABASE_URL + '/rest/v1/rpc/ping', { method: 'POST', headers: { apikey: SUPABASE_PUBLIC_KEY, 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {}));
+    ctx.waitUntil(postDaily(env).catch(() => {}));
   },
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';

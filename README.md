@@ -354,3 +354,10 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - 🎯 Scored shadowing: a button next to every "play all"; scores each line, lines under 70% go to the notebook.
 - 🧊 Streak freeze: one missed day a week is forgiven (needs `src/db/migration-07.sql` run once in Supabase).
 - 📊 Optional GoatCounter analytics (no cookies): the admin enters the site code in the admin overview; the privacy page explains it.
+
+## 24. v19 growth (Dec 2026)
+- 🔎 Google pages: `src/build/seo.py` (run by build.sh) writes `say/` (one page per life-topic expression, a page per topic, an index), `say/daily.json`, `sitemap.xml`, `robots.txt`. The beta page is `noindex`.
+- 🎁 Bring a friend: `?ref=<code>` links; reward counted on the server (`src/db/migration-08.sql`: 50 points each after the friend's first lesson, max 30 per inviter).
+- ⚔️ Challenge a friend: `#ch/<call>/<stars>/<name>`; visitors can try a call without signing up, then are invited to sign up.
+- 📣 Admin → overview: expression-of-the-day story/post images, caption, 30-day calendar.
+- 📨 Telegram channel post every morning from the worker when `TG_TOKEN` and `TG_CHAT` are set in Cloudflare.

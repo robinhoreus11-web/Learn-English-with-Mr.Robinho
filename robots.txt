@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /beta/
+Sitemap: https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/sitemap.xml
