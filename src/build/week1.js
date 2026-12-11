@@ -78,11 +78,8 @@ function freezeNote(){const me=S.me||{};if(!('streak_freeze_week' in me))return 
  return `<div class="card slim"><span>🧊</span><span class="sm">${used?pick('استخدمت تجميد السلسلة الأسبوع ده. الأسبوع الجاي هيرجع.','You used this week\'s streak freeze. It comes back next week.','এই সপ্তাহের ফ্রিজ ব্যবহার হয়েছে।'):pick('عندك تجميد سلسلة: لو فوّت يوم واحد الأسبوع ده، سلسلتك ما تتكسرش.','You have a streak freeze: miss one day this week and your streak stays.','এই সপ্তাহে একদিন বাদ দিলেও ধারা থাকবে।')}</span></div>`}
 
 /* ---------- 📊 privacy-friendly analytics (GoatCounter: no cookies, no personal data), switched on from the admin panel ---------- */
-let GC=null;const GC_DEFAULT='moatazrobinho';safe(()=>API.settings(),[]).then(rows=>{const r=(rows||[]).find(x=>x.key==='analytics');const code=(r&&r.value&&String(r.value.goatcounter||'').trim())||GC_DEFAULT;
- if(!/github\.io$/.test(location.hostname)||/[?&]mock=1/.test(location.search))return;
- if(!code||!/^[a-z0-9-]{2,40}$/i.test(code))return;GC=code;window.goatcounter={no_onload:true};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=`https://${code}.goatcounter.com/count`;
- s.onload=()=>gcHit();document.head.append(s)});
-function gcHit(){try{if(!GC||!window.goatcounter||!goatcounter.count)return;const r=(location.hash.slice(1).split('/')[0])||'home';goatcounter.count({path:'/'+r,title:r})}catch(e){}}
+let GC='moatazrobinho';const GC_DEFAULT=GC;
+function gcHit(){try{if(!/github\.io$/.test(location.hostname)||!window.goatcounter||!goatcounter.count)return;const r=(location.hash.slice(1).split('/')[0])||'home';goatcounter.count({path:'/'+r,title:r})}catch(e){}}
 addEventListener('hashchange',gcHit);
 {const _ad=V.admin;V.admin=async(tab)=>{await _ad(tab);if((tab||'home')!=='home'||!isAdmin())return;let cur='';try{const rows=await API.settings();const r=(rows||[]).find(x=>x.key==='analytics');cur=(r&&r.value&&r.value.goatcounter)||GC_DEFAULT}catch(e){}
  $('#main').insertAdjacentHTML('beforeend',`<div class="card mt"><h3>📊 ${pick('قياس الاستخدام (مجاني، من غير كوكيز)','Usage analytics (free, no cookies)')}</h3>

@@ -24,7 +24,7 @@ html=f'''<!DOCTYPE html>
 <script src="supabase.js"></script><script src="data.js?v={BUILD}"></script>
 <script>const BUILD='{BUILD}';{pl}</script>
 <script>{api}
-{app}</script></body></html>'''
+{app}</script><script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 (b.parent/'index.html').write_text(html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex">',1))
 (b.parent/'version.json').write_text(json.dumps({'v':BUILD}))
 root=html.replace('<meta name="robots" content="noindex">','').replace('<span class="pill" style="background:#c8a24a;color:#1b1b1b">BETA</span>','')
