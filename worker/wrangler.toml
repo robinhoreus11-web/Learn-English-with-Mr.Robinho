@@ -5,6 +5,12 @@ name = "robinho-ai"
 main = "worker.js"
 compatibility_date = "2026-12-05"
 workers_dev = true
+# keep variables and secrets set in the Cloudflare dashboard (TG_TOKEN is one) on every deploy
+keep_vars = true
+
+[vars]
+# the public Telegram channel for the daily "expression of the day" post (not a secret)
+TG_CHAT = "@robinho_english"
 
 [ai]
 binding = "AI"
