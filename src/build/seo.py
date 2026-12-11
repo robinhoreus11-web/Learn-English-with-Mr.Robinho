@@ -89,7 +89,7 @@ def page(title, desc, path, body, ld=None, lang='ar'):
 <meta name="theme-color" content="#f8f1e4"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="say.css?v={VOICE_V}">{ldj}</head>
 <body><div class="w"><header><a class="brand" href="../">LEARN ENGLISH WITH <b>Mr. ROBINHO</b></a><a class="cta" href="../#auth/up">ابدأ ببلاش</a></header>
 {body}
-<footer>© {datetime.date.today().year} Mr. Robinho · <a href="./">كل التعبيرات</a> · <a href="../#privacy">الخصوصية</a></footer></div><script src="say.js?v={VOICE_V}" defer></script></body></html>'''
+<footer>© {datetime.date.today().year} Mr. Robinho · <a href="./">كل التعبيرات</a> · <a href="../#privacy">الخصوصية</a></footer></div><script src="say.js?v={VOICE_V}" defer></script><script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 
 
 def callkey(s):
