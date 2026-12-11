@@ -276,3 +276,10 @@ details.card summary{cursor:pointer;list-style:none}
 /* sound blocked notice (in-app browsers) */
 .audblk{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:9999;display:flex;gap:8px;align-items:center;background:var(--ink,#1e3433);color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:.92rem}
 .audblk span{flex:1}.audblk .ib{background:transparent;color:#fff;border:0}
+
+/* v19 teams */
+.tmrow{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.tmi{font-size:1.6rem}
+.tmstats .big{font-size:1.6rem}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tmtable{overflow-x:auto;padding:8px}.tmtable table{width:100%;border-collapse:collapse;font-size:.88rem;white-space:nowrap}
+.tmtable th,.tmtable td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}.tmtable tr.tmidle{opacity:.55}
+.tmok{text-align:center;padding:24px}.tmlink{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}

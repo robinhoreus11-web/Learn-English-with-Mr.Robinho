@@ -361,3 +361,4 @@ Measured before: recorded voices -22.5 LUFS (quiet on phone speakers); first sou
 - ⚔️ Challenge a friend: `#ch/<call>/<stars>/<name>`; visitors can try a call without signing up, then are invited to sign up.
 - 📣 Admin → overview: expression-of-the-day story/post images, caption, 30-day calendar.
 - 📨 Telegram channel post every morning from the worker when `TG_TOKEN` and `TG_CHAT` are set in Cloudflare.
+- 🏨 Teams (`#teams`, `#team/<id>`, `#join/<CODE>`): any member makes up to 5 teams; staff join with a 6-letter code, a link or a QR poster; the owner sees only progress (level, points, streak, lessons this week / total, certificates, last active) and can export CSV. Server side: `src/db/migration-09.sql` (run on Supabase 11 Dec 2026).
