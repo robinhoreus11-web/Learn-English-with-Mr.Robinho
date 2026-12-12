@@ -153,7 +153,7 @@ async function sayLines(lines,onLine,elFor){stopSpeech();const tok=SP.tok;setBus
  const tts=async i=>{onLine&&onLine(i);const el=E(i);SP.onProg=el?(f=>kara(el,f)):null;await sayLine(lines[i],tok);SP.onProg=null;if(tok===SP.tok&&el)kara(el,1)};
  try{const idx=await nrecLoad();const seg=i=>VC.rec&&idx.m[nrecKey(lines[i])];let i=0;
   while(i<lines.length&&tok===SP.tok){const s=seg(i);if(!s){await tts(i);i++;continue}
-   let j=i;while(j+1<lines.length){const p=seg(j),t=seg(j+1);if(t&&t[0]===s[0]&&t[1]>=p[2]&&t[1]-p[2]<1500)j++;else break}
+   let j=i;while(j+1<lines.length){const p=seg(j),t=seg(j+1);if(t&&t[0]===s[0]&&t[1]>=p[2]&&t[1]-p[2]<1500&&p[2]-p[1]<8000&&t[2]-t[1]<8000)j++;else break}
    const segs=[];for(let q=i;q<=j;q++){const m=seg(q);segs.push([m[1]/1000,m[2]/1000])}
    const base=i;const n=await playRange(NREC.base+idx.f[s[0]],segs,tok,{onSeg:k=>{if(k>0){const pe=E(base+k-1);if(pe)kara(pe,1)}onLine&&onLine(base+k)},onProg:(k,f)=>{const el=E(base+k);if(el)kara(el,f)}});
    if(tok!==SP.tok)break;for(let q=base;q<base+n;q++){const el=E(q);if(el)kara(el,1)}
