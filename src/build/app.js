@@ -80,7 +80,7 @@ function nextLesson(){const from=LEVELS.indexOf(startLevel());const list=PATH.fi
 /* ---------- speech: recorded natural voices first, then the browser voice ---------- */
 const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:null,base:IN_BETA?'../':'',unlocked:false};
 const ADBG=(()=>{try{const q=new URLSearchParams(location.search).get('audiodebug');if(q!=null)localStorage.setItem('rb_adbg',q==='0'?'0':'1');return localStorage.getItem('rb_adbg')}catch(e){return null}})();
-const adbgOn=()=>ADBG==='1'||(ADBG!=='0'&&typeof isAdmin==='function'&&isAdmin());
+const adbgOn=()=>ADBG==='1';
 function alog(m){if(!adbgOn())return;let b=document.getElementById('adbg');if(!b){b=document.createElement('div');b.id='adbg';b.style.cssText='position:fixed;left:4px;right:4px;top:60px;z-index:99999;background:rgba(0,0,0,.82);color:#7f7;font:11px/1.35 monospace;padding:6px;border-radius:8px;max-height:42vh;overflow:hidden;pointer-events:none;direction:ltr;text-align:left;white-space:pre-wrap';document.body.appendChild(b)}const a=NREC.au;const st=a?` [rs${a.readyState} ns${a.networkState} t${a.currentTime.toFixed(1)} ${a.paused?'P':'>'}${a.muted?'M':''} v${a.volume}]`:'';b.textContent=(new Date().toISOString().slice(14,21)+' '+m+st+'\n'+b.textContent).slice(0,1600)}
 const nrecNorm=s=>String(s).trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
 function nrecKey(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(nrecNorm(s))){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
