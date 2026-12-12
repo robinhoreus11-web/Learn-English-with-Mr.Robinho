@@ -230,17 +230,21 @@ async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(
  if(r==='verify')return V.verify(a[0]);
  if(r==='cert')return V.cert(a[0]);
  if(S.recovery)return V.newpass();
- if(!S.user&&promoOn()&&!['auth','home','','privacy','placement','ch','call','join'].includes(r)){ls.set('rb_after_login',location.hash);toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
+ if(!S.user&&promoOn()&&!guestTry(r,a)&&!['auth','home','','privacy','placement','ch','call','join'].includes(r)){ls.set('rb_after_login',location.hash);if(r==='read'||r==='lesson'){toast(pick('عجبتك؟ اعمل حساب ببلاش وكمّل كل القصص والدروس 📖','Liked it? Sign up free to continue all stories and lessons 📖','ভালো লেগেছে? বিনামূল্যে সাইন আপ করে সব পড়া চালিয়ে যান 📖'));return go('auth/up')}toast(pick('سجّل دخولك مجانًا وكل المنصة مفتوحة لك شهر كامل 🎁','Sign in for free and the whole platform is open to you for a month 🎁','বিনামূল্যে সাইন ইন করুন, পুরো প্ল্যাটফর্ম এক মাস আপনার জন্য খোলা 🎁'));return go('auth/up')}
  if(!S.user&&!['auth','lesson','placement','home','','library','read','listen','speak','write','lib','tutor','skills','libquiz','privacy','unitquiz','pairs','videos','video','ms','listen20','topics','topic','tsub','tvid','wrapped','sounds','call','ch','join'].includes(r)){return go('home')}
  if(S.user&&S.me&&!S.me.goal&&!ls.get('rb_onb_skip_'+S.user.id)&&!S.backOnce&&r!=='onboard'&&r!=='lesson'&&r!=='placement')return go('onboard');
  shell();scrollTo(0,0);
- try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a)}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
+ try{const fn=V[r||(S.user?'path':'home')]||(S.user?V.path:V.home);await fn(...a);if(!S.user&&((r==='read'&&a[0])||r==='lesson'))main.insertAdjacentHTML('beforeend',guestCta())}catch(e){console.error(e);main.innerHTML=`<div class="card err">${esc(errMsg(e))}</div>`}}
+/* a guest can try one story (the first one opened) and the first lesson, then is asked to sign up */
+function guestTry(r,a){if(r==='library'||(r==='read'&&!a[0]))return true;if(r==='lesson')return a[0]==='A1.1.1';
+ if(r==='read'&&a[0]){const k=ls.get('rb_guest_story');if(!k){ls.set('rb_guest_story',a[0]);return true}return k===a[0]}return false}
+function guestCta(){return `<div class="card mt" style="max-width:780px;margin:16px auto;text-align:center;border:2px solid var(--acc,#e2743c)"><h3>${pick('عجبك؟ 😍','Did you like it? 😍','ভালো লেগেছে? 😍')}</h3><p>${pick('اعمل حساب ببلاش في دقيقة، وكمّل 51 قصة و175 درس، وتقدمك يتحفظ.','Create a free account in a minute to continue 51 stories and 175 lessons, and save your progress.','এক মিনিটে বিনামূল্যে অ্যাকাউন্ট খুলুন, সব গল্প ও পাঠ চালিয়ে যান।')}</p><a class="btn big pri" href="#auth/up">${t('startFree')}</a></div>`}
 const set=html=>{$('#main').innerHTML=html};
 
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{if(S.user)return go('path');const n=PATH.filter(l=>isReady(l.code)).length;
- set(`${promoBanner()}<div class="hero pic"><div class="hbg" role="img" aria-label="${esc(pick('شاب وبنت بيتكلموا إنجليزي في كافيه','Two friends speaking English at a café','দুই বন্ধু ক্যাফেতে ইংরেজি বলছে'))}"></div><div class="htxt"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big pri" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" href="#placement">${t('placement')}</a><a class="btn big ghost" href="#library">📚 ${t('library')}</a></div></div></div>
+ set(`${promoBanner()}<div class="hero pic"><div class="hbg" role="img" aria-label="${esc(pick('شاب وبنت بيتكلموا إنجليزي في كافيه','Two friends speaking English at a café','দুই বন্ধু ক্যাফেতে ইংরেজি বলছে'))}"></div><div class="htxt"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big pri" href="#auth/up">${t('startFree')}</a>${S.user?'':`<a class="btn big ghost" href="#read/o-lion-mouse">📖 ${pick('جرّب قصة من غير حساب','Try a story, no account','অ্যাকাউন্ট ছাড়া একটি গল্প')}</a>`}<a class="btn big ghost" href="#placement">${t('placement')}</a><a class="btn big ghost" href="#library">📚 ${t('library')}</a></div></div></div>
  <div class="grid g3 mt">${[['🧭',pick('مسار واضح من A1 إلى C2','A clear path from A1 to C2'),pick('175 درسًا مرتبة في 35 وحدة، تعرف دائمًا ما هو درسك التالي.','175 lessons in 35 units; you always know your next lesson.')],
   ['🔊',pick('أصوات طبيعية','Natural voices'),pick('استمع لكل حوار بصوت طبيعي، واضغط على أي كلمة لتعرف معناها.','Hear every dialogue in a natural voice and tap any word for its meaning.')],
   ['🤖',pick('تصحيح ذكي','Smart feedback'),pick('اكتب أو سجّل صوتك، والمعلّم الذكي يصحح لك ويشرح بالعربي.','Write or record yourself; the AI tutor corrects you and explains.')],
