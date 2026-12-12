@@ -235,7 +235,7 @@ const set=html=>{$('#main').innerHTML=html};
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{if(S.user)return go('path');const n=PATH.filter(l=>isReady(l.code)).length;
- set(`${promoBanner()}<div class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big" style="background:#fff;color:var(--pri);border:0" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#placement">${t('placement')}</a><a class="btn big ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#library">📚 ${t('library')}</a></div></div>
+ set(`${promoBanner()}<div class="hero pic"><div class="hbg" role="img" aria-label="${esc(pick('شاب وبنت بيتكلموا إنجليزي في كافيه','Two friends speaking English at a café','দুই বন্ধু ক্যাফেতে ইংরেজি বলছে'))}"></div><div class="htxt"><h1>${t('heroT')}</h1><p>${t('heroP')}</p><div class="row mt"><a class="btn big pri" href="#auth/up">${t('startFree')}</a><a class="btn big ghost" href="#placement">${t('placement')}</a><a class="btn big ghost" href="#library">📚 ${t('library')}</a></div></div></div>
  <div class="grid g3 mt">${[['🧭',pick('مسار واضح من A1 إلى C2','A clear path from A1 to C2'),pick('175 درسًا مرتبة في 35 وحدة، تعرف دائمًا ما هو درسك التالي.','175 lessons in 35 units; you always know your next lesson.')],
   ['🔊',pick('أصوات طبيعية','Natural voices'),pick('استمع لكل حوار بصوت طبيعي، واضغط على أي كلمة لتعرف معناها.','Hear every dialogue in a natural voice and tap any word for its meaning.')],
   ['🤖',pick('تصحيح ذكي','Smart feedback'),pick('اكتب أو سجّل صوتك، والمعلّم الذكي يصحح لك ويشرح بالعربي.','Write or record yourself; the AI tutor corrects you and explains.')],

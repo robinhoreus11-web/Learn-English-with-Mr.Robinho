@@ -297,3 +297,20 @@ details.card summary{cursor:pointer;list-style:none}
 .bmeta{gap:6px;margin-top:4px;flex-wrap:wrap}
 .rhead{display:flex;gap:16px;align-items:flex-end}.rcv{width:118px;flex:none}@media(min-width:700px){.rcv{width:160px}}
 .shc.book{flex-basis:140px}.shc.book .shthumb{aspect-ratio:3/4;border-radius:6px 12px 12px 6px}
+
+/* home hero with the illustrated café scene (img/hero-*.webp): picture on one side, words on the calm sky */
+.hero.pic{background:#eaf4f3;color:#1e3433;padding:0;border-radius:26px 26px 26px 6px;overflow:hidden;position:relative;min-height:0}
+.hero.pic:after{display:none}
+.hero.pic .hbg{aspect-ratio:16/9;background:url(img/hero-900.webp) left center/cover no-repeat}
+.hero.pic .htxt{position:relative;padding:18px 20px 22px;background:linear-gradient(180deg,#e9f3f2,#f7efe2)}
+.hero.pic h1{color:#1e3433;font-size:28px;margin:0 0 6px}
+.hero.pic p{color:#35514f;max-width:520px}
+.hero.pic .btn{color:#0f6e6a;border-color:rgba(15,110,106,.45);background:rgba(255,255,255,.55);min-width:0}
+.hero.pic .btn.pri,.hero.pic .btn:first-child{background:#0f6e6a;color:#fff;border-color:#0f6e6a;box-shadow:0 6px 16px rgba(15,110,106,.28)}
+@media(min-width:760px){
+ .hero.pic{min-height:440px;display:flex;align-items:center}
+ .hero.pic .hbg{position:absolute;inset:0;aspect-ratio:auto;background-image:url(img/hero-1600.webp);background-position:left center}
+ [dir=ltr] .hero.pic .hbg{transform:scaleX(-1)}
+ .hero.pic .htxt{background:none;width:52%;padding:34px 40px}
+ .hero.pic h1{font-size:40px}
+}
