@@ -26,7 +26,7 @@ V.library=async()=>{const D=await needLib();
 /* illustrated covers (covers/<id>.webp); a text without a picture gets a coloured cover with its title */
 const CVP=()=>(IN_BETA?'../':'')+'covers/';
 const cvHue=id=>[...String(id)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
-const coverBox=(x,cls='')=>`<div class="bcv ${cls}" style="--h:${cvHue(x.id)}"><span class="bft en">${esc(x.title_en)}</span><img loading="lazy" src="${CVP()}${encodeURIComponent(x.id)}.webp" alt="" onerror="this.remove()"></div>`;
+const coverBox=(x,cls='')=>`<div class="bcv ${cls}" style="--h:${cvHue(x.id)}"><span class="bft en">${esc(x.title_en)}</span><img loading="lazy" src="${CVP()}${encodeURIComponent(x.id)}.webp?b=${BUILD}" alt="" onerror="this.remove()"></div>`;
 const bookCard=x=>`<a class="book" href="#read/${x.id}">${coverBox(x)}<div class="bti">${esc(x.title)}</div><div class="row bmeta">${lvPill(x.level)}<span class="xs mut">${x.min} ${pick('د','min')}</span>${S.done.has('read:'+x.id)?'<span class="okc">✓</span>':''}</div></a>`;
 V.read=async(id)=>{const D=await needLib();const T=D.reading.texts;
  if(!id){const f=S.rf||'all',lv=S.rl||'all';const lst=T.filter(x=>(f==='all'||f==='plan'||x.track===f)&&(lv==='all'||x.level===lv)).sort((a,b)=>LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level));const names={all:pick('الكل','All'),graded:'🪜 '+pick('متدرّج A1–C2','Graded A1–C2'),stories:pick('قصص قصيرة','Short stories'),classics:pick('روايات ومآسٍ','Classics'),ielts:pick('قراءة آيلتس','IELTS reading'),plan:'📅 '+pick('خطة 4 أسابيع','4-week plan')};
