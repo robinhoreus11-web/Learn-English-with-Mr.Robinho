@@ -1,5 +1,8 @@
 import pathlib,time,json
 BUILD=time.strftime('%Y%m%d%H%M%S')
+import hashlib as _hl,json as _jj
+# one version per story cover, from the picture itself, so a new cover shows at once and an unchanged one stays cached
+CVV=_jj.dumps({p.stem:_hl.md5(p.read_bytes()).hexdigest()[:8] for p in sorted((pathlib.Path(__file__).resolve().parent.parent.parent/'covers').glob('*.webp'))},separators=(',',':'))
 b=pathlib.Path(__file__).parent
 import importlib as _il,sys as _sys;_sys.path.insert(0,str(b));_vd=_il.import_module('videos_data')
 _ms=_il.import_module('ministories')
@@ -22,7 +25,7 @@ html=f'''<!DOCTYPE html>
 <span class="pill" style="background:#c8a24a;color:#1b1b1b">BETA</span><span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
 <script src="supabase.js"></script><script src="data.js?v={BUILD}"></script>
-<script>const BUILD='{BUILD}';{pl}</script>
+<script>const BUILD='{BUILD}';const CVV={CVV};{pl}</script>
 <script>{api}
 {app}</script><script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'''
 (b.parent/'index.html').write_text(html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex">',1))
