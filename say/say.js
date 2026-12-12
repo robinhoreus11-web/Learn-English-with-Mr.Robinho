@@ -1,4 +1,4 @@
-(()=>{let M=null,A=null,stopAt=0,btn=null;const load=()=>M||(M=fetch('../index.json?v=8').then(r=>r.json()).catch(()=>null));
+(()=>{let M=null,A=null,stopAt=0,btn=null;const load=()=>M||(M=fetch('../index.json?v=9').then(r=>r.json()).catch(()=>null));
 function key(s){s=String(s).trim().replace(/\s+/g,' ').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').toLowerCase();let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 function off(){if(btn)btn.classList.remove('on');btn=null}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-say]');if(!b)return;const j=await load();const t=b.dataset.say;const m=j&&j.m[key(t)];
