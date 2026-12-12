@@ -8,6 +8,7 @@ cd build
 python3 make_data.py         # -> src/data.js
 python3 make_lib.py          # -> src/lib.js (adds the graded readings)
 python3 make_bn.py          # -> src/data_bn.js (Bengali goals, units, lessons)
+python3 make_hi.py          # -> src/data_hi.js (Hindi goals, units, lessons)
 python3 assemble.py          # -> src/index.html (beta), src/root/index.html (live), src/version.json
 python3 seo.py               # -> say/ pages, sitemap.xml, robots.txt at the repository root (Google pages)
 rm -rf __pycache__

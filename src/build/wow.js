@@ -163,7 +163,7 @@ async function callReport(C){const c=C.c;const box=document.createElement('div')
  let J=null;try{const raw=await ai([{role:'user',parts:[{text:`You are an English teacher. A learner (level ${startLevel()}) did a phone role-play. Goal: ${c.goal}. Situation: ${c.sys}
 Learner's turns (speech recognition, may contain small recognition errors; ignore those):
 ${C.me.map((x,i)=>`${i+1}. ${x}`).join('\n')}
-Reply with JSON only: {"done":true|false,"stars":1-5,"mistakes":[{"said":"...","better":"..."}] (max 3, real grammar or word-choice mistakes only),"phrases":["...","...","..."] (3 natural expressions they could use next time),"praise":"one short sentence in ${LANG==='bn'?'Bengali':LANG==='en'?'English':'Egyptian Arabic'}","tip":"one short tip in ${LANG==='bn'?'Bengali':LANG==='en'?'English':'Egyptian Arabic'}"}`}]}],.3);
+Reply with JSON only: {"done":true|false,"stars":1-5,"mistakes":[{"said":"...","better":"..."}] (max 3, real grammar or word-choice mistakes only),"phrases":["...","...","..."] (3 natural expressions they could use next time),"praise":"one short sentence in ${LANG==='bn'?'Bengali':LANG==='hi'?'Hindi':LANG==='en'?'English':'Egyptian Arabic'}","tip":"one short tip in ${LANG==='bn'?'Bengali':LANG==='hi'?'Hindi':LANG==='en'?'English':'Egyptian Arabic'}"}`}]}],.3);
   J=JSON.parse(String(raw).replace(/^[^{]*/,'').replace(/[^}]*$/,''))}catch(e){}
  const mins=Math.max(1,Math.round((Date.now()-C.t0)/60000));
  if(!J){box.innerHTML=`<p>${pick(`مكالمة ${mins} دقيقة، وقلت ${C.me.length} جمل. التقرير التفصيلي مش متاح دلوقتي.`,`A ${mins}-minute call with ${C.me.length} answers. The detailed report isn't available right now.`,'রিপোর্ট এখন পাওয়া যাচ্ছে না।')}</p>`;return}

@@ -34,18 +34,18 @@ const TX={
   certs:'My certificates',verify:'Verify a certificate',plan:'Plan',free:'Free',pro:'Pro',lang:'العربية',loginNeeded:'Sign in to save your progress and join the community.',
   checkEmail:'We sent a confirmation email. Open it, tap the link, then come back to sign in.',resetSent:'We sent a password reset link to your email.',newPass:'New password',
   welcome:'Welcome',skip:'Skip',by:'by Moataz Fathy El-Kady'}};
-TX.bn=BN_TX;let LANG=ls.get('rb_lang',/^bn/i.test(navigator.language||'')?'bn':'ar');if(!['ar','en','bn'].includes(LANG))LANG='ar';
-const t=k=>(TX[LANG]&&TX[LANG][k])||(LANG==='bn'&&TX.en[k])||TX.ar[k]||k;
+TX.bn=BN_TX;TX.hi=HI_TX;let LANG=ls.get('rb_lang',/^bn/i.test(navigator.language||'')?'bn':/^hi/i.test(navigator.language||'')?'hi':'ar');if(!['ar','en','bn','hi'].includes(LANG))LANG='ar';
+const t=k=>(TX[LANG]&&TX[LANG][k])||((LANG==='bn'||LANG==='hi')&&TX.en[k])||TX.ar[k]||k;
 /* pick(arabic, english, bengali?): Bengali comes from the third argument, else from the Bengali table by the English text, else English */
-const pick=(ar,en,bn)=>LANG==='bn'?(bn||(en!=null&&BN_UI[en])||en||ar):(LANG==='en'&&en?en:ar);
-const LOC=()=>LANG==='ar'?'ar-EG':LANG==='bn'?'bn-BD':'en-GB';const LLN=()=>LANG==='bn'?'Bengali':'Arabic';const LANGS=[['ar','عربي'],['en','English'],['bn','বাংলা']];
+const pick=(ar,en,bn)=>LANG==='bn'?(bn||(en!=null&&BN_UI[en])||en||ar):LANG==='hi'?((en!=null&&HI_UI[en])||en||ar):(LANG==='en'&&en?en:ar);
+const LOC=()=>LANG==='ar'?'ar-EG':LANG==='bn'?'bn-BD':LANG==='hi'?'hi-IN':'en-GB';const LLN=()=>LANG==='bn'?'Bengali':LANG==='hi'?'Hindi':'Arabic';const LANGS=[['ar','عربي'],['en','English'],['bn','বাংলা'],['hi','हिन्दी']];
 
 /* ---------- state ---------- */
 const S={user:null,me:null,done:new Map(),overrides:new Map(),words:null,ready:false,route:'',track:ls.get('rb_track','core')};
 const doneCount=()=>[...S.done.keys()].filter(k=>!/^(quiz|read|listen|speak):/.test(k)).length;
 const isStaff=()=>['teacher','admin'].includes(S.me?.role),isAdmin=()=>S.me?.role==='admin';
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
-const errMsg=e=>{const m=String(e?.message||e||'');if(LANG==='bn')return errBn(m);const map={'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة','Email not confirmed':'لم يتم تأكيد البريد بعد. افتح رسالة التأكيد.','User already registered':'هذا البريد مسجّل بالفعل. سجّل الدخول.'};
+const errMsg=e=>{const m=String(e?.message||e||'');if(XL())return errBn(m);const map={'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة','Email not confirmed':'لم يتم تأكيد البريد بعد. افتح رسالة التأكيد.','User already registered':'هذا البريد مسجّل بالفعل. سجّل الدخول.'};
  if(LANG==='ar'){for(const k in map)if(m.includes(k))return map[k];if(/at least 6/.test(m))return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';if(/rate limit/i.test(m))return 'محاولات كثيرة، انتظر قليلًا ثم حاول.';if(/failed to fetch|networkerror|network down|load failed|network request failed|timeout|aborted/i.test(m)||(typeof navigator!=='undefined'&&navigator.onLine===false))return 'تعذّر الاتصال بالإنترنت. تأكد من الشبكة وحاول مرة أخرى.';if(/jwt|not authenticated|permission denied|row-level security/i.test(m))return 'انتهت الجلسة أو لا تملك الصلاحية. سجّل الدخول من جديد.';if(/^[\x00-\x7f]*$/.test(m)&&m.length>3)return 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل.'}else if(/failed to fetch|network down|load failed/i.test(m))return 'Could not connect. Check your internet and try again.';return m||(LANG==='ar'?'حدث خطأ':'Something went wrong')};
 /* stability: one action at a time per key (stops double taps) and a friendly message instead of a silent failure */
 const BUSY=new Set();async function once(key,fn){if(BUSY.has(key))return;BUSY.add(key);try{return await fn()}catch(e){console.error(e);toast(errMsg(e))}finally{BUSY.delete(key)}}
@@ -60,7 +60,7 @@ function pathContent(code){const o=S.overrides.get(code);if(o&&o.data&&Object.ke
 const isReady=code=>{if(String(code).startsWith('lib:')){const [,c,i]=code.split(':');return !!libLesson(c,+i)}return !!pathContent(code)};
 function trackList(tr){if(tr==='core')return PATH.map(l=>({code:l.code,title:l.en,goal:l.goal,level:l.level,unit:l.unit,ord:l.ord}));
  const cid=tr==='hotel'?'c-hotel':'c-ielts';return LIB.get(cid).lessons.map((l,i)=>({code:`lib:${cid}:${i}`,title:l.title_en,goal:l.title,level:l.level,i}))}
-function contentFor(code){let L;if(code.startsWith('lib:')){const [,c,i]=code.split(':');L=libLesson(c,+i)}else L=pathContent(code);return L&&LANG==='bn'?bnLesson(L,code):L}
+function contentFor(code){let L;if(code.startsWith('lib:')){const [,c,i]=code.split(':');L=libLesson(c,+i)}else L=pathContent(code);return L&&XL()?bnLesson(L,code):L}
 /* every lesson also gets practice built from its own lines: say it aloud, put the words in order, listen and write */
 const strH=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
 const wcount=s=>String(s).trim().split(/\s+/).length;
@@ -73,7 +73,7 @@ function lessonExs(L,code){if(!L)return[];const base=[...(L.ex||[]),...(L.lis&&L
  const toks=a.trim().split(/\s+/);const ord=toks.map((w,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(strH(code+':'+i))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}if(ord.every((v,i)=>v===i))ord.reverse();
  const out=[...base,{t:'ord',text:a.trim(),w:ord.map(i=>toks[i])}];if(b)out.push({t:'dict',text:b.trim()});return out}
 function titleFor(code){if(code.startsWith('lib:')){const l=contentFor(code);return l?pick(l.title,l.title_en):code}const l=BYCODE.get(code);return l?l.en:code}
-const goalOf=l=>LANG!=='bn'?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
+const goalOf=l=>!XL()?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
 function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return LEVELS.includes(lv)?lv:'A1'}
 function nextLesson(){const from=LEVELS.indexOf(startLevel());const list=PATH.filter(l=>isReady(l.code)&&!S.done.has(l.code));return list.find(l=>LEVELS.indexOf(l.level)>=from)||list[0]||null}
 
@@ -191,10 +191,10 @@ const hasAr=s=>/[؀-ۿ]/.test(s);
 
 /* ---------- word lookup: tap any English word ---------- */
 const DCACHE=ls.get('rb_dict',{});
-async function lookup(w){w=w.toLowerCase();const bn=LANG==='bn',ck=(bn?'bn:':'')+w;if(DCACHE[ck])return DCACHE[ck];const e={w,en:'',ipa:'',ar:''};
+async function lookup(w){w=w.toLowerCase();const bn=XL(),ck=(bn?LANG+':':'')+w;if(DCACHE[ck])return DCACHE[ck];const e={w,en:'',ipa:'',ar:''};
  const tf=(u,ms=6000)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal})};
  await Promise.all([tf('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w)).then(r=>r.ok?r.json():null).then(j=>{const x=j&&j[0];if(!x)return;e.ipa=x.phonetic||(x.phonetics||[]).map(p=>p.text).find(Boolean)||'';const m=x.meanings&&x.meanings[0];if(m){e.pos=m.partOfSpeech;e.en=m.definitions[0]?.definition||''}}).catch(()=>{}),
-  tf('https://api.mymemory.translated.net/get?q='+encodeURIComponent(w)+'&langpair=en|'+(bn?'bn':'ar')).then(r=>r.ok?r.json():null).then(j=>{const a=j?.responseData?.translatedText;if(a&&(bn?/[\u0980-\u09FF]/.test(a):hasAr(a)))e.ar=a}).catch(()=>{})]);
+  tf('https://api.mymemory.translated.net/get?q='+encodeURIComponent(w)+'&langpair=en|'+(bn?LANG:'ar')).then(r=>r.ok?r.json():null).then(j=>{const a=j?.responseData?.translatedText;if(a&&(bn?(LANG==='hi'?/[\u0900-\u097F]/:/[\u0980-\u09FF]/).test(a):hasAr(a)))e.ar=a}).catch(()=>{})]);
  if(e.en||e.ar){DCACHE[ck]=e;ls.set('rb_dict',DCACHE)}return e}
 function wordAt(x,y){let node,off;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;node=r.startContainer;off=r.startOffset}else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return null;node=p.offsetNode;off=p.offset}
  if(!node||node.nodeType!==3)return null;const s=node.data;let a=off,b=off;while(a>0&&/[A-Za-z'’-]/.test(s[a-1]))a--;while(b<s.length&&/[A-Za-z'’-]/.test(s[b]))b++;const w=s.slice(a,b).replace(/^['’-]+|['’-]+$/g,'');return w.length>1?w:null}
@@ -219,7 +219,7 @@ function shell(){document.documentElement.lang=LANG;document.documentElement.dir
  const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','listen20','pairs','events'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
- $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
+ $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 async function render(){stopSpeech();saveUserCache();const h=decodeURIComponent(location.hash.slice(1));S.route=h;const [r,...a]=h.split('/');const main=$('#main');
  if(!S.ready){main.innerHTML='<div class="empty">…</div>';return}
  if(r==='verify')return V.verify(a[0]);
@@ -291,7 +291,7 @@ function nodeHtml(l){const ready=isReady(l.code),done=S.done.has(l.code),n=S._ne
 /* ---------- free month: everything open to every signed-in learner until PROMO_UNTIL ---------- */
 let PROMO_UNTIL='2027-01-10T23:59:59+04:00';
 const promoOn=()=>Date.now()<new Date(PROMO_UNTIL).getTime();
-const promoDate=()=>new Date(PROMO_UNTIL).toLocaleDateString(LANG==='ar'?'ar-EG':LANG==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+const promoDate=()=>new Date(PROMO_UNTIL).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'});
 function promoBanner(){if(!promoOn())return '';return `<div class="promo mb"><b>🎁 ${pick('المنصة كلها مجانًا لمدة شهر!','The whole platform is free for a month!','পুরো প্ল্যাটফর্ম এক মাস বিনামূল্যে!')}</b><span>${pick('كل الدروس والفيديوهات والمدرس الذكي وتدريب النطق، لحد','All lessons, videos, the AI tutor and speaking practice, until','সব পাঠ, ভিডিও, AI শিক্ষক আর উচ্চারণ অনুশীলন, পর্যন্ত')} ${promoDate()}. ${pick('الشرط الوحيد: سجّل دخولك.','The only condition: sign in.','একমাত্র শর্ত: সাইন ইন করুন।')}</span>${S.user?'':`<a class="btn" href="#auth/up">${pick('سجّل مجانًا','Sign up free','বিনামূল্যে সাইন আপ')}</a>`}</div>`}
 V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;const doneN=doneCount();
  const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
@@ -453,7 +453,7 @@ function lessonEditor(code){const o=S.overrides.get(code);const base=o?o.data:(p
 function bump(p){if(S.me){S.me.points+=p}toast('+'+p+' ⭐')}
 document.addEventListener('click',async e=>{const el=e.target.closest('button,[data-go]');if(!el)return;const d=el.dataset;
  if('lang' in d){const old=$('.langm');if(old){old.remove();return}const m=document.createElement('div');m.className='langm';m.innerHTML=LANGS.map(([k,n])=>`<button data-setlang="${k}" class="${k===LANG?'on':''}" lang="${k}">${n}</button>`).join('');const r=el.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-170))+'px';document.body.appendChild(m);return}
- if(d.setlang){$('.langm')?.remove();LANG=d.setlang;ls.set('rb_lang',LANG);S.player=null;if(LANG==='bn')await loadBnContent();return render()}
+ if(d.setlang){$('.langm')?.remove();LANG=d.setlang;ls.set('rb_lang',LANG);S.player=null;if(XL())await loadBnContent();return render()}
  if(d.go)return go(d.go);
  if(d.say!=null){const host=el.closest('.line');return say(d.say,host&&host.querySelector('.kt'))}
  if(d.track){S.track=d.track;ls.set('rb_track',d.track);return V.path()}
@@ -532,4 +532,4 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
  try{await fetchUser(u)}catch(e){console.error(e)}}
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
   await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash))){const back=ls.get('rb_after_login','');ls.set('rb_after_login','');if(back&&!/^#(auth|home)/.test(back)){S.backOnce=true;location.hash=back}else go('path')}else render()});
- await loadUser(await API.session());if(LANG==='bn')await loadBnContent();S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
+ await loadUser(await API.session());if(XL())await loadBnContent();S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();

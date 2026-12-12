@@ -51,8 +51,8 @@ function tpTick(sid,step){const [T,s]=tpSub(sid);if(!T)return;const i=T.subs.ind
 /* ---- a subtopic ---- */
 const TPTABS=[['words','📖',pick('الكلمات والتعبيرات','Words & expressions','শব্দ ও অভিব্যক্তি')],['dialogue','💬',pick('الحوار','Dialogue','সংলাপ')],['videos','🎬',pick('الفيديوهات','Videos','ভিডিও')],['story','🎧',pick('القصة','Story','গল্প')],['talk','🗣️',pick('المحادثة','Conversation','কথোপকথন')],['say','🎤',pick('مهمة الكلام','Speaking task','কথা বলা')]];
 const exRow=(x,i)=>`<div class="tpex say-it" id="tpx${i}"><div class="row" style="flex-wrap:nowrap;gap:8px"><button class="ib" data-say="${esc(x.en)}" aria-label="listen">🔊</button><b class="en" style="flex:1">${esc(x.en)}</b></div>
- ${LANG==='bn'?'':`<div class="tpar">${esc(x.ar)}</div>`}<div class="row tpexs" style="flex-wrap:nowrap;gap:8px"><button class="ib sm" data-say="${esc(x.ex)}" aria-label="listen">🔈</button><span class="en sm">${esc(x.ex)}</span></div></div>`;
-const wdRow=w=>`<div class="tpwd"><button class="ib" data-say="${esc(w.en.split(' / ')[0])}" aria-label="listen">🔊</button><div><b class="en">${esc(w.en)}</b> <span class="en xs mut">${esc(w.ipa)}</span><div class="xs">${LANG==='bn'?'':`<span class="tpeasy">${esc(w.easy)}</span> · ${esc(w.ar)}`}</div></div></div>`;
+ ${XL()?'':`<div class="tpar">${esc(x.ar)}</div>`}<div class="row tpexs" style="flex-wrap:nowrap;gap:8px"><button class="ib sm" data-say="${esc(x.ex)}" aria-label="listen">🔈</button><span class="en sm">${esc(x.ex)}</span></div></div>`;
+const wdRow=w=>`<div class="tpwd"><button class="ib" data-say="${esc(w.en.split(' / ')[0])}" aria-label="listen">🔊</button><div><b class="en">${esc(w.en)}</b> <span class="en xs mut">${esc(w.ipa)}</span><div class="xs">${XL()?'':`<span class="tpeasy">${esc(w.easy)}</span> · ${esc(w.ar)}`}</div></div></div>`;
 V.tsub=async(sid,tab)=>{const [T,s]=tpSub(sid);if(!T)return go('topics');tab=tab||'words';const P=tpOf(T.id);
  const tabs=`<div class="seg mb tptabs">${TPTABS.map(x=>`<button class="${tab===x[0]?'on':''}" data-go="tsub/${sid}/${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div>`;
  let body='';
