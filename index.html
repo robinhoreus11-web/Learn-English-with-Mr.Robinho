@@ -472,6 +472,28 @@ html[data-theme="dark"] .free-hero a.btn:not(.ghost),
 html[data-theme="dark"] .free-hero a.btn:not(.ghost):is(:visited,:hover,:active,:focus-visible) {
   color: #092321 !important;
 }
+</style><style id="robinho-library-store-refresh">
+.robinho-store .store-intro{color:var(--mut);line-height:1.7;margin:0 0 .8rem}
+.robinho-store .shrow{margin-block:1.55rem 2rem}
+.robinho-store .shh{gap:.65rem;min-height:2.5rem;align-items:center}
+.robinho-store .shh h2{margin:0;font-size:clamp(1.22rem,2.7vw,1.65rem)}
+.robinho-store .shscroll,.robinho-store .herotrack{overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding-inline:2px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.robinho-store .shscroll{gap:12px;padding:5px 3px 13px}
+.robinho-store .shc{scroll-snap-align:start;flex:0 0 clamp(144px,27vw,193px);min-height:0;border-radius:16px;transition:transform .22s ease,box-shadow .22s ease}
+.robinho-store .shc:focus-visible,.store-rail-nav button:focus-visible,.robinho-store .dots button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.robinho-store .shthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.robinho-store .shc.store-art-card .shthumb{height:auto;aspect-ratio:1.6}
+.store-rail-nav{display:flex;gap:.3rem}
+.store-rail-nav[hidden]{display:none}
+.store-rail-nav button{display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.35rem;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.store-rail-nav button:disabled{opacity:.45;cursor:default}
+.robinho-store .lhero .dots button{width:34px;height:30px;position:relative;border:0;background:none;cursor:pointer;padding:0}
+.robinho-store .lhero .dots button::after{content:'';position:absolute;inset-block-start:11px;inset-inline-start:12px;border-radius:10px;width:9px;height:9px;background:var(--mut);transition:width .18s,background .18s}
+.robinho-store .lhero .dots button.on::after{background:var(--acc);width:17px;inset-inline-start:8px}
+#shsheet .shbox{transition:transform .24s cubic-bezier(.22,.67,.3,1);overscroll-behavior:contain}
+.free-scene.added-scene img{aspect-ratio:auto;height:auto;width:100%;max-height:500px;object-fit:contain}
+@media (hover:hover){.robinho-store .shc:hover{transform:translateY(-3px);box-shadow:var(--sh)}}
+@media (prefers-reduced-motion:reduce){.robinho-store .shscroll,.robinho-store .herotrack{scroll-behavior:auto}.robinho-store .shc,.robinho-store .lhero .dots button::after,#shsheet .shbox{transition:none}}
 </style></head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><svg class="bmark" aria-hidden="true" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M26 98V30h28c14 0 23 8 23 20s-9 20-23 20H26M52 70l24 28" fill="none" stroke="#1e3433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1881,7 +1903,7 @@ V.read=async(id)=>{const D=await needLib();const T=D.reading.texts;
  const x=T.find(v=>v.id===id);if(!x)return go('read');try{nrecLoad().then(ix=>{const seen=new Set();x.paras.forEach(p=>{const m=ix.m[nrecKey(p)];if(!m||!VC.rec)return;const f=NREC.base+ix.f[m[0]];if(seen.has(f))return;seen.add(f);(NREC.noRange?nrecBlob(f):fetch(f)).catch(()=>{})})}).catch(()=>{})}catch(e){}const nx=(x.series?T.find(v=>v.series===x.series&&v.ch===x.ch+1):null)||T.find(v=>v.id!==x.id&&v.level===x.level&&T.indexOf(v)>T.indexOf(x))||T.find(v=>v.id!==x.id&&v.level===x.level);
  set(`${backTo('read',pick('القصص والقراءة','Stories'))}<div style="max-width:780px;margin:0 auto"><div class="rhead mt">${coverBox(x,'rcv')}<div class="sp" style="min-width:0"><div class="row">${lvPill(x.level)}<span class="mut sm">${esc(pick(x.genre_ar,x.genre))} · ${x.words} ${pick('كلمة','words')} · ${x.min} ${pick('د','min')}</span></div>
  <h1 class="en mt">${esc(x.title_en)}</h1><div class="mut">${esc(x.title)}${x.ch?` · ${pick('الفصل','Chapter')} ${x.ch}`:''}</div></div></div>
- <div class="row mt mb"><button class="btn pri" data-readall>▶ ${pick('قراءة صوتية','Read aloud')}</button></div>${audioBar()}
+ <div class="row mt mb"><button class="btn pri" data-readall>▶ ${pick('قراءة صوتية','Read aloud')}</button><button class="btn ghost story-music-switch" type="button" data-story-music="${esc(x.id)}" aria-pressed="false">${pick('♫ شغّل موسيقى هادية','♫ Play quiet music')}</button><span class="xs mut story-music-state" role="status"></span></div>${audioBar()}
  <div class="card" id="paras">${x.paras.map((p,i)=>`${freeScene(x.id,i)}<div class="line" data-ln="${i}" style="align-items:flex-start"><button class="ib" data-say="${esc(p)}">🔊</button><p class="en tap rtext kt" style="margin:0;line-height:1.75">${wrapWords(p)}</p></div>`).join('')}</div>
  <p class="xs mut en">${esc(x.source||'')}</p>
  <div class="card mt"><h3>🔑 ${pick('الكلمات المهمة في النص','Key words')}</h3>${x.gloss.map(g=>`<div class="voc" style="align-items:flex-start"><button class="ib" data-say="${esc(g.w)}">🔊</button><div class="sp"><b class="en">${esc(g.w)}</b> <span class="xs mut en">${esc(g.pos)}</span> — ${esc(g.ar)}<div class="sm mut en">${esc(g.en)}</div>${(g.ex||[]).slice(0,1).map(e=>`<div class="sm en tap">“${esc(e)}”</div>`).join('')}</div>${S.user?`<button class="btn sm ghost" data-addword="${esc(g.w)}" data-ar="${esc(g.ar)}">＋</button>`:''}</div>`).join('')}</div>
@@ -2392,12 +2414,30 @@ function libBanner(){const d=Math.floor(Date.now()/864e5);const slides=[];
  const vs=VDB.base.filter(v=>v.kind!=='fb');if(vs.length){const v=vs[d%vs.length];slides.push({bg:'b3',img:vidThumb(v),k:pick('فيديو النهارده','Today\'s video','আজকের ভিডিও'),t:v.title,s:v.ch,href:'#video/'+v.id})}
  slides.push({bg:'b4',icon:'⏱️',k:pick('اسمع وانت ماشي','Listen on the go','চলার পথে শুনুন'),t:pick('20 دقيقة سماع على مستواك','20 minutes at your level','আপনার লেভেলে ২০ মিনিট'),s:pick('حتى والشاشة مقفولة','Even with the screen off','স্ক্রিন বন্ধ থাকলেও'),href:'#listen20'});
  return `<div class="lhero" id="lhero"><div class="herotrack">${slides.map(x=>`<a class="hslide ${x.bg}" href="${x.href}">${x.img?`<span class="simg" style="background-image:url('${x.img}')"></span>`:`<span class="sicon">${x.icon}</span>`}<span class="stext"><span class="xs">${esc(x.k)}</span><b>${esc(x.t)}</b><span class="sm">${esc(x.s||'')}</span></span></a>`).join('')}</div><div class="dots">${slides.map((_,i)=>`<i data-hdot="${i}" class="${i?'':'on'}"></i>`).join('')}</div></div>`}
-function heroRun(){const h=$('#lhero');if(!h)return;const tr=h.querySelector('.herotrack');const n=tr.children.length;let i=0,hold=0;
- const dots=[...h.querySelectorAll('.dots i')];const show=j=>{i=(j+n)%n;const w=tr.clientWidth;tr.scrollTo({left:(LANG==='ar'?-1:1)*i*w,behavior:'smooth'});dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
- tr.addEventListener('scroll',()=>{const w=tr.clientWidth||1;const j=Math.round(Math.abs(tr.scrollLeft)/w);dots.forEach((d,k)=>d.classList.toggle('on',k===j));i=j},{passive:true});
- ['touchstart','pointerdown'].forEach(ev=>tr.addEventListener(ev,()=>{hold=Date.now()},{passive:true}));
- dots.forEach((d,k)=>d.onclick=()=>{hold=Date.now();show(k)});
- clearInterval(S.heroT);S.heroT=setInterval(()=>{if(!document.body.contains(tr))return clearInterval(S.heroT);if(Date.now()-hold<8000)return;show(i+1)},5000)}
+function heroRun(){
+ const h=$('#lhero'),tr=h?.querySelector('.herotrack');
+ if(!tr)return;
+ const slides=[...tr.children],n=slides.length;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const rtl=getComputedStyle(tr).direction==='rtl';let i=0,lastInput=0,paused=false;
+ const dots=[...h.querySelectorAll('[data-hdot]')].map((old,k)=>{
+   const b=document.createElement('button'); b.type='button'; b.className=old.className;
+   b.setAttribute('aria-label',pick('اعرض الاختيار ','Show item ')+(k+1));old.replaceWith(b);return b;
+ });
+ const state=j=>{i=Math.max(0,Math.min(n-1,j));dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',String(k===i))})};
+ const show=j=>{const k=(j+n)%n;tr.scrollTo({left:(rtl?-1:1)*k*tr.clientWidth,behavior:motion.matches?'auto':'smooth'});state(k)};
+ dots.forEach((b,j)=>b.addEventListener('click',()=>{lastInput=Date.now();show(j)}));
+ tr.addEventListener('scroll',()=>state(Math.round(Math.abs(tr.scrollLeft)/(tr.clientWidth||1))),{passive:true});
+ for(const type of ['touchstart','pointerdown','keydown'])h.addEventListener(type,()=>lastInput=Date.now(),{passive:true});
+ h.addEventListener('pointerenter',()=>paused=true);h.addEventListener('pointerleave',()=>paused=false);
+ clearInterval(S.heroT);
+ if(n>1)S.heroT=setInterval(()=>{
+   if(!h.isConnected){clearInterval(S.heroT);return}
+   if(motion.matches||paused||document.hidden||h.contains(document.activeElement)||Date.now()-lastInput<12000)return;
+   show(i+1);
+ },8500);
+ state(0);
+}
 V.library=async()=>{const D=await needLib();const lv=startLevel();
  const rec=ls.get('rb_recent',[]).map(([icon,title,href,img])=>({icon,title,href,img,desc:pick('كمّل من حيث وقفت','Continue where you left off','যেখানে ছিলেন সেখান থেকে')}));
  const topics=TPD.topics.filter(T=>T.ready).map(T=>({icon:T.icon,title:tpName(T),sub:T.subs.map(s=>tpName(s)).join(' · '),href:'#topic/'+T.id,desc:T.why,prog:Math.min(10,tpDay(T.id)-1)*10,meta:pick(`3 مواضيع فرعية · ${T.subs.reduce((n,s)=>n+s.videos.length,0)} فيديو · خطة 10 أيام`,`3 subtopics · ${T.subs.reduce((n,s)=>n+s.videos.length,0)} videos · 10-day plan`,'')}));
@@ -2427,15 +2467,17 @@ V.library=async()=>{const D=await needLib();const lv=startLevel();
  ${shRow('🎮',pick('العب واقرا واكتب','Play, read & write','খেলুন, পড়ুন, লিখুন'),'',play)}
  ${shRow('🎓',pick('كورسات ومحاضرات','Courses & live classes','কোর্স ও ক্লাস'),'',courses)}`);heroRun()};
 /* the sheet that slides up from the bottom */
-function sheetClose(){const s=$('#shsheet');if(s){s.classList.remove('open');setTimeout(()=>s.remove(),220)}}
+let storePrevFocus=null;
+function sheetClose(immediate=false){const s=$('#shsheet');if(s){s.classList.remove('open');if(storePrevFocus?.isConnected)storePrevFocus.focus({preventScroll:true});storePrevFocus=null;if(immediate)s.remove();else setTimeout(()=>{if(!s.classList.contains('open'))s.remove()},240)}}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-sheet]');if(!c)return;e.preventDefault();let o;try{o=JSON.parse(c.dataset.sheet)}catch(x){return go(c.getAttribute('href').slice(1))}
- sheetClose();const d=document.createElement('div');d.id='shsheet';d.innerHTML=`<div class="shbg" data-shclose></div><div class="shbox" role="dialog" aria-modal="true"><span class="shgrab"></span>
-  ${o.img?`<span class="shbig" style="background-image:url('${o.img}')"></span>`:`<span class="shbigi">${o.icon||'📘'}</span>`}<h2 class="${/[a-z]/i.test(o.title)&&!/[؀-ۿ]/.test(o.title)?'en':''}">${esc(o.title)}</h2>
+ sheetClose(true);storePrevFocus=c;const d=document.createElement('div');d.id='shsheet';d.innerHTML=`<div class="shbg" data-shclose></div><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="store-sheet-title"><span class="shgrab"></span>
+  ${o.img?`<span class="shbig" style="background-image:url('${o.img}')"></span>`:`<span class="shbigi">${o.icon||'📘'}</span>`}<h2 id="store-sheet-title" class="${/[a-z]/i.test(o.title)&&!/[؀-ۿ]/.test(o.title)?'en':''}">${esc(o.title)}</h2>
   ${o.sub?`<div class="sm mut">${esc(o.sub)}</div>`:''}${o.meta?`<div class="xs mut mt">${esc(o.meta)}</div>`:''}${o.desc?`<p>${esc(o.desc)}</p>`:''}${o.prog?`<div class="prog"><i style="width:${o.prog}%"></i></div>`:''}
   <div class="row mt"><a class="btn pri big" href="${o.href}" data-shgo>▶ ${pick('ابدأ','Start','শুরু')}</a><button class="btn" data-shclose>${pick('إغلاق','Close','বন্ধ')}</button></div></div>`;
- document.body.append(d);requestAnimationFrame(()=>d.classList.add('open'))});
+ document.body.append(d);requestAnimationFrame(()=>{d.classList.add('open');d.querySelector('[data-shgo]')?.focus({preventScroll:true})})});
 document.addEventListener('click',e=>{if(e.target.closest('[data-shclose]'))sheetClose();else if(e.target.closest('[data-shgo]'))setTimeout(sheetClose,0)});
-addEventListener('keydown',e=>{if(e.key==='Escape')sheetClose()});addEventListener('hashchange',()=>sheetClose());
+addEventListener('keydown',e=>{if(e.key==='Escape')return sheetClose();const d=$('#shsheet');if(e.key!=='Tab'||!d)return;const items=[...d.querySelectorAll('.shbox a[href],.shbox button:not([disabled])')];if(items.length&&((e.shiftKey&&document.activeElement===items[0])||(!e.shiftKey&&document.activeElement===items.at(-1)))){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus()}});
+addEventListener('hashchange',()=>{sheetClose();$('#main')?.classList.remove('robinho-store')});
 
 // Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
@@ -2884,7 +2926,24 @@ const freeScenes={
  'o-lion-mouse':{0:['lion-sleep','الفأر يوقظ الأسد','A mouse wakes the lion'],1:['lion-release','الأسد يترك الفأر يذهب','The lion lets the mouse go'],2:['lion-net','الفأر يساعد الأسد','The mouse helps the lion']},
  'o-goha-donkey':{0:['goha-father','جحا وابنه في الطريق للسوق','Goha and his son on the way to market'],1:['goha-son','ابن جحا يركب الحمار','Goha’s son rides the donkey'],2:['goha-walk','جحا وابنه يكملان الطريق','Goha and his son continue their journey']}
 };
-function freeScene(id,i){const a=freeScenes[id]?.[i];if(!a)return '';return `<figure class="free-scene"><img loading="lazy" src="${freeAsset(a[0])}" alt="${esc(pick(a[1],a[2]))}" onerror="this.closest('figure').remove()"><figcaption>${pick(a[1],a[2])}</figcaption></figure>`}
+const addedStoryScenes={"s-suitcase":[1,"عمر يلتقط حقيبة بشريط أحمر في المطار","Omar picks up a suitcase with a red ribbon at the airport"],"s-penalty":[3,"يوسف يضع الكرة على نقطة الجزاء وينظر إلى كريم","Yusuf sets the ball on the penalty spot and looks at Karim"],"s-letter":[1,"لينا تجد ظرفًا داخل كتاب الشعر","Lina finds an envelope inside a poetry book"],"s-ten":[4,"مايا تتدرّب على المقابلة في المصعد المتعطل","Maya rehearses her interview in the stalled lift"],"s-voice":[3,"حسن يتردد قبل تسجيل رسالة صوتية","Hassan hesitates before recording a voice note"],"c-macbeth-1":[1,"ماكبث وبانكو يلتقيان بثلاث نساء في البرية","Macbeth and Banquo meet three women on the heath"],"c-macbeth-2":[1,"ماكبث يتمشّى قلقًا في ممر القلعة","Macbeth paces the castle corridor"],"c-macbeth-3":[2,"ماكبث يشير إلى كرسي فارغ وسط الوليمة","Macbeth gestures at an empty chair during the banquet"],"c-frank-1":[1,"فيكتور فرانكنشتاين يدرس على ضوء المصباح","Victor Frankenstein studies by lamplight"],"c-frank-2":[3,"المخلوق يجمع الحطب لعائلة الكوخ","The creature collects firewood for the family in the cottage"],"c-frank-3":[4,"فيكتور يروي قصته للقبطان والتون وسط جليد القطب الشمالي","Victor tells his story to Captain Walton aboard an Arctic ship"],"c-hamlet-1":[2,"هاملت وهوراشيو يريان طيف الملك فوق أسوار القلعة","Hamlet and Horatio see the king’s ghost on the castle walls"],"c-hamlet-2":[1,"هاملت يتحدّث مع فرقة الممثلين قبل العرض","Hamlet briefs the travelling actors before their performance"],"c-magi":[5,"هدية ديلا وهدية جيم","Della and Jim exchange gifts"],"c-leaf":[4,"الورقة الأخيرة بعد العاصفة","The last leaf after the storm"],"c-necklace":[3,"ماتيلد ترتدي العقد في الحفل","Mathilde wears the necklace at the ball"],"i-bees":[2,"النحل بين أزهار المدينة","Bees among city flowers"],"i-sleep":[5,"إطفاء الهاتف قبل النوم","Switching off the phone before bed"],"i-desert":[1,"زراعة الخضروات في طبقات داخلية","Leafy greens growing on indoor shelves"],"i-forget":[3,"استرجاع الكلمات باستخدام البطاقات","Recalling words using flashcards"],"o-tortoise-hare":[2,"السلحفاة تمرّ بجانب الأرنب النائم","The tortoise passes the sleeping hare"],"o-fox-grapes":[1,"الثعلب يقفز نحو العنب","The fox jumps toward the grapes"],"o-crow-pitcher":[2,"الغراب يُسقط حصاة في الجرّة","The crow drops a pebble into the jar"],"o-ant-grasshopper":[3,"النملة تقدّم الحساء للجندب","The ant offers the grasshopper soup"],"o-boy-wolf":[3,"الراعي يطلب النجدة عند ظهور الذئب","The shepherd calls for help when the wolf appears"],"o-wind-sun":[3,"دفء الشمس يجعل المسافر يخلع معطفه","The sun warms the traveller, who takes off his coat"],"o-dog-reflection":[1,"الكلب ينظر إلى انعكاسه في النهر من فوق الجسر.","A dog looks at his reflection in the river from a bridge."],"o-town-mouse":[2,"فأر المدينة وفأر الريف أمام مائدة مليئة بالكعك والفواكه.","The town mouse and the country mouse find a table full of cakes and fruit."],"o-golden-eggs":[0,"المزارع يجد بيضة ذهبية في عش الإوزّة.","The farmer finds a golden egg in the goose's nest."],"o-milkmaid":[0,"باتي تمشي إلى السوق وتحمل دلو الحليب على رأسها.","Patty walks to the market with a pail of milk balanced on her head."],"o-fisherman-genie":[1,"دخان يتصاعد من القنينة النحاسية ويتحوّل إلى عفريت عملاق.","Smoke rises from the copper bottle and turns into a giant genie."],"o-ali-baba-1":[2,"علي بابا يقف أمام باب المغارة المفتوح ويرى الكنوز.","Ali Baba stands by the open rock doorway and sees the treasure."],"o-ali-baba-2":[1,"قاسم يحمل أكياس الذهب ويحاول فتح الباب الصخري المغلق.","Qasim holds bags of gold and tries to open the closed rock door."],"o-goha-pot":[0,"جحا يعيد القِدر الكبير إلى جاره وفي داخله قِدر صغير.","Goha returns a large cooking pot to his neighbour with a little pot inside."],"o-ali-baba-3":[1,"مرجانة ترسم العلامة نفسها بالطباشير على أبواب الشارع.","Morgiana draws the same chalk mark on the doors along the street."],"o-sindbad-1":[2,"السندباد ومن معه يكتشفون أن الجزيرة الخضراء ظهر حوت ضخم.","Sindbad and his companions discover that the green island is a giant whale."],"o-shoemaker-elves":[3,"قزمان صغيران يخيطان الأحذية على طاولة الإسكافي عند منتصف الليل.","Two tiny elves stitch shoes at the shoemaker's bench at midnight."],"o-after-twenty":[1,"رجل ينتظر صديقه عند متجر مغلق","A man waits for his friend by a closed shop"],"o-red-headed":[1,"ويلسون يروي قصته لهولمز","Wilson tells Holmes his story"],"o-elephant-blind":[1,"الرجال الستة يتعرّفون إلى الفيل باللمس","The six men explore the elephant by touch"],"o-story-hour":[2,"السيدة مالارد تجلس أمام النافذة المفتوحة","Mrs Mallard sits by the open window"],"o-jumping-frog":[2,"جيم سمايلي يدرّب ضفدعه على القفز","Jim Smiley trains his frog to jump"],"o-speckled-band":[3,"هولمز وواتسون يفحصان الغرفة الغامضة","Holmes and Watson examine the mysterious room"],"o-gift-nightingale":[2,"العندليب وشجرة الورد في ضوء القمر","The nightingale and the rose tree in the moonlight"],"o-tell-tale":[2,"شعاع مصباح يتسلّل من باب موارب","A lantern beam slips through a partly open door"],"o-open-window":[2,"الفتاة تشير إلى النافذة الفرنسية المفتوحة","The girl points to the open French windows"],"o-gutenberg-pride":[1,"دارسي يفاجئ إليزابيث باعترافه","Darcy surprises Elizabeth with his declaration"],"o-gutenberg-jekyll":[3,"الدكتور جيكل يتأمل تجربته في المختبر","Dr Jekyll considers his experiment in the laboratory"]};
+const scenePackKeys={"c-frank-1":"rb-scenes-1.json","c-frank-2":"rb-scenes-1.json","c-frank-3":"rb-scenes-1.json","c-hamlet-1":"rb-scenes-1.json","c-hamlet-2":"rb-scenes-1.json","c-leaf":"rb-scenes-1.json","c-macbeth-1":"rb-scenes-2.json","c-macbeth-2":"rb-scenes-2.json","c-macbeth-3":"rb-scenes-2.json","c-magi":"rb-scenes-2.json","c-necklace":"rb-scenes-2.json","i-bees":"rb-scenes-2.json","i-desert":"rb-scenes-3.json","i-forget":"rb-scenes-3.json","i-sleep":"rb-scenes-3.json","o-after-twenty":"rb-scenes-3.json","o-ali-baba-1":"rb-scenes-3.json","o-ali-baba-2":"rb-scenes-3.json","o-ali-baba-3":"rb-scenes-4.json","o-ant-grasshopper":"rb-scenes-4.json","o-boy-wolf":"rb-scenes-4.json","o-crow-pitcher":"rb-scenes-4.json","o-dog-reflection":"rb-scenes-4.json","o-elephant-blind":"rb-scenes-4.json","o-fisherman-genie":"rb-scenes-5.json","o-fox-grapes":"rb-scenes-5.json","o-gift-nightingale":"rb-scenes-5.json","o-goha-pot":"rb-scenes-5.json","o-golden-eggs":"rb-scenes-5.json","o-gutenberg-jekyll":"rb-scenes-5.json","o-gutenberg-pride":"rb-scenes-6.json","o-jumping-frog":"rb-scenes-6.json","o-milkmaid":"rb-scenes-6.json","o-open-window":"rb-scenes-6.json","o-red-headed":"rb-scenes-6.json","o-shoemaker-elves":"rb-scenes-6.json","o-sindbad-1":"rb-scenes-7.json","o-speckled-band":"rb-scenes-7.json","o-story-hour":"rb-scenes-7.json","o-tell-tale":"rb-scenes-7.json","o-tortoise-hare":"rb-scenes-7.json","o-town-mouse":"rb-scenes-7.json","o-wind-sun":"rb-scenes-8.json","s-letter":"rb-scenes-8.json","s-penalty":"rb-scenes-8.json","s-suitcase":"rb-scenes-8.json","s-ten":"rb-scenes-8.json","s-voice":"rb-scenes-8.json"},scenePackCache=new Map();
+function loadBundledStoryArt(id){
+ const key=scenePackKeys[id];if(!key)return;
+ let p=scenePackCache.get(key);
+ if(!p){p=fetch(key).then(x=>{if(!x.ok)throw Error('art');return x.json()});scenePackCache.set(key,p);p.catch(()=>scenePackCache.delete(key))}
+ p.then(items=>{
+  const b=items[id];if(typeof b!=='string'||!/^[-+/=A-Za-z0-9]+$/.test(b)||b.length>250000)throw Error('bad art');
+  document.querySelectorAll('[data-bundled-art="'+id+'"]').forEach(img=>{img.src='data:image/webp;base64,'+b;img.removeAttribute('data-bundled-art')});
+ }).catch(()=>document.querySelectorAll('[data-bundled-art="'+id+'"]').forEach(img=>img.closest('figure')?.remove()));
+}
+function freeScene(id,i){
+
+ const old=freeScenes[id]?.[i], fresh=addedStoryScenes[id];
+ const current=old?[freeAsset(old[0]),old[1],old[2]]:fresh?.[0]===i?['rb-scene-'+id+'.webp',fresh[1],fresh[2]]:null;
+ if(!current)return '';if(!old)queueMicrotask(()=>loadBundledStoryArt(id));
+ return `<figure class="free-scene${old?'':' added-scene'}"><img loading="lazy" decoding="async" ${old?`src="${esc(current[0])}"`:`data-bundled-art="${esc(id)}"`} alt="${esc(pick(current[1],current[2]))}" onerror="this.closest('figure').remove()"><figcaption>${esc(pick(current[1],current[2]))}</figcaption></figure>`;
+}
 const freeLearning=[
  ['read','reading','قصص مصوّرة','Illustrated stories','اقرأ حكاية على مستواك واختبر فهمك.','Read a story at your level and test your understanding.'],
  ['videos','videos','فيديوهات تعليمية','Video lessons','كلمات قبل الفيديو وأسئلة بعده.','Vocabulary before each video, questions afterwards.'],
@@ -2911,7 +2970,49 @@ V.home=()=>set(`<section class="free-hero"><div class="free-intro"><span class="
 <div class="row mt"><a class="btn big pri" href="#lesson/${esc(nextLesson()?.code||'A1.1.1')}">${pick('ابدأ درس','Start a lesson')}</a><a class="btn big" href="#read/s-room404">${pick('اقرأ قصة Room 404','Read Room 404')}</a><a class="btn ghost" href="#placement">${pick('اعرف مستواك','Find your level')}</a></div></div><img src="img/hero-900.webp" alt="" fetchpriority="high"></section>
 <h2 class="mt">${pick('اختار طريقة التعلّم','Choose how to learn')}</h2>${freeTiles()}`);
 const sourceLibrary=V.library;
-V.library=async()=>{await sourceLibrary();if(!location.hash.startsWith('#library'))return;const m=$('#main');m.querySelector('h1')?.insertAdjacentHTML('afterend',`<p class="free-note">${pick('كل محتوى التعلّم هنا مجاني ومن غير تسجيل. التقدّم محفوظ على الجهاز ده.','The learning content is free and requires no sign-up. Progress stays on this device.')}</p>${freeTiles()}`);};
+function sectionArt(href){
+ const q=String(href||'').replace(/^#/,'').split('/'), r=q[0];
+ if(r==='topic'||r==='topics'||r==='tsub')return q[1]==='hotel'?'hotel':'speaking';
+ return {read:'reading',ms:'reading',video:'videos',videos:'videos',listen:'listening',listen20:'podcast',pairs:'games',sounds:'games',words:'reading',placement:'courses',write:'writing',lib:'courses',skills:'courses',speak:'speaking'}[r]||'reading';
+}
+function railArrows(m){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ m.querySelectorAll('.shrow').forEach((s,i)=>{
+   const rail=s.querySelector('.shscroll'), h=s.querySelector('.shh h2');
+   if(!rail||!h)return;
+   const items=[...rail.querySelectorAll('.shc')];
+   if(!items.length){s.remove();return}
+   rail.id='robinho-store-rail-'+i;h.id='robinho-store-title-'+i;
+   rail.setAttribute('role','region');rail.setAttribute('aria-labelledby',h.id);
+   items.forEach(c=>{
+     if(c.classList.contains('img'))return;
+     let o;try{o=JSON.parse(c.dataset.sheet)}catch{return}
+     o.img=freeAsset(sectionArt(o.href));c.dataset.sheet=JSON.stringify(o);c.classList.add('img','store-art-card');
+     const thumb=document.createElement('span');thumb.className='shthumb';
+     const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=o.img;
+     thumb.append(img);(c.querySelector('.shicon')||c.firstElementChild)?.replaceWith(thumb);
+   });
+   const rtl=getComputedStyle(rail).direction==='rtl';
+   const nav=document.createElement('div');nav.className='store-rail-nav';nav.hidden=true;
+   const make=(d,label,sym)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.setAttribute('aria-controls',rail.id);b.textContent=sym;
+     b.addEventListener('click',()=>{const w=items[0].getBoundingClientRect().width+12;rail.scrollBy({left:(rtl?-1:1)*d*w,behavior:reduce.matches?'auto':'smooth'})});nav.append(b);return b};
+   const back=make(-1,pick('السابق','Previous'),rtl?'›':'‹'), next=make(1,pick('التالي','Next'),rtl?'‹':'›');
+   s.querySelector('.shh').append(nav);
+   const state=()=>{const max=rail.scrollWidth-rail.clientWidth,x=Math.abs(rail.scrollLeft);nav.hidden=max<12;back.disabled=x<5;next.disabled=x>max-5};
+   rail.addEventListener('scroll',state,{passive:true});if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{if(!s.isConnected){ro.disconnect();return}state()});ro.observe(rail)}state();
+ });
+}
+V.library=async()=>{
+ await sourceLibrary(); if(!location.hash.startsWith('#library'))return;
+ const m=$('#main'), title=m.querySelector('h1');
+ m.classList.add('robinho-store');
+ title?.insertAdjacentHTML('afterend',`<p class="store-intro">${pick('اسحب يمين وشمال عشان تتصفّح الأقسام، واضغط على أي كارت عشان تعاينه. المحتوى مجاني والتقدّم محفوظ على الجهاز ده.','Swipe each shelf to explore, then tap any card to preview it. Content is free, and progress stays on this device.')}</p>`);
+ const start=freeLearning.map(([r,art,ar,en,sub,other])=>({href:'#'+r,img:freeAsset(art),title:pick(ar,en),desc:pick(sub,other)}));
+ (m.querySelector('.lhero')||title)?.insertAdjacentHTML('afterend',shRow('',pick('ابدأ من هنا','Start here'),'',start));
+ m.querySelectorAll('a[href="#talk"],a[href^="#call"],a[href="#events"],a[href="#tutor"],a[href^="#teams"],a[href^="#community"]').forEach(x=>x.remove());
+ m.querySelectorAll('.shrow').forEach(s=>{const h=s.querySelector('h2');if(h&&/كورسات ومحاضرات|Courses & live classes/.test(h.textContent))h.textContent=pick('كورسات إضافية','Extra courses')});
+ railArrows(m);
+};
 V.openUnavailable=()=>set(`<section class="card"><h1>${pick('النسخة المفتوحة للتعلّم','Open learning edition')}</h1><p>${pick('المجتمع والمكالمات والميزات اللي تحتاج حساب مش مربوطة بالنسخة دي. الدروس والقصص والفيديوهات والتمارين تقدر تستخدمها مباشرة.','Account-based community, calls and similar features are not connected to this edition. Lessons, stories, videos and exercises are open.')}</p><a class="btn pri" href="#library">${pick('افتح المكتبة الحرة','Open the library')}</a></section>`);
 V.me=()=>set(`<section class="card"><h1>${pick('تقدّمي على الجهاز ده','My progress on this device')}</h1><p>${pick('مش محتاج حساب. اختار المستوى المناسب ليك. لو مسحت بيانات المتصفح، تقدّمك المحلي هيتشال.','No account is needed. Choose your level. Clearing browser data removes local progress.')}</p><p>${pick('دروس مكتملة','Completed lessons')}: <b>${doneCount()}</b></p><div class="seg">${LEVELS.map(l=>`<button class="${l===startLevel()?'on':''}" data-free-level="${l}">${l}</button>`).join('')}</div><div class="row mt"><a class="btn pri" href="#path">${pick('افتح مساري','Open my path')}</a><a class="btn" href="#words">${pick('كلماتي المحفوظة','My saved words')}</a></div></section>`);
 V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند تشغيل فيديو خارجي، يطبّق مزوّد الفيديو سياسته.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. External videos are subject to their providers’ policies.')}</p></section>`);
@@ -2926,4 +3027,59 @@ if(b.dataset.freeRetry){delete S.lq['read:'+b.dataset.freeRetry];const y=scrollY
 if('freeVreset'in b.dataset){S.vf={lv:'',d:''};return render()}
 if('freePractice'in b.dataset){const f=$('#fr-response');if(!f.value.trim())return;ls.set('rb_free_speak:'+f.dataset.key,f.value.trim());$('#fr-status').textContent=pick('اتحفظت المحاولة.','Practice saved.')}
 });
-</script><p style="text-align:center;margin:16px 0 96px"><a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p></body></html>
+
+const storyMusic={ctx:null,source:null,gain:null,key:'',turn:0,cache:new Map()};
+function musicKind(id){
+ if(id.startsWith('i-')||['s-ten','s-voice','s-penalty'].includes(id))return 'focus';
+ if(id.startsWith('c-macbeth')||id.startsWith('c-frank')||id.startsWith('c-hamlet')||/room404|letter|suitcase|speckled|tell-tale|open-window|jekyll|red-headed|after-twenty/.test(id))return 'mystery';
+ if(id.startsWith('c-')||/gutenberg|story-hour|nightingale/.test(id))return 'classic';
+ return 'fable';
+}
+function musicControl(){
+ const b=document.querySelector('[data-story-music]');
+ if(!b)return;
+ const on=!!storyMusic.source&&b.dataset.storyMusic===storyMusic.key;
+ b.setAttribute('aria-pressed',String(on));
+ b.textContent=on?pick('♫ وقّف الموسيقى','♫ Stop music'):pick('♫ شغّل موسيقى هادية','♫ Play quiet music');
+ b.disabled=false;
+}
+function quietMusic(){
+ if(!storyMusic.gain||!storyMusic.ctx)return;
+ const now=storyMusic.ctx.currentTime;
+ storyMusic.gain.gain.cancelScheduledValues(now);
+ storyMusic.gain.gain.setTargetAtTime(document.body.classList.contains('speaking')?.083:.31,now,.12);
+}
+function stopStoryMusic(){
+ storyMusic.turn++;
+ try{storyMusic.source?.stop()}catch{}
+ try{storyMusic.source?.disconnect();storyMusic.gain?.disconnect()}catch{}
+ storyMusic.source=null;storyMusic.gain=null;storyMusic.key='';
+ musicControl();
+}
+async function playStoryMusic(b){
+ const id=b.dataset.storyMusic;
+ if(storyMusic.source&&storyMusic.key===id){stopStoryMusic();return}
+ stopStoryMusic();
+ const token=++storyMusic.turn,k=musicKind(id),msg=document.querySelector('.story-music-state');
+ b.disabled=true;if(msg)msg.textContent=pick('بتتحمّل…','Loading…');
+ try{
+   const C=window.AudioContext||window.webkitAudioContext;
+   if(!C)throw new Error('no audio');
+   if(!storyMusic.ctx)storyMusic.ctx=new C();
+   const ctx=storyMusic.ctx;
+   await ctx.resume();
+   let buf=storyMusic.cache.get(k);
+   if(!buf){const response=await fetch('rb-music-'+k+'.mp3');if(!response.ok)throw new Error('media');buf=await ctx.decodeAudioData(await response.arrayBuffer());storyMusic.cache.set(k,buf)}
+   if(token!==storyMusic.turn||!b.isConnected||document.hidden)return;
+   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buf;src.loop=true;gain.gain.value=0;
+   src.connect(gain);gain.connect(ctx.destination);storyMusic.source=src;storyMusic.gain=gain;storyMusic.key=id;
+   src.start();quietMusic();if(msg)msg.textContent='';
+ }catch{if(token===storyMusic.turn&&msg)msg.textContent=pick('الموسيقى ما اشتغلتش. جرّب تاني.','Music did not start. Try again.')}
+ finally{if(token===storyMusic.turn)musicControl()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-story-music]');if(b)playStoryMusic(b)});
+new MutationObserver(quietMusic).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('hashchange',stopStoryMusic);addEventListener('pagehide',stopStoryMusic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic()});
+</script><p style="text-align:center;margin:16px 0 96px">
+<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p></body></html>
