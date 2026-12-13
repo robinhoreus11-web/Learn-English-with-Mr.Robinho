@@ -802,25 +802,49 @@ async function playRange(file,segs,tok,cb={}){
  return playRangeNative(file,segs,tok,cb)
 }
 function playRangeNative(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();const me=NREC.own=(NREC.own||0)+1;const mine=()=>NREC.own===me;
- const a0=segs[0][0],start=Math.max(0,a0-0.04),end=segs[segs.length-1][1]+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false,k=-1;const t0=Date.now();let moved=t0,lastTime=start,held=false;
- const fin=n=>{if(done)return;alog('fin '+n+'/'+segs.length+' ended'+a.ended+' mine'+mine());done=true;clearInterval(iv);clearTimeout(to);if(mine()){NREC.cancel=null;NREC.hold=null;NREC.release=null;a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false}res(n)};
+ const a0=segs[0][0],start=Math.max(0,a0-0.04),end=segs[segs.length-1][1]+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false,awaitingFull=false,abortFull=null,tempURL=null,cachedURL=null,k=-1;const t0=Date.now();let moved=t0,lastTime=start,held=false;
+ const fin=n=>{if(done)return;alog('fin '+n+'/'+segs.length+' ended'+a.ended+' mine'+mine());done=true;clearInterval(iv);clearTimeout(to);abortFull?.abort();if(mine()){NREC.cancel=null;NREC.hold=null;NREC.release=null;a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false}if(tempURL)URL.revokeObjectURL(tempURL);res(n)};
  NREC.cancel=()=>fin(segs.length);
  NREC.hold=()=>{if(!mine()||done||!live)return false;held=true;try{a.pause()}catch{}return true};
  NREC.release=()=>{if(!mine()||done||!held)return;held=false;moved=Date.now();lastTime=a.currentTime;try{a.play()?.catch(e=>{if(held||done)return;if(e?.name==='NotAllowedError')audioBlocked();failed('resume rejected')})}catch{if(!held)failed('resume rejected')}};
  const failed=why=>{alog('FAILED '+(why||'')+' live'+live+' k'+k);fin(live?Math.max(0,k):0)};alog('session '+(navigator.audioSession?navigator.audioSession.type:'none')+' range '+file.split('/').pop()+' '+start.toFixed(1)+'-'+end.toFixed(1)+' n'+segs.length+(NREC.noRange?' blob':''));
  const go=src=>{if(done||!mine()||tok!==SP.tok)return fin(segs.length);a.muted=true;const abs=new URL(src,location.href).href;if(a.src!==abs)a.src=src;else{try{a.currentTime=start;last=Date.now()}catch(e){}}const p=a.play();if(p&&p.catch)p.catch(e=>{alog('play() rejected '+(e&&e.name)+' '+(e&&e.message||''));if(e&&e.name==='NotAllowedError')audioBlocked();if(e&&e.name!=='AbortError'&&!blobbing)failed('play')})};
- const toBlob=()=>{if(blobbing)return;alog('-> blob');blobbing=true;NREC.noRange=true;nrecBlob(file).then(u=>{if(done)return;last=0;go(u)}).catch(failed)};
+ const toBlob=()=>{
+  if(blobbing||done||!mine()||tok!==SP.tok)return;
+  alog('-> bounded full download');blobbing=true;awaitingFull=true;
+  // Stop the pending Range transfer, even if it never supplied media metadata.
+  a.onerror=null;try{a.pause();a.removeAttribute('src');a.load()}catch{}
+  const cache=NREC.shortRangeCache||(NREC.shortRangeCache=new Map()),abs=new URL(file,location.href).href;
+  function fullDecoded(u){
+   awaitingFull=false;last=0;
+   a.onerror=()=>{if(cache.get(abs)===u){cache.delete(abs);URL.revokeObjectURL(u)}failed('full decode')};
+   go(u);
+  }
+  if(cache.has(abs)){
+   cachedURL=cache.get(abs);cache.delete(abs);cache.set(abs,cachedURL);fullDecoded(cachedURL);return;
+  }
+  const ac=new AbortController();abortFull=ac;
+  const bt=setTimeout(()=>ac.abort(),5800);
+  fetch(file,{signal:ac.signal}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.blob()})
+   .then(b=>{if(done||!mine()||tok!==SP.tok)return;const u=URL.createObjectURL(b);
+    if(b.size>0&&b.size<=4*1024*1024){
+     while(cache.size>=4){const key=cache.keys().next().value;URL.revokeObjectURL(cache.get(key));cache.delete(key)}
+     cache.set(abs,u);cachedURL=u;
+    }else tempURL=u;
+    fullDecoded(u)})
+   .catch(()=>{if(!done&&mine()&&tok===SP.tok)failed('full download failed')}).finally(()=>clearTimeout(bt));
+ };
  const tick=()=>{if(!mine())return fin(segs.length);if(tok!==SP.tok)return fin(segs.length);
-  if(held)return;
-  if(!live){if(a.readyState<1)return;
+  if(held||awaitingFull)return;
+  if(!live){if(a.readyState<1){if(!blobbing&&Date.now()-t0>1500)toBlob();return}
    if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
    live=true;moved=Date.now();lastTime=a.currentTime;alog('LIVE at '+a.currentTime.toFixed(2)+' after '+(Date.now()-t0)+'ms');a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')audioBlocked();if(e&&e.name!=='AbortError')failed()})}return}
   const ct=a.currentTime;if(ct>lastTime+.015){lastTime=ct;moved=Date.now()}else if(!a.ended&&Date.now()-moved>4500)return failed('playback stalled');if(ct<start-0.35&&!a.seeking){a.muted=true;live=false;last=0;try{a.currentTime=start}catch(e){}return}
   while(k+1<segs.length&&ct>=segs[k+1][0]-0.06){k++;cb.onSeg&&cb.onSeg(k)}
   if(k>=0&&cb.onProg){const [s0,s1]=segs[k];cb.onProg(k,Math.max(0,Math.min(1,(ct-s0)/Math.max(.2,s1-s0))))}
   if(ct>=end||(a.ended&&ct>=segs.at(-1)[1]-.2))fin(segs.length);else if(a.ended)failed('ended early')};
- to=setTimeout(()=>{if(!live)failed('timeout12s')},12000);a.onerror=()=>{alog('onerror '+(a.error&&a.error.code));if(!blobbing)toBlob();else failed('error')};iv=setInterval(tick,40);
- if(NREC.noRange){blobbing=true;nrecBlob(file).then(u=>{if(!done)go(u)}).catch(failed)}else go(file)})}
+ to=setTimeout(()=>{if(!live)failed('startup timed out')},9000);a.onerror=()=>{alog('onerror '+(a.error&&a.error.code));if(!blobbing)toBlob();else failed('error')};iv=setInterval(tick,40);
+ if(NREC.noRange||NREC.shortRangeCache?.has(new URL(file,location.href).href))toBlob();else go(file)})}
 function playSeg(file,a0,a1,tok){return playRange(file,[[a0,a1]],tok,{onProg:(k,f)=>{if(SP.onProg)SP.onProg(f)}}).then(n=>n>0)}
 /* natural voice from the academy server for sentences that are not pre-recorded (new stories, tutor replies); device voice is the last fallback */
 const CLOUD={mem:new Map(),off:false,until:0};
@@ -867,14 +891,14 @@ async function sayLines(lines,onLine,elFor,customSeg,opts={}){
   const seg=j=>VC.rec&&(customSeg?.(j,idx)||idx.m[nrecKey(lines[j])]);
   while(i<lines.length&&tok===SP.tok){
    const first=seg(i);
-   if(!first){if(!await tts(i)&&tok===SP.tok){failed=i;if(opts.stopOnError)break}i++;continue}
+   if(!first){if((opts.recordedOnly||!await tts(i))&&tok===SP.tok){failed=i;if(opts.stopOnError)break}i++;continue}
    let j=i;while(j+1<lines.length){const p=seg(j),t=seg(j+1);if(t&&t[0]===first[0]&&t[1]>=p[2]&&t[1]-p[2]<1500&&p[2]-p[1]<8000&&t[2]-t[1]<8000)j++;else break}
    const cuts=[];for(let q=i;q<=j;q++){const m=seg(q);cuts.push([m[1]/1000,m[2]/1000])}
    const base=i,n=await playRange(NREC.base+idx.f[first[0]],cuts,tok,{onSeg:k=>{if(k>0)mark(base+k-1,1);onLine?.(base+k)},onProg:(k,f)=>mark(base+k,f)});
    if(tok!==SP.tok)break;
    for(let q=base;q<base+n;q++)mark(q,1);
    if(n>=cuts.length)i=j+1;
-   else{const q=base+n;if(!await tts(q)&&tok===SP.tok){failed=q;if(opts.stopOnError)break}i=q+1}
+   else{const q=base+n;if((opts.recordedOnly||!await tts(q))&&tok===SP.tok){failed=q;if(opts.stopOnError)break}i=q+1}
   }
   return {completed:tok===SP.tok&&i>=lines.length&&failed<0,cancelled:tok!==SP.tok,failed};
  }finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null;onLine?.(-1)}}
@@ -1703,23 +1727,134 @@ V.ms=(id)=>{if(id)return msPlay(decodeURIComponent(id));const seen=ls.get('rb_ms
  set(`<h1>🎧 ${pick('قصص بالأسئلة','Question stories','প্রশ্নের গল্প')}</h1>
  <p class="mut">${pick('المدرس بيحكي قصة قصيرة جملة جملة، ويسألك أسئلة سهلة كتير. جاوب بصوتك بسرعة، كلمة واحدة كفاية. كرّر نفس القصة كام يوم لحد ما ترد من غير تفكير.','The teacher tells a short story and asks lots of easy questions. Answer out loud, fast: one word is enough. Repeat the same story for a few days until you answer without thinking.','শিক্ষক ছোট গল্প বলেন আর অনেক সহজ প্রশ্ন করেন। দ্রুত মুখে উত্তর দিন, এক শব্দই যথেষ্ট। কয়েক দিন একই গল্প চালিয়ে যান।')}</p>
  <div class="grid g3 mt">${MS.map(s=>{const r=seen[s.id];return `<a class="card mscard" href="#ms/${s.id}">${window.shelfCoverTag?.("ms",s.id)||""}<div class="row"><span class="pill lv lv-${s.lv}">${s.lv}</span>${r?`<span class="xs okc">✓ ${r.best}% · ${r.n}×</span>`:''}</div><b class="en mt">${esc(s.title)}</b><span class="sm mut">${esc(pick(s.ar,s.title,s.bn))}</span></a>`}).join('')}</div>`)};
+/* Original-recording short files for the two pilot stories. */
+const MS_SHORT={"giant-mango":{"b089c40d":["rb-short-giant-mango-b089c40d.mp3",5008,"Rafiq is a chef in Dhaka. He makes the best mango juice in the city."],"85af3410":["rb-short-giant-mango-85af3410.mp3",1650,"What is Rafiq's job?"],"51845bff":["rb-short-giant-mango-51845bff.mp3",1131,"He is a chef."],"e8960cb8":["rb-short-giant-mango-e8960cb8.mp3",1262,"What does he make?"],"23805363":["rb-short-giant-mango-23805363.mp3",2827,"He makes mango juice, the best in the city."],"d1e9912":["rb-short-giant-mango-d1e9912.mp3",4958,"One day, a farmer brings him a giant mango. It is as big as a car."],"ca682ea8":["rb-short-giant-mango-ca682ea8.mp3",1511,"Is the mango small?"],"ced3182b":["rb-short-giant-mango-ced3182b.mp3",3819,"No! It isn't small. It is giant, as big as a car."],"941be3d2":["rb-short-giant-mango-941be3d2.mp3",1589,"Who brings the mango?"],"ff9cd385":["rb-short-giant-mango-ff9cd385.mp3",1768,"A farmer brings the mango."],"533b9675":["rb-short-giant-mango-533b9675.mp3",3131,"Rafiq needs ten friends and a ladder to cut it."],"164c1018":["rb-short-giant-mango-164c1018.mp3",1876,"How many friends does he need?"],"5475085f":["rb-short-giant-mango-5475085f.mp3",2146,"He needs ten friends, and a ladder."],"eca967df":["rb-short-giant-mango-eca967df.mp3",3949,"They make juice for the whole street. Two hundred people drink it."],"82a9d554":["rb-short-giant-mango-82a9d554.mp3",2061,"Do ten people drink the juice?"],"ab7abda7":["rb-short-giant-mango-ab7abda7.mp3",1972,"No. Two hundred people drink it!"],"f89af104":["rb-short-giant-mango-f89af104.mp3",1346,"Is the juice good?"],"d96b9c2e":["rb-short-giant-mango-d96b9c2e.mp3",3738,"Yes, of course. It is the best mango juice in Dhaka."]},"cat-guest":{"55fe6e85":["rb-short-cat-guest-55fe6e85.mp3",3628,"Karim is a receptionist at a big hotel in Dubai."],"585b1902":["rb-short-cat-guest-585b1902.mp3",1538,"Is Karim a doctor?"],"a85a5fa5":["rb-short-cat-guest-a85a5fa5.mp3",3061,"No, he isn't a doctor. He is a receptionist."],"44feb9df":["rb-short-cat-guest-44feb9df.mp3",1483,"Where does Karim work?"],"7a382292":["rb-short-cat-guest-7a382292.mp3",2277,"He works at a big hotel in Dubai."],"2436f81d":["rb-short-cat-guest-2436f81d.mp3",5155,"One night, a small grey cat walks into the hotel and sits on the front desk."],"f7a320d3":["rb-short-cat-guest-f7a320d3.mp3",1755,"Is the cat big or small?"],"df07e718":["rb-short-cat-guest-df07e718.mp3",2624,"The cat is small. A small grey cat."],"b2ae3f4f":["rb-short-cat-guest-b2ae3f4f.mp3",1383,"Where does the cat sit?"],"d39315c7":["rb-short-cat-guest-d39315c7.mp3",1712,"It sits on the front desk."],"be0b232c":["rb-short-cat-guest-be0b232c.mp3",5134,"The cat looks at Karim and says, \"I would like a room with a sea view, please.\""],"8af32a7d":["rb-short-cat-guest-8af32a7d.mp3",1303,"Can the cat talk?"],"c7d1fc30":["rb-short-cat-guest-c7d1fc30.mp3",2369,"Yes! The cat can talk. Amazing!"],"96567b7c":["rb-short-cat-guest-96567b7c.mp3",2123,"What kind of room does the cat want?"],"151f8a88":["rb-short-cat-guest-151f8a88.mp3",1952,"It wants a room with a sea view."],"80928e22":["rb-short-cat-guest-80928e22.mp3",7088,"Karim smiles and says, \"Of course. How many nights?\" The cat says, \"Nine nights. I have nine lives.\""],"ba0c9502":["rb-short-cat-guest-ba0c9502.mp3",2397,"How many nights does the cat want to stay?"],"965bab9a":["rb-short-cat-guest-965bab9a.mp3",2462,"Nine nights, because it has nine lives."],"d31cf35":["rb-short-cat-guest-d31cf35.mp3",1352,"Is Karim angry?"],"ff929c9d":["rb-short-cat-guest-ff929c9d.mp3",4366,"No, he isn't angry. He smiles. He is a great receptionist."]}};
+const msStatus=()=>$('#msAudioStatus');
+function msModeUI(r,value,src=''){
+ if(S.msRun!==r||r.route!==location.hash)return;
+ r.phase=value;
+ const bar=msStatus(),ps=$('[data-mspause]'),retry=$('[data-msretry]'),device=$('[data-msdevice]');
+ if(!bar||!ps||!retry||!device)return;
+ bar.dataset.state=r.paused?'paused':value;bar.dataset.source=src;
+ const label={
+  loading:pick('جارٍ تحميل التسجيل…','Loading recording…'),
+  recorded:pick('التسجيل الأصلي شغّال','Playing the original recording'),
+  device:pick('صوت الجهاز شغّال (اختياري)','Playing the optional device voice'),
+  failed:pick('التسجيل ما اشتغلش. جرّب تاني أو اختار صوت الجهاز.','Recording unavailable. Retry or choose the device voice.'),
+  waiting:pick('خد وقتك قبل الإجابة','Think before the answer'),
+  finished:pick('القصة خلصت.','Story finished.'),
+  stopped:pick('التشغيل اتوقف.','Playback stopped.')
+ };
+ bar.textContent=r.paused?pick('متوقف مؤقتًا','Paused'):(label[value]||'');
+ ps.hidden=!r.active||!['loading','recorded','device','waiting'].includes(value);
+ ps.textContent=r.paused?pick('▶ كمّل','▶ Resume'):pick('⏸ وقّف مؤقتًا','⏸ Pause');
+ ps.setAttribute('aria-pressed',String(r.paused));
+ retry.hidden=!r.active||value!=='failed';
+ device.hidden=retry.hidden||!('speechSynthesis' in window);
+}
+const msOwn=r=>S.msRun===r&&r.route===location.hash&&!r.stop;
+function msLocalRecording(file,r,line){
+ if(!msOwn(r))return Promise.resolve(false);
+ stopSpeech();const tok=SP.tok;
+ const a=nrecAudio(),serial=NREC.own=(NREC.own||0)+1,owned=()=>serial===NREC.own&&tok===SP.tok;
+ const src=new URL((IN_BETA?'../':'./')+file[0],location.href).href;
+ const started=performance.now();
+ // No index request and no seek before the initial trusted playback gesture.
+ msModeUI(r,'loading','recorded');const status=msStatus();if(status){delete status.dataset.startMs;status.dataset.file=file[0]}
+ setPlayback();setBusy(1);
+ return new Promise(resolve=>{
+  let done=false,startedAudio=false,timer=0,last=performance.now(),checkpoint=0,playSerial=0;
+  function finish(ok){
+   if(done)return;done=true;clearInterval(timer);
+   a.removeEventListener('ended',onEnd);a.removeEventListener('error',onError);
+   if(owned()){NREC.cancel=null;try{a.pause()}catch{}setBusy(-1)}
+   if(ok)kara(line,1);
+   resolve(ok);
+  }
+  const onEnd=()=>{finish(owned()&&msOwn(r)&&startedAudio&&a.currentTime>=Math.max(.05,file[1]/1000-.24))};
+  const onError=()=>finish(false);
+  const runPlay=()=>{const turn=++playSerial;try{const p=a.play();if(p?.catch)p.catch(e=>{if(turn===playSerial&&(!r.paused||e.name!=='AbortError'))finish(false)})}catch{finish(false)}};
+  NREC.cancel=()=>finish(false);
+  r.continueMedia=()=>{last=performance.now();runPlay()};
+  a.addEventListener('ended',onEnd);a.addEventListener('error',onError);
+  a.muted=false;a.src=src;a.defaultPlaybackRate=rateNow();a.playbackRate=rateNow();
+  timer=setInterval(()=>{
+   if(!owned()||!msOwn(r))return finish(false);
+   if(r.paused)return;
+   const ct=a.currentTime;
+   if(ct>checkpoint+.01&&!a.paused){
+    checkpoint=ct;last=performance.now();
+    if(!startedAudio){startedAudio=true;msModeUI(r,'recorded','recorded');if(status?.isConnected)status.dataset.startMs=String(Math.round(last-started))}
+    kara(line,ct/Math.max(.1,file[1]/1000));
+   }else if(performance.now()-last>(startedAudio?4200:5200))finish(false);
+  },25);
+  runPlay();
+ });
+}
+function msSourceChoice(r){
+ return new Promise(resolve=>{
+  let done=false;const timer=setInterval(()=>{if(!msOwn(r))finish('stop')},80);
+  function finish(mode){if(done)return;done=true;clearInterval(timer);r.choice=null;resolve(mode)}
+  r.choice=finish;r.paused=false;msModeUI(r,'failed','recorded');
+ });
+}
+async function msShortSpeak(s,text,r,line){
+ const file=MS_SHORT[s.id]?.[nrecKey(text)];
+ let next='recorded';
+ while(msOwn(r)){
+  if(next==='recorded'&&file&&file[2]===text&&await msLocalRecording(file,r,line))return true;
+  if(next==='device'){
+   stopSpeech();let tok=SP.tok;r.continueMedia=()=>{try{speechSynthesis.resume()}catch{}};
+   msModeUI(r,'device','device');
+   if(msOwn(r)){setBusy(1);SP.onProg=f=>kara(line,f);
+    try{if(await ttsSay(text,tok)&&msOwn(r)){kara(line,1);return true}}
+    finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null}}}
+  }
+  if(!msOwn(r))return false;
+  next=await msSourceChoice(r);
+  if(next==='stop')return false;
+ }
+ return false;
+}
+function msShortPause(r){
+ if(!msOwn(r)||!['loading','recorded','device','waiting'].includes(r.phase))return;
+ r.paused=!r.paused;
+ if(['recorded','loading'].includes(r.phase)){if(r.paused)nrecAudio().pause();else r.continueMedia?.()}
+ if(r.phase==='device'){try{if(r.paused)speechSynthesis.pause();else speechSynthesis.resume()}catch{}}
+ msModeUI(r,r.phase,r.phase==='device'?'device':r.phase==='waiting'?'':'recorded');
+}
+async function msShortDelay(r,n,thinking=false){
+ msModeUI(r,'waiting','');
+ let left=n,last=performance.now();
+ while(left>0&&msOwn(r)){await new Promise(resolve=>setTimeout(resolve,45));const now=performance.now();if(!r.paused)left-=now-last;last=now}
+}
+
 function msPlay(id){const s=MS.find(x=>x.id===id);if(!s)return set(`<div class="empty">${t('soon')}</div>`);S.msRun=null;
  const qn=s.beats.filter(b=>b.t==='q').length;
  set(`<div class="mspage"><a href="#ms" class="sm">← ${pick('القصص','Stories','গল্প')}</a><h1 class="en mt">${esc(s.title)}</h1><p class="mut">${esc(pick(s.ar,'',s.bn))} · ${qn} ${pick('سؤال','questions','প্রশ্ন')}</p>
   <div class="card msctl"><div class="seg"><button class="on" data-msmode="speak">🎤 ${pick('أجاوب بصوتي','I answer out loud','আমি মুখে উত্তর দিই')}</button><button data-msmode="listen">🎧 ${pick('أسمع بس','Just listen','শুধু শুনি')}</button></div>
    <label class="row sm mt"><input type="checkbox" id="msText" checked> ${pick('اعرض الكلام مكتوب','Show the words','লেখা দেখান')}</label>
-   <div class="row mt"><button class="btn pri big" data-msgo>▶ ${pick('ابدأ القصة','Start the story','গল্প শুরু')}</button><button class="btn" data-msstop hidden>⏹ ${t('stop')}</button><button class="btn sm mic" id="msMic" hidden>🎤</button></div></div>
+   <div class="row mt"><button class="btn pri big" data-msgo>▶ ${pick('ابدأ القصة','Start the story','গল্প শুরু')}</button><button class="btn" data-msstop hidden>⏹ ${t('stop')}</button><button class="btn sm mic" id="msMic" hidden>🎤</button>
+      ${MS_SHORT[s.id]?`<button class="btn" data-mspause hidden>⏸</button><button class="btn" data-msretry hidden>${pick('جرّب التسجيل تاني','Retry recording')}</button><button class="btn ghost" data-msdevice hidden>${pick('استخدم صوت الجهاز','Use device voice')}</button>`:''}</div>
+      ${MS_SHORT[s.id]?'<p id="msAudioStatus" role="status" aria-live="polite"></p>':''}</div>
   <div id="msLog" class="mslog mt"></div><div id="msEnd"></div></div>`)}
 function msLine(kind,html){const box=$('#msLog');if(!box)return null;const d=document.createElement('div');d.className='msl '+kind;d.innerHTML=html;box.append(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
 async function msRun(s,mode){if(S.msRun&&!S.msRun.stop&&S.msRun.active)return;const run=S.msRun={stop:false,active:true,route:location.hash};const current=()=>!run.stop&&S.msRun===run&&location.hash===run.route;const show=()=>$('#msText')&&$('#msText').checked;
  $('[data-msgo]').hidden=true;$('[data-msstop]').hidden=false;$('#msLog').innerHTML='';$('#msEnd').innerHTML='';
+ const mini=!!MS_SHORT[s.id];
+ if(mini)run.paused=false;
  for(const b of s.beats){if(!current())break;
-  const el=msLine(b.t==='s'?'st':'qu',`<span class="who">${b.t==='s'?'📖':'❓'}</span><span class="en tx ${show()?'':'blur'}">${esc(b.x)}</span>`);await say(b.x);if(!current())break;
-  if(b.t!=='q'){await new Promise(r=>setTimeout(r,250));continue}
+  const el=msLine(b.t==='s'?'st':'qu',`<span class="who">${b.t==='s'?'📖':'❓'}</span><span class="en tx ${show()?'':'blur'}">${mini?wrapWords(b.x):esc(b.x)}</span>`);
+  if(mini){if(!await msShortSpeak(s,b.x,run,el?.querySelector('.tx')))break}
+  else await say(b.x);
+  if(!current())break;
+  if(b.t!=='q'){if(mini)await msShortDelay(run,250);else await new Promise(r=>setTimeout(r,250));continue}
   if(mode==='speak')msLine('me',`<span class="who">🎤</span><span class="tx mut">${pick('جاوب بصوتك وبعدين قارن بالإجابة. مفيش تقييم آلي.','Answer aloud, then compare. There is no automatic score.')}</span>`);
-  await new Promise(r=>setTimeout(r,mode==='speak'?5000:2200));if(!current())break;
-  msLine('an',`<span class="who">💬</span><span class="en tx">${esc(b.a)}</span>`);await say(b.a);await new Promise(r=>setTimeout(r,300))}
- run.active=false;if(S.msRun!==run||location.hash!==run.route)return;const goBtn=$('[data-msgo]'),stopBtn=$('[data-msstop]');if(!goBtn||!stopBtn)return;goBtn.hidden=false;stopBtn.hidden=true;if(run.stop)return;
+  const delay=mode==='speak'?5000:2200;if(mini)await msShortDelay(run,delay,true);else await new Promise(r=>setTimeout(r,delay));if(!current())break;
+  const answer=msLine('an',`<span class="who">💬</span><span class="en tx">${mini?wrapWords(b.a):esc(b.a)}</span>`);
+  if(mini){if(!await msShortSpeak(s,b.a,run,answer?.querySelector('.tx')))break;await msShortDelay(run,300)}
+  else{await say(b.a);await new Promise(r=>setTimeout(r,300))}}
+ run.active=false;if(S.msRun!==run||location.hash!==run.route)return;const goBtn=$('[data-msgo]'),stopBtn=$('[data-msstop]');if(!goBtn||!stopBtn)return;goBtn.hidden=false;stopBtn.hidden=true;if(mini){run.paused=false;msModeUI(run,run.stop?'stopped':'finished')}if(run.stop)return;
  const ix=await nrecLoad();if(!current())return;
  const pov=ix.m[nrecKey(s.pov)]?[s.pov]:s.pov.split(/(?<=[.!?"])\s+(?=[A-Z])/);
  $('#msEnd').innerHTML=`<div class="card mt c">${mode==='speak'?`<p>${pick('راجع إجاباتك مع النموذج.','Compare your answers with the model.')}</p>`:''}<button class="btn" data-msgo>↻ ${pick('تاني','Again','আবার')}</button></div>
@@ -1729,11 +1864,14 @@ async function msRun(s,mode){if(S.msRun&&!S.msRun.stop&&S.msRun.active)return;co
   <div class="card mt daily"><h3>🎙️ ${pick('احكي القصة بكلامك','Retell the story in your words','নিজের ভাষায় গল্পটা বলুন')}</h3><p class="sm mut">${pick('دقيقة واحدة. مش لازم تبقى مظبوطة، المهم تتكلم.','One minute. It does not need to be perfect; just speak.','এক মিনিট। নিখুঁত হতে হবে না, শুধু বলুন।')}</p>
    <button class="btn pri" data-msretell>🎤 ${pick('ابدأ','Start','শুরু')}</button><div id="msRetell" class="mt"></div></div>`;
  $('#msEnd').scrollIntoView({behavior:'smooth'})}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-msmode],[data-msgo],[data-msstop],[data-mspov],[data-msretell]');if(!b)return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-msmode],[data-msgo],[data-msstop],[data-mspov],[data-msretell],[data-mspause],[data-msretry],[data-msdevice]');if(!b)return;
  const s=MS.find(x=>x.id===decodeURIComponent((S.route.split('/')[1]||'')));if(!s)return;const d=b.dataset;
  if(d.msmode){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));S.msMode=d.msmode;return}
  if('msgo' in d)return msRun(s,S.msMode||'speak');
- if('msstop' in d){if(S.msRun)S.msRun.stop=true;stopSpeech();if(MIC.rec)MIC.rec.stop('user');return}
+ if('mspause' in d&&S.msRun)return msShortPause(S.msRun);
+ if('msretry' in d)return S.msRun?.choice?.('recorded');
+ if('msdevice' in d)return S.msRun?.choice?.('device');
+ if('msstop' in d){if(S.msRun){S.msRun.stop=true;S.msRun.choice?.('stop')}stopSpeech();if(MIC.rec)MIC.rec.stop('user');return}
  if('mspov' in d){const L=$$('#msPov .line');return sayLines(L.map(n=>n.querySelector('[data-say]').dataset.say),i=>L.forEach((n,j)=>n.classList.toggle('hl',j===i)))}
  if('msretell' in d){const out=$('#msRetell');return micToggle(b,async(_said,wav)=>localReplay(out,wav),{max:75,silence:3500})}});
 
@@ -1937,7 +2075,7 @@ V.episode=async id=>{
  set(`<article class="ep-page" data-ep-page>
  <a class="sm" href="${back}">↩ ${pick('الرجوع لقائمة الاستماع','Back to listening')}</a>
  <header class="card ep-head">${epFigure(art)}<div class="ep-head-copy"><p class="ep-kicker">${esc(epKind(p.type))}${p.level?' · '+esc(p.level):''}</p><h1 class="en" dir="ltr">${esc(p.title)}</h1>${p.titleAr?`<p class="mut">${esc(p.titleAr)}</p>`:''}${p.type==='original'?`<p class="xs mut">${pick('سيناريو ورسومات أصلية للمنصة. أداء صوتي اصطناعي.','Original script and illustrations. Synthesized English voices.')}</p>`:''}
- <div class="row ep-controls"><button class="btn pri" type="button" data-ep-toggle>▶ ${pick('شغّل الحلقة','Play episode')}</button><button class="btn ghost" type="button" data-story-music="episode-${esc(p.id)}" data-story-route="${esc(route)}" aria-pressed="false">♫ ${pick('الموسيقى','Music')}</button></div><span class="xs mut story-music-state" role="status"></span><p class="xs ep-status" role="status" aria-live="polite"></p></div></header>
+ <div class="row ep-controls"><button class="btn pri" type="button" data-ep-toggle>▶ ${pick('شغّل الحلقة','Play episode')}</button><button type="button" data-ep-device class="btn ghost" hidden>${pick('اقرأ السطر بصوت الجهاز','Read this line with the device voice')}</button><button class="btn ghost" type="button" data-story-music="episode-${esc(p.id)}" data-story-route="${esc(route)}" aria-pressed="false">♫ ${pick('الموسيقى','Music')}</button></div><span class="xs mut story-music-state" role="status"></span><p class="xs ep-status" role="status" aria-live="polite"></p></div></header>
  <section class="card ep-transcript"><div class="row"><h2>📝 ${pick('النص الإنجليزي','English transcript')}</h2><span class="sp"></span><button type="button" class="btn sm ghost" data-ep-follow aria-pressed="true">${pick('اتبع النص: شغّال','Follow text: on')}</button></div><p class="xs mut">${pick('الكلمات هتتلون مع القراءة. اضغط ▶ جنب أي سطر عشان تبدأ منه.','Words highlight as the audio plays. Tap ▶ by any line to start there.')}</p><div class="ep-lines">${transcript}</div></section>
  ${section(A.words,pick('أهم الكلمات','Key vocabulary'),'🔑')}${section(A.expressions,pick('أهم التعبيرات','Useful expressions'),'💬')}
  <section class="card ep-notes"><h2>📌 ${pick('ملخص صغير','Quick summary')}</h2><p>${esc(A.summary)}</p></section>${p.topicSource?`<p><a href="#listen/t/${esc(p.topicSource)}">${pick('أسئلة الحلقة والأخبار التدريبية','Episode questions and practice news')}</a></p>`:''}${nx?`<a class="btn pri" href="${EP_HASH(nx.id)}">${pick('الحلقة التالية','Next episode')} <b class="en">${esc(nx.title)}</b></a>`:''}</article>`);
@@ -1961,11 +2099,12 @@ function epSetWordTiming(e){
  });
 }
 function epRefresh(e){
- const b=e.page.querySelector('[data-ep-toggle]'),t=e.page.querySelector('.ep-status');
+ const b=e.page.querySelector('[data-ep-toggle]'),t=e.page.querySelector('.ep-status'),d=e.page.querySelector('[data-ep-device]');
  if(!b)return;
- b.textContent=e.active?'⏸ '+pick('إيقاف مؤقت','Pause'):e.completed?'↻ '+pick('شغّل من البداية','Play again'):(e.paused||e.line)?'▶ '+pick('كمّل الحلقة','Resume episode'):'▶ '+pick('شغّل الحلقة','Play episode');
+ b.textContent=e.active?(e.loading?pick('جارٍ التحميل… (إيقاف)','Loading… (Cancel)'):'⏸ '+pick('إيقاف مؤقت','Pause')):e.completed?'↻ '+pick('شغّل من البداية','Play again'):(e.paused||e.line)?'▶ '+pick('كمّل الحلقة','Resume episode'):'▶ '+pick('شغّل الحلقة','Play episode');
  b.setAttribute('aria-pressed',String(e.active));
- t.textContent=e.failed?pick('الصوت ما اكتملش. جرّب تشغيل السطر تاني.','Audio did not finish. Try playing that line again.'):e.completed?pick('الحلقة خلصت.','Episode finished.'):'';
+ if(d)d.hidden=!e.failed||e.p.type!=='original'||!('speechSynthesis' in window);
+ t.textContent=e.active&&e.loading?pick('جارٍ التحميل…','Loading…'):e.failed?pick('التسجيل مش متاح دلوقتي. اضغط عشان تجرّب تاني.','Recording unavailable. Press to retry.'):e.completed?pick('الحلقة خلصت.','Episode finished.'):'';
 }
 function epMark(e,i){
  if(i<0)return;
@@ -1976,7 +2115,7 @@ function epMark(e,i){
 async function epPlay(e,from,single=false,offset=0){
  if(!e?.page.isConnected||e.route!==location.hash||!Number.isInteger(from)||from<0||from>=e.p.rows.length)return;
  const seq=++e.serial;const current=()=>e.serial===seq&&e.route===location.hash&&e.page.isConnected;
- e.active=true;e.failed=false;e.from=from;if(!single){e.completed=false;e.line=from;e.progress=offset;e.paused=false}epRefresh(e);
+ e.active=true;e.loading=true;e.failed=false;e.from=from;if(!single){e.completed=false;e.line=from;e.progress=offset;e.paused=false}epRefresh(e);
  const xs=e.p.rows.slice(from,single?from+1:undefined).map(x=>x[1]);let result,trim=0;
  try{result=await sayLines(xs,i=>{if(!current()||i<0)return;const line=from+i;if(!single&&e.line!==line){e.line=line;e.progress=0}epMark(e,line)},
   i=>e.page.querySelector('[data-ep-n="'+(from+i)+'"] .ep-text'),
@@ -1984,10 +2123,10 @@ async function epPlay(e,from,single=false,offset=0){
    const [file,start,end]=m;
    trim=Math.max(0,Math.min(offset,1-120/(end-start)));
    return [file,start+(end-start)*trim,end]},
-  {stopOnError:true,progressBase:i=>i===0?trim:0,onProgress:(i,v)=>{if(current()&&!single&&e.line===from+i)e.progress=v}});
+  {stopOnError:true,recordedOnly:e.p.type==='original',progressBase:i=>i===0?trim:0,onProgress:(i,v)=>{if(current()&&e.loading&&v>0){e.loading=false;epRefresh(e)}if(current()&&!single&&e.line===from+i)e.progress=v}});
  }catch(err){if(current())console.error(err)}
  finally{if(current()){
-  e.active=false;e.failed=!result||result.failed>=0;
+  e.active=false;e.loading=false;e.failed=!result||result.failed>=0;e.failedLine=e.failed&&result?.failed>=0?from+result.failed:from;
   if(!single){e.completed=!!result?.completed&&!e.failed;e.paused=!e.completed;
    if(e.completed){e.line=0;e.progress=0}
    else if(e.failed){e.line=result?.failed>=0?from+result.failed:e.line;e.progress=0}}
@@ -1995,7 +2134,7 @@ async function epPlay(e,from,single=false,offset=0){
  }}
 }
 function epPause(e){
- e.serial++;e.active=false;e.paused=!e.completed;stopSpeech();
+ e.serial++;e.active=false;e.loading=false;e.paused=!e.completed;stopSpeech();
  epMark(e,e.line);kara(e.page.querySelector('[data-ep-n="'+e.line+'"] .ep-text'),e.progress);epRefresh(e);
 }
 document.addEventListener('click',e=>{
@@ -2003,7 +2142,14 @@ document.addEventListener('click',e=>{
  const follow=e.target.closest('[data-ep-follow]');if(follow&&epRun?.page.contains(follow)){
   epRun.follow=!epRun.follow;follow.setAttribute('aria-pressed',String(epRun.follow));follow.textContent=epRun.follow?pick('اتبع النص: شغّال','Follow text: on'):pick('اتبع النص: متوقف','Follow text: off');return;}
  const tier=e.target.closest('[data-ep-tier]');if(tier){epChooseLevel(tier.dataset.epTier);return}
- const b=e.target.closest('[data-ep-toggle],[data-ep-line],[data-ep-single]'),state=epRun;if(!b||!state?.page.contains(b))return;
+ const b=e.target.closest('[data-ep-toggle],[data-ep-line],[data-ep-single],[data-ep-device]'),state=epRun;if(!b||!state?.page.contains(b))return;
+ if(b.hasAttribute('data-ep-device')){
+  if(!state.failed||state.active)return;
+  const failedLine=state.failedLine??state.line;const el=state.page.querySelector('[data-ep-n="'+failedLine+'"] .ep-text');
+  stopSpeech();const tok=SP.tok;setBusy(1);SP.onProg=f=>kara(el,f);
+  state.page.querySelector('.ep-status').textContent=pick('صوت الجهاز (اختياري)','Optional device voice');
+  ttsSay(state.p.rows[failedLine][1],tok).finally(()=>{if(tok===SP.tok){setBusy(-1);SP.onProg=null;epRefresh(state)}});return;
+ }
  if(b.hasAttribute('data-ep-single'))return epPlay(state,+b.dataset.epSingle,true);
  if(b.hasAttribute('data-ep-line'))return epPlay(state,+b.dataset.epLine);
  if(state.active){epPause(state);return}
