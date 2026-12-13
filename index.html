@@ -494,7 +494,11 @@ html[data-theme="dark"] .free-hero a.btn:not(.ghost):is(:visited,:hover,:active,
 .free-scene.added-scene img{aspect-ratio:auto;height:auto;width:100%;max-height:500px;object-fit:contain}
 @media (hover:hover){.robinho-store .shc:hover{transform:translateY(-3px);box-shadow:var(--sh)}}
 @media (prefers-reduced-motion:reduce){.robinho-store .shscroll,.robinho-store .herotrack{scroll-behavior:auto}.robinho-store .shc,.robinho-store .lhero .dots button::after,#shsheet .shbox{transition:none}}
-</style></head><body>
+</style><style id="robinho-shelf-cover">
+.mscard .shelf-cover,.tpc .shelf-cover{display:block;width:100%;height:auto;aspect-ratio:36/23;object-fit:cover;border-radius:12px;margin:0 0 12px;background:var(--line)}
+.tpc .shelf-cover{aspect-ratio:16/8}
+</style>
+</head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><svg class="bmark" aria-hidden="true" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M26 98V30h28c14 0 23 8 23 20s-9 20-23 20H26M52 70l24 28" fill="none" stroke="#1e3433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <g fill="none" stroke="#e2743c" stroke-width="6" stroke-linecap="round"><path d="M86 38a14 14 0 0 1 0 22"/><path d="M96 28a28 28 0 0 1 0 42"/></g></svg><span class="bt"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></span></div>
@@ -1563,7 +1567,7 @@ const msMatch=(said,ok)=>{const h=' '+spokenWords(said).join(' ')+' ';return ok.
 V.ms=(id)=>{if(id)return msPlay(decodeURIComponent(id));const seen=ls.get('rb_ms',{});
  set(`<h1>🎧 ${pick('قصص بالأسئلة','Question stories','প্রশ্নের গল্প')}</h1>
  <p class="mut">${pick('المدرس بيحكي قصة قصيرة جملة جملة، ويسألك أسئلة سهلة كتير. جاوب بصوتك بسرعة، كلمة واحدة كفاية. كرّر نفس القصة كام يوم لحد ما ترد من غير تفكير.','The teacher tells a short story and asks lots of easy questions. Answer out loud, fast: one word is enough. Repeat the same story for a few days until you answer without thinking.','শিক্ষক ছোট গল্প বলেন আর অনেক সহজ প্রশ্ন করেন। দ্রুত মুখে উত্তর দিন, এক শব্দই যথেষ্ট। কয়েক দিন একই গল্প চালিয়ে যান।')}</p>
- <div class="grid g3 mt">${MS.map(s=>{const r=seen[s.id];return `<a class="card mscard" href="#ms/${s.id}"><div class="row"><span class="pill lv lv-${s.lv}">${s.lv}</span>${r?`<span class="xs okc">✓ ${r.best}% · ${r.n}×</span>`:''}</div><b class="en mt">${esc(s.title)}</b><span class="sm mut">${esc(pick(s.ar,s.title,s.bn))}</span></a>`}).join('')}</div>`)};
+ <div class="grid g3 mt">${MS.map(s=>{const r=seen[s.id];return `<a class="card mscard" href="#ms/${s.id}">${window.shelfCoverTag?.("ms",s.id)||""}<div class="row"><span class="pill lv lv-${s.lv}">${s.lv}</span>${r?`<span class="xs okc">✓ ${r.best}% · ${r.n}×</span>`:''}</div><b class="en mt">${esc(s.title)}</b><span class="sm mut">${esc(pick(s.ar,s.title,s.bn))}</span></a>`}).join('')}</div>`)};
 function msPlay(id){const s=MS.find(x=>x.id===id);if(!s)return set(`<div class="empty">${t('soon')}</div>`);S.msRun=null;
  const qn=s.beats.filter(b=>b.t==='q').length;
  set(`<div class="mspage"><a href="#ms" class="sm">← ${pick('القصص','Stories','গল্প')}</a><h1 class="en mt">${esc(s.title)}</h1><p class="mut">${esc(pick(s.ar,'',s.bn))} · ${qn} ${pick('سؤال','questions','প্রশ্ন')}</p>
@@ -1745,7 +1749,7 @@ const tpCur=()=>ls.get('rb_tp_cur','');
 V.topics=async()=>{await tpSync();const cur=tpCur();
  const card=t=>{if(!t.ready)return `<div class="card tpc soon"><div class="row" style="flex-wrap:nowrap"><span class="tpi">${t.icon}</span><div><b>${esc(tpName(t))}</b><div class="xs mut">${esc(t.soon.join(' · '))}</div></div><span class="sp"></span><span class="pill">${pick('قريباً','Soon','শীঘ্রই')}</span></div></div>`;
   const day=tpDay(t.id),P=tpOf(t.id),pct=Math.round(Math.min(10,day-1)*10);
-  return `<a class="card tpc ${cur===t.id?'cur':''}" href="#topic/${t.id}"><div class="row" style="flex-wrap:nowrap"><span class="tpi">${t.icon}</span><div style="flex:1"><b>${esc(tpName(t))}</b><div class="xs mut">${t.subs.map(s=>esc(tpName(s))).join(' · ')}</div>
+  return `<a class="card tpc ${cur===t.id?'cur':''}" href="#topic/${t.id}">${window.shelfCoverTag?.("topic",t.id)||""}<div class="row" style="flex-wrap:nowrap"><span class="tpi">${t.icon}</span><div style="flex:1"><b>${esc(tpName(t))}</b><div class="xs mut">${t.subs.map(s=>esc(tpName(s))).join(' · ')}</div>
    <div class="prog mt"><i style="width:${pct}%"></i></div><div class="xs mut mt">${P.badge?pick('🏅 أتقنت الموضوع','🏅 Mastered','🏅 আয়ত্ত'):day>1?pick(`يوم ${Math.min(day,10)} من 10`,`Day ${Math.min(day,10)} of 10`,`দিন ${Math.min(day,10)}/10`):pick('10 أيام · ابدأ','10 days · start','১০ দিন · শুরু')} · ${t.subs.reduce((n,s)=>n+s.videos.length,0)} ${pick('فيديو','videos','ভিডিও')}</div></div></div></a>`};
  set(`<h1>🗣️ ${pick('مواضيع الحياة','Life topics','জীবনের বিষয়')}</h1>
  <p class="mut">${pick('عشان تتكلم في أي موضوع، لازم يكون عندك كلماته وجمله الجاهزة. هنا كل موضوع بتعيش فيه أسبوع لأسبوع ونص: كلمات وتعبيرات بالصوت، حوار، قصة بالأسئلة، فيديوهات كتير من يوتيوب في نفس الموضوع، ومحادثة مع المعلم الذكي.','To talk about anything you need its words and ready phrases. Live in one topic for 7–10 days: expressions with audio, a dialogue, a question story, many YouTube videos on the same topic, and a conversation with the AI teacher.','যেকোনো বিষয়ে কথা বলতে সেই বিষয়ের শব্দ ও বাক্য লাগে। প্রতিটি বিষয়ে ৭–১০ দিন থাকুন।')}</p>
@@ -2977,6 +2981,17 @@ V.home=()=>set(`<section class="free-hero"><div class="free-intro"><span class="
 <div class="row mt"><a class="btn big pri" href="#lesson/${esc(nextLesson()?.code||'A1.1.1')}">${pick('ابدأ درس','Start a lesson')}</a><a class="btn big" href="#read/s-room404">${pick('اقرأ قصة Room 404','Read Room 404')}</a><a class="btn ghost" href="#placement">${pick('اعرف مستواك','Find your level')}</a><a class="btn ghost" href="robinho-guide.html">${pick('شاهد شرح المنصة','Watch the quick guide')}</a></div></div><img src="img/hero-900.webp" alt="" fetchpriority="high"></section>
 <h2 class="mt">${pick('اختار طريقة التعلّم','Choose how to learn')}</h2>${freeTiles()}`);
 const sourceLibrary=V.library;
+/* Dedicated card artwork for the library's two learning collections. */
+function shelfCover(kind,id){
+ const ids=kind==='ms'?RB_QUESTION_COVERS:kind==='topic'?RB_TOPIC_COVERS:null;
+ return ids?.has(id)?'rb-shelf-'+kind+'-'+id+'.webp':'';
+}
+window.shelfCoverTag=function(kind,id){
+ const src=shelfCover(kind,id);
+ return src?`<img class="shelf-cover" src="${src}" width="432" height="276" loading="lazy" decoding="async" alt="">`:'';
+};
+const RB_QUESTION_COVERS=new Set(["cat-guest","talking-bus","giant-mango","alarm-clock","snow-guest","interview","lost-tourist","hundred-teas","singing-lift","passport","parrot-fan","grandma-online","hk-sleepy-caller","hc-wrong-key","hp-snoring-wall","da-dog-doctor","ds-singing-cough","dp-giant-pill","ta-flying-bag","tt-bus-adventure","td-smart-map","mi-two-karims","md-lazy-alarm","mf-grandma-phone","wi-nervous-chair","wd-coffee-machine","wb-boss-swap","fr-soup-singer","fc-cake-mistake","fh-talking-fridge","ss-shoe-twins","sp-best-haggler","sb-honest-atm","ea-hero-waiter","ep-honest-thief","el-glasses","sf-lucky-socks","sb-short-star","sg-gym-cat","ww-snow-dubai","wc-lost-tourist","wn-camel-selfie","hr-flat-pigeons","hp-fix-myself","hn-drum-neighbour","ta-phone-holiday","tp-grandma-tech","ts-cat-famous","ss-old-student","sl-parrot-teacher","se-lucky-pen","fs-sleepy-cinema","fo-critic-grandma","fm-shower-singer","ff-wrong-message","fr-twin-friends","fc-pizza-war","nu-fake-lion","no-two-owls","na-uncle-dinner","pe-turtle-bag","pc-shoes-off","pv-sandwich-man","er-lantern","ew-cake-fall","eb-wrong-house","pv-photo-smile","pf-cat-form","pa-number-99","fp-list-fridge","fd-cleaner-manager","fa-grandpa-advice"]);
+const RB_TOPIC_COVERS=new Set(["hotel","health","travel","work","food","me","shop","emergency","sport","weather","home","tech","study","films","feelings","news","planet","events","papers","future"]);
 function sectionArt(href){
  const q=String(href||'').replace(/^#/,'').split('/'), r=q[0];
  if(r==='topic'||r==='topics'||r==='tsub')return q[1]==='hotel'?'hotel':'speaking';
@@ -2994,7 +3009,8 @@ function railArrows(m){
    items.forEach(c=>{
      if(c.classList.contains('img'))return;
      let o;try{o=JSON.parse(c.dataset.sheet)}catch{return}
-     o.img=freeAsset(sectionArt(o.href));c.dataset.sheet=JSON.stringify(o);c.classList.add('img','store-art-card');
+     const [kind,id]=String(o.href||'').slice(1).split('/');
+     o.img=shelfCover(kind,id)||freeAsset(sectionArt(o.href));c.dataset.sheet=JSON.stringify(o);c.classList.add('img','store-art-card');
      const thumb=document.createElement('span');thumb.className='shthumb';
      const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=o.img;
      thumb.append(img);(c.querySelector('.shicon')||c.firstElementChild)?.replaceWith(thumb);
