@@ -718,7 +718,13 @@ function audioBlocked(){if(NREC.warned)return;NREC.warned=true;const u=location.
 function nrecBlob(file){if(!NREC.blob)NREC.blob=new Map();if(NREC.blob.has(file))return NREC.blob.get(file);const p=fetch(file).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b));NREC.blob.set(file,p);p.catch(()=>NREC.blob.delete(file));return p}
 /* plays one or more consecutive recorded segments of the same file in one go (no pause between them, which phones handle badly);
    resolves with the number of segments finished */
-function playRange(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();const me=NREC.own=(NREC.own||0)+1;const mine=()=>NREC.own===me;
+async function playRange(file,segs,tok,cb={}){
+ const mix=window.rbStorySound;
+ if(mix&&document.querySelector('[data-story-music]')){const n=await mix.range(file,segs,tok,cb);if(n!==null)return n;const paused=mix.native();if(paused)await paused}
+ if(tok!==SP.tok)return segs.length;
+ return playRangeNative(file,segs,tok,cb)
+}
+function playRangeNative(file,segs,tok,cb={}){return new Promise(res=>{const a=nrecAudio();const rate=rateNow();const me=NREC.own=(NREC.own||0)+1;const mine=()=>NREC.own===me;
  const a0=segs[0][0],start=Math.max(0,a0-0.04),end=segs[segs.length-1][1]+0.12;let iv=0,to=0,done=false,live=false,last=0,blobbing=false,k=-1;const t0=Date.now();
  const fin=n=>{if(done)return;alog('fin '+n+'/'+segs.length+' ended'+a.ended+' mine'+mine());done=true;clearInterval(iv);clearTimeout(to);if(mine()){a.onerror=null;try{if(!a.paused)a.pause()}catch(e){}a.muted=false}res(n)};
  const failed=why=>{alog('FAILED '+(why||'')+' live'+live+' k'+k);fin(live?Math.max(0,k):0)};alog('session '+(navigator.audioSession?navigator.audioSession.type:'none')+' range '+file.split('/').pop()+' '+start.toFixed(1)+'-'+end.toFixed(1)+' n'+segs.length+(NREC.noRange?' blob':''));
@@ -751,12 +757,13 @@ async function cloudBlob(text){if(!AI_PROXY)throw new Error('Cloud voice disable
   const b=await r.blob();try{if(c)await c.put('/tts/'+nrecKey(t)+'/'+t.length,new Response(b,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return URL.createObjectURL(b)})();
  CLOUD.mem.set(t,p);p.catch(()=>CLOUD.mem.delete(t));return p}
 function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off&&Date.now()>=CLOUD.until)cloudBlob(text).catch(()=>{})}
-function playUrl(url,tok,est){return new Promise(res=>{const a=nrecAudio();let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);a.onended=a.onerror=null;try{a.pause()}catch(e){}res(v)};
+async function playUrl(url,tok,est){const p=window.rbStorySound?.native();if(p)await p;if(tok!==SP.tok)return true;return playUrlNative(url,tok,est)}
+function playUrlNative(url,tok,est){return new Promise(res=>{const a=nrecAudio();let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);a.onended=a.onerror=null;try{a.pause()}catch(e){}res(v)};
  a.muted=false;a.src=url;a.defaultPlaybackRate=a.playbackRate=rateNow();a.onended=()=>{if(SP.onProg)SP.onProg(1);fin(true)};a.onerror=()=>fin(false);
  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));const iv=setInterval(()=>{if(tok!==SP.tok)return fin(true);if(SP.onProg){const e=est||3;const d=isFinite(a.duration)&&a.duration>0&&a.duration<e*3+5?a.duration:e;SP.onProg(Math.min(1,a.currentTime/d))}},50)})}
 async function sayLine(text,tok){const idx=await nrecLoad();const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return}
  alog('rec miss/fail -> cloud/tts: '+String(text).slice(0,30));if(tok===SP.tok&&VC.cloud!==false&&!CLOUD.off&&/[a-z]/i.test(text)){try{const url=await cloudBlob(text);if(tok!==SP.tok)return;if(await playUrl(url,tok,text.split(/\s+/).length*.4/rateNow()))return}catch(e){}}
- if(tok===SP.tok)await ttsSay(text,tok)}
+ if(tok===SP.tok){const p=window.rbStorySound?.native();if(p)await p;if(tok===SP.tok)await ttsSay(text,tok)}}
 async function say(text,el){stopSpeech();const tok=SP.tok;setBusy(1);SP.onProg=el&&el.querySelector('.wd')?(f=>kara(el,f)):null;try{await sayLine(text,tok);if(tok===SP.tok&&el)kara(el,1)}finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null}}}
 async function sayLines(lines,onLine,elFor){stopSpeech();const tok=SP.tok;setBusy(1);const E=i=>elFor&&elFor(i);
  const tts=async i=>{onLine&&onLine(i);const el=E(i);SP.onProg=el?(f=>kara(el,f)):null;await sayLine(lines[i],tok);SP.onProg=null;if(tok===SP.tok&&el)kara(el,1)};
@@ -837,7 +844,7 @@ async function render(){
    stopSpeech();saveUserCache();shell();scrollTo(0,0);
    main.setAttribute('aria-busy','true');
    const unsupported=new Set(['admin','auth','community','events','call','ch','member','verify','cert','teams','join','newpass','tutor','talk']);
-   try{const fn=unsupported.has(r)?(['auth','newpass'].includes(r)?V.home:V.openUnavailable):(V[r||'home']||V.home);await fn(...a);if(location.hash===sourceHash)freeDecorate(r,a)}
+   try{const fn=unsupported.has(r)?(['auth','newpass'].includes(r)?V.home:V.openUnavailable):(V[r||'home']||V.home);await fn(...a);if(location.hash===sourceHash){freeDecorate(r,a);if(r==='read')window.rbStorySound?.view()}}
    catch(e){if(location.hash===sourceHash){console.error(e);set('<div class="card err" role="alert">'+esc(pick('الصفحة ما حمّلتش. ارجع للمكتبة وحاول تاني.','This page could not load. Return to the library and try again.'))+'</div>')}}
    finally{main.removeAttribute('aria-busy')}
    if(location.hash!==sourceHash)renderAgain=true;
@@ -3028,7 +3035,12 @@ if('freeVreset'in b.dataset){S.vf={lv:'',d:''};return render()}
 if('freePractice'in b.dataset){const f=$('#fr-response');if(!f.value.trim())return;ls.set('rb_free_speak:'+f.dataset.key,f.value.trim());$('#fr-status').textContent=pick('اتحفظت المحاولة.','Practice saved.')}
 });
 
-const storyMusic={ctx:null,source:null,gain:null,key:'',turn:0,cache:new Map()};
+/* Story reader and background music share one audio output where possible. */
+const storyMusic={ctx:null,source:null,gain:null,key:'',pending:'',turn:0,cache:new Map(),segments:new Map(),unlocked:false,voice:null};
+const musicPref=()=>ls.get('rb_story_music',true)!==false;
+const musicButton=()=>document.querySelector('[data-story-music]');
+const speaking=()=>document.body.classList.contains('speaking');
+const musicCurrent=b=>b?.isConnected&&location.hash==='#read/'+b.dataset.storyMusic&&!document.hidden;
 function musicKind(id){
  if(id.startsWith('i-')||['s-ten','s-voice','s-penalty'].includes(id))return 'focus';
  if(id.startsWith('c-macbeth')||id.startsWith('c-frank')||id.startsWith('c-hamlet')||/room404|letter|suitcase|speckled|tell-tale|open-window|jekyll|red-headed|after-twenty/.test(id))return 'mystery';
@@ -3036,50 +3048,108 @@ function musicKind(id){
  return 'fable';
 }
 function musicControl(){
- const b=document.querySelector('[data-story-music]');
- if(!b)return;
- const on=!!storyMusic.source&&b.dataset.storyMusic===storyMusic.key;
- b.setAttribute('aria-pressed',String(on));
- b.textContent=on?pick('♫ وقّف الموسيقى','♫ Stop music'):pick('♫ شغّل موسيقى هادية','♫ Play quiet music');
- b.disabled=false;
+ const b=musicButton();if(!b)return;
+ const on=musicPref(),playing=!!storyMusic.source&&storyMusic.key===b.dataset.storyMusic&&storyMusic.ctx?.state==='running';
+ b.setAttribute('aria-pressed',String(on));b.dataset.musicState=playing?'playing':(on?'standby':'off');
+ b.textContent=on?pick('♫ وقّف الموسيقى','♫ Turn music off'):pick('♫ شغّل موسيقى هادية','♫ Turn quiet music on');
+ const msg=document.querySelector('.story-music-state');if(msg)msg.textContent=on&&!playing&&!speaking()&&!storyMusic.unlocked?pick('هتبدأ مع أول ضغطة.','Starts after your first tap.'):'';
+}
+function unlockStoryAudio(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C||!musicPref())return;
+  setPlayback();
+  if(!storyMusic.ctx)storyMusic.ctx=new C();
+  storyMusic.unlocked=true;
+  storyMusic.ctx.resume().then(()=>{musicControl();kickStoryMusic()}).catch(()=>{});
+ }catch{}
 }
 function quietMusic(){
- if(!storyMusic.gain||!storyMusic.ctx)return;
- const now=storyMusic.ctx.currentTime;
- storyMusic.gain.gain.cancelScheduledValues(now);
- storyMusic.gain.gain.setTargetAtTime(document.body.classList.contains('speaking')?.083:.31,now,.12);
+ const ctx=storyMusic.ctx,gain=storyMusic.gain;if(!ctx||!gain)return;
+ const t=ctx.currentTime,level=speaking()?(storyMusic.voice ? .052 : 0):.22;
+ gain.gain.cancelScheduledValues(t);
+ gain.gain.setTargetAtTime(level,t,.045);
 }
 function stopStoryMusic(){
- storyMusic.turn++;
+ storyMusic.turn++;storyMusic.pending='';
  try{storyMusic.source?.stop()}catch{}
  try{storyMusic.source?.disconnect();storyMusic.gain?.disconnect()}catch{}
  storyMusic.source=null;storyMusic.gain=null;storyMusic.key='';
  musicControl();
 }
-async function playStoryMusic(b){
- const id=b.dataset.storyMusic;
- if(storyMusic.source&&storyMusic.key===id){stopStoryMusic();return}
- stopStoryMusic();
- const token=++storyMusic.turn,k=musicKind(id),msg=document.querySelector('.story-music-state');
- b.disabled=true;if(msg)msg.textContent=pick('بتتحمّل…','Loading…');
+async function kickStoryMusic(){
+ const button=musicButton(),ctx=storyMusic.ctx;
+ if(!musicPref()||!musicCurrent(button)||!ctx||!storyMusic.unlocked||speaking()&&!storyMusic.voice)return;
+ const id=button.dataset.storyMusic;
+ if(storyMusic.key===id||storyMusic.pending===id){quietMusic();return}
+ stopStoryMusic();storyMusic.pending=id;
+ const turn=storyMusic.turn,k=musicKind(id);
  try{
-   const C=window.AudioContext||window.webkitAudioContext;
-   if(!C)throw new Error('no audio');
-   if(!storyMusic.ctx)storyMusic.ctx=new C();
-   const ctx=storyMusic.ctx;
-   await ctx.resume();
-   let buf=storyMusic.cache.get(k);
-   if(!buf){const response=await fetch('rb-music-'+k+'.mp3');if(!response.ok)throw new Error('media');buf=await ctx.decodeAudioData(await response.arrayBuffer());storyMusic.cache.set(k,buf)}
-   if(token!==storyMusic.turn||!b.isConnected||document.hidden)return;
-   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buf;src.loop=true;gain.gain.value=0;
-   src.connect(gain);gain.connect(ctx.destination);storyMusic.source=src;storyMusic.gain=gain;storyMusic.key=id;
-   src.start();quietMusic();if(msg)msg.textContent='';
- }catch{if(token===storyMusic.turn&&msg)msg.textContent=pick('الموسيقى ما اشتغلتش. جرّب تاني.','Music did not start. Try again.')}
- finally{if(token===storyMusic.turn)musicControl()}
+  if(ctx.state!=='running')await ctx.resume();
+  let buf=storyMusic.cache.get(k);
+  if(!buf){const response=await fetch('rb-music-'+k+'.mp3');if(!response.ok)throw Error('music');buf=await ctx.decodeAudioData(await response.arrayBuffer());storyMusic.cache.set(k,buf)}
+  if(turn!==storyMusic.turn||!musicCurrent(musicButton())||musicButton()?.dataset.storyMusic!==id||!musicPref()||speaking()&&!storyMusic.voice)return;
+  const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buf;src.loop=true;gain.gain.value=0;
+  src.connect(gain);gain.connect(ctx.destination);storyMusic.source=src;storyMusic.gain=gain;storyMusic.key=id;
+  src.start();quietMusic();
+ }catch{}finally{if(turn===storyMusic.turn){storyMusic.pending='';musicControl()}}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-story-music]');if(b)playStoryMusic(b)});
-new MutationObserver(quietMusic).observe(document.body,{attributes:true,attributeFilter:['class']});
-addEventListener('hashchange',stopStoryMusic);addEventListener('pagehide',stopStoryMusic);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic()});
+function resumeStoryAfterSpeech(){
+ quietMusic();musicControl();
+ if(!speaking()&&musicPref()&&musicCurrent(musicButton())&&storyMusic.ctx&&storyMusic.unlocked){
+  if(storyMusic.ctx.state!=='running')storyMusic.ctx.resume().then(kickStoryMusic).catch(()=>{});else kickStoryMusic();
+ }
+}
+function suspendStoryForNative(){
+ const c=storyMusic.ctx;
+ if(c&&c.state==='running'&&!storyMusic.voice&&musicCurrent(musicButton())){
+  const b=musicButton();if(b)b.dataset.storyMix='native';stopStoryMusic();return Promise.race([c.suspend().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,220))]);
+ }
+}
+function cachedSpeech(file){
+ const m=storyMusic.segments;if(m.has(file))return m.get(file);
+ const ctx=storyMusic.ctx;
+ const p=(async()=>{const u=new URL(file,location.href);if(u.origin!==location.origin)throw Error('origin');const r=await fetch(u);if(!r.ok)throw Error('speech');const a=await r.arrayBuffer();if(a.byteLength>6*1024*1024)throw Error('speech size');return ctx.decodeAudioData(a)})();
+ m.set(file,p);p.catch(()=>{if(m.get(file)===p)m.delete(file)});
+ if(m.size>3)m.delete(m.keys().next().value);
+ return p;
+}
+async function sharedStoryRange(file,segs,tok,cb={}){
+ const ctx=storyMusic.ctx,b=musicButton();
+ if(!musicPref()||!musicCurrent(b)||ctx?.state!=='running'||!storyMusic.unlocked||Math.abs(rateNow()-1)>.001)return null;
+ let buffer,timer;
+ try{buffer=await Promise.race([cachedSpeech(file),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('speech loading')),1800)})]);}catch{return null}finally{clearTimeout(timer)}
+ if(tok!==SP.tok||!musicCurrent(b))return segs.length;
+ if(!buffer||ctx.state!=='running'||!musicPref())return null;
+ const start=Math.max(0,segs[0][0]-.035),end=Math.min(buffer.duration,segs.at(-1)[1]+.06),rate=rateNow();
+ if(end<=start)return null;
+ return new Promise(resolve=>{
+  const src=ctx.createBufferSource();src.buffer=buffer;src.playbackRate.value=rate;src.connect(ctx.destination);
+  let i=-1,iv=0,stall=0,done=false;
+  const t=ctx.currentTime;
+  const finish=n=>{if(done)return;done=true;clearInterval(iv);src.onended=null;try{src.stop();src.disconnect()}catch{}
+    if(storyMusic.voice===src){storyMusic.voice=null;quietMusic()}resolve(n)};
+  src.onended=()=>finish(segs.length);
+  try{src.start(t,start,end-start)}catch{finish(null);return}
+  storyMusic.voice=src;b.dataset.storyMix='shared';quietMusic();kickStoryMusic();
+  iv=setInterval(()=>{
+   if(tok!==SP.tok||!musicCurrent(b))return finish(segs.length);
+   if(ctx.state!=='running'){if(++stall>=5)return finish(i<0?null:Math.max(0,i));return}
+   stall=0;const ct=start+(ctx.currentTime-t)*rate;
+   while(i+1<segs.length&&ct>=segs[i+1][0]-.04){i++;cb.onSeg?.(i)}
+   if(i>=0){const [l,r]=segs[i];cb.onProg?.(i,Math.max(0,Math.min(1,(ct-l)/Math.max(.2,r-l))))}
+  },50);
+ });
+}
+window.rbStorySound={range:sharedStoryRange,native:suspendStoryForNative,view:()=>{musicControl();kickStoryMusic()}};
+document.addEventListener('click',e=>{
+ const toggle=e.target.closest('[data-story-music]');
+ if(toggle){ls.set('rb_story_music',!musicPref());if(!musicPref()){stopStoryMusic();return}if(!speaking()||storyMusic.voice)unlockStoryAudio();musicControl();return}
+ if((musicCurrent(musicButton())||e.target.closest('a[href^="#read/"]')||e.target.closest('[data-sheet],[data-shgo]'))&&(!speaking()||storyMusic.voice))unlockStoryAudio();
+},true);
+new MutationObserver(resumeStoryAfterSpeech).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('hashchange',stopStoryMusic);
+addEventListener('pagehide',stopStoryMusic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
 </script><p style="text-align:center;margin:16px 0 96px">
 <a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p></body></html>
