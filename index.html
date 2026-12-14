@@ -3667,5 +3667,628 @@ new MutationObserver(resumeStoryAfterSpeech).observe(document.body,{attributes:t
 addEventListener('hashchange',stopStoryMusic);
 addEventListener('pagehide',stopStoryMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
+
+/* === My Day in English (يومي بالإنجليزي) — Isolated Library Add-on === */
+(function(){
+  if (window.__mdiInstalled) return;
+  window.__mdiInstalled = true;
+
+  if (!document.getElementById('mdi-styles')) {
+    const st = document.createElement('style');
+    st.id = 'mdi-styles';
+    st.textContent = `
+      .mdi-wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:32px}
+      .mdi-card{background:var(--card,#fff);border:1px solid var(--inpline,#e5e7eb);border-radius:18px;padding:18px;box-shadow:var(--sh,0 2px 10px rgba(0,0,0,.04))}
+      .mdi-banner{background:linear-gradient(135deg,#1F4E3D 0%,#26614C 100%);color:#fff;border-radius:18px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:14px 0}
+      .mdi-banner h3{margin:0 0 4px;font-size:1.15rem;color:#fff}
+      .mdi-banner p{margin:0;font-size:.88rem;opacity:.9;color:#e6f4ee}
+      .mdi-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--soft,#eef2ff);color:var(--ink,#141624)}
+      .mdi-pill.amber{background:rgba(224,122,47,.15);color:#E07A2F}
+      .mdi-pill.forest{background:rgba(31,78,61,.14);color:#1F4E3D}
+      .mdi-daybar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+      .mdi-daybtn{min-width:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--inpline,#d5d9e6);background:var(--bg,#f5f6fb);color:var(--ink,#141);font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+      .mdi-daybtn.active{background:#1F4E3D;color:#fff;border-color:#1F4E3D}
+      .mdi-daybtn.done{border-color:#1F4E3D}
+      .mdi-ta{width:100%;min-height:118px;padding:12px 14px;border-radius:14px;border:1px solid var(--inpline,#d5d9e6);background:var(--bg,#f5f6fb);color:var(--ink,#141);font-size:.98rem;line-height:1.65;resize:vertical;font-family:inherit;box-sizing:border-box}
+      .mdi-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:12px;border:1px solid var(--inpline,#d5d9e6);background:var(--bg,#f5f6fb);color:var(--ink,#141);font-weight:700;font-size:.85rem;cursor:pointer}
+      .mdi-btn.pri{background:#1F4E3D;color:#fff;border-color:#1F4E3D}
+      .mdi-btn.orange{background:#E07A2F;color:#fff;border-color:#E07A2F;width:100%;padding:12px 18px;font-size:.98rem;border-radius:14px}
+      .mdi-btn:disabled{opacity:.5;cursor:not-allowed}
+      .mdi-ltr{direction:ltr;text-align:left;unicode-bidi:plaintext}
+      .mdi-box-out{padding:14px;border-radius:14px;background:var(--bg,#f5f6fb);border:1px solid var(--inpline,#e5e7eb);line-height:1.75;font-size:.96rem}
+      .mdi-hl-trans{background:rgba(224,122,47,.18);color:#b45309;padding:1px 5px;border-radius:6px;font-weight:700}
+      .mdi-mistake{padding:12px;border-radius:14px;background:var(--bg,#f5f6fb);border:1px solid var(--inpline,#e5e7eb);margin-bottom:8px}
+      .mdi-chunk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;background:var(--bg,#f5f6fb);border:1px solid var(--inpline,#e5e7eb);margin-bottom:8px}
+      .mdi-word-ok{display:inline-block;padding:3px 8px;border-radius:8px;background:var(--good,#dcfce7);color:var(--ok,#15803d);font-weight:700;margin:2px}
+      .mdi-word-bad{display:inline-block;padding:3px 8px;border-radius:8px;background:var(--badbg,#fee2e2);color:var(--bad,#b91c1c);font-weight:700;text-decoration:underline;cursor:pointer;margin:2px;border:none;font-family:inherit;font-size:inherit}
+      .mdi-meter{height:8px;border-radius:999px;background:var(--track,#e8eaf3);overflow:hidden;margin-top:6px}
+      .mdi-meter>i{display:block;height:100%;background:#1F4E3D;transition:width .3s}
+      .mdi-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+      .mdi-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#141624;color:#fff;padding:10px 16px;border-radius:12px;font-size:.86rem;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:90vw;text-align:center}
+    `;
+    document.head.appendChild(st);
+  }
+
+  const STORAGE_DAYS = 'mrRobinho_myDay_v1_days';
+  const STORAGE_CHUNKS = 'mrRobinho_myDay_v1_chunks';
+
+  function getLang() {
+    const l = (typeof LANG !== 'undefined' ? LANG : 'ar') || 'ar';
+    return (l === 'bn' || l === 'hi') ? l : 'ar';
+  }
+
+  const I18N = {
+    ar: {
+      backLib: '← العودة للمكتبة الحرة',
+      title: 'يومي بالإنجليزي',
+      subtitle: 'خطة 10 أيام · اكتب أو اتكلم يومك بالإنجليزي وادمج كلمات بلغتك لو احتجت',
+      dayLabel: (d) => `اليوم ${d}`,
+      tensePresent: 'الزمن المطلوب: المضارع البسيط (Present Simple)',
+      tensePast: 'الزمن المطلوب: الماضي البسيط (Past Simple)',
+      yesterdayTitle: 'تذكير باليوم السابق:',
+      promptPresent: 'احكِ روتينك اليومي النهارده بالمضارع البسيط. ولو وقفت في كلمة اكتبها بالعربي.',
+      promptPast: 'احكِ إيه اللي حصل إمبارح بالماضي البسيط (Past Simple) بناءً على يومك السابق.',
+      box1Title: '1. اكتب أو اتكلم يومك',
+      placeholder: 'مثال: I wake up early and أروح الشغل by bus. Usually I أشرب coffee...',
+      micWrite: '🎙️ إملاء بالمايك',
+      micStop: '⏹️ إيقاف',
+      analyzeBtn: '✨ صحّح وحسّن يومي',
+      analyzing: 'جاري التصحيح...',
+      fluencyLabel: (pct) => `نسبة الإنجليزي: ${pct}%`,
+      box2Title: '2. التصحيح المباشر (ترجمة الكلمات + ضبط الزمن)',
+      box3Title: '3. الفيجن الأخير (بأسلوب طبيعي احترافي)',
+      listen: '🔊 استمع',
+      copy: '📋 نسخ',
+      box4Title: '4. الأخطاء والتشانكز من قلب يومك',
+      mistakesHead: 'الأخطاء التي تم تصحيحها:',
+      noMistakes: 'ممتاز! مفيش أخطاء نحوية واضحة في جملتك.',
+      chunksHead: 'تشانكز وإكسبريشنز من نفس جملك:',
+      saveReview: '+ مراجعة اليوم',
+      savedReview: '✓ في المراجعة',
+      box5Title: '5. اقرأ قصتك بصوتك، اسمع نفسك، وصحّح نطقك',
+      recStart: 'جاوب بصوتك',
+      recStop: '⏹️ إيقاف التسجيل',
+      recHelper: 'اقرأ لحد دقيقة. لما تسكت 3 ثواني هوقف لوحدي.',
+      pronScore: (p) => `دقة النطق: ${p}%`,
+      pronHint: 'اضغط على أي كلمة حمراء لسماع نطقها الصحيح',
+      micErr: 'مش قادر أفتح الميكروفون. اقفل أي تطبيق تاني بيستخدمه أو افتح الرابط في Safari/Chrome وجرّب تاني.',
+      copied: 'تم النسخ!',
+      emptyErr: 'اكتب جملة واحدة على الأقل الأول.'
+    },
+    bn: {
+      backLib: '← ফ্রি লাইব্রেরিতে ফিরুন',
+      title: 'ইংরেজিতে আমার দিন',
+      subtitle: '১০ দিনের পরিকল্পনা · ইংরেজিতে লিখুন বা বলুন, আটকালে বাংলা শব্দ মেশান',
+      dayLabel: (d) => `দিন ${d}`,
+      tensePresent: 'লক্ষ্য কাল: Present Simple',
+      tensePast: 'লক্ষ্য কাল: Past Simple',
+      yesterdayTitle: 'গতকালের স্মরণ:',
+      promptPresent: 'আজকের দৈনন্দিন রুটিন Present Simple-এ লিখুন। কোনো শব্দ না জানলে বাংলায় লিখুন।',
+      promptPast: 'গতকাল কী ঘটেছিল তা Past Simple-এ লিখুন।',
+      box1Title: '১. আপনার দিন লিখুন বা বলুন',
+      placeholder: 'উদাহরণ: I wake up early and অফিসে যাই by bus...',
+      micWrite: '🎙️ ভয়েস টাইপিং',
+      micStop: '⏹️ থামান',
+      analyzeBtn: '✨ সংশোধন ও উন্নত করুন',
+      analyzing: 'বিশ্লেষণ চলছে...',
+      fluencyLabel: (pct) => `ইংরেজি অনুপাত: ${pct}%`,
+      box2Title: '২. সরাসরি সংশোধন',
+      box3Title: '৩. ফাইনাল ভার্সন (স্বাভাবিক ইংরেজি)',
+      listen: '🔊 শুনুন',
+      copy: '📋 কপি',
+      box4Title: '৪. ভুলের ব্যাখ্যা ও গল্প-ভিত্তিক চাঙ্কস',
+      mistakesHead: 'সংশোধিত ভুলসমূহ:',
+      noMistakes: 'দারুণ! কোনো বড় ব্যাকরণগত ভুল পাওয়া যায়নি।',
+      chunksHead: 'আপনার বাক্য থেকেই নেওয়া চাঙ্কস:',
+      saveReview: '+ রিভিউতে সেভ',
+      savedReview: '✓ সেভ হয়েছে',
+      box5Title: '৫. গল্পটি জোরে পড়ুন, শুনুন ও উচ্চারণ যাচাই করুন',
+      recStart: 'ভয়েসে উত্তর দিন',
+      recStop: '⏹️ রেকর্ডিং থামান',
+      recHelper: '১ মিনিট পর্যন্ত পড়ুন। ৩ সেকেন্ড চুপ থাকলে নিজেই থামবে।',
+      pronScore: (p) => `উচ্চারণ নির্ভুলতা: ${p}%`,
+      pronHint: 'সঠিক উচ্চারণ শুনতে লাল শব্দে ট্যাপ করুন',
+      micErr: 'মাইক্রোফোন খোলা যাচ্ছে না। Safari বা Chrome-এ লিঙ্কটি খুলে আবার চেষ্টা করুন।',
+      copied: 'কপি হয়েছে!',
+      emptyErr: 'অন্তত একটি বাক্য লিখুন।'
+    },
+    hi: {
+      backLib: '← फ्री लाइब्रेरी पर लौटें',
+      title: 'अंग्रेज़ी में मेरा दिन',
+      subtitle: '10-दिन की योजना · अंग्रेज़ी में लिखें या बोलें, अटकने पर हिंदी शब्द जोड़ें',
+      dayLabel: (d) => `दिन ${d}`,
+      tensePresent: 'लक्ष्य काल: Present Simple',
+      tensePast: 'लक्ष्य काल: Past Simple',
+      yesterdayTitle: 'कल की याद:',
+      promptPresent: 'आज की दिनचर्या Present Simple में लिखें। कोई शब्द न आए तो हिंदी में लिखें।',
+      promptPast: 'कल क्या हुआ था, यह Past Simple में लिखें।',
+      box1Title: '1. अपना दिन लिखें या बोलें',
+      placeholder: 'उदाहरण: I wake up early and ऑफिस जाता हूँ by bus...',
+      micWrite: '🎙️ वॉइस टाइपिंग',
+      micStop: '⏹️ रोकें',
+      analyzeBtn: '✨ सुधारें और बेहतर बनाएं',
+      analyzing: 'जाँच हो रही है...',
+      fluencyLabel: (pct) => `अंग्रेज़ी अनुपात: ${pct}%`,
+      box2Title: '2. सीधा सुधार',
+      box3Title: '3. फ़ाइनल वर्ज़न (स्वाभाविक अंग्रेज़ी)',
+      listen: '🔊 सुनें',
+      copy: '📋 कॉपी',
+      box4Title: '4. गलतियों की व्याख्या और कहानी के चंक्स',
+      mistakesHead: 'सुधारी गई गलतियाँ:',
+      noMistakes: 'बहुत बढ़िया! कोई बड़ी व्याकरण की गलती नहीं मिली।',
+      chunksHead: 'आपके वाक्यों से लिए गए चंक्स:',
+      saveReview: '+ रिव्यू में सेव करें',
+      savedReview: '✓ सेव हो गया',
+      box5Title: '5. अपनी कहानी बोलकर पढ़ें, सुनें और उच्चारण जाँचें',
+      recStart: 'बोलकर जवाब दें',
+      recStop: '⏹️ रिकॉर्डिंग रोकें',
+      recHelper: '1 मिनट तक पढ़ें। 3 सेकंड चुप रहने पर अपने आप रुक जाएगा।',
+      pronScore: (p) => `उच्चारण सटीकता: ${p}%`,
+      pronHint: 'सही उच्चारण सुनने के लिए लाल शब्द पर टैप करें',
+      micErr: 'माइक्रोफ़ोन नहीं खुल पा रहा। कृपया Safari या Chrome में खोलकर फिर प्रयास करें।',
+      copied: 'कॉपी हो गया!',
+      emptyErr: 'कम से कम एक वाक्य लिखें।'
+    }
+  };
+
+  const NATIVE_DICT = {
+    'أصحى':'wake up','بصحى':'wake up','استيقظ':'wake up','اصحى':'wake up','أروح':'go','بروح':'go','اروح':'go','ذهبت':'went','رحت':'went',
+    'الشغل':'work','العمل':'work','البيت':'home','أشرب':'drink','شربت':'drank','قهوة':'coffee','شاي':'tea','فطور':'breakfast','فطار':'breakfast',
+    'غداء':'lunch','عشاء':'dinner','أكلت':'ate','باكل':'eat','متأخر':'late','بدري':'early','تعبان':'tired','سعيد':'happy','زعلان':'upset',
+    'مبسوط':'happy','صاحبي':'my friend','أصحابي':'my friends','أهلي':'my family','أنام':'sleep','نمت':'slept','المطار':'the airport',
+    'الفندق':'the hotel','الشارع':'the street','المكتب':'the office','سيارة':'car','عربية':'car','باص':'bus','أتوبيس':'bus','تليفون':'phone',
+    'موبايل':'phone','مشكلة':'problem','اجتماع':'meeting','المدير':'the manager','الزبون':'the customer','السوق':'the market','الجامعة':'university',
+    'المدرسة':'school','بذاكر':'study','ذاكرت':'studied','بقرأ':'read','قرأت':'read','بكتب':'write','كتبت':'wrote','أطبخ':'cook','طبخت':'cooked',
+    'الجو':'the weather','حر':'hot','برد':'cold','جميل':'nice','زحمة':'crowded','كتير':'a lot','شوية':'a little','إمبارح':'yesterday','النهارده':'today',
+    'بكرة':'tomorrow','دايما':'always','أحيانا':'sometimes','بسرعة':'quickly','بعدين':'then','عشان':'because','بس':'but','مع':'with',
+    'অফিসে যাই':'go to the office','কাজ':'work','বাড়ি':'home','চা':'tea','কফি':'coffee','সকালের নাস্তা':'breakfast','ঘুমাই':'sleep','বন্ধু':'friend',
+    'ऑफिस जाता हूँ':'go to the office','काम':'work','घर':'home','चाय':'tea','कॉफ़ी':'coffee','नाश्ता':'breakfast','सोता हूँ':'sleep','दोस्त':'friend'
+  };
+
+  const PAST_TO_PRESENT = { went:'go', woke:'wake', drank:'drink', ate:'eat', slept:'sleep', saw:'see', came:'come', got:'get', made:'make', had:'have', did:'do', was:'am', were:'are', worked:'work', walked:'walk', played:'play', studied:'study', watched:'watch', cooked:'cook', stayed:'stay', talked:'talk' };
+  const PRESENT_TO_PAST = Object.fromEntries(Object.entries(PAST_TO_PRESENT).map(([k,v])=>[v,k]));
+  PRESENT_TO_PAST['is'] = 'was'; PRESENT_TO_PAST['are'] = 'were'; PRESENT_TO_PAST['am'] = 'was';
+
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(STORAGE_DAYS)||'{}'); }catch{ return {}; } }
+  function saveDays(o){ try{ localStorage.setItem(STORAGE_DAYS, JSON.stringify(o)); }catch{} }
+  function loadChunks(){ try{ return JSON.parse(localStorage.getItem(STORAGE_CHUNKS)||'[]'); }catch{ return []; } }
+  function saveChunks(a){ try{ localStorage.setItem(STORAGE_CHUNKS, JSON.stringify(a)); }catch{} }
+
+  function toast(msg){
+    document.querySelectorAll('.mdi-toast').forEach(x=>x.remove());
+    const d=document.createElement('div'); d.className='mdi-toast'; d.textContent=msg;
+    document.body.appendChild(d); setTimeout(()=>d.remove(), 3500);
+  }
+
+  function speakNatural(text, rate=0.95){
+    if(!window.speechSynthesis || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate;
+    const vs = window.speechSynthesis.getVoices() || [];
+    const pref = vs.find(v=>/en/i.test(v.lang) && /(Natural|Neural|Google US English|Samantha|Daniel)/i.test(v.name)) || vs.find(v=>/en/i.test(v.lang));
+    if(pref) u.voice = pref;
+    window.speechSynthesis.speak(u);
+  }
+
+  async function translateMixed(text, lang){
+    const nativeRe = lang==='bn' ? /[\u0980-\u09FF]+(?:\s+[\u0980-\u09FF]+)*/g : lang==='hi' ? /[\u0900-\u097F]+(?:\s+[\u0900-\u097F]+)*/g : /[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g;
+    const matches = [...text.matchAll(nativeRe)];
+    const replaced = [];
+    let out = text;
+    for(const m of matches){
+      const orig = m[0].trim();
+      let en = NATIVE_DICT[orig] || '';
+      if(!en){
+        const lp = (lang==='bn'?'bn|en':lang==='hi'?'hi|en':'ar|en');
+        try{
+          const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(orig)}&langpair=${lp}`);
+          const j = await r.json();
+          if(j?.responseData?.translatedText) en = j.responseData.translatedText.trim();
+        }catch{}
+      }
+      if(!en) en = `[${orig}]`;
+      replaced.push({orig, en});
+      out = out.replace(orig, en);
+    }
+    return { text: out.replace(/\s+/g,' ').trim(), replaced };
+  }
+
+  async function grammarCheck(text){
+    const mistakes = [];
+    let fixed = text;
+    try{
+      const body = new URLSearchParams({ text, language: 'en-US' });
+      const r = await fetch('https://api.languagetool.org/v2/check', { method:'POST', body });
+      const j = await r.json();
+      const sorted = (j.matches||[]).slice(0,8).sort((a,b)=>b.offset-a.offset);
+      for(const mt of sorted){
+        if(!mt.replacements || !mt.replacements.length) continue;
+        const rep = mt.replacements[0].value;
+        const bad = fixed.slice(mt.offset, mt.offset+mt.length);
+        if(bad && rep && bad.toLowerCase()!==rep.toLowerCase()){
+          fixed = fixed.slice(0,mt.offset) + rep + fixed.slice(mt.offset+mt.length);
+          mistakes.push({ wrong: bad, right: rep, rule: mt.message || 'Grammar / Spelling' });
+        }
+      }
+    }catch{}
+    return { fixed, mistakes };
+  }
+
+  function enforceTense(text, isPast, mistakes){
+    let out = text;
+    if(!isPast){
+      out = out.replace(/\b(went|woke|drank|ate|slept|saw|came|got|made|had|did|worked|walked|studied|cooked)\b/gi, (w)=>{
+        const p = PAST_TO_PRESENT[w.toLowerCase()];
+        if(p && p!==w.toLowerCase()) mistakes.push({ wrong: w, right: p, rule: 'Present Simple for daily routine (اليوم مخصص للمضارع البسيط)' });
+        return p || w;
+      });
+    } else {
+      out = out.replace(/\bI\s+(go|wake|drink|eat|sleep|see|come|get|make|have|do|work|walk|study|cook)\b/gi, (full, v)=>{
+        const p = PRESENT_TO_PAST[v.toLowerCase()];
+        if(p){
+          mistakes.push({ wrong: full, right: `I ${p}`, rule: 'Past Simple for yesterday story (اليوم مخصص للماضي البسيط)' });
+          return `I ${p}`;
+        }
+        return full;
+      });
+    }
+    out = out.replace(/\bi\b/g,'I').replace(/^\s*([a-z])/, (_,c)=>c.toUpperCase());
+    if(!/[.!?]$/.test(out)) out += '.';
+    return out;
+  }
+
+  function buildNaturalAndStoryChunks(corrected, isPast, lang){
+    let natural = corrected;
+    const chunks = [];
+    const rules = [
+      { re:/\bwake up early\b/gi, nat:'get an early start', ar:'أبدأ يومي بدري بنشاط', bn:'সকালে তাড়াতাড়ি দিন শুরু করা', hi:'सुबह जल्दी दिन की शुरुआत करना' },
+      { re:/\bgo to work\b/gi, nat:'head to work', ar:'أتوجّه للشغل', bn:'কাজে রওনা হওয়া', hi:'काम के लिए निकलना' },
+      { re:/\bwent to work\b/gi, nat:'headed into work', ar:'اتجهت للشغل', bn:'কাজে রওনা হলাম', hi:'काम के लिए निकला' },
+      { re:/\bdrink coffee\b/gi, nat:'grab a cup of coffee', ar:'أشرب فنجان قهوة على السريع', bn:'এক কাপ কফি নেওয়া', hi:'एक कप कॉफ़ी लेना' },
+      { re:/\bdrank coffee\b/gi, nat:'grabbed a cup of coffee', ar:'شربت فنجان قهوة', bn:'এক কাপ কফি খেলাম', hi:'एक कप कॉफ़ी पी' },
+      { re:/\bby bus\b/gi, nat:'on the bus', ar:'في الباص', bn:'বাসে করে', hi:'बस से' },
+      { re:/\bvery tired\b/gi, nat:'completely exhausted', ar:'تعبان جداً / منهك', bn:'পুরোপুরি ক্লান্ত', hi:'पूरी तरह थका हुआ' },
+      { re:/\bmet my friend\b/gi, nat:'caught up with my friend', ar:'اتقابلت واتكلمت مع صاحبي', bn:'বন্ধুর সাথে দেখা ও আড্ডা দেওয়া', hi:'दोस्त से मिलना-जुलना' },
+      { re:/\bstudied\b/gi, nat:'put in some study time', ar:'ذاكرت شوية', bn:'কিছুক্ষণ পড়াশোনা করলাম', hi:'थोड़ी पढ़ाई की' }
+    ];
+    for(const r of rules){
+      if(r.re.test(natural)){
+        natural = natural.replace(r.re, r.nat);
+        chunks.push({ en: r.nat, mean: r[lang] || r.ar, src: corrected.match(r.re)?.[0] || r.nat });
+      }
+    }
+    if(chunks.length === 0){
+      const firstClause = corrected.split(/[.!?]/)[0].trim();
+      const firstWords = firstClause.split(/\s+/).slice(0,5).join(' ');
+      if(firstWords){
+        chunks.push({ en: firstWords, mean: lang==='bn'?'আপনার আজকের গল্পের মূল বাক্যাংশ':lang==='hi'?'आपकी आज की कहानी का मुख्य वाक्यांश':'عبارة أساسية من نفس قصتك النهارده', src: firstClause });
+      }
+    }
+    return { natural, chunks };
+  }
+
+  let currentDay = 1;
+  let lastNaturalText = '';
+  let isRec = false, mediaRec = null, recChunks = [], recSR = null, silenceRaf = null, silenceCtx = null, maxTimer = null, writeRec = null;
+
+  function stopReadRec(L){
+    isRec = false;
+    const btn = document.getElementById('mdiRecBtn');
+    if(btn) btn.textContent = `🎙️ ${L.recStart}`;
+    if(silenceRaf){ cancelAnimationFrame(silenceRaf); silenceRaf=null; }
+    if(maxTimer){ clearTimeout(maxTimer); maxTimer=null; }
+    if(silenceCtx){ try{silenceCtx.close()}catch{} silenceCtx=null; }
+    if(recSR) try{recSR.stop()}catch{}
+    if(mediaRec && mediaRec.state!=='inactive') try{mediaRec.stop()}catch{}
+  }
+
+  function renderPron(target, spoken, L){
+    const box = document.getElementById('mdiPronOut');
+    const badge = document.getElementById('mdiPronBadge');
+    const wordsBox = document.getElementById('mdiPronWords');
+    if(!box || !wordsBox) return;
+    const clean = (s)=>s.toLowerCase().replace(/[^a-z0-9'\s]/g,'').split(/\s+/).filter(Boolean);
+    const tWords = target.split(/\s+/).filter(Boolean);
+    const sSet = new Set(clean(spoken));
+    let ok = 0;
+    wordsBox.innerHTML = tWords.map(w=>{
+      const c = w.toLowerCase().replace(/[^a-z0-9']/g,'');
+      if(c && sSet.has(c)){ ok++; return `<span class="mdi-word-ok">${w}</span>`; }
+      return `<button type="button" class="mdi-word-bad" data-say="${w.replace(/"/g,'')}">${w}</button>`;
+    }).join(' ');
+    const pct = tWords.length ? Math.round((ok/tWords.length)*100) : 0;
+    badge.textContent = L.pronScore(pct);
+    box.style.display = 'block';
+    wordsBox.querySelectorAll('.mdi-word-bad').forEach(b=>b.addEventListener('click',()=>speakNatural(b.dataset.say, 0.85)));
+  }
+
+  function renderMyDayView(){
+    const lang = getLang();
+    const L = I18N[lang] || I18N.ar;
+    const days = loadDays();
+    const savedChunks = new Set(loadChunks().map(c=>c.en));
+    const isPast = currentDay % 2 === 0;
+    const prevDay = days[currentDay - 1];
+    const saved = days[currentDay] || {};
+
+    const dayButtons = Array.from({length:10},(_,i)=>i+1).map(d=>
+      `<button type="button" class="mdi-daybtn ${d===currentDay?'active':''} ${days[d]?'done':''}" data-mdi-day="${d}">${L.dayLabel(d)}${days[d]?' ✓':''}</button>`
+    ).join('');
+
+    const yesterdayHtml = (isPast && prevDay) ? `
+      <div class="mdi-card" style="border-color:#E07A2F">
+        <div class="mdi-pill amber">${L.yesterdayTitle}</div>
+        <p class="mdi-ltr" style="margin:8px 0 0;font-size:.92rem">${prevDay.natural || prevDay.corrected || prevDay.input}</p>
+      </div>` : '';
+
+    set(`
+      <div class="mdi-wrap">
+        <div class="mdi-row">
+          <a href="#library" class="mdi-btn" style="text-decoration:none">${L.backLib}</a>
+          <span class="mdi-pill forest">${isPast ? L.tensePast : L.tensePresent}</span>
+        </div>
+
+        <div class="mdi-card">
+          <h1 style="margin:0 0 6px">📝 ${L.title}</h1>
+          <p style="margin:0 0 12px;color:var(--mut,#64748b);font-size:.92rem">${L.subtitle}</p>
+          <div class="mdi-daybar">${dayButtons}</div>
+          <p style="margin:10px 0 0;font-weight:600;font-size:.92rem">${isPast ? L.promptPast : L.promptPresent}</p>
+        </div>
+
+        ${yesterdayHtml}
+
+        <div class="mdi-card">
+          <h3 style="margin:0 0 8px">${L.box1Title}</h3>
+          <textarea id="mdiInput" class="mdi-ta" placeholder="${L.placeholder}">${saved.input || ''}</textarea>
+          <div style="margin-top:8px">
+            <div class="mdi-row" style="font-size:.82rem">
+              <span id="mdiFluencyTxt">${L.fluencyLabel(0)}</span>
+            </div>
+            <div class="mdi-meter"><i id="mdiFluencyBar" style="width:0%"></i></div>
+          </div>
+          <div class="mdi-row" style="margin-top:12px">
+            <button type="button" id="mdiMicWrite" class="mdi-btn">${L.micWrite}</button>
+            <button type="button" id="mdiAnalyze" class="mdi-btn pri">${L.analyzeBtn}</button>
+          </div>
+        </div>
+
+        <div id="mdiResults" style="display:${saved.natural?'flex':'none'};flex-direction:column;gap:14px">
+          <div class="mdi-card">
+            <div class="mdi-row" style="margin-bottom:8px">
+              <h3 style="margin:0">${L.box2Title}</h3>
+              <div>
+                <button type="button" id="mdiPlay2" class="mdi-btn">${L.listen}</button>
+                <button type="button" id="mdiCopy2" class="mdi-btn">${L.copy}</button>
+              </div>
+            </div>
+            <div id="mdiBox2" class="mdi-box-out mdi-ltr">${saved.correctedHtml || saved.corrected || ''}</div>
+          </div>
+
+          <div class="mdi-card" style="border-color:#1F4E3D">
+            <div class="mdi-row" style="margin-bottom:8px">
+              <h3 style="margin:0">${L.box3Title}</h3>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <select id="mdiRate" class="mdi-btn" style="padding:6px 8px">
+                  <option value="0.85">0.85x</option>
+                  <option value="0.95" selected>0.95x</option>
+                  <option value="1.05">1.05x</option>
+                </select>
+                <button type="button" id="mdiPlay3" class="mdi-btn pri">${L.listen}</button>
+                <button type="button" id="mdiCopy3" class="mdi-btn">${L.copy}</button>
+              </div>
+            </div>
+            <div id="mdiBox3" class="mdi-box-out mdi-ltr">${saved.natural || ''}</div>
+          </div>
+
+          <div class="mdi-card">
+            <h3 style="margin:0 0 10px">${L.box4Title}</h3>
+            <p style="font-weight:700;font-size:.9rem;margin:0 0 6px">${L.mistakesHead}</p>
+            <div id="mdiMistakes"></div>
+            <p style="font-weight:700;font-size:.9rem;margin:12px 0 6px">${L.chunksHead}</p>
+            <div id="mdiChunks"></div>
+          </div>
+
+          <div class="mdi-card">
+            <h3 style="margin:0 0 10px">${L.box5Title}</h3>
+            <div id="mdiReadTarget" class="mdi-box-out mdi-ltr" style="margin-bottom:12px">${saved.natural || ''}</div>
+            <button type="button" id="mdiRecBtn" class="mdi-btn orange">🎙️ ${L.recStart}</button>
+            <p style="text-align:center;font-size:.82rem;color:var(--mut,#64748b);margin:8px 0 0">${L.recHelper}</p>
+            <div id="mdiPronOut" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--inpline,#e5e7eb)">
+              <div class="mdi-row" style="margin-bottom:8px">
+                <span id="mdiPronBadge" class="mdi-pill forest"></span>
+                <audio id="mdiAudio" controls style="height:36px;max-width:100%;display:none"></audio>
+              </div>
+              <p style="font-size:.8rem;color:var(--mut,#64748b);margin:0 0 6px">${L.pronHint}</p>
+              <div id="mdiPronWords" class="mdi-box-out mdi-ltr"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+
+    const updateMeter = ()=>{
+      const txt = document.getElementById('mdiInput').value || '';
+      const words = txt.trim().split(/\s+/).filter(Boolean);
+      const enCount = words.filter(w=>/[a-zA-Z]/.test(w)).length;
+      const pct = words.length ? Math.round((enCount/words.length)*100) : 0;
+      document.getElementById('mdiFluencyTxt').textContent = L.fluencyLabel(pct);
+      document.getElementById('mdiFluencyBar').style.width = pct + '%';
+    };
+    document.getElementById('mdiInput').addEventListener('input', updateMeter);
+    updateMeter();
+
+    document.querySelectorAll('[data-mdi-day]').forEach(b=>b.addEventListener('click',()=>{
+      currentDay = Number(b.dataset.mdiDay);
+      renderMyDayView();
+    }));
+
+    function paintExtras(mistakes, chunks){
+      const mDiv = document.getElementById('mdiMistakes');
+      mDiv.innerHTML = mistakes.length ? mistakes.map(m=>
+        `<div class="mdi-mistake"><div class="mdi-ltr">❌ <s>${m.wrong}</s> → ✅ <b>${m.right}</b></div><div style="font-size:.84rem;color:var(--mut,#64748b);margin-top:4px">${m.rule}</div></div>`
+      ).join('') : `<p style="font-size:.88rem;color:var(--ok,#15803d)">${L.noMistakes}</p>`;
+
+      const cDiv = document.getElementById('mdiChunks');
+      cDiv.innerHTML = chunks.map((c,idx)=>`
+        <div class="mdi-chunk">
+          <div>
+            <div class="mdi-ltr" style="font-weight:700">${c.en}</div>
+            <div style="font-size:.84rem;color:var(--mut,#64748b)">${c.mean}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="mdi-btn" data-mdi-say="${c.en.replace(/"/g,'')}">🔊</button>
+            <button type="button" class="mdi-btn ${savedChunks.has(c.en)?'pri':''}" data-mdi-save="${idx}">${savedChunks.has(c.en)?L.savedReview:L.saveReview}</button>
+          </div>
+        </div>
+      `).join('');
+      cDiv.querySelectorAll('[data-mdi-say]').forEach(b=>b.addEventListener('click',()=>speakNatural(b.dataset.mdiSay)));
+      cDiv.querySelectorAll('[data-mdi-save]').forEach(b=>b.addEventListener('click',()=>{
+        const ch = chunks[Number(b.dataset.mdiSave)];
+        const arr = loadChunks();
+        if(!arr.some(x=>x.en===ch.en)){ arr.push(ch); saveChunks(arr); savedChunks.add(ch.en); }
+        b.textContent = L.savedReview; b.classList.add('pri');
+      }));
+    }
+
+    if(saved.natural){
+      lastNaturalText = saved.natural;
+      paintExtras(saved.mistakes||[], saved.chunks||[]);
+    }
+
+    document.getElementById('mdiMicWrite').addEventListener('click', ()=>{
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR){ toast(L.micErr); return; }
+      if(writeRec){ try{writeRec.stop()}catch{} writeRec=null; document.getElementById('mdiMicWrite').textContent=L.micWrite; return; }
+      writeRec = new SR();
+      writeRec.lang = lang==='bn'?'bn-BD':lang==='hi'?'hi-IN':'ar-EG';
+      writeRec.continuous = true;
+      writeRec.onresult = (e)=>{
+        const ta = document.getElementById('mdiInput');
+        for(let i=e.resultIndex;i<e.results.length;i++) ta.value += (ta.value?' ':'') + e.results[i][0].transcript;
+        updateMeter();
+      };
+      writeRec.onend = ()=>{ writeRec=null; const b=document.getElementById('mdiMicWrite'); if(b) b.textContent=L.micWrite; };
+      try{ writeRec.start(); document.getElementById('mdiMicWrite').textContent=L.micStop; }catch{ toast(L.micErr); }
+    });
+
+    document.getElementById('mdiAnalyze').addEventListener('click', async ()=>{
+      const raw = (document.getElementById('mdiInput').value || '').trim();
+      if(!raw){ toast(L.emptyErr); return; }
+      const btn = document.getElementById('mdiAnalyze');
+      btn.disabled = true; btn.textContent = L.analyzing;
+      try{
+        const tr = await translateMixed(raw, lang);
+        const gm = await grammarCheck(tr.text);
+        const mistakes = [...gm.mistakes];
+        const corrected = enforceTense(gm.fixed, isPast, mistakes);
+        const natRes = buildNaturalAndStoryChunks(corrected, isPast, lang);
+
+        let correctedHtml = corrected;
+        tr.replaced.forEach(r=>{
+          correctedHtml = correctedHtml.replace(r.en, `<span class="mdi-hl-trans">${r.en}</span>`);
+        });
+
+        document.getElementById('mdiBox2').innerHTML = correctedHtml;
+        document.getElementById('mdiBox3').textContent = natRes.natural;
+        document.getElementById('mdiReadTarget').textContent = natRes.natural;
+        document.getElementById('mdiResults').style.display = 'flex';
+        lastNaturalText = natRes.natural;
+        paintExtras(mistakes, natRes.chunks);
+
+        const all = loadDays();
+        all[currentDay] = { input: raw, corrected, correctedHtml, natural: natRes.natural, mistakes, chunks: natRes.chunks, ts: Date.now() };
+        saveDays(all);
+      } finally {
+        btn.disabled = false; btn.textContent = L.analyzeBtn;
+      }
+    });
+
+    document.getElementById('mdiPlay2').addEventListener('click',()=>speakNatural(document.getElementById('mdiBox2').textContent, Number(document.getElementById('mdiRate').value)));
+    document.getElementById('mdiPlay3').addEventListener('click',()=>speakNatural(document.getElementById('mdiBox3').textContent, Number(document.getElementById('mdiRate').value)));
+    document.getElementById('mdiCopy2').addEventListener('click',()=>{ navigator.clipboard?.writeText(document.getElementById('mdiBox2').textContent); toast(L.copied); });
+    document.getElementById('mdiCopy3').addEventListener('click',()=>{ navigator.clipboard?.writeText(document.getElementById('mdiBox3').textContent); toast(L.copied); });
+
+    document.getElementById('mdiRecBtn').addEventListener('click', async ()=>{
+      if(isRec){ stopReadRec(L); return; }
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast(L.micErr); return; }
+      let stream = null;
+      try{ stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch{ toast(L.micErr); return; }
+
+      isRec = true;
+      document.getElementById('mdiRecBtn').textContent = L.recStop;
+      let transcript = '';
+      try{
+        recChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = (e)=>{ if(e.data.size>0) recChunks.push(e.data); };
+        mediaRec.onstop = ()=>{
+          const mime = mediaRec.mimeType || (recChunks[0] && recChunks[0].type) || 'audio/webm';
+          const url = URL.createObjectURL(new Blob(recChunks, { type: mime }));
+          const aud = document.getElementById('mdiAudio');
+          if(aud){ aud.src = url; aud.style.display = 'block'; }
+          stream.getTracks().forEach(t=>t.stop());
+          renderPron(lastNaturalText || document.getElementById('mdiReadTarget').textContent, transcript, L);
+        };
+        mediaRec.start();
+      }catch{ stream.getTracks().forEach(t=>t.stop()); stopReadRec(L); toast(L.micErr); return; }
+
+      try{
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){
+          silenceCtx = new AC();
+          const src = silenceCtx.createMediaStreamSource(stream);
+          const an = silenceCtx.createAnalyser(); an.fftSize = 512; src.connect(an);
+          const buf = new Uint8Array(an.frequencyBinCount);
+          let lastSnd = Date.now(); const stTime = Date.now();
+          const tick = ()=>{
+            if(!isRec) return;
+            an.getByteTimeDomainData(buf);
+            let mx = 0; for(let i=0;i<buf.length;i++){ const d=Math.abs(buf[i]-128); if(d>mx) mx=d; }
+            if(mx>6) lastSnd = Date.now();
+            if(Date.now()-stTime>1500 && Date.now()-lastSnd>3000){ stopReadRec(L); return; }
+            silenceRaf = requestAnimationFrame(tick);
+          };
+          silenceRaf = requestAnimationFrame(tick);
+        }
+      }catch{}
+      maxTimer = setTimeout(()=>{ if(isRec) stopReadRec(L); }, 60000);
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(SR){
+        recSR = new SR(); recSR.lang='en-US'; recSR.continuous=true; recSR.interimResults=false;
+        recSR.onresult = (e)=>{ for(let i=e.resultIndex;i<e.results.length;i++) transcript += ' ' + e.results[i][0].transcript; };
+        recSR.onend = ()=>{ if(isRec) stopReadRec(L); renderPron(lastNaturalText || document.getElementById('mdiReadTarget').textContent, transcript, L); };
+        try{ recSR.start(); }catch{}
+      }
+    });
+  }
+
+  V.myday = renderMyDayView;
+
+  const _origLibrary = V.library;
+  V.library = async function(){
+    await _origLibrary();
+    if(!location.hash.startsWith('#library')) return;
+    const m = document.getElementById('main');
+    if(!m || document.getElementById('mdiLibraryBanner')) return;
+    const L = I18N[getLang()] || I18N.ar;
+    const banner = document.createElement('div');
+    banner.id = 'mdiLibraryBanner';
+    banner.className = 'mdi-banner';
+    banner.innerHTML = `
+      <div>
+        <h3>📝 ${L.title}</h3>
+        <p>${L.subtitle}</p>
+      </div>
+      <a href="#myday" class="mdi-btn" style="background:#E07A2F;color:#fff;border-color:#E07A2F;text-decoration:none">${L.dayLabel(1)} →</a>
+    `;
+    const intro = m.querySelector('.store-intro') || m.querySelector('h1');
+    if(intro) intro.insertAdjacentElement('afterend', banner);
+    else m.prepend(banner);
+  };
+})();
+
 </script><p style="text-align:center;margin:16px 0 96px">
 <a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p></body></html>
