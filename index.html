@@ -5,6 +5,7 @@
  if(!receipt)return;
  const clean=new URL(location.href);clean.hash='myday';clean.searchParams.delete('iphone');
  history.replaceState(null,'',clean.pathname+clean.search+clean.hash);
+ document.documentElement.dataset.rbIphoneIntake='1';
  const service='https://robinho-iphone-staging.robinhoreus11.workers.dev/take';
  const msg={
   ar:['جاري استلام تسجيل الآيفون…','وصل تسجيلك. اضغط «اسمع صوتك».','انتهت صلاحية التسجيل. شغّل الاختصار وسجّل من جديد.','ما قدرناش نستلم التسجيل.','حاول تاني'],
@@ -19,39 +20,48 @@
   }finally{clearTimeout(stop);}
  };
  document.addEventListener('DOMContentLoaded',()=>{
+  let card=null, box=null, state='pending', file=null, kicked=false;
   const watch=new MutationObserver(attach);
   watch.observe(document.body,{subtree:true,childList:true});attach();
   setTimeout(()=>watch.disconnect(),180000);
   function attach(){
-   const input=document.querySelector('#ds-load-take'), card=input?.closest('.ds-practice');
+   const input=document.querySelector('#ds-load-take'), next=input?.closest('.ds-practice')||null;
+   if(next===card)return;
+   card=next;box=null;
    if(!card)return;
-   watch.disconnect();
-   const box=document.createElement('p');box.setAttribute('role','status');box.className='ds-practice-status';
+   box=document.createElement('p');box.setAttribute('role','status');box.className='ds-practice-status';
    card.querySelector('audio')?.before(box);
    if(!box.isConnected)card.append(box);
-   let busy=false;
-   async function run(){
-    if(busy)return;
-    busy=true;
-    const t=msg[document.documentElement.lang.slice(0,2)]||msg.en;
-    box.textContent=t[0];
-    try{
-     const res=await send('GET');
-     if(res.status===404){box.textContent=t[2];return;}
-     if(!res.ok)throw Error();
-     const blob=await res.blob();
-     if(!blob.size||blob.size>1048576||!['audio/mp4','audio/wav'].includes(blob.type)||!input.isConnected)throw Error();
-     const file=new File([blob],blob.type==='audio/wav'?'iPhone.wav':'iPhone.m4a',{type:blob.type});
-     if(input.dispatchEvent(new CustomEvent('robinho-iphone-take',{detail:file,cancelable:true})))throw Error();
-     void send('DELETE').catch(()=>{});
-     box.textContent=t[1];
+   show();
+   if(!kicked){kicked=true;void run();}
+  }
+  function show(){
+   if(!box?.isConnected)return;
+   const t=msg[document.documentElement.lang.slice(0,2)]||msg.en;
+   box.textContent=t[{pending:0,ready:0,done:1,expired:2,error:3}[state]];
+   if(state==='ready'&&file){
+    const input=card.querySelector('#ds-load-take');
+    if(input&&!input.dispatchEvent(new CustomEvent('robinho-iphone-take',{detail:file,cancelable:true}))){
+     file=null;state='done';box.textContent=t[1];void send('DELETE').catch(()=>{});
      if(!document.querySelector('#ds-source:focus'))card.scrollIntoView({block:'nearest'});
-    }catch(_){
-     box.textContent=t[3]+' ';
-     const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent=t[4];retry.onclick=run;box.append(retry);
-    }finally{busy=false;}
+    }else addRetry();
+   }else if(state==='error')addRetry();
+   function addRetry(){
+    const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent=t[4];
+    retry.onclick=()=>{if(state==='ready')show();else void run();};box.append(' ',retry);
    }
-   void run();
+  }
+  async function run(){
+   state='pending';show();
+   try{
+    const res=await send('GET');
+    if(res.status===404){state='expired';return;}
+    if(!res.ok)throw Error();
+    const blob=await res.blob();
+    if(!blob.size||blob.size>1048576||!['audio/mp4','audio/wav'].includes(blob.type))throw Error();
+    file=new File([blob],blob.type==='audio/wav'?'iPhone.wav':'iPhone.m4a',{type:blob.type});
+    state='ready';
+   }catch(_){state='error';}finally{show();}
   }
  },{once:true});
 })();
@@ -2833,7 +2843,7 @@ const _origCqa=courseQuizAnswered;courseQuizAnswered=async function(key,box){if(
   $('#wqres').innerHTML=`<div class="c mt"><div class="flash">${ok}/${S.wq.qs.length}</div><a class="btn pri" href="#wquiz">↻ ${pick('اختبار جديد','New quiz')}</a></div>`;if(S.user){const p=await API.award('exercises','wq:'+today());if(p)bump(p)}}return}return _origCqa(key,box)};
 
 /* make sure every visitor gets the newest version (the web host keeps pages in cache for a few minutes) */
-if(location.protocol==='https:')setTimeout(()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;let k='';try{k=sessionStorage.getItem('rb_rl')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('rb_rl',j.v)}catch(e){}
+if(location.protocol==='https:'&&!document.documentElement.dataset.rbIphoneIntake)setTimeout(()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;let k='';try{k=sessionStorage.getItem('rb_rl')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('rb_rl',j.v)}catch(e){}
  if(!SP.busy&&!document.querySelector('.modal')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))location.replace(location.pathname+'?v='+j.v+location.hash)}).catch(()=>{}),1500);
 
 /* ===== Phase C1: privacy & terms page, admin backup, small polish ===== */
