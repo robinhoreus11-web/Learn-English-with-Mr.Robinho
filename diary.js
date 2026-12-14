@@ -34,8 +34,9 @@ function guideMarkup(){
 }
 const key='rb_my_day_journal_v1', limit=5500, delay=3200, gap=12500;
 let state={}, automatic=false, composing=false, active=null, timer=0, lastSent=0, viewDay=null;
-try { state=JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch (_) {}
-if(!state.entries||typeof state.entries!=='object'||Array.isArray(state.entries))state.entries={};
+const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
+try { const stored=JSON.parse(localStorage.getItem(key)||'{}');if(isRecord(stored))state=stored; } catch (_) {}
+if(!isRecord(state.entries))state.entries={};
 const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const localDate=d=>new Intl.DateTimeFormat(LOC(),{dateStyle:'long'}).format(new Date(d+'T12:00:00'));
 const legacyDays=(()=>{
@@ -364,7 +365,8 @@ async function recordPractice(wav=false){
  if(policy?.allowsFeature?.('microphone')===false){micHelp(inFacebook()?ah()[8]:cw().denied,'MIC-POLICY');return;}
  if(!navigator.mediaDevices?.getUserMedia||(!canNative&&!canWav)){micHelp(inFacebook()?ah()[8]:pw().mic,'MIC-API');return;}
  pauseHuman();stopGuideVoice();el('practice-player')?.pause();
- const p={target:practice.target,capture:null,stopping:false,deadline:0,phase:'request',controller:new AbortController()};
+ const p={target:practice.target,capture:null,stopping:false,deadline:0,phase:'request',controller:new AbortController(),releaseAudio:window.rbRecordingAudioSession?.()||(()=>{})};
+ p.controller.signal.addEventListener('abort',()=>Promise.resolve().then(p.releaseAudio),{once:true});
  const here=()=>practice.capture===p&&isDiary()&&!!el('practice')?.isConnected;
  practice.capture=p;audioTrail.length=0;audioStep('MIC-REQUEST');syncPractice();practiceStatus(pw().opening);
  p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);micHelp(cw().timeout,p.phase==='request'?'MIC-REQUEST-TIMEOUT':'REC-SETUP-TIMEOUT');},14000);
@@ -375,7 +377,7 @@ async function recordPractice(wav=false){
    if(!here()||!capture){capture?.stop('route');if(practice.capture===p)practice.capture=null;syncPractice();return;}
    p.capture=capture;p.phase='record';audioStep('REC-START');syncPractice();practiceStatus(pw().recording);
    const raw=await capture.done;
-   if(!here())return;
+   p.releaseAudio();if(!here())return;
    const audio=raw.blob;
    if(!audio?.size){practice.capture=null;micHelp(pw().failed,'REC-EMPTY');syncPractice();return;}
    audioStep('REC-DATA');const url=URL.createObjectURL(audio);
@@ -383,7 +385,7 @@ async function recordPractice(wav=false){
    forgetTake();practice.take={url,target:p.target};syncPractice();
    practiceStatus(!p.target||p.target===practice.target?pw().saved:pw().old);
  }catch(e){
-   clearTimeout(p.deadline);
+   clearTimeout(p.deadline);p.releaseAudio();
    if(practice.capture===p){
      practice.capture=null;
      p.capture?.stop('route');syncPractice();
@@ -457,7 +459,7 @@ function initial(day){
 }
 function currentFeedback(text) {
  const d=state.draft, v=state.entries[dateKey()];
- if(d?.date===dateKey()&&d.value?.trim()===text&&d.feedback)return d.feedback;
+ if(d?.date===dateKey()&&typeof d.value==='string'&&d.value.trim()===text&&d.feedback)return d.feedback;
  if(v?.text===text)return v.feedback||null;
  return null;
 }
@@ -486,7 +488,8 @@ function cleanResult(raw){
 }
 function display(f){
  const p=el('corrected'), list=el('changes'), l=w();if(!p||!list)return;
- const corrected=f?.corrected||f?.natural||'';
+ const corrected=typeof f?.corrected==='string'?f.corrected:typeof f?.natural==='string'?f.natural:'';
+ const changes=Array.isArray(f?.changes)?f.changes.filter(x=>x&&typeof x.from==='string'&&typeof x.to==='string'):[];
  p.textContent=corrected||l.waiting;p.classList.toggle('ds-placeholder',!corrected);
  const note=el('limited');if(note){note.hidden=!f?.offline;note.textContent=f?.offline?offlineCopy():'';}
  p.dir=corrected&&!f?.offline?'ltr':'auto';
@@ -506,11 +509,11 @@ function display(f){
    }
  }
  list.replaceChildren();
- if(!corrected||!f.changes?.length){
+ if(!corrected||!changes.length){
    const t=document.createElement('p');t.className='ds-placeholder';
    t.textContent=corrected?l.none:l.editsBlank;list.append(t);return;
  }
- for(const entry of f.changes){
+ for(const entry of changes){
    const row=document.createElement('div');row.className='ds-change';
    const tag=document.createElement('span');tag.className='ds-type';tag.textContent=l[entry.kind]||'';
    const a=document.createElement('span'),b=document.createElement('strong'),arrow=document.createElement('span');

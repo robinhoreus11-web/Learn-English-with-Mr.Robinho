@@ -367,6 +367,7 @@ a{color:var(--pri)}
 .tpstep.ok{opacity:.7}
 .tptabs{overflow-x:auto;flex-wrap:nowrap}
 .tptabs button{white-space:nowrap}
+@media(max-width:600px){.seg.tptabs{display:flex;flex-wrap:wrap;overflow:visible;border-radius:18px}.seg.tptabs button{flex:1 1 94px;white-space:normal;min-height:44px;padding:7px 9px}.seg.tptabs button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}}
 .tpex{padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
 .tpex .tpar{margin:4px 0 4px 44px;font-size:.95em}
 [dir=rtl] .tpex .tpar{margin:4px 44px 4px 0}
@@ -631,7 +632,7 @@ window.RB_PLACE=[
 ["A2","We ___ visit our grandparents next weekend.",["are going to","going to","goes to"],0],
 ["A2","You ___ smoke in the rooms. It's not allowed.",["mustn't","don't have to","shouldn't to"],0],
 ["B1","I ___ here since 2019.",["work","have worked","am working"],1],
-["B1","If it rains tomorrow, we ___ at home.",["stay","would stay","will stay"],2],
+["B1","If it rains tomorrow, we ___ at home.",["stayed","would stay","will stay"],2],
 ["B1","When I was a child, I ___ play football every day.",["used to","use to","was used to"],0],
 ["B1","The man ___ called you is my manager.",["which","who","whose"],1],
 ["B1","He said that he ___ tired.",["is being","was","has"],1],
@@ -643,9 +644,9 @@ window.RB_PLACE=[
 ["C1","He ___ have left already — his coat is gone.",["must","can't","should"],0],
 ["C1","Never ___ such a beautiful view.",["I have seen","have I seen","I saw"],1],
 ["C1","Had we known about the delay, we ___ earlier.",["would leave","would have left","had left"],1],
-["C1","What I need ___ a few minutes of quiet.",["are","is","be"],1],
+["C1","What I need ___ a few minutes of quiet.",["am","is","be"],1],
 ["C1","The proposal was rejected, ___ the manager's support.",["despite","although","even"],0],
-["C2","___ it not for your help, we would have failed.",["Was","Were","Had"],1],
+["C2","___ it not been for your help yesterday, we would have failed.",["Was","Were","Had"],2],
 ["C2","The report, ___ in haste, contained several errors.",["written","writing","having write"],0],
 ["C2","\"Let's call it a day\" means…",["let's stop working","let's name the day","let's start a new day"],0],
 ["C2","Choose the most formal option: \"We ___ any inconvenience caused.\"",["are sorry for","regret","feel bad about"],1],
@@ -847,8 +848,15 @@ function ttsSay(text,tok,rate){return new Promise(res=>{
 const NREC_SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 function nrecAudio(){if(!NREC.au){const a=new Audio();['play','playing','pause','ended','error','stalled','waiting','seeking','seeked','loadedmetadata','canplay','abort','emptied','suspend'].forEach(ev=>a.addEventListener(ev,()=>alog('ev '+ev+(ev==='error'&&a.error?(' code'+a.error.code+' '+(a.error.message||'')):'')+(ev==='loadedmetadata'?' dur'+a.duration:''))));a.preload='auto';try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}NREC.au=a}return NREC.au}
 /* iPhone: play voices like a media app, so the ring/silent switch does not mute them (Audio Session API, iOS 17+) */
-function setPlayback(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}}setPlayback();
-function nrecUnlock(){setPlayback();const a=nrecAudio();if(NREC.unlocked||!a.paused)return;NREC.unlocked=true;try{a.src=NREC_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===NREC_SILENT)a.pause()}).catch(e=>{if(e&&e.name==='NotAllowedError')NREC.unlocked=false})}catch(e){}}
+const CAPTURE_AUDIO_LEASES=new Set();
+function audioSessionType(type){try{const a=navigator.audioSession;if(a&&a.type!==type)a.type=type}catch{}}
+function setPlayback(){if(!CAPTURE_AUDIO_LEASES.size)audioSessionType('playback')}
+function recordingAudioSession(){
+ const use={};CAPTURE_AUDIO_LEASES.add(use);audioSessionType('play-and-record');
+ return ()=>{if(CAPTURE_AUDIO_LEASES.delete(use))setPlayback()};
+}
+window.rbRecordingAudioSession=recordingAudioSession;setPlayback();
+function nrecUnlock(){if(CAPTURE_AUDIO_LEASES.size)return;setPlayback();const a=nrecAudio();if(NREC.unlocked||!a.paused)return;NREC.unlocked=true;try{a.src=NREC_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{if(a.src===NREC_SILENT)a.pause()}).catch(e=>{if(e&&e.name==='NotAllowedError')NREC.unlocked=false})}catch(e){}}
 document.addEventListener('pointerdown',nrecUnlock,{capture:true,passive:true});document.addEventListener('keydown',nrecUnlock,{capture:true});
 /* iPhone (and the Facebook / Instagram in-app browsers) count only a finished tap as permission to play sound, not the start of a touch */
 document.addEventListener('touchend',nrecUnlock,{capture:true,passive:true});document.addEventListener('click',nrecUnlock,{capture:true});
@@ -904,6 +912,7 @@ function playRangeNative(file,segs,tok,cb={}){return new Promise(res=>{const a=n
   if(held||awaitingFull)return;
   if(!live){if(a.readyState<1){if(!blobbing&&Date.now()-t0>1500)toBlob();return}
    if(a.seeking||Math.abs(a.currentTime-start)>.3){const n=Date.now();if(!blobbing&&n-t0>1500)return toBlob();if(!a.seeking&&n-last>300){last=n;try{a.currentTime=start}catch(e){}}return}
+   if(a.readyState<2){if(!blobbing&&Date.now()-t0>1500)toBlob();return}
    live=true;moved=Date.now();lastTime=a.currentTime;alog('LIVE at '+a.currentTime.toFixed(2)+' after '+(Date.now()-t0)+'ms');a.defaultPlaybackRate=rate;a.playbackRate=rate;a.muted=false;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')audioBlocked();if(e&&e.name!=='AbortError')failed()})}return}
   const ct=a.currentTime;if(ct>lastTime+.015){lastTime=ct;moved=Date.now()}else if(!a.ended&&Date.now()-moved>4500)return failed('playback stalled');if(ct<start-0.35&&!a.seeking){a.muted=true;live=false;last=0;try{a.currentTime=start}catch(e){}return}
   while(k+1<segs.length&&ct>=segs[k+1][0]-0.06){k++;cb.onSeg&&cb.onSeg(k)}
@@ -928,7 +937,7 @@ async function cloudBlob(text){if(!AI_PROXY)throw new Error('Cloud voice disable
   const b=await r.blob();try{if(c)await c.put('/tts/'+nrecKey(t)+'/'+t.length,new Response(b,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return URL.createObjectURL(b)})();
  CLOUD.mem.set(t,p);p.catch(()=>CLOUD.mem.delete(t));return p}
 function prefetchVoice(text){if(VC.cloud!==false&&!CLOUD.off&&Date.now()>=CLOUD.until)cloudBlob(text).catch(()=>{})}
-async function playUrl(url,tok,est){const p=window.rbStorySound?.native();if(p)await p;if(tok!==SP.tok)return true;return playUrlNative(url,tok,est)}
+async function playUrl(url,tok,est){const p=window.rbStorySound?.native();if(p)await p;if(tok!==SP.tok)return false;return playUrlNative(url,tok,est)}
 function playUrlNative(url,tok,est){return new Promise(res=>{
  if(tok!==SP.tok)return res(false);
  const a=nrecAudio(),owner=NREC.own=(NREC.own||0)+1,owns=()=>NREC.own===owner;
@@ -941,11 +950,38 @@ function playUrlNative(url,tok,est){return new Promise(res=>{
  iv=setInterval(()=>{if(tok!==SP.tok||!owns())return fin(false);const ct=a.currentTime;
   if(ct>last+.015){last=ct;moved=Date.now()}else if(Date.now()-moved>5000)return fin(false);
   if(SP.onProg&&ct>0){const e=est||3;const d=isFinite(a.duration)&&a.duration>0&&a.duration<e*3+5?a.duration:e;SP.onProg(Math.min(1,ct/d))}},50);
- try{a.play()?.catch(()=>fin(false))}catch{fin(false)}
+ try{a.play()?.catch(e=>{if(owns()&&tok===SP.tok&&e?.name==='NotAllowedError')audioBlocked();fin(false)})}catch{fin(false)}
 })}
-async function sayLine(text,tok){const idx=await nrecLoad();if(tok!==SP.tok)return false;const s=idx.m[nrecKey(text)];if(s&&VC.rec){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(ok)return tok===SP.tok}
- alog('rec miss/fail -> cloud/tts: '+String(text).slice(0,30));if(tok===SP.tok&&VC.cloud!==false&&!CLOUD.off&&/[a-z]/i.test(text)){try{const url=await cloudBlob(text);if(tok!==SP.tok)return;if(await playUrl(url,tok,text.split(/\s+/).length*.4/rateNow()))return true}catch(e){}}
- if(tok===SP.tok){const p=window.rbStorySound?.native();if(p)await p;if(tok===SP.tok)return ttsSay(text,tok)}return false}
+
+const RB_HOTEL_AUDIO={"lines":{"9dbb5785":["rb-hotel-audio-178.mp3",4115],"1a18023a":["rb-hotel-audio-011.mp3",3411],"20569a9":["rb-hotel-audio-015.mp3",2970],"a04bab0a":["rb-hotel-audio-181.mp3",4370],"4852f91f":["rb-hotel-audio-063.mp3",3574],"c45c428c":["rb-hotel-audio-231.mp3",3585],"f5677ede":["rb-hotel-audio-309.mp3",4257],"3941dccc":["rb-hotel-audio-042.mp3",3010],"da558886":["rb-hotel-audio-265.mp3",5504],"da124d5":["rb-hotel-audio-264.mp3",3791],"94596c04":["rb-hotel-audio-154.mp3",4432],"a4d36fe0":["rb-hotel-audio-188.mp3",2633],"2ed84f0":["rb-hotel-audio-032.mp3",1380],"6263300e":["rb-hotel-audio-096.mp3",2639],"4b6e9e93":["rb-hotel-audio-067.mp3",1690],"e0035b51":["rb-hotel-audio-276.mp3",2546],"c7b4c9bc":["rb-hotel-audio-241.mp3",2295],"2fe3807b":["rb-hotel-audio-033.mp3",1287],"e5694a5":["rb-hotel-audio-285.mp3",2034],"e5b61c3":["rb-hotel-audio-287.mp3",1071],"e8d68841":["rb-hotel-audio-291.mp3",2534],"c970555c":["rb-hotel-audio-245.mp3",1034],"664c0f7a":["rb-hotel-audio-101.mp3",2156],"838d91b9":["rb-hotel-audio-140.mp3",1018],"5575157":["rb-hotel-audio-080.mp3",1991],"a848516e":["rb-hotel-audio-190.mp3",1379],"7407816f":["rb-hotel-audio-120.mp3",2668],"cf8b4ef3":["rb-hotel-audio-251.mp3",1340],"be87d814":["rb-hotel-audio-221.mp3",2243],"6c80429b":["rb-hotel-audio-112.mp3",1605],"d3fc9c8d":["rb-hotel-audio-259.mp3",2333],"3de9fafe":["rb-hotel-audio-051.mp3",2745],"4d47b1dd":["rb-hotel-audio-070.mp3",1220],"15999cda":["rb-hotel-audio-004.mp3",3432],"b964565e":["rb-hotel-audio-208.mp3",1509],"541815c2":["rb-hotel-audio-078.mp3",2945],"b6a03c7a":["rb-hotel-audio-206.mp3",1391],"c9fce138":["rb-hotel-audio-247.mp3",2933],"a41b59c2":["rb-hotel-audio-187.mp3",1175],"dbe43fa2":["rb-hotel-audio-268.mp3",2529],"d0985a4f":["rb-hotel-audio-252.mp3",1495],"8c96306c":["rb-hotel-audio-148.mp3",1891],"dc6bfa98":["rb-hotel-audio-269.mp3",1762],"3b28c615":["rb-hotel-audio-045.mp3",2741],"6f5be4e9":["rb-hotel-audio-115.mp3",1465],"21103994":["rb-hotel-audio-016.mp3",2991],"f7c8deb":["rb-hotel-audio-312.mp3",1534],"57d015c0":["rb-hotel-audio-085.mp3",2234],"9c7190ef":["rb-hotel-audio-175.mp3",1815],"f55d9f63":["rb-hotel-audio-308.mp3",2653],"dea11b8a":["rb-hotel-audio-273.mp3",1364],"c080e005":["rb-hotel-audio-223.mp3",2491],"5362153d":["rb-hotel-audio-077.mp3",1182],"d8a2a4a0":["rb-hotel-audio-263.mp3",2577],"698942ab":["rb-hotel-audio-105.mp3",2227],"babebb6d":["rb-hotel-audio-210.mp3",2917],"e789a33c":["rb-hotel-audio-290.mp3",1128],"600fe9c5":["rb-hotel-audio-093.mp3",1704],"8db10bdd":["rb-hotel-audio-149.mp3",1678],"7c767204":["rb-hotel-audio-135.mp3",2933],"478f6ce6":["rb-hotel-audio-062.mp3",1198],"7a9342b8":["rb-hotel-audio-131.mp3",2246],"6c2c1679":["rb-hotel-audio-111.mp3",1634],"379333b3":["rb-hotel-audio-041.mp3",2149],"c55318b2":["rb-hotel-audio-235.mp3",1282],"85b1a75e":["rb-hotel-audio-141.mp3",4087],"8a6e8be":["rb-hotel-audio-146.mp3",1541],"7aa870f7":["rb-hotel-audio-132.mp3",3360],"a9563efb":["rb-hotel-audio-194.mp3",1122],"761dcdff":["rb-hotel-audio-124.mp3",2240],"3e32c4c2":["rb-hotel-audio-053.mp3",1041],"d100c5f":["rb-hotel-audio-254.mp3",2407],"9654cb84":["rb-hotel-audio-160.mp3",2290],"63421c66":["rb-hotel-audio-098.mp3",2603],"be28f47b":["rb-hotel-audio-217.mp3",1420],"f897217d":["rb-hotel-audio-315.mp3",2316],"c7e9e0b7":["rb-hotel-audio-242.mp3",1806],"7d13ff7b":["rb-hotel-audio-136.mp3",1593],"7afc5d9":["rb-hotel-audio-133.mp3",1819],"292b1c9d":["rb-hotel-audio-026.mp3",1386],"4ed550ef":["rb-hotel-audio-072.mp3",1978],"41fab562":["rb-hotel-audio-057.mp3",1295],"8a4df46c":["rb-hotel-audio-145.mp3",2397],"978c02b7":["rb-hotel-audio-163.mp3",1147],"270b371d":["rb-hotel-audio-022.mp3",2181],"9847411f":["rb-hotel-audio-166.mp3",1095],"92018fb5":["rb-hotel-audio-152.mp3",3315],"7715c6f5":["rb-hotel-audio-125.mp3",2690],"983f64eb":["rb-hotel-audio-165.mp3",3201],"f4de62f6":["rb-hotel-audio-307.mp3",1122],"f581e68b":["rb-hotel-audio-310.mp3",1216],"99d6137f":["rb-hotel-audio-167.mp3",881],"da77a59e":["rb-hotel-audio-266.mp3",1225],"96359854":["rb-hotel-audio-159.mp3",1032],"57102327":["rb-hotel-audio-084.mp3",1040],"4578deb2":["rb-hotel-audio-059.mp3",934],"a2a4f26f":["rb-hotel-audio-184.mp3",1110],"d0edfce1":["rb-hotel-audio-253.mp3",8026],"ba2d8a89":["rb-hotel-audio-209.mp3",1211],"b8e70c1d":["rb-hotel-audio-207.mp3",750],"fcdd6bdb":["rb-hotel-audio-324.mp3",1447],"a051e9ed":["rb-hotel-audio-182.mp3",1760],"4cb8bd25":["rb-hotel-audio-069.mp3",1446],"28a1b7b5":["rb-hotel-audio-025.mp3",910],"a9f772f3":["rb-hotel-audio-195.mp3",1231],"c0c4f30":["rb-hotel-audio-224.mp3",1785],"ae839c67":["rb-hotel-audio-198.mp3",689],"6628a9ae":["rb-hotel-audio-100.mp3",2325],"4aef6cbc":["rb-hotel-audio-065.mp3",1332],"be35d2b9":["rb-hotel-audio-218.mp3",1078],"66fdf298":["rb-hotel-audio-102.mp3",819],"3dd04a04":["rb-hotel-audio-050.mp3",1056],"af83803a":["rb-hotel-audio-199.mp3",866],"604808e3":["rb-hotel-audio-094.mp3",888],"be5cdbf3":["rb-hotel-audio-220.mp3",748],"c10bd8d2":["rb-hotel-audio-226.mp3",1104],"3b1787cc":["rb-hotel-audio-043.mp3",877],"70daee4f":["rb-hotel-audio-116.mp3",827],"127e5c5e":["rb-hotel-audio-002.mp3",870],"32eb045f":["rb-hotel-audio-036.mp3",819],"860f092a":["rb-hotel-audio-142.mp3",869],"19536119":["rb-hotel-audio-009.mp3",1132],"be50e8c":["rb-hotel-audio-219.mp3",969],"46c72e58":["rb-hotel-audio-060.mp3",732],"3ded0232":["rb-hotel-audio-052.mp3",846],"f6c75a7c":["rb-hotel-audio-311.mp3",712],"1b1f4c43":["rb-hotel-audio-012.mp3",4313],"6a56753f":["rb-hotel-audio-106.mp3",2940],"c79262be":["rb-hotel-audio-238.mp3",6101],"99e3cbc9":["rb-hotel-audio-168.mp3",3199],"ea5c9107":["rb-hotel-audio-292.mp3",1780],"e54413a6":["rb-hotel-audio-284.mp3",9376],"e36bf34a":["rb-hotel-audio-281.mp3",2377],"87f0eaa0":["rb-hotel-audio-143.mp3",6048],"4d9507c9":["rb-hotel-audio-071.mp3",4488],"f12b4a1a":["rb-hotel-audio-303.mp3",3263],"40907809":["rb-hotel-audio-055.mp3",6728],"b38bc144":["rb-hotel-audio-202.mp3",1100],"4adcb466":["rb-hotel-audio-064.mp3",2691],"faf00be":["rb-hotel-audio-323.mp3",2808],"3b257223":["rb-hotel-audio-044.mp3",1518],"6bad5844":["rb-hotel-audio-109.mp3",2976],"19a69333":["rb-hotel-audio-010.mp3",2247],"74a76fc2":["rb-hotel-audio-121.mp3",1308],"cadf059b":["rb-hotel-audio-249.mp3",2411],"2e717f31":["rb-hotel-audio-031.mp3",1207],"8e550364":["rb-hotel-audio-150.mp3",2021],"68d8f31a":["rb-hotel-audio-104.mp3",856],"ef20eed3":["rb-hotel-audio-301.mp3",1445],"ef0b34df":["rb-hotel-audio-300.mp3",1358],"5541de74":["rb-hotel-audio-079.mp3",3457],"3b44e87a":["rb-hotel-audio-046.mp3",1962],"95c60c74":["rb-hotel-audio-157.mp3",2895],"15709052":["rb-hotel-audio-003.mp3",2156],"1716d609":["rb-hotel-audio-007.mp3",2853],"3c83f330":["rb-hotel-audio-048.mp3",1831],"b507a0d1":["rb-hotel-audio-205.mp3",4561],"c884805a":["rb-hotel-audio-243.mp3",1644],"9cb3af25":["rb-hotel-audio-177.mp3",2396],"fe0f6cf1":["rb-hotel-audio-327.mp3",1513],"bd619311":["rb-hotel-audio-215.mp3",2413],"3dcb513a":["rb-hotel-audio-049.mp3",1661],"c612a5aa":["rb-hotel-audio-236.mp3",2872],"dab02d31":["rb-hotel-audio-267.mp3",1671],"6e451675":["rb-hotel-audio-114.mp3",2284],"c41ac6b0":["rb-hotel-audio-230.mp3",1059],"f4a2e63e":["rb-hotel-audio-306.mp3",3348],"78c7c731":["rb-hotel-audio-130.mp3",2372],"feeb606":["rb-hotel-audio-328.mp3",1713],"287a0196":["rb-hotel-audio-023.mp3",2477],"4b3758d1":["rb-hotel-audio-066.mp3",1596],"ffe3f8d9":["rb-hotel-audio-330.mp3",4414],"2cad368a":["rb-hotel-audio-030.mp3",1473],"eedb85ee":["rb-hotel-audio-298.mp3",1855],"4cb5626d":["rb-hotel-audio-068.mp3",1031],"5d6554c":["rb-hotel-audio-089.mp3",1853],"ec3d294a":["rb-hotel-audio-294.mp3",2000],"f9c8756b":["rb-hotel-audio-318.mp3",3836],"75daf98e":["rb-hotel-audio-123.mp3",1451],"2b6cdc50":["rb-hotel-audio-029.mp3",2220],"d5311799":["rb-hotel-audio-262.mp3",1460],"d1fd177e":["rb-hotel-audio-257.mp3",1670],"cac22b4d":["rb-hotel-audio-248.mp3",1500],"41e02d02":["rb-hotel-audio-056.mp3",2130],"ab2b8171":["rb-hotel-audio-196.mp3",1167],"dfa5845e":["rb-hotel-audio-274.mp3",2053],"d49b3ee5":["rb-hotel-audio-261.mp3",1721],"c985c15e":["rb-hotel-audio-246.mp3",2652],"5642bea2":["rb-hotel-audio-083.mp3",1204],"9161749b":["rb-hotel-audio-151.mp3",2010],"836e2ee2":["rb-hotel-audio-139.mp3",1772],"2556e75":["rb-hotel-audio-020.mp3",2285],"94861ba8":["rb-hotel-audio-155.mp3",1697],"c7981fe":["rb-hotel-audio-239.mp3",3415],"52278d85":["rb-hotel-audio-075.mp3",1051],"c8b189d4":["rb-hotel-audio-244.mp3",2590],"e429d211":["rb-hotel-audio-283.mp3",1397],"23419493":["rb-hotel-audio-017.mp3",2390],"160fe044":["rb-hotel-audio-005.mp3",1177],"6c257bc6":["rb-hotel-audio-110.mp3",2049],"52ee7786":["rb-hotel-audio-076.mp3",1095],"7f519977":["rb-hotel-audio-137.mp3",2237],"d19389a5":["rb-hotel-audio-255.mp3",1140],"9a5c203c":["rb-hotel-audio-170.mp3",2586],"c1a49f02":["rb-hotel-audio-227.mp3",2046],"d1ef862d":["rb-hotel-audio-256.mp3",3874],"725b0271":["rb-hotel-audio-117.mp3",1014],"a89b5742":["rb-hotel-audio-192.mp3",2163],"77dd6ba1":["rb-hotel-audio-126.mp3",943],"1c5a0ed3":["rb-hotel-audio-013.mp3",839],"2b01f2d1":["rb-hotel-audio-028.mp3",872],"5fab696d":["rb-hotel-audio-092.mp3",1114],"17008c1b":["rb-hotel-audio-006.mp3",1021],"c0ca2371":["rb-hotel-audio-225.mp3",906],"42c8d387":["rb-hotel-audio-058.mp3",1266],"dd3e8af6":["rb-hotel-audio-272.mp3",1181],"f9c9ffa0":["rb-hotel-audio-319.mp3",1143],"8b31decd":["rb-hotel-audio-147.mp3",8525],"e712834c":["rb-hotel-audio-288.mp3",1130],"faa96022":["rb-hotel-audio-321.mp3",880],"2451943b":["rb-hotel-audio-018.mp3",804],"bb4ecf1c":["rb-hotel-audio-213.mp3",696],"99e4dd3a":["rb-hotel-audio-169.mp3",843],"eae6b243":["rb-hotel-audio-293.mp3",819],"dc97cc77":["rb-hotel-audio-270.mp3",841],"a8b92665":["rb-hotel-audio-193.mp3",1104],"6b282368":["rb-hotel-audio-108.mp3",1068],"c63b1e20":["rb-hotel-audio-237.mp3",752],"f1e6fc8a":["rb-hotel-audio-304.mp3",4574],"77ecb931":["rb-hotel-audio-127.mp3",3683],"c524656c":["rb-hotel-audio-233.mp3",5363],"c51bbd2a":["rb-hotel-audio-232.mp3",4679],"a1ef4ca6":["rb-hotel-audio-183.mp3",4317],"5c6e9f5":["rb-hotel-audio-087.mp3",3642],"c30c301a":["rb-hotel-audio-228.mp3",3680],"7888db95":["rb-hotel-audio-129.mp3",4039],"73adbcb7":["rb-hotel-audio-119.mp3",1778],"f94c8564":["rb-hotel-audio-316.mp3",4101],"3536f42":["rb-hotel-audio-039.mp3",2443],"c7a8a02a":["rb-hotel-audio-240.mp3",5016],"96afa956":["rb-hotel-audio-161.mp3",2299],"e5741406":["rb-hotel-audio-286.mp3",3772],"e0246525":["rb-hotel-audio-277.mp3",2029],"755b6e76":["rb-hotel-audio-122.mp3",3125],"9c82a59c":["rb-hotel-audio-176.mp3",1466],"24cc977a":["rb-hotel-audio-019.mp3",2022],"bad28041":["rb-hotel-audio-211.mp3",1449],"34b11182":["rb-hotel-audio-038.mp3",2998],"5dd99134":["rb-hotel-audio-090.mp3",1644],"98159995":["rb-hotel-audio-164.mp3",3082],"80b240ee":["rb-hotel-audio-138.mp3",1637],"a85a91a2":["rb-hotel-audio-191.mp3",2844],"f2a32d94":["rb-hotel-audio-305.mp3",1412],"c3e3e407":["rb-hotel-audio-229.mp3",2712],"9610a8e4":["rb-hotel-audio-158.mp3",1749],"345507c0":["rb-hotel-audio-037.mp3",2742],"f879c87d":["rb-hotel-audio-314.mp3",1577],"b3aa5684":["rb-hotel-audio-203.mp3",2949],"2883f45d":["rb-hotel-audio-024.mp3",1704],"e37dd61f":["rb-hotel-audio-282.mp3",2387],"9b67fd1d":["rb-hotel-audio-172.mp3",2336],"c52cc39e":["rb-hotel-audio-234.mp3",3456],"e1bf0476":["rb-hotel-audio-279.mp3",1218],"9587145a":["rb-hotel-audio-156.mp3",1638],"bb375a64":["rb-hotel-audio-212.mp3",1706],"40132162":["rb-hotel-audio-054.mp3",2650],"e00036c8":["rb-hotel-audio-275.mp3",1692],"322da230":["rb-hotel-audio-035.mp3",3062],"96b63b49":["rb-hotel-audio-162.mp3",2316],"bc9868ac":["rb-hotel-audio-214.mp3",1827],"88396e64":["rb-hotel-audio-144.mp3",2794],"5d311d49":["rb-hotel-audio-088.mp3",1646],"92f3a575":["rb-hotel-audio-153.mp3",2898],"ef2102d9":["rb-hotel-audio-302.mp3",1323],"e07a08f3":["rb-hotel-audio-278.mp3",1814],"560c990f":["rb-hotel-audio-082.mp3",2381],"35bf6dd":["rb-hotel-audio-040.mp3",2593],"2ff87b96":["rb-hotel-audio-034.mp3",1350],"9a648b7":["rb-hotel-audio-171.mp3",1921],"6d92fae4":["rb-hotel-audio-113.mp3",1841],"c05949d1":["rb-hotel-audio-222.mp3",1230],"115f4cd0":["rb-hotel-audio-001.mp3",2645],"eda90288":["rb-hotel-audio-297.mp3",1869],"f863af8c":["rb-hotel-audio-313.mp3",1944],"5e27e691":["rb-hotel-audio-091.mp3",2510],"55828c9b":["rb-hotel-audio-081.mp3",1812],"ef03a0b1":["rb-hotel-audio-299.mp3",2623],"ccf2ab4d":["rb-hotel-audio-250.mp3",1486],"abc8b325":["rb-hotel-audio-197.mp3",2575],"dc9c65fa":["rb-hotel-audio-271.mp3",1283],"5c239db2":["rb-hotel-audio-086.mp3",2330],"9fafb6b2":["rb-hotel-audio-180.mp3",1251],"b4261f5b":["rb-hotel-audio-204.mp3",2421],"18320b10":["rb-hotel-audio-008.mp3",1363],"af9cb7f0":["rb-hotel-audio-200.mp3",2469],"9c624c2a":["rb-hotel-audio-174.mp3",1117],"fce64999":["rb-hotel-audio-325.mp3",2586],"46ca9605":["rb-hotel-audio-061.mp3",1595],"4f0903f":["rb-hotel-audio-073.mp3",2228],"512b7927":["rb-hotel-audio-074.mp3",1172],"25a86390":["rb-hotel-audio-021.mp3",2229],"627eff51":["rb-hotel-audio-097.mp3",1372],"a30404cc":["rb-hotel-audio-186.mp3",2758],"1d726f82":["rb-hotel-audio-014.mp3",1405],"d4675031":["rb-hotel-audio-260.mp3",2811],"bdfa4984":["rb-hotel-audio-216.mp3",1686],"a72f52d6":["rb-hotel-audio-189.mp3",2916],"64a5a69b":["rb-hotel-audio-099.mp3",1507],"fab9ce2e":["rb-hotel-audio-322.mp3",2158],"b0d95fd0":["rb-hotel-audio-201.mp3",1607],"ecf55eeb":["rb-hotel-audio-296.mp3",3096],"e767aa3f":["rb-hotel-audio-289.mp3",1621],"605954dd":["rb-hotel-audio-095.mp3",2308],"786dd8a0":["rb-hotel-audio-128.mp3",955],"9f000e9b":["rb-hotel-audio-179.mp3",817],"fa9531cb":["rb-hotel-audio-320.mp3",990],"7357f9ab":["rb-hotel-audio-118.mp3",1130],"fdf9d899":["rb-hotel-audio-326.mp3",1350],"3c5f2380":["rb-hotel-audio-047.mp3",753],"fefb9588":["rb-hotel-audio-329.mp3",917],"f9c53a55":["rb-hotel-audio-317.mp3",990],"e29638f4":["rb-hotel-audio-280.mp3",862],"6b081f7a":["rb-hotel-audio-107.mp3",9687],"d37004cd":["rb-hotel-audio-258.mp3",1653],"67abbefa":["rb-hotel-audio-103.mp3",891],"2948d20e":["rb-hotel-audio-027.mp3",702],"a2c0135f":["rb-hotel-audio-185.mp3",1147],"7b173de6":["rb-hotel-audio-134.mp3",805],"9c4429b5":["rb-hotel-audio-173.mp3",816],"eceeef80":["rb-hotel-audio-295.mp3",982]},"dialogs":{"h-book":{"file":"rb-ha-dialogue-h-book.mp3","duration":50272,"cues":[[0,4115],[4535,7946],[8366,11336],[11756,16126],[16546,20120],[20540,24125],[24545,28802],[29222,32232],[32652,38156],[38576,42367],[42787,47219],[47639,50272]]},"h-check":{"file":"rb-ha-dialogue-h-check.mp3","duration":56289,"cues":[[0,4313],[4733,7673],[8093,14194],[14614,15670],[16090,19289],[19709,21489],[21909,31285],[31705,34082],[34502,40550],[40970,45458],[45878,49141],[49561,56289]]},"h-complain":{"file":"rb-ha-dialogue-h-complain.mp3","duration":51935,"cues":[[0,4574],[4994,8677],[9097,14460],[14880,19559],[19979,24296],[24716,28358],[28778,32458],[32878,36917],[37337,39115],[39535,43636],[44056,46499],[46919,51935]]}}};
+function hotelDialogueId(){const m=/^tsub\/(h-(?:book|check|complain))\/dialogue$/.exec(S.route);return m?.[1]}
+function hotelAudioRoute(){return /^(?:(?:tsub|tvid)\/h-(?:book|check|complain)(?:\/|$)|(?:ttest|tspeak)\/hotel$)/.test(S.route)}
+async function playHotelCheck(url,ms,onProgress,button){
+ stopSpeech();const tok=SP.tok;setBusy(1);let ok=false;if(button)button.disabled=true;
+ SP.onProg=onProgress;
+ try{ok=await playUrl(url,tok,ms/1000);if(!ok&&SP.tok===tok)voiceUnavailable(tok)}
+ catch(_){if(SP.tok===tok)voiceUnavailable(tok)}
+ finally{if(button)button.disabled=false;if(SP.tok===tok){SP.onProg=null;setBusy(-1);onProgress(-1)}}
+ return ok;
+}
+function playHotelDialogue(lid,rows,button){
+ const {file,duration,cues}=RB_HOTEL_AUDIO.dialogs[lid];let previous=-1;
+ return playHotelCheck(NREC.base+file,duration,f=>{
+  if(f<0){rows.forEach(n=>n.classList.remove('hl'));return}
+  const now=f*duration;let j=previous;
+  while(j+1<cues.length&&now>=cues[j+1][0])j++;
+  if(j<0)return;
+  if(j!==previous){if(previous>=0){const old=rows[previous]?.querySelector('.kt');if(old)kara(old,1)}rows.forEach((n,i)=>n.classList.toggle('hl',i===j));previous=j}
+  const el=rows[j]?.querySelector('.kt');if(el){const [start,end]=cues[j];kara(el,Math.max(0,Math.min(1,(now-start)/(end-start))))}
+ },button);
+}
+
+async function sayLine(text,tok){const direct=VC.rec&&hotelAudioRoute()&&RB_HOTEL_AUDIO.lines[nrecKey(text)];if(direct){const ok=await playUrl(NREC.base+direct[0],tok,direct[1]/1000);if(!ok&&tok===SP.tok)voiceUnavailable(tok);return ok&&tok===SP.tok;}const idx=VC.rec?await nrecLoad():null;if(tok!==SP.tok)return false;
+ if(VC.rec&&!NREC.idx){voiceUnavailable(tok);return false}
+ const s=idx?.m[nrecKey(text)];
+ if(s){const ok=await playSeg(NREC.base+idx.f[s[0]],s[1]/1000,s[2]/1000,tok);if(!ok&&tok===SP.tok)voiceUnavailable(tok);return ok&&tok===SP.tok}
+ alog('audio not indexed -> cloud/device');if(tok===SP.tok&&VC.cloud!==false&&!CLOUD.off&&/[a-z]/i.test(text)){try{const url=await cloudBlob(text);if(tok!==SP.tok)return false;if(await playUrl(url,tok,text.split(/\s+/).length*.4/rateNow()))return true}catch(e){}}
+ if(tok===SP.tok){const p=window.rbStorySound?.native();if(p)await p;if(tok===SP.tok){if(VC.rec&&(!SP.deviceNotice||Date.now()-SP.deviceNotice>6000)){SP.deviceNotice=Date.now();toast(pick('التسجيل الأصلي مش متاح للجملة دي؛ هتسمع صوت الجهاز.','No original recording for this line; using your device voice.','এই লাইনের মূল রেকর্ডিং নেই; ডিভাইসের কণ্ঠ শোনা যাবে।'))}return ttsSay(text,tok)}}return false}
 async function say(text,el){stopSpeech();const tok=SP.tok;setBusy(1);SP.onProg=el&&el.querySelector('.wd')?(f=>kara(el,f)):null;try{const ok=await sayLine(text,tok);if(ok&&tok===SP.tok&&el)kara(el,1);return ok}finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null}}}
 async function sayLines(lines,onLine,elFor,customSeg,opts={}){
  stopSpeech();const tok=SP.tok;setBusy(1);let i=0,failed=-1;
@@ -953,8 +989,10 @@ async function sayLines(lines,onLine,elFor,customSeg,opts={}){
  const mark=(j,f,recorded=true)=>{const offset=recorded?(opts.progressBase?.(j)||0):0,v=offset+(1-offset)*f;const el=E(j);if(el)kara(el,v);opts.onProgress?.(j,v)};
  const tts=async j=>{onLine?.(j);SP.onProg=f=>mark(j,f,false);const ok=await sayLine(lines[j],tok);if(tok===SP.tok){SP.onProg=null;if(ok)mark(j,1,false)}return ok};
  try{
-  const idx=await nrecLoad();
-  const seg=j=>VC.rec&&(customSeg?.(j,idx)||idx.m[nrecKey(lines[j])]);
+  const idx=VC.rec?await nrecLoad():null;
+  if(tok!==SP.tok)return {completed:false,cancelled:true,failed:-1};
+  if(VC.rec&&!NREC.idx){if(!opts.recordedOnly)voiceUnavailable(tok);return {completed:false,cancelled:false,failed:0}}
+  const seg=j=>idx&&(customSeg?.(j,idx)||idx.m[nrecKey(lines[j])]);
   while(i<lines.length&&tok===SP.tok){
    const first=seg(i);
    if(!first){if((opts.recordedOnly||!await tts(i))&&tok===SP.tok){failed=i;if(opts.stopOnError)break}i++;continue}
@@ -964,7 +1002,7 @@ async function sayLines(lines,onLine,elFor,customSeg,opts={}){
    if(tok!==SP.tok)break;
    for(let q=base;q<base+n;q++)mark(q,1);
    if(n>=cuts.length)i=j+1;
-   else{const q=base+n;if((opts.recordedOnly||!await tts(q))&&tok===SP.tok){failed=q;if(opts.stopOnError)break}i=q+1}
+   else{const q=base+n;failed=q;if(!opts.recordedOnly)voiceUnavailable(tok);if(opts.stopOnError||!opts.recordedOnly)break;i=q+1}
   }
   return {completed:tok===SP.tok&&i>=lines.length&&failed<0,cancelled:tok!==SP.tok,failed};
  }finally{if(tok===SP.tok){setBusy(-1);SP.onProg=null;onLine?.(-1)}}
@@ -1023,9 +1061,10 @@ function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||'home';const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','pairs','events'].includes(r));
- $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
- $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
+ const current=k=>on(k)?' aria-current="'+(r===k?'page':'location')+'"':'';
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','myday','diary','events'].includes(r));
+ $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}>${t(k)}</a>`).join('');
+ $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 let rendering=false, renderAgain=false;
 async function render(){
@@ -2105,11 +2144,18 @@ async function epChooseLevel(level){
  $$('[data-ep-tier]').forEach(x=>{x.classList.toggle('on',x.dataset.epTier===level);x.setAttribute('aria-pressed',String(x.dataset.epTier===level))});
  box.innerHTML=all.filter(x=>x.type==='original'&&x.level===level).map(epCard).join('');epHydrate(box)
 }
+const epNormalizeContext=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+const epContextLine=(rows,term)=>{
+ const word=epNormalizeContext(term);
+ if(!word)return -1;
+ const literal=word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const match=new RegExp('(^|[^\\p{L}\\p{N}])'+literal+'(?=$|[^\\p{L}\\p{N}])','u');
+ return rows.findIndex(([,line])=>match.test(epNormalizeContext(line)));
+};
 const epAids=(p)=>{
  const meta=EP_META[p.id]||{};
  const seen=new Set(), uniq=(a,n)=>{seen.clear();return (a||[]).filter(x=>Array.isArray(x)&&x[0]&&String(x[0]).trim()&&!seen.has(String(x[0]).toLowerCase())&&seen.add(String(x[0]).toLowerCase())).slice(0,n)};
- const transcript=p.rows.map(x=>x[1]).join(' ').toLowerCase().replace(/[’‘]/g,"'");
- const inText=x=>transcript.includes(String(x[0]).toLowerCase().replace(/[’‘]/g,"'"));
+ const inText=x=>epContextLine(p.rows,x[0])>=0;
  const v=(meta.words||p.words||[]).filter(x=>Array.isArray(x)&&x[0]);
  const words=uniq([...v.filter(inText),...v],4);
  const suggestions=(meta.expressions||p.expressions?.filter(inText)||((p.phrases||[]).map(z=>[z,'']).filter(inText)));
@@ -2128,7 +2174,7 @@ V.episode=async id=>{
  if(route!==location.hash)return;
  if(!p){set(`<div class="card" role="status"><p>${pick('الحلقة مش موجودة أو بياناتها ما حمّلتش.','This episode could not load.')}</p><a href="#listen20">${pick('العودة لقائمة الاستماع','Back to listening')}</a></div>`);return}
  const A=epAids(p),art=epSafeArt(p.art);
- const list=(items)=>items.map(([word,ar])=>{const line=p.rows.findIndex(([,z])=>z.toLowerCase().includes(String(word).toLowerCase()));
+ const list=(items)=>items.map(([word,ar])=>{const line=epContextLine(p.rows,word);
   return `<li><button type="button" class="ib" ${line<0?`data-say="${esc(word)}"`:`data-ep-single="${line}"`} aria-label="${line<0?pick('اسمع النطق','Hear pronunciation'):pick('اسمعها في الجملة','Hear in context')}">🔊</button><b class="en" dir="ltr">${esc(word)}</b>${ar?`<span class="mut">${esc(ar)}</span>`:''}</li>`}).join('');
  const section=(items,title,icon)=>items.length?`<section class="card ep-notes"><h2>${icon} ${title}</h2><ul>${list(items)}</ul></section>`:'';
  const plan=S.l20?.plan?.list||[],at=plan.findIndex(x=>x.id===id),nx=at>=0?book.get(plan[at+1]?.id):null;
@@ -2340,7 +2386,7 @@ const exRow=(x,i)=>`<div class="tpex say-it" id="tpx${i}"><div class="row" style
  ${XL()?'':`<div class="tpar">${esc(x.ar)}</div>`}<div class="row tpexs" style="flex-wrap:nowrap;gap:8px"><button class="ib sm" data-say="${esc(x.ex)}" aria-label="listen">🔈</button><span class="en sm">${esc(x.ex)}</span></div></div>`;
 const wdRow=w=>`<div class="tpwd"><button class="ib" data-say="${esc(w.en.split(' / ')[0])}" aria-label="listen">🔊</button><div><b class="en">${esc(w.en)}</b> <span class="en xs mut">${esc(w.ipa)}</span><div class="xs">${XL()?'':`<span class="tpeasy">${esc(w.easy)}</span> · ${esc(w.ar)}`}</div></div></div>`;
 V.tsub=async(sid,tab)=>{const [T,s]=tpSub(sid);if(!T)return go('topics');tab=tab||'words';const P=tpOf(T.id);
- const tabs=`<div class="seg mb tptabs">${TPTABS.map(x=>`<button class="${tab===x[0]?'on':''}" data-go="tsub/${sid}/${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div>`;
+ const tabs=`<div class="seg mb tptabs">${TPTABS.map(x=>`<button class="${tab===x[0]?'on':''}" aria-pressed="${tab===x[0]}" data-go="tsub/${sid}/${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div>`;
  let body='';
  if(tab==='words'){body=`<h2>${pick('التعبيرات','Expressions','অভিব্যক্তি')} <span class="xs mut">(${s.ex.length})</span></h2><p class="xs mut">${pick('اسمع التعبير، وبعدين اسمع الجملة وقولها بصوتك. ده أهم جزء: الجمل الجاهزة هي اللي بتخليك تتكلم بسرعة.','Hear each expression, then its sentence, and say it out loud. Ready phrases are what make you fast.','প্রতিটি অভিব্যক্তি শুনুন ও জোরে বলুন।')}</p>
   <div class="row mb"><button class="btn sm" data-tpaddrev="${sid}">🔁 ${pick('ضيف الكل للمراجعة','Add all to review','সব রিভিউতে যোগ করুন')}</button></div><div class="tpexs-list">${s.ex.map(exRow).join('')}</div>
@@ -2570,7 +2616,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
   box.innerHTML=quizHtml(d.lq,qs);
   if(Object.keys(S.lq[d.lq]).length===qs.length&&S.user){const reason=kind==='read'?'reading':'listening';const ref=(kind==='read'?'':kind+':')+id;const p=await API.award(reason,ref);if(p)bump(p);const dc=(kind==='read'?'read:':'listen:')+id;const sc=Math.round(qs.filter((q,i)=>S.lq[d.lq][i]===q.c).length/qs.length*100);S.done.set(dc,sc);safe(()=>API.saveProgress(dc,sc));saveUserCache()}return}
  if('readall' in d){const x=window.RB_LIB.reading.texts.find(v=>v.id===r.split('/')[1]);el.disabled=true;await sayLines(x.paras,i=>$$('#paras .line').forEach((n,j)=>{n.classList.toggle('hl',j===i);if(j===i)n.scrollIntoView({block:'center',behavior:'smooth'})}),i=>$$('#paras .kt')[i]);el.disabled=false;return}
- if(d.playlines){const box=$('#'+d.playlines);const lines=$$('.line',box).map(n=>n.querySelector('[data-say]').dataset.say);el.disabled=true;await sayLines(lines,i=>$$('.line',box).forEach((n,j)=>n.classList.toggle('hl',j===i)),i=>$$('.line',box)[i]&&$$('.line',box)[i].querySelector('.kt'));el.disabled=false;return}
+ if(d.playlines){const box=$('#'+d.playlines),hotel=d.playlines==='tpdlg'&&hotelDialogueId();if(hotel&&VC.rec)return playHotelDialogue(hotel,$$('.line',box),el);const lines=$$('.line',box).map(n=>n.querySelector('[data-say]').dataset.say);el.disabled=true;await sayLines(lines,i=>$$('.line',box).forEach((n,j)=>n.classList.toggle('hl',j===i)),i=>$$('.line',box)[i]&&$$('.line',box)[i].querySelector('.kt'));el.disabled=false;return}
  if('rpmic' in d||'livemic' in d){const [,k,i]=r.split('/');const sp=rpSpec(window.RB_LIB,k,i);return micToggle(el,tx=>{if(tx)rpSend(k+':'+i,sp,tx)},{keep:'livemic' in d,auto:'livemic' in d,silence:'livemic' in d?2000:2500,max:45,onState:st=>{S.liveState=st==='rec'?'rec':st==='busy'?'busy':'idle';const l=$('#liveStat');if(l)l.textContent=liveLabel()}})}
  if(d.rpend)return rpEnd(d.rpend);
  if(d.mmic!=null){const box=el.closest('.ex')?.querySelector('[data-mini-replay]');return micToggle(el,(_tx,wav)=>localReplay(box,wav),{auto:true,silence:1800,max:30})}
@@ -3537,8 +3583,9 @@ function freeDecorate(r,a){
  const m=$('#main');
  if(!m)return;
  const thumbs={read:'reading',videos:'videos',video:'videos',listen:'listening',listen20:'podcast',pairs:'games',lib:'courses',skills:'courses',speak:'speaking',write:'writing',topics:'hotel',topic:'hotel',tsub:'hotel'};
- const art=thumbs[r], h=m.querySelector('h1');
- if(art&&h&&!(r==='read'&&a[0])&&!m.querySelector('.free-section-art'))h.insertAdjacentHTML('beforebegin',`<div class="free-section-art" aria-hidden="true"><img src="${freeAsset(art)}" alt="" onerror="this.parentElement.remove()"></div>`);
+ const topic=r==='topic'?a[0]:r==='tsub'?tpSub(a[0])[0]?.id:null;
+ const art=(topic&&shelfCover('topic',topic))||(thumbs[r]&&freeAsset(thumbs[r])), h=m.querySelector('h1');
+ if(art&&h&&!(r==='read'&&a[0])&&!m.querySelector('.free-section-art'))h.insertAdjacentHTML('beforebegin',`<div class="free-section-art" aria-hidden="true"><img src="${art}" alt="" onerror="this.parentElement.remove()"></div>`);
  m.querySelectorAll('a[href="#talk"],a[href^="#call"],a[href="#events"],a[href="#tutor"],a[href^="#teams"],a[href^="#community"],[data-wshare],[data-wcheck],[data-wmic]').forEach(el=>el.remove());
  if(r==='write'&&m.querySelector('#wtx')&&!m.querySelector('.free-writing-note'))m.querySelector('#wtx').insertAdjacentHTML('beforebegin',`<p class="free-writing-note muted">${pick('استخدم الكلمات اللي فوق في قصة قصيرة. تقدر تحفظ النص على الجهاز ده.','Use the words above in a short story and save it on this device.')}</p>`);
  for(const el of document.querySelectorAll('#tabs a[href="#me"],#bnav a[href="#me"]')){const icon=el.querySelector('i');el.replaceChildren(...(icon?[icon]:[]),pick('تقدّمي','My progress'))}
@@ -3607,7 +3654,7 @@ V.library=async()=>{
 };
 V.openUnavailable=()=>set(`<section class="card"><h1>${pick('النسخة المفتوحة للتعلّم','Open learning edition')}</h1><p>${pick('المجتمع والمكالمات والميزات اللي تحتاج حساب مش مربوطة بالنسخة دي. الدروس والقصص والفيديوهات والتمارين تقدر تستخدمها مباشرة.','Account-based community, calls and similar features are not connected to this edition. Lessons, stories, videos and exercises are open.')}</p><a class="btn pri" href="#library">${pick('افتح المكتبة الحرة','Open the library')}</a></section>`);
 V.me=()=>set(`<section class="card"><h1>${pick('تقدّمي على الجهاز ده','My progress on this device')}</h1><p>${pick('مش محتاج حساب. اختار المستوى المناسب ليك. لو مسحت بيانات المتصفح، تقدّمك المحلي هيتشال.','No account is needed. Choose your level. Clearing browser data removes local progress.')}</p><p>${pick('دروس مكتملة','Completed lessons')}: <b>${doneCount()}</b></p><div class="seg">${LEVELS.map(l=>`<button class="${l===startLevel()?'on':''}" data-free-level="${l}">${l}</button>`).join('')}</div><div class="row mt"><a class="btn pri" href="#path">${pick('افتح مساري','Open my path')}</a><a class="btn" href="#words">${pick('كلماتي المحفوظة','My saved words')}</a></div></section>`);
-V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند تشغيل فيديو خارجي، يطبّق مزوّد الفيديو سياسته.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. External videos are subject to their providers’ policies.')}</p></section>`);
+V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند طلب التصحيح في «يومي بالإنجليزي» أو تشغيل التصحيح التلقائي، يُرسل النص الحالي لخدمة التصحيح عبر Cloudflare. تسجيل التدريب من الصفحة بيبقى على جهازك. لو اخترت تسجّل باختصار الآيفون المربوط بالموقع، بيتنقل التسجيل مؤقتًا عن طريق Cloudflare عشان تسمعه على الصفحة. عند تشغيل فيديو خارجي، يطبّق مزوّد الفيديو سياسته.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. If you request or enable automatic My Day feedback, the current text is sent to the feedback service through Cloudflare. Practice recorded on the page stays on your device. If you choose the linked iPhone shortcut, Cloudflare briefly relays its audio to the page for playback. External videos follow the provider’s policies.')}</p></section>`);
 const oldSpeak=V.speak;
 V.speak=async(kind,id)=>{if(!kind){await oldSpeak();$('#main h1')?.nextElementSibling?.replaceChildren(pick('اختار موقفًا واتدرّب على الجمل بصوتك أو بالكتابة. ده تدريب ذاتي، مش محادثة ذكاء اصطناعي.','Choose a situation and practise the phrases aloud or in writing. This is self-guided, not a live AI conversation.'));return}if(kind==='m')return oldSpeak(kind,id);
 const D=await needLib(),sp=rpSpec(D,kind,id);if(!sp)return go('speak');
@@ -3741,4 +3788,4 @@ addEventListener('pagehide',stopStoryMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
 
 </script><p style="text-align:center;margin:16px 0 96px">
-<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=16" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>
+<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>
