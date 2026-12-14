@@ -1,0 +1,566 @@
+(()=>{
+'use strict';
+const langs={
+ar:{name:'يومي بالإنجليزي',lead:'احكي، راجع، واحفظ.',back:'المكتبة الحرة',history:'الأيام المحفوظة',day:'اليوم',src:'كلامك',hint:'احكي يومك بميكروفون الكيبورد أو اكتب. بدّل بين العربي والإنجليزي وقت ما تحتاج. راجع التصحيح تحت كلامك، وبعدها احفظ اليوم.',placeholder:'احكي إيه اللي حصل النهارده…',fix:'التصحيح',waiting:'النسخة المصحّحة هتظهر هنا.',edits:'إيه اللي اتغيّر؟',editsBlank:'التعديلات هتظهر هنا بعد التصحيح.',none:'مفيش تعديلات على النص.',go:'صحّح النص',automatic:'تلقائي',privacy:'لما تطلب التصحيح أو تشغّل «تلقائي»، النص الحالي بس بيتبعت لـ Cloudflare. مفيش صوت بيتبعت من الصفحة.',on:'التصحيح التلقائي شغّال للصفحة دي.',off:'التصحيح التلقائي اتوقف.',pause:'بيتصحّح…',ready:'التصحيح جاهز.',retry:'التصحيح ما كملش. كلامك موجود، جرّب تاني.',quota:'الخدمة وصلت للحد مؤقتًا. احفظ يومك وجرّب بعدين.',empty:'اكتب أو املي كلامك الأول.',long:'النص طويل على التصحيح مرة واحدة. اختصره أو صحّحه على أجزاء؛ تقدر تحفظه كله.',save:'احفظ اليوم',saved:'اتحفظ بتاريخ',local:'الحفظ في المتصفح ده',error:'ما قدرتش أحفظ في المتصفح ده. انسخ نصك قبل ما تقفل.',previous:'رجوع للنهارده',notYet:'لسه مفيش أيام محفوظة.',grammar:'قواعد',translation:'ترجمة',style:'صياغة',resume:'استرجع جمل من المسودة القديمة',copied:'الجمل اتحطّت في كلامك.',updating:'النص اتغيّر. التصحيح هيظهر بعد المراجعة.'},
+en:{name:'My Day in English',lead:'Tell it, review it, save it.',back:'Free Library',history:'Saved days',day:'Today',src:'What you said',hint:'Tell your story by typing or using your keyboard microphone. Switch keyboard language as needed, review the correction below, then save today.',placeholder:'Tell me what happened today…',fix:'Corrected English',waiting:'Your corrected text appears here.',edits:'What changed',editsBlank:'Changes appear here after correction.',none:'No changes were needed.',go:'Correct my text',automatic:'Auto',privacy:'When you ask for feedback or turn on Auto, only the current text is sent to Cloudflare. This page sends no audio.',on:'Auto-correction is on for this page.',off:'Auto-correction is off.',pause:'Correcting…',ready:'Your correction is ready.',retry:'The correction did not finish. Your text is still here; try again.',quota:'The service limit was reached. Save today and try later.',empty:'Type or dictate your text first.',long:'This is too long to correct in one go. You can save the full text or correct it in sections.',save:'Save today',saved:'Saved for',local:'Saved in this browser',error:'Could not save in this browser. Copy your text before closing.',previous:'Back to today',notYet:'No days saved yet.',grammar:'Grammar',translation:'Translation',style:'Wording',resume:'Recover sentences from your older draft',copied:'The sentences were added to your text.',updating:'The text changed. Feedback will update after review.'},
+bn:{name:'ইংরেজিতে আমার দিন',lead:'বলুন, মিলিয়ে নিন, সংরক্ষণ করুন।',back:'ফ্রি লাইব্রেরি',history:'সংরক্ষিত দিন',day:'আজ',src:'আপনার কথা',hint:'লিখে বা কিবোর্ডের মাইক্রোফোনে আপনার দিনের কথা বলুন। প্রয়োজনে আরবি ও ইংরেজি কিবোর্ড বদলান। নিচে সংশোধন দেখে দিনটি সংরক্ষণ করুন।',placeholder:'আজ কী ঘটেছে বলুন…',fix:'সংশোধিত ইংরেজি',waiting:'সংশোধিত লেখা এখানে দেখা যাবে।',edits:'যা বদলেছে',editsBlank:'সংশোধনের পর পরিবর্তনগুলো এখানে দেখা যাবে।',none:'কোনো পরিবর্তন দরকার হয়নি।',go:'লেখা সংশোধন করুন',automatic:'স্বয়ংক্রিয়',privacy:'সংশোধন চাইলে বা স্বয়ংক্রিয় মোড চালু করলে শুধু বর্তমান লেখা Cloudflare-এ যায়। এই পেজ থেকে অডিও পাঠানো হয় না।',on:'এই পেজে স্বয়ংক্রিয় সংশোধন চালু আছে।',off:'স্বয়ংক্রিয় সংশোধন বন্ধ।',pause:'সংশোধন চলছে…',ready:'সংশোধন তৈরি হয়েছে।',retry:'সংশোধন শেষ হয়নি। আপনার লেখা আছে; আবার চেষ্টা করুন।',quota:'সেবার সীমা পূর্ণ হয়েছে। আজকের লেখা সংরক্ষণ করে পরে আবার চেষ্টা করুন।',empty:'আগে লিখুন বা বলুন।',long:'একবারে সংশোধনের জন্য লেখা বেশি দীর্ঘ। পুরো লেখা সংরক্ষণ করতে বা ভাগে ভাগে সংশোধন করতে পারেন।',save:'আজকের লেখা সংরক্ষণ করুন',saved:'সংরক্ষণের তারিখ',local:'এই ব্রাউজারে সংরক্ষিত',error:'ব্রাউজারে সংরক্ষণ করা যায়নি। বন্ধ করার আগে লেখাটি কপি করুন।',previous:'আজকের লেখায় ফিরুন',notYet:'এখনও কোনো দিন সংরক্ষিত নেই।',grammar:'ব্যাকরণ',translation:'অনুবাদ',style:'শব্দচয়ন',resume:'পুরনো খসড়ার বাক্যগুলো ফেরত আনুন',copied:'বাক্যগুলো লেখায় যোগ হয়েছে।',updating:'লেখা বদলেছে। সংশোধনের পরে ফল আপডেট হবে।'},
+hi:{name:'अंग्रेज़ी में मेरा दिन',lead:'बताएँ, जाँचें और सहेजें।',back:'मुफ़्त लाइब्रेरी',history:'सहेजे गए दिन',day:'आज',src:'आपकी बात',hint:'लिखकर या कीबोर्ड के माइक्रोफ़ोन से अपना दिन बताइए। ज़रूरत पड़ने पर अरबी और अंग्रेज़ी कीबोर्ड बदलें। नीचे सुधार देखकर आज का पाठ सहेजें।',placeholder:'बताएँ कि आज क्या हुआ…',fix:'सुधरी हुई अंग्रेज़ी',waiting:'सुधरा हुआ पाठ यहाँ दिखेगा।',edits:'क्या बदला',editsBlank:'सुधार के बाद बदलाव यहाँ दिखेंगे।',none:'कोई बदलाव ज़रूरी नहीं था।',go:'पाठ सुधारें',automatic:'स्वचालित',privacy:'सुधार माँगने या स्वचालित मोड चालू करने पर सिर्फ़ वर्तमान पाठ Cloudflare को भेजा जाता है। यह पेज ऑडियो नहीं भेजता।',on:'इस पेज पर स्वचालित सुधार चालू है।',off:'स्वचालित सुधार बंद है।',pause:'सुधार हो रहा है…',ready:'सुधार तैयार है।',retry:'सुधार पूरा नहीं हुआ। आपका पाठ यहीं है; दोबारा कोशिश करें।',quota:'सेवा की सीमा पूरी हुई। आज का पाठ सहेजें और बाद में कोशिश करें।',empty:'पहले अपना पाठ लिखें या बोलें।',long:'पाठ एक बार में सुधारने के लिए लंबा है। पूरा पाठ सहेजें या हिस्सों में सुधारें।',save:'आज का पाठ सहेजें',saved:'इस तारीख के लिए सहेजा गया:',local:'इसी ब्राउज़र में सहेजा गया',error:'इस ब्राउज़र में सहेज नहीं सके। बंद करने से पहले पाठ कॉपी करें।',previous:'आज पर वापस जाएँ',notYet:'अभी कोई दिन सहेजा नहीं गया।',grammar:'व्याकरण',translation:'अनुवाद',style:'भाषा-शैली',resume:'पुराने मसौदे से वाक्य वापस लाएँ',copied:'वाक्य आपके पाठ में जोड़ दिए गए।',updating:'पाठ बदला है। सुधार के बाद नतीजा फिर दिखेगा।'}
+};
+const w=()=>langs[LANG]||langs.en;
+const chunkTitle=()=>({ar:'تعبيرات من يومك',en:'Phrases from your day',bn:'আপনার দিনের দরকারি অভিব্যক্তি',hi:'आपके दिन के उपयोगी वाक्यांश'}[LANG]||'Phrases from your day');
+const windowsGuide={
+ ar:{intro:'اكتب كلامك في الخانة دي، أو استخدم إملاء ويندوز. راجع التصحيح تحتها واحفظ اليوم.',title:'إزاي تستخدم الإملاء على ويندوز؟',start:'اضغط جوّه خانة «كلامك»، وبعدها اضغط',shortcut:'عشان يبدأ الإملاء. اسمح للميكروفون لو ويندوز طلب الإذن، واتأكد إنك متصل بالإنترنت.',switcher:'اختار كيبورد إنجليزي للإملاء؛ تقدر تبدّل لغة الكتابة بـ',arabic:'لو الإملاء بالعربي مش متاح، اكتب الجزء العربي في نفس الخانة. لما تخلص، اضغط «صحّح النص».'},
+ en:{intro:'Type in this box or use Windows voice typing. Review the correction below, then save today.',title:'How to use Windows voice typing',start:'Click inside “What you said”, then press',shortcut:'to start dictating. Allow microphone access if Windows asks, and make sure you are online.',switcher:'Choose an English keyboard for dictation. Switch keyboard languages with',arabic:'If Arabic dictation is unavailable, type the Arabic part into the same box. When you are done, click “Correct my text”.'},
+ bn:{intro:'এই ঘরে লিখুন বা উইন্ডোজের ভয়েস টাইপিং ব্যবহার করুন। নিচে সংশোধন দেখে দিনটি সংরক্ষণ করুন।',title:'উইন্ডোজে ভয়েস টাইপিং কীভাবে করবেন?',start:'“আপনার কথা” ঘরে ক্লিক করুন, তারপর চাপুন',shortcut:'বলতে শুরু করুন। উইন্ডোজ চাইলে মাইক্রোফোনের অনুমতি দিন এবং ইন্টারনেট সংযোগ দেখুন।',switcher:'ইংরেজিতে বলার জন্য ইংরেজি কিবোর্ড বেছে নিন। কিবোর্ডের ভাষা বদলাতে চাপুন',arabic:'আরবিতে বলা সম্ভব না হলে ওই অংশটি একই ঘরে টাইপ করুন। শেষ হলে “লেখা সংশোধন করুন” চাপুন।'},
+ hi:{intro:'इस बॉक्स में लिखें या Windows वॉइस टाइपिंग इस्तेमाल करें। नीचे सुधार देखकर आज का पाठ सहेजें।',title:'Windows वॉइस टाइपिंग कैसे इस्तेमाल करें?',start:'“आपकी बात” बॉक्स में क्लिक करें, फिर दबाएँ',shortcut:'और बोलना शुरू करें। Windows माँगे तो माइक्रोफ़ोन की अनुमति दें और इंटरनेट कनेक्शन जाँचें।',switcher:'अंग्रेज़ी में बोलने के लिए अंग्रेज़ी कीबोर्ड चुनें। कीबोर्ड की भाषा बदलने के लिए दबाएँ',arabic:'अरबी में बोलकर लिखना उपलब्ध न हो तो अरबी अंश उसी बॉक्स में टाइप करें। अंत में “पाठ सुधारें” दबाएँ।'}
+};
+const typingHint={
+ ar:'اكتب كلامك هنا بالعربي أو الإنجليزي. راجع التصحيح تحتها واحفظ اليوم.',
+ en:'Type here in Arabic or English. Review the correction below and save today.',
+ bn:'আরবি বা ইংরেজিতে এখানে লিখুন। নিচে সংশোধন দেখে দিনটি সংরক্ষণ করুন।',
+ hi:'यहाँ अरबी या अंग्रेज़ी में लिखें। नीचे सुधार देखकर आज का पाठ सहेजें।'
+};
+function guideDevice(n=typeof navigator==='undefined'?{}:navigator){
+ const u=n.userAgent||'', p=n.userAgentData?.platform||n.platform||'';
+ if(/^Win/i.test(p)||/Windows NT/i.test(u))return 'windows';
+ if(/iPhone|iPad|iPod|Android/i.test(u)||(/^Mac/i.test(p)&&Number(n.maxTouchPoints)>1))return 'mobile';
+ return 'typing';
+}
+function guideMarkup(){
+ const d=guideDevice();
+ if(d!=='windows')return '<p id="ds-hint" class="ds-hint">'+(d==='mobile'?w().hint:(typingHint[LANG]||typingHint.en))+'</p>';
+ const t=windowsGuide[LANG]||windowsGuide.en;
+ return '<p id="ds-hint" class="ds-hint">'+t.intro+'</p><details class="ds-win"><summary>'+t.title+'</summary><ol><li>'+t.start+' <kbd dir="ltr">Win + H</kbd>. '+t.shortcut+'</li><li>'+t.switcher+' <kbd dir="ltr">Win + Space</kbd>.</li><li>'+t.arabic+'</li></ol></details>';
+}
+const key='rb_my_day_journal_v1', limit=5500, delay=3200, gap=12500;
+let state={}, automatic=false, composing=false, active=null, timer=0, lastSent=0, viewDay=null;
+try { state=JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch (_) {}
+if(!state.entries||typeof state.entries!=='object'||Array.isArray(state.entries))state.entries={};
+const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const localDate=d=>new Intl.DateTimeFormat(LOC(),{dateStyle:'long'}).format(new Date(d+'T12:00:00'));
+const legacyDays=(()=>{
+ const out={};
+ try{
+  const data=JSON.parse(localStorage.getItem('mrRobinho_myDay_v1_days')||'{}');
+  for(const [slot,e] of Object.entries(data||{})){
+   if(!/^([1-9]|[12]\d|30)$/.test(slot)||typeof e?.input!=='string'||!e.input.trim())continue;
+   const stamp=new Date(typeof e.ts==='number'?e.ts:NaN);
+   const date=Number.isFinite(stamp.getTime())?dateKey(stamp):null;
+   const corrected=typeof e.corrected==='string'?e.corrected:typeof e.natural==='string'?e.natural:'';
+   const changes=(Array.isArray(e.mistakes)?e.mistakes:[]).filter(x=>typeof x?.wrong==='string'&&typeof x?.right==='string').slice(0,8).map(x=>({kind:'grammar',from:x.wrong,to:x.right}));
+   const phrases=(Array.isArray(e.chunks)?e.chunks:[]).filter(x=>typeof x?.en==='string'&&typeof x?.mean==='string').slice(0,3).map(x=>({phrase:x.en,meaning:x.mean}));
+   out['legacy-'+slot]={text:e.input,date,slot,feedback:corrected?{corrected,changes,phrases}:null};
+  }
+ }catch(_){}
+ return out;
+})();
+const legacyLabel=(entry)=>({ar:'الأرشيف السابق',en:'Previous journal',bn:'আগের ডায়েরি',hi:'पुरानी डायरी'}[LANG]||'Previous journal')+' · '+entry.slot+(entry.date?' · '+localDate(entry.date):'');
+const isDiary=()=>/^#(?:diary|myday)(?:$|[/?])/.test(location.hash);
+const el=id=>document.getElementById('ds-'+id);
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true;}catch(_){return false;}}
+function announce(text){const node=el('status');if(node)node.textContent=text;}
+const practiceText={
+ ar:{title:'جرّب تقولها بصوتك',hint:'اضغط «سجّل صوتك»، ولما تخلص اضغط «انتهيت» وبعدها «اسمع صوتك». التسجيل مش بيتبعت ولا بيتحفظ مع يومك.',listen:'اسمع التصحيح',quiet:'أوقف القراءة',record:'سجّل صوتك',stop:'انتهيت',replay:'اسمع صوتك',discard:'امسح التسجيل',waiting:'صحّح كلامك الأول عشان تتدرّب على النسخة الأخيرة.',opening:'مستني إذن الميكروفون…',recording:'التسجيل شغّال…',saved:'تسجيلك جاهز للسماع.',old:'التسجيل ده لنسخة أقدم. تقدر تسمعه أو تسجّل النسخة الحالية.',noVoice:'مفيش صوت إنجليزي محلي متاح هنا. تقدر تقرأ وتسجّل صوتك.',mic:'ما قدرتش أشغّل الميكروفون. جرّب تسمح له من إعدادات المتصفح، أو افتح الصفحة في Safari أو Chrome.',failed:'التسجيل الجديد ما اتعملش. جرّب تاني.',playError:'ما قدرتش أشغّل التسجيل. جرّب زر التشغيل في المشغّل.',deleted:'اتمسح التسجيل.'},
+ en:{title:'Say it in your own voice',hint:'Tap Record, then Finish and Hear my recording. Your audio is not uploaded or saved with your day.',listen:'Hear the correction',quiet:'Stop reading',record:'Record my voice',stop:'Finish',replay:'Hear my recording',discard:'Delete recording',waiting:'Correct your text first to practise the latest version.',opening:'Waiting for microphone permission…',recording:'Recording…',saved:'Your recording is ready to play.',old:'This recording is for an earlier version. Play it or record the current text.',noVoice:'No local English voice is available here. You can still read and record yourself.',mic:'Could not open the microphone. Check browser permissions or open the page in Safari or Chrome.',failed:'The new recording was not captured. Try again.',playError:'Could not play the recording. Try Play in the audio player.',deleted:'Recording deleted.'},
+ bn:{title:'নিজের কণ্ঠে বলুন',hint:'রেকর্ড করুন, শেষে শেষ করুন চাপুন, তারপর নিজের কণ্ঠ শুনুন। রেকর্ডিং পাঠানো বা দিনের লেখার সঙ্গে সংরক্ষণ করা হয় না।',listen:'সংশোধিত লেখা শুনুন',quiet:'পড়া বন্ধ করুন',record:'নিজের কণ্ঠ রেকর্ড করুন',stop:'শেষ করুন',replay:'নিজের রেকর্ডিং শুনুন',discard:'রেকর্ডিং মুছুন',waiting:'সাম্প্রতিক সংস্করণ অনুশীলন করতে আগে লেখা সংশোধন করুন।',opening:'মাইক্রোফোনের অনুমতির অপেক্ষা…',recording:'রেকর্ড হচ্ছে…',saved:'রেকর্ডিং শোনার জন্য প্রস্তুত।',old:'এটি আগের লেখার রেকর্ডিং। শুনতে পারেন বা বর্তমান লেখাটি রেকর্ড করতে পারেন।',noVoice:'এখানে ডিভাইসে চালিত ইংরেজি কণ্ঠ নেই। নিজে পড়ে রেকর্ড করতে পারেন।',mic:'মাইক্রোফোন চালু করা যায়নি। ব্রাউজারের অনুমতি দেখুন, অথবা Safari বা Chrome-এ খুলুন।',failed:'নতুন রেকর্ডিং হয়নি। আবার চেষ্টা করুন।',playError:'চালানো যায়নি। অডিও প্লেয়ারের চালানোর বোতামটি চেষ্টা করুন।',deleted:'রেকর্ডিং মুছে ফেলা হয়েছে।'},
+ hi:{title:'अपनी आवाज़ में बोलकर देखें',hint:'रिकॉर्ड करें, फिर समाप्त करें दबाकर अपनी रिकॉर्डिंग सुनें। यह अपलोड नहीं होती और डायरी के साथ नहीं सहेजी जाती।',listen:'सुधरा पाठ सुनें',quiet:'पढ़ना रोकें',record:'अपनी आवाज़ रिकॉर्ड करें',stop:'समाप्त करें',replay:'अपनी रिकॉर्डिंग सुनें',discard:'रिकॉर्डिंग हटाएँ',waiting:'नए संस्करण का अभ्यास करने से पहले पाठ सुधारें।',opening:'माइक्रोफ़ोन की अनुमति का इंतज़ार…',recording:'रिकॉर्डिंग चल रही है…',saved:'रिकॉर्डिंग सुनने के लिए तैयार है।',old:'यह पहले वाले पाठ की रिकॉर्डिंग है। इसे सुनें या मौजूदा पाठ फिर से रिकॉर्ड करें।',noVoice:'यहाँ डिवाइस पर चलने वाली अंग्रेज़ी आवाज़ नहीं है। आप खुद पढ़कर रिकॉर्ड कर सकते हैं।',mic:'माइक्रोफ़ोन नहीं खुला। ब्राउज़र की अनुमति जाँचें या Safari या Chrome में खोलें।',failed:'नई रिकॉर्डिंग नहीं हो पाई। फिर कोशिश करें।',playError:'रिकॉर्डिंग नहीं चली। ऑडियो प्लेयर में Play आज़माएँ।',deleted:'रिकॉर्डिंग हटा दी गई।'}
+};
+const pw=()=>practiceText[LANG]||practiceText.en;
+const practice={target:'',take:null,capture:null,saying:null};
+const captureCopy={
+ ar:{cancel:'إلغاء فتح الميكروفون',cancelled:'اتلغى طلب الميكروفون.',timeout:'المتصفح ما ردّش على طلب الميكروفون. لو فاتح من جوّه تطبيق، افتح الرابط في Safari وجرّب تاني.',denied:'المتصفح منع الميكروفون. اسمح له في إعدادات الموقع أو افتح الرابط في Safari.'},
+ en:{cancel:'Cancel microphone request',cancelled:'Microphone request cancelled.',timeout:'The browser did not respond to the microphone request. If you opened the link inside an app, try opening it directly in Safari or Chrome.',denied:'The browser blocked the microphone. Allow it in site settings or open the link directly in your browser.'},
+ bn:{cancel:'মাইক্রোফোনের অনুরোধ বাতিল করুন',cancelled:'মাইক্রোফোনের অনুরোধ বাতিল হয়েছে।',timeout:'ব্রাউজার মাইক্রোফোনের অনুরোধে সাড়া দেয়নি। লিঙ্কটি সরাসরি Safari বা Chrome-এ খুলুন।',denied:'ব্রাউজার মাইক্রোফোন আটকে দিয়েছে। সাইটের সেটিংসে অনুমতি দিন।'},
+ hi:{cancel:'माइक्रोफ़ोन अनुरोध रद्द करें',cancelled:'माइक्रोफ़ोन अनुरोध रद्द हुआ।',timeout:'ब्राउज़र ने माइक्रोफ़ोन अनुरोध का जवाब नहीं दिया। लिंक सीधे Safari या Chrome में खोलें।',denied:'ब्राउज़र ने माइक्रोफ़ोन रोक दिया। साइट सेटिंग में अनुमति दें।'}
+};
+const cw=()=>captureCopy[LANG]||captureCopy.en;
+const practicePrompt='Tell me about your day.';
+const practiceIcon=shape=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+({
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/>',
+ sound:'<path d="M3 9v6h4l5 4V5L7 9H3zm12 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
+ play:'<path d="m8 5 12 7-12 7z"/>'
+}[shape]||'')+'</svg>';
+const narrCopy={
+ ar:{listen:'اسمع التصحيح',voice:'صوت القارئ',note:'نفس أصوات البودكاست (أصوات مولّدة). أول مرة بيحمّل حوالي ١١٠ ميجابايت؛ الأفضل على الواي فاي. النص نفسه ما بيتبعتش.',loading:'بيحمّل صوت المنصة لأول مرة…',working:'بيجهّز قراءة التصحيح…',play:'شغّل القراءة',failed:'صوت المنصة ما تحمّلش. جرّب تاني أو اختار صوت الجهاز.',fallback:'اسمع بصوت الجهاز',long:'جرّب تصحّح وتسمع النص على أجزاء.'},
+ en:{listen:'Hear the correction',voice:'Narrator',note:'The same generated voices used in the podcasts. The first play downloads about 110 MB; Wi-Fi is recommended. Your text stays on your device.',loading:'Loading the platform voice…',working:'Preparing your reading…',play:'Play my reading',failed:'Could not load the platform voice. Try again or use a device voice.',fallback:'Hear device voice',long:'Try playing shorter parts of the correction.'},
+ bn:{listen:'সংশোধিত লেখা শুনুন',voice:'পাঠকের কণ্ঠ',note:'পডকাস্টের একই কৃত্রিম কণ্ঠ। প্রথমবার কণ্ঠের ফাইল ডাউনলোড হবে; লেখা ডিভাইসেই থাকবে।',loading:'কণ্ঠ লোড হচ্ছে…',working:'পাঠ প্রস্তুত হচ্ছে…',play:'শুনুন',failed:'কণ্ঠ লোড হয়নি। আবার চেষ্টা করুন বা ডিভাইসের কণ্ঠ ব্যবহার করুন।',fallback:'ডিভাইসের কণ্ঠ শুনুন',long:'লেখাটি ছোট অংশে শুনুন।'},
+ hi:{listen:'सुधरा पाठ सुनें',voice:'वाचक',note:'पॉडकास्ट वाली कृत्रिम आवाज़ें। पहली बार आवाज़ की फ़ाइलें डाउनलोड होंगी; पाठ डिवाइस पर रहेगा।',loading:'आवाज़ लोड हो रही है…',working:'पाठ की आवाज़ तैयार हो रही है…',play:'पाठ की आवाज़ चलाएँ',failed:'आवाज़ लोड नहीं हुई। फिर कोशिश करें या डिवाइस की आवाज़ चुनें।',fallback:'डिवाइस की आवाज़ सुनें',long:'पाठ के छोटे हिस्से चलाएँ।'}
+};
+const nw=()=>narrCopy[LANG]||narrCopy.en;
+const narration={voice:'af_heart',worker:null,id:0,pending:false,clip:null,failed:false,warmed:false};
+try{if(localStorage.getItem('rb_diary_narrator')==='am_michael')narration.voice='am_michael';}catch(_){}
+function pauseHuman(reset=false){
+ const player=el('narration-player');player?.pause();
+ if(narration.pending){
+   clearTimeout(narration.deadline);narration.id++;narration.pending=false;
+   narration.worker?.terminate();narration.worker=null;narration.warmed=false;
+ }
+ if(reset&&narration.clip){URL.revokeObjectURL(narration.clip.url);narration.clip=null;player?.removeAttribute('src');}
+}
+function runNarration(){
+ const player=el('narration-player'),text=practice.target;
+ if(!player||!text||practice.capture)return;
+ if(narration.pending||!player.paused){pauseHuman();practiceStatus('');syncPractice();return;}
+ stopGuideVoice();el('practice-player')?.pause();narration.failed=false;
+ if(narration.clip?.text===text&&narration.clip.voice===narration.voice){
+   player.src=narration.clip.url;
+   player.play().catch(()=>practiceStatus(nw().play));syncPractice();return;
+ }
+ pauseHuman(true);
+ if(text.length>5500){practiceStatus(nw().long);return;}
+ const id=++narration.id,voice=narration.voice;
+ narration.pending=true;syncPractice();practiceStatus(narration.warmed?nw().working:nw().loading);
+ const fail=()=>{
+   if(id!==narration.id)return;
+   pauseHuman();narration.failed=true;practiceStatus(nw().failed);syncPractice();
+ };
+ const renew=()=>{clearTimeout(narration.deadline);narration.deadline=setTimeout(fail,120000);};
+ renew();
+ try{
+   if(!narration.worker)narration.worker=new Worker(new URL('diary-narrator.mjs?v=13',document.baseURI),{type:'module'});
+   narration.worker.onerror=fail;
+   narration.worker.onmessage=({data:d})=>{
+    if(d?.id!==id||id!==narration.id||!narration.pending||practice.target!==text)return;
+    if(d.error){fail();return;}
+    if(!d.output){narration.warmed=true;renew();practiceStatus(nw().working+(d.current?' '+d.current+'/'+d.total:''));return;}
+    clearTimeout(narration.deadline);narration.pending=false;
+    const blob=new Blob([d.output],{type:'audio/wav'});
+    if(blob.size<44){narration.failed=true;practiceStatus(nw().failed);syncPractice();return;}
+    narration.clip={text,voice,url:URL.createObjectURL(blob)};
+    player.src=narration.clip.url;syncPractice();
+    player.play().then(()=>{if(id===narration.id){practiceStatus('');syncPractice();}}).catch(()=>{if(id===narration.id){practiceStatus(nw().play);syncPractice();}});
+   };
+   narration.worker.postMessage({id,parts:hearingParts(text),voice});
+ }catch(_){fail();}
+}
+function practiceHTML(){
+ const l=pw();
+ return '<section class="card daily ds-practice" id="ds-practice" aria-labelledby="ds-practice-title">'
+ +'<div class="row"><h3 id="ds-practice-title">'+practiceIcon('mic')+l.title+'</h3></div>'
+ +'<div class="row ds-practice-line"><button class="ib" type="button" id="ds-hear-final" aria-label="'+nw().listen+'" title="'+nw().listen+'" hidden>'+practiceIcon('sound')+'</button>'
+ +'<div class="en ds-practice-prompt" id="ds-practice-prompt" lang="en" dir="ltr">'+practicePrompt+'</div></div>'
+ +'<div id="ds-voice-kind" class="ds-narrator" hidden><label>'+nw().voice+' <select class="inp" id="ds-narration-voice" dir="ltr"><option value="af_heart">Heart</option><option value="am_michael">Michael</option></select></label><small class="mut">'+nw().note+'</small><button type="button" class="btn ghost" id="ds-narration-fallback" hidden>'+nw().fallback+'</button><audio id="ds-narration-player" controls preload="none" hidden></audio></div>'
+ +'<div role="status" id="ds-practice-status" class="ds-practice-status"></div>'
+ +'<div class="row ds-practice-buttons">'
+ +'<button class="btn pri" type="button" id="ds-start-rec">'+practiceIcon('mic')+l.record+'</button>'
+ +'<button class="btn pri" type="button" id="ds-stop-rec" hidden>'+practiceIcon('stop')+l.stop+'</button>'
+ +'<button class="btn ghost" type="button" id="ds-play-self" hidden>'+practiceIcon('play')+l.replay+'</button>'
+ +'<button class="btn ghost" type="button" id="ds-drop-rec" hidden>'+l.discard+'</button></div>'
+ +'<p class="xs mut">'+l.hint+'</p>'
+ +'<audio id="ds-practice-player" controls preload="metadata" hidden aria-label="'+l.replay+'"></audio></section>';
+}
+function practiceStatus(message){const node=el('practice-status');if(node)node.textContent=message;}
+function syncPractice(){
+ const listen=el('hear-final'), start=el('start-rec');
+ if(!listen||!start)return;
+ const l=pw(), clip=practice.take, rec=practice.capture, player=el('practice-player');
+ listen.hidden=!practice.target;listen.disabled=!!rec;
+ const read=el('narration-player'),reading=read&&!read.paused;
+ const label=narration.pending||reading||practice.saying?l.quiet:nw().listen;
+ listen.setAttribute('aria-label',label);listen.setAttribute('title',label);
+ listen.innerHTML=practiceIcon(narration.pending||reading||practice.saying?'stop':'sound');
+ const voiceLabel=el('voice-kind');if(voiceLabel)voiceLabel.hidden=!practice.target;
+ const fallback=el('narration-fallback');if(fallback)fallback.hidden=!narration.failed;
+ if(read)read.hidden=!narration.clip;
+ const prompt=el('practice-prompt');
+ if(prompt)prompt.textContent=practice.target||practicePrompt;
+ start.hidden=!!rec?.capture;start.disabled=false;
+ start.innerHTML=practiceIcon(rec?'stop':'mic')+(rec?cw().cancel:l.record);
+ const stop=el('stop-rec');stop.hidden=!rec?.capture;stop.disabled=!rec?.capture||rec.stopping;
+ for(const id of ['play-self','drop-rec']){
+   const b=el(id);b.hidden=!clip;b.disabled=!!rec;
+ }
+ player.hidden=!clip;
+ if(clip&&player.getAttribute('src')!==clip.url){player.src=clip.url;}
+ if(!clip&&player.hasAttribute('src')){player.pause();player.removeAttribute('src');}
+}
+function stopGuideVoice(){
+ if(!practice.saying)return;
+ practice.saying=null;
+ try{window.speechSynthesis?.cancel();}catch(_){}
+ syncPractice();
+}
+function hearingParts(text){
+ const chunks=[]; let rest=text.trim();
+ while(rest.length>225){
+   const prefix=rest.slice(0,225);
+   const best=Math.max(prefix.lastIndexOf('. '),prefix.lastIndexOf('? '),prefix.lastIndexOf('! '),prefix.lastIndexOf('\n'));
+   const end=best>65?best+1:Math.max(100,prefix.lastIndexOf(' '));
+   chunks.push(rest.slice(0,end).trim());rest=rest.slice(end).trim();
+ }
+ if(rest)chunks.push(rest);
+ return chunks;
+}
+function hearFinal(){
+ if(practice.saying){stopGuideVoice();return;}
+ if(!practice.target||practice.capture)return;
+ pauseHuman();
+ const s=window.speechSynthesis, say=window.SpeechSynthesisUtterance;
+ const voices=(s?.getVoices?.()||[]).filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang||''));
+ const voice=voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en-US$/i.test(v.lang))||voices[0];
+ if(!s||!say||!voice){practiceStatus(pw().noVoice);return;}
+ el('practice-player')?.pause();
+ const token={parts:hearingParts(practice.target),utterance:null};practice.saying=token;syncPractice();practiceStatus('');
+ const next=()=>{
+   if(practice.saying!==token)return;
+   const text=token.parts.shift();
+   if(!text){practice.saying=null;syncPractice();return;}
+   try{
+     const u=new say(text);token.utterance=u;u.lang=voice.lang;u.voice=voice;u.rate=.87;
+     u.onend=next;
+     u.onerror=()=>{if(practice.saying===token){stopGuideVoice();practiceStatus(pw().noVoice);}};
+     s.speak(u);
+   }catch(_){stopGuideVoice();practiceStatus(pw().noVoice);}
+ };
+ next();
+}
+function forgetTake(){
+ if(!practice.take)return;
+ URL.revokeObjectURL(practice.take.url);practice.take=null;
+ syncPractice();
+}
+async function captureNative(opt){
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ const release=()=>{for(const t of stream.getTracks())t.stop();};
+ if(!opt.active()){release();return null;}
+ let recorder,settle,reject,timer,ended=false;
+ const chunks=[], done=new Promise((r,j)=>{settle=r;reject=j});done.catch(()=>{});
+ const stop=()=>{
+   if(ended)return;
+   if(recorder.state!=='inactive')try{recorder.stop()}catch(e){finish(e);}
+ };
+ function finish(error){
+   if(ended)return;ended=true;clearTimeout(timer);release();
+   if(error){reject(error);return;}
+   settle({blob:new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||'application/octet-stream'})});
+ }
+ try{
+   recorder=new window.MediaRecorder(stream);
+   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+   recorder.onstop=()=>finish();
+   recorder.onerror=e=>finish(e.error||new Error('Audio recording failed'));
+   recorder.start();
+   timer=setTimeout(stop,opt.max*1000);
+   return {stop,done};
+ }catch(e){release();throw e;}
+}
+function stopCapture(discard=false){
+ const p=practice.capture;if(!p)return;
+ if(discard||!p.capture){clearTimeout(p.deadline);practice.capture=null;p.capture?.stop('route');syncPractice();return;}
+ if(p.stopping)return;
+ p.stopping=true;p.capture.stop('user');syncPractice();
+}
+async function recordPractice(){
+ if(practice.capture)return;
+ if(document.featurePolicy?.allowsFeature?.('microphone')===false){practiceStatus(cw().denied);return;}
+ if(!navigator.mediaDevices?.getUserMedia||typeof voxStart!=='function'||typeof voxWav!=='function'){practiceStatus(pw().mic);return;}
+ pauseHuman();stopGuideVoice();el('practice-player')?.pause();
+ const p={target:practice.target,capture:null,stopping:false,deadline:0};
+ const here=()=>practice.capture===p&&isDiary()&&!!el('practice')?.isConnected;
+ practice.capture=p;syncPractice();practiceStatus(pw().opening);
+ p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);practiceStatus(cw().timeout);},14000);
+ try{
+   // Same microphone engine as the platform recorder, but no transcription/upload.
+   const opts={auto:false,max:120,active:here,setupTimeout:5000};
+   let capture;
+   if(typeof window.MediaRecorder==='function'){
+     try{capture=await captureNative(opts);}
+     catch(e){if(!/NotSupported|Encoding/i.test(e?.name||'')||!here())throw e;capture=await voxStart(opts);}
+   }else capture=await voxStart(opts);
+   clearTimeout(p.deadline);
+   if(!here()||!capture){capture?.stop('route');if(practice.capture===p)practice.capture=null;syncPractice();return;}
+   p.capture=capture;syncPractice();practiceStatus(pw().recording);
+   const raw=await capture.done;
+   if(!here())return;
+   const audio=raw.blob||(raw.pcm?.length?voxWav(raw.pcm,raw.sr):null);
+   if(!audio?.size){practice.capture=null;practiceStatus(pw().failed);syncPractice();return;}
+   const url=URL.createObjectURL(audio);
+   practice.capture=null;
+   forgetTake();practice.take={url,target:p.target};syncPractice();
+   practiceStatus(!p.target||p.target===practice.target?pw().saved:pw().old);
+ }catch(e){
+   clearTimeout(p.deadline);
+   if(practice.capture===p){
+     if(practice.capture===p)practice.capture=null;
+     p.capture?.stop('route');syncPractice();practiceStatus(!p.capture&&/NotAllowed|SecurityError/i.test(e?.name||'')?cw().denied:p.capture?pw().failed:pw().mic);
+   }
+ }
+}
+function updatePractice(corrected){
+ if(corrected!==practice.target){stopGuideVoice();pauseHuman(true);narration.failed=false;}
+ practice.target=corrected;syncPractice();
+ if(!practice.capture)practiceStatus(practice.take?(!practice.take.target||practice.take.target===corrected?pw().saved:pw().old):'');
+}
+function wirePractice(){
+ if(!el('practice'))return;
+ const voice=el('narration-voice'),read=el('narration-player');
+ voice.value=narration.voice;
+ voice.onchange=()=>{pauseHuman(true);stopGuideVoice();narration.voice=voice.value;narration.failed=false;try{localStorage.setItem('rb_diary_narrator',voice.value);}catch(_){}practiceStatus('');syncPractice();};
+ read.onplay=()=>{if(practice.capture)read.pause();else{stopGuideVoice();el('practice-player')?.pause();}syncPractice();};
+ read.onpause=read.onended=syncPractice;
+ el('hear-final').onclick=()=>{if(practice.saying){stopGuideVoice();return;}runNarration();};
+ el('narration-fallback').onclick=hearFinal;
+ el('start-rec').onclick=()=>{if(practice.capture&&!practice.capture.capture){stopCapture(true);practiceStatus(cw().cancelled);}else recordPractice();};
+ el('stop-rec').onclick=()=>stopCapture();
+ el('drop-rec').onclick=()=>{forgetTake();practiceStatus(pw().deleted);};
+ el('play-self').onclick=()=>{
+   if(!practice.take||practice.capture)return;
+   pauseHuman();stopGuideVoice();const player=el('practice-player');
+   try{player.currentTime=0;const promise=player.play();if(promise?.catch)promise.catch(()=>practiceStatus(pw().playError));}
+   catch(_){practiceStatus(pw().playError);}
+ };
+ const player=el('practice-player');
+ player.onplay=()=>{if(practice.capture)player.pause();else stopGuideVoice();};
+ syncPractice();
+}
+function endpoint(){
+ try{const u=new URL(String(window.RB_DIARY_AI_ENDPOINT||''));return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash?u.href.replace(/\/+$/,''):'';}catch(_){return '';}
+}
+function clearWork(){
+ clearTimeout(timer);timer=0;
+ if(active){active.ctrl.abort();active=null;}
+}
+function initial(day){
+ if(legacyDays[day])return legacyDays[day];
+ const d=state.draft, saved=state.entries[day];
+ if(d?.date===day&&typeof d.value==='string') return {text:d.value,feedback:d.feedback||((d.value.trim()===saved?.text)?saved?.feedback:null)};
+ if(saved&&typeof saved.text==='string')return {text:saved.text,feedback:saved.feedback};
+ if(day===dateKey()&&typeof d?.value==='string'&&d.value.trim()&&d.value.trim()!==state.entries[d.date]?.text) return {text:d.value,feedback:d.feedback};
+ return {text:'',feedback:null};
+}
+function currentFeedback(text) {
+ const d=state.draft, v=state.entries[dateKey()];
+ if(d?.date===dateKey()&&d.value?.trim()===text&&d.feedback)return d.feedback;
+ if(v?.text===text)return v.feedback||null;
+ return null;
+}
+function compactPhrases(values){
+ const seen=new Set(), result=[];
+ for(const v of Array.isArray(values)?values:[]){
+   const phrase=typeof v?.phrase==='string'?v.phrase.trim().slice(0,140):'';
+   const meaning=typeof v?.meaning==='string'?v.meaning.trim().slice(0,215):'';
+   const k=phrase.toLowerCase().replace(/[.!?…]+$/,'').trim();
+   if(!k||!meaning||seen.has(k))continue;
+   seen.add(k);result.push({phrase,meaning});
+   if(result.length===3)break;
+ }
+ return result;
+}
+function cleanResult(raw){
+ if(!raw||typeof raw!=='object')throw Error('invalid result');
+ const str=(x,n=700)=>typeof x==='string'?x.trim().slice(0,n):'';
+ const corrected=str(raw.corrected,8500)||str(raw.natural,8500);
+ if(!corrected||!Array.isArray(raw.changes))throw Error('invalid result');
+ const changes=raw.changes.slice(0,24).flatMap(c=>{
+   const from=str(c?.from),to=str(c?.to);
+   return ['grammar','translation','style'].includes(c?.kind)&&from&&to?[{kind:c.kind,from,to}]:[];
+ });
+ return {corrected,natural:corrected,changes,phrases:compactPhrases(raw.phrases)};
+}
+function display(f){
+ const p=el('corrected'), list=el('changes'), l=w();if(!p||!list)return;
+ const corrected=f?.corrected||f?.natural||'';
+ p.textContent=corrected||l.waiting;p.classList.toggle('ds-placeholder',!corrected);
+ const note=el('limited');if(note){note.hidden=!f?.offline;note.textContent=f?.offline?offlineCopy():'';}
+ p.dir=corrected&&!f?.offline?'ltr':'auto';
+ if(corrected)p.lang='en';else p.removeAttribute('lang');updatePractice(f?.offline?'':corrected);
+ const box=el('chunks');
+ if(box){
+   box.replaceChildren();
+   const phrases=corrected?compactPhrases(f?.phrases):[];
+   box.hidden=!phrases.length;
+   if(phrases.length){
+     const label=document.createElement('h3');label.textContent=chunkTitle();box.append(label);
+     for(const {phrase,meaning} of phrases){
+       const r=document.createElement('div'),word=document.createElement('strong'),gloss=document.createElement('span');
+       r.className='ds-chunk';word.dir='ltr';word.lang='en';word.textContent=phrase;gloss.dir='auto';gloss.textContent=meaning;
+       r.append(word,gloss);box.append(r);
+     }
+   }
+ }
+ list.replaceChildren();
+ if(!corrected||!f.changes?.length){
+   const t=document.createElement('p');t.className='ds-placeholder';
+   t.textContent=corrected?l.none:l.editsBlank;list.append(t);return;
+ }
+ for(const entry of f.changes){
+   const row=document.createElement('div');row.className='ds-change';
+   const tag=document.createElement('span');tag.className='ds-type';tag.textContent=l[entry.kind]||'';
+   const a=document.createElement('span'),b=document.createElement('strong'),arrow=document.createElement('span');
+   a.dir='auto';a.className='ds-from';a.textContent=entry.from;
+   b.dir='auto';b.textContent=entry.to;
+   arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+   const detail=document.createElement('div');detail.className='ds-pair';detail.dir='ltr';
+   detail.append(a,arrow,b);row.append(tag,detail);list.append(row);
+ }
+}
+function busy(isBusy){
+ const b=el('go'),c=el('corrected');
+ if(b)b.disabled=isBusy;
+ if(c)c.setAttribute('aria-busy',String(isBusy));
+}
+function storeDraft(){
+ const field=el('source');if(!field||viewDay!==dateKey())return;
+ const original=field.value, feedback=currentFeedback(original.trim());
+ state.draft={value:original,date:dateKey(),feedback};
+ if(!persist())announce(w().error);
+}
+function schedule(){
+ clearTimeout(timer);
+ if(!automatic||composing||!el('source')||viewDay!==dateKey()||document.hidden)return;
+ const text=el('source').value.trim();
+ if(text.length<12||text.length>limit||currentFeedback(text))return;
+ timer=setTimeout(()=>correct(false),Math.max(delay,gap-(Date.now()-lastSent)));
+}
+const geminiWords={
+    'أصحى':'wake up','بصحى':'wake up','استيقظ':'wake up','اصحى':'wake up','أروح':'go','بروح':'go','اروح':'go','ذهبت':'went','رحت':'went',
+    'الشغل':'work','العمل':'work','البيت':'home','أشرب':'drink','شربت':'drank','قهوة':'coffee','شاي':'tea','فطور':'breakfast','فطار':'breakfast',
+    'غداء':'lunch','عشاء':'dinner','أكلت':'ate','باكل':'eat','متأخر':'late','بدري':'early','تعبان':'tired','سعيد':'happy','زعلان':'upset',
+    'مبسوط':'happy','صاحبي':'my friend','أصحابي':'my friends','أهلي':'my family','أنام':'sleep','نمت':'slept','المطار':'the airport',
+    'الفندق':'the hotel','الشارع':'the street','المكتب':'the office','سيارة':'car','عربية':'car','باص':'bus','أتوبيس':'bus','تليفون':'phone',
+    'موبايل':'phone','مشكلة':'problem','اجتماع':'meeting','المدير':'the manager','الزبون':'the customer','السوق':'the market','الجامعة':'university',
+    'المدرسة':'school','بذاكر':'study','ذاكرت':'studied','بقرأ':'read','قرأت':'read','بكتب':'write','كتبت':'wrote','أطبخ':'cook','طبخت':'cooked',
+    'الجو':'the weather','حر':'hot','برد':'cold','جميل':'nice','زحمة':'crowded','كتير':'a lot','شوية':'a little','إمبارح':'yesterday','النهارده':'today',
+    'بكرة':'tomorrow','دايما':'always','أحيانا':'sometimes','بسرعة':'quickly','بعدين':'then','عشان':'because','بس':'but','مع':'with',
+    'অফিসে যাই':'go to the office','কাজ':'work','বাড়ি':'home','চা':'tea','কফি':'coffee','সকালের নাস্তা':'breakfast','ঘুমাই':'sleep','বন্ধু':'friend',
+    'ऑफिस जाता हूँ':'go to the office','काम':'work','घर':'home','चाय':'tea','कॉफ़ी':'coffee','नाश्ता':'breakfast','सोता हूँ':'sleep','दोस्त':'friend'
+};
+function offlineHints(text){
+ if(!/[A-Za-z]/.test(text))return null;
+ const changes=[];
+ // Keep the offline mode conservative: translate familiar nouns only; don't force tenses or rewrite intent.
+ const supported=new Set(['قهوة','شاي','فطور','فطار','غداء','عشاء','البيت','الشغل','صاحبي','أهلي','المطار','الفندق','المكتب','اجتماع','الجامعة','المدرسة','কাজ','চা','কফি','काम','चाय','कॉफ़ी']);
+ const corrected=text.replace(/[\p{Script=Arabic}\p{Script=Bengali}\p{Script=Devanagari}\p{M}]+/gu,word=>{
+   if(!supported.has(word)||!Object.hasOwn(geminiWords,word))return word;
+   const to=geminiWords[word]; if(!changes.some(x=>x.from===word))changes.push({kind:'translation',from:word,to});
+   return to;
+ });
+ return changes.length?{corrected,changes:changes.slice(0,8),phrases:[],offline:true}:null;
+}
+const offlineCopy=()=>({ar:'التصحيح الكامل مش متاح دلوقتي. دي مساعدة جزئية للكلمات المعروفة، مش تصحيح للنص كله.',en:'Full correction is unavailable. These are partial word suggestions, not a full correction.',bn:'সম্পূর্ণ সংশোধন এখন সম্ভব নয়। এগুলো শুধু কিছু শব্দের পরামর্শ।',hi:'पूरा सुधार अभी उपलब्ध नहीं है। ये सिर्फ़ कुछ शब्दों के सुझाव हैं।'}[LANG]||'Partial word suggestions only.');
+
+async function correct(manual=true){
+ if(!manual&&(!automatic||document.hidden||composing))return;
+ const field=el('source');if(!field||viewDay!==dateKey())return;
+ const text=field.value.trim(), l=w(), lang=LANG in langs?LANG:'en';
+ if(!text){if(manual)announce(l.empty);return;}
+ if(text.length>limit){if(manual)announce(l.long);return;}
+ const existing=currentFeedback(text);
+ if(existing&&!existing.offline){display(existing);announce(l.ready);return;}
+ const base=endpoint();if(!base){if(manual)announce(l.retry);return;}
+ if(active?.text===text)return;
+ clearWork();
+ const request={ctrl:new AbortController(),text};
+ active=request;lastSent=Date.now();
+ busy(true);announce(l.pause);storeDraft();
+ const timeout=setTimeout(()=>request.ctrl.abort(),50000);
+ try{
+   const response=await fetch(base+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,locale:lang}),signal:request.ctrl.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Object.assign(Error('request'),{status:response.status});
+   const output=cleanResult(await response.json());
+   if(active!==request||el('source')!==field||field.value.trim()!==text)return;
+   state.draft={date:dateKey(),value:field.value,feedback:output};
+   const ok=persist();display(output);announce(ok?l.ready:l.error);
+ }catch(e){
+   if(active!==request)return;
+   if(e.status===429){automatic=false;const toggle=el('auto');if(toggle)toggle.checked=false;}
+   const partial=manual&&field.value.trim()===text?offlineHints(text):null;
+   if(partial){state.draft={date:dateKey(),value:field.value,feedback:partial};persist();display(partial);announce(offlineCopy());}
+   else announce(e.status===429?l.quota:l.retry);
+ }finally{
+   clearTimeout(timeout);
+   if(active===request){active=null;busy(false);}
+ }
+}
+function previousGuided(){
+ const g=state.guided;if(!Array.isArray(g?.rows))return '';
+ const value=g.rows.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean).join('\n');
+ return value&&value!==g.applied?value:'';
+}
+function savedMarkup(today){
+ const l=w(),old=Object.values(legacyDays),dates=Object.keys(state.entries).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse();
+ return '<details class="ds-history"><summary>'+l.history+' <span>'+new Intl.NumberFormat(LOC()).format(dates.length)+' / 30</span></summary><div class="ds-dates">'+((dates.length||old.length)?dates.map(d=>'<button type="button" data-ds-day="'+d+'">'+esc(localDate(d))+(d===today?' · '+l.day:'')+'</button>').join('')+old.map(e=>'<button type="button" data-ds-day="legacy-'+e.slot+'">'+esc(legacyLabel(e))+'</button>').join(''):'<p>'+l.notYet+'</p>')+'</div></details>';
+}
+function render(day=dateKey()){
+ clearWork();pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);composing=false;
+ const today=dateKey(), l=w(), past=day!==today, old=legacyDays[day];
+ viewDay=day;
+ const found=initial(day), number=new Intl.NumberFormat(LOC());
+ const badge=(i)=>'<span class="ds-step" aria-hidden="true">'+number.format(i)+'</span>';
+ const head=(i,key,id='')=>'<div class="ds-label">'+badge(i)+'<h2'+(id?' id="'+id+'"':'')+'>'+l[key]+'</h2></div>';
+ const status='<span role="status" class="ds-status" id="ds-status"></span>';
+ set('<article class="ds"><div class="ds-top"><a class="btn ghost" href="#library">'+l.back+'</a>'+savedMarkup(today)+'</div><header class="card ds-hero"><div class="ds-hero-copy"><div class="ds-date"><time datetime="'+day+'">'+esc(old?legacyLabel(old):localDate(day))+'</time>'+(past?'':'<span>'+l.day+'</span>')+'</div><h1>'+l.name+'</h1><p>'+l.lead+'</p></div><img src="rb-journal-cover.webp" class="ds-cover" alt="" width="1050" height="700"></header>'
+  +'<section class="card ds-panel" aria-labelledby="ds-title-src">'+head(1,'src','ds-title-src')
+  +(past?'':guideMarkup())
+  +'<textarea id="ds-source" dir="auto" aria-labelledby="ds-title-src"'+(past?' readonly':' aria-describedby="ds-hint" placeholder="'+esc(l.placeholder)+'"')+' rows="4"></textarea>'
+  +(past?'':'<div class="ds-actions"><button class="btn pri ds-primary" type="button" id="ds-go">'+l.go+'</button><label class="ds-toggle"><input type="checkbox" id="ds-auto"> '+l.automatic+'</label></div><p class="ds-privacy">'+l.privacy+'</p>'+status+(previousGuided()?'<button class="ds-text-button" type="button" id="ds-resume">'+l.resume+'</button>':''))
+  +'</section><section class="card ds-panel ds-answer">'+head(2,'fix')+'<p id="ds-limited" class="ds-hint" hidden></p><div id="ds-corrected" aria-live="polite"></div><div id="ds-chunks" class="ds-chunks" hidden></div></section>'
+  +'<section class="card ds-panel">'+head(3,'edits')+'<div id="ds-changes"></div></section>'
+  +'<footer class="ds-foot">'+(past?'<button class="btn pri ds-primary" id="ds-today" type="button">'+l.previous+'</button>':'<span id="ds-save-note">'+l.local+'</span><button class="btn pri ds-primary" id="ds-save" type="button">'+l.save+'</button>')+'</footer>'+(past?'':practiceHTML())+'</article>');
+ const field=el('source');field.value=found.text;
+ wirePractice();display(found.feedback);
+ document.querySelectorAll('[data-ds-day]').forEach(b=>b.onclick=()=>render(b.dataset.dsDay));
+ if(past){el('today').onclick=()=>render();return;}
+ if(field.value.trim()&&field.value.trim()===state.entries[today]?.text)el('save-note').textContent=l.saved+' '+localDate(today);
+ el('auto').checked=automatic;
+ el('auto').onchange=()=>{
+   automatic=el('auto').checked;
+   if(automatic){announce(l.on);schedule();}
+   else{clearWork();busy(false);announce(l.off);}
+ };
+ field.oncompositionstart=()=>{composing=true;clearTimeout(timer);};
+ field.oncompositionend=()=>{composing=false;storeDraft();schedule();};
+ field.oninput=()=>{
+   const value=field.value.trim(), had=!!active;
+   if(active&&active.text!==value){clearWork();busy(false);}
+   storeDraft();display(currentFeedback(value));
+   if(had&&!active)announce(l.updating);
+   schedule();
+ };
+ el('go').onclick=()=>correct(true);
+ el('save').onclick=()=>{
+   const text=field.value.trim();if(!text){announce(l.empty);field.focus();return;}
+   const feedback=currentFeedback(text);
+   state.entries[today]={text,feedback};
+   state.draft={date:today,value:field.value,feedback};
+   if(!persist()){announce(l.error);return;}
+   const pane=document.querySelector('.ds-history');if(pane){
+      pane.outerHTML=savedMarkup(today);
+      document.querySelectorAll('[data-ds-day]').forEach(b=>b.onclick=()=>render(b.dataset.dsDay));
+   }
+   el('save-note').textContent=l.saved+' '+localDate(today);
+   announce(l.saved+' '+localDate(today));
+ };
+ const res=el('resume');if(res)res.onclick=()=>{
+   const value=previousGuided();if(!value)return;
+   const old=field.value.trim();
+   if(!old.includes(value))field.value=old?old+'\n'+value:value;
+   state.guided.applied=value;
+   storeDraft();display(currentFeedback(field.value.trim()));res.hidden=true;announce(l.copied);schedule();
+ };
+}
+const style=document.createElement('style');
+style.textContent=
+'.ds{--ds-accent:#b9f5dc;--ds-ink:#172b25;--ds-border:rgba(117,144,139,.27);--ds-calm:#32896c;max-width:720px;margin:0 auto;padding:clamp(6px,2.4vw,22px) 0 28px;display:grid;gap:12px;font-size:1rem}.ds *{box-sizing:border-box}.ds [hidden]{display:none!important}.ds-top{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.87rem}.ds-top a{text-decoration:none;font-weight:600}.ds-hero{padding:clamp(12px,3.7vw,30px) 2px 16px;border-bottom:1px solid var(--ds-border);margin-bottom:2px}.ds-hero h1{font-size:clamp(2.05rem,7.7vw,3.35rem);line-height:1.12;letter-spacing:-.035em;margin:9px 0 6px}.ds-hero p{margin:0;opacity:.78}.ds-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;opacity:.9;font-size:.87rem}.ds-date span,.ds-step,.ds-type{border:1px solid var(--ds-border);background:rgba(85,155,133,.10);border-radius:999px;padding:.15rem .6rem;white-space:nowrap;font-size:.78rem}.ds-panel{border:1px solid var(--ds-border);border-radius:19px;padding:clamp(14px,3.6vw,22px);min-width:0;background:rgba(117,144,139,.055)}.ds-label{display:flex;gap:9px;align-items:center;margin-bottom:10px}.ds-step{display:grid;place-items:center;width:28px;height:28px;padding:0;font-weight:700}.ds-label h2{font-size:1.12rem;line-height:1.35;margin:0}.ds-hint,.ds-privacy{font-size:.82rem;line-height:1.6;opacity:.76;margin:7px 0 10px}.ds textarea{display:block;width:100%;min-height:126px;border-radius:13px;border:1px solid var(--ds-border);padding:12px;background:rgba(117,144,139,.07);color:inherit;font:inherit;line-height:1.65;resize:vertical}.ds textarea:focus{outline:2px solid var(--ds-calm);outline-offset:2px}.ds-actions,.ds-foot{display:flex;align-items:center;gap:9px 15px;flex-wrap:wrap}.ds-actions{margin-top:11px}.ds button:not(.ds-primary){font:inherit;color:inherit}.ds-primary{border:0;border-radius:11px;background:var(--ds-accent);color:var(--ds-ink);font:inherit;font-weight:700;padding:9px 14px;min-height:43px;cursor:pointer}.ds-primary:disabled{opacity:.55;cursor:progress}.ds-toggle{display:flex;gap:7px;align-items:center;min-height:43px;font-size:.88rem;cursor:pointer}.ds-toggle input{inline-size:1.13rem;block-size:1.13rem;accent-color:var(--ds-calm)}.ds-privacy{margin-bottom:0}.ds-status{font-size:.83rem;display:block;margin-top:6px;color:inherit}.ds-status:empty{display:none}.ds-answer{border-inline-start:3px solid var(--ds-calm)}.ds #ds-corrected{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.03rem;line-height:1.72;min-height:25px}.ds-placeholder{opacity:.7;font-size:.94rem;margin:0}.ds-change{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--ds-border)}.ds-pair{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}.ds-from{opacity:.73}.ds-foot{justify-content:space-between;padding-top:5px;color:inherit}.ds-foot span{font-size:.83rem;opacity:.8}.ds-history{max-width:100%;margin-inline-start:auto}.ds-history summary{cursor:pointer;white-space:nowrap}.ds-history summary span{opacity:.7;margin-inline-start:6px}.ds-dates{display:grid;gap:5px;margin-top:7px}.ds-dates button,.ds-text-button{padding:6px 9px;border:1px solid var(--ds-border);background:transparent;border-radius:9px;cursor:pointer;text-align:start}.ds .ds-text-button{margin-top:9px}.ds button:focus-visible,.ds summary:focus-visible,.ds a:focus-visible{outline:2px solid var(--ds-calm);outline-offset:3px}@media(max-width:360px){.ds-change{grid-template-columns:1fr}.ds-primary{padding-inline:11px}.ds-hero h1{font-size:1.9rem}}';
+style.textContent+='.ds-chunks{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--ds-border);display:grid;gap:5px}.ds-chunks h3{font-size:.85rem;margin:0 0 2px;opacity:.8}.ds-chunk{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:.87rem;align-items:baseline}.ds-chunk strong{font-weight:650}.ds-chunk span{opacity:.8}';
+style.textContent+='.ds-win{padding:0 0 .65rem;font-size:.86rem;line-height:1.6}.ds-win summary{cursor:pointer;font-weight:650}.ds-win ol{padding-inline-start:1.3rem;margin:.3rem 0 .2rem}.ds-win kbd{white-space:nowrap;display:inline-block;padding:0 .34rem;border-radius:.3rem;border:1px solid var(--ds-border);font-size:.81rem}';
+style.textContent+='.ds-practice.card.daily{margin-top:8px;background:var(--sunbg);border:0;border-radius:22px;padding:clamp(16px,4vw,22px);line-height:1.55}.ds-practice [hidden]{display:none!important}.ds-practice h3{display:flex;gap:.45rem;align-items:center;margin:0;font-size:1.05rem;font-weight:700}.ds-practice .ds-practice-line{margin-top:12px;flex-wrap:nowrap;align-items:center}.ds-practice-prompt{flex:1;min-width:0;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:1.125rem;font-weight:600}.ds-practice .ib{width:44px;height:44px}.ds-practice-buttons{margin-top:12px}.ds-practice-buttons .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px}.ds-practice-buttons .btn.pri{border-radius:999px;color:#24150e}.ds-practice p{margin:10px 0 0}.ds-practice audio{width:min(100%,380px);display:block;margin-top:8px}.ds-practice-status{font-size:.87rem;margin-top:9px}.ds-practice-status:empty{display:none}';
+style.textContent+='.ds{--ds-accent:var(--pri);--ds-ink:var(--ink);--ds-border:var(--line);--ds-calm:var(--pri);max-width:760px}.ds .ds-hero{padding:clamp(16px,5vw,30px);background:var(--soft);border:1px solid var(--line);border-radius:var(--r)}.ds .ds-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}.ds .ds-answer{border-inline-start:3px solid var(--pri)}.ds textarea{background:var(--bg);border-color:var(--line);font-size:16px}.ds .ds-date span,.ds .ds-step,.ds .ds-type{background:var(--soft);border-color:var(--line)}.ds .ds-primary{border-radius:999px}.ds .ds-top{align-items:center}.ds .ds-top a{font-size:.87rem}.ds .ds-hint,.ds .ds-privacy{color:var(--mut);opacity:1}.robinho-store .md-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;background:var(--soft)}.robinho-store .md-entry h2,.robinho-store .md-entry p{margin:0}.ds #ds-voice-kind{display:block;margin-top:5px;font-size:.74rem}';
+style.textContent+='.ds-human{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ds-human summary{cursor:pointer;font-weight:700;font-size:.9rem}.ds-human-list{display:grid;gap:6px;margin:8px 0}.ds-human-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ds-human-row span{text-align:left}.ds-human small{font-size:.72rem}';
+style.textContent+='.ds .ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;padding:0;overflow:hidden}.ds .ds-hero-copy{min-width:0;padding:clamp(17px,4vw,30px)}.ds .ds-hero h1{letter-spacing:normal;font-size:clamp(1.85rem,4.7vw,2.7rem)}.ds .ds-cover{width:100%;height:100%;min-height:190px;max-height:255px;object-fit:cover;display:block}.robinho-store .md-entry-art{width:118px;height:78px;object-fit:cover;border-radius:12px}.robinho-store .md-entry>div{flex:1 1 130px}.robinho-store .md-entry a{flex:none}@media(max-width:500px){.ds .ds-hero{grid-template-columns:1fr}.ds .ds-cover{min-height:0;height:144px;object-position:50% 44%}.robinho-store .md-entry-art{width:88px;height:64px}}';
+style.textContent+='.ds-narrator{display:grid;gap:6px;margin-top:8px}.ds-narrator label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem}.ds-narrator select{width:auto;min-height:42px;font-size:16px}.ds-narrator small{font-size:.76rem}.ds-narrator .btn{justify-self:start}';
+document.head.append(style);
+V.diary=V.myday=()=>render();
+const lib=V.library;
+V.library=async(...args)=>{
+ await lib(...args);
+ const title=document.querySelector('#main .store-intro')||document.querySelector('#main h1');
+ if(!location.hash.startsWith('#library')||!title||document.querySelector('.md-entry'))return;
+ const l=w();title.insertAdjacentHTML('afterend','<section class="card md-entry"><img src="rb-journal-cover.webp" class="md-entry-art" alt="" loading="lazy" width="1050" height="700"><div><h2>'+l.name+'</h2><p class="mut">'+l.lead+'</p></div><a class="btn pri" href="#myday">'+({ar:'افتح المذكرة',en:'Open journal',bn:'ডায়েরি খুলুন',hi:'डायरी खोलें'}[LANG]||'Open journal')+'</a></section>');
+};
+window.addEventListener('hashchange',()=>{if(!isDiary()){clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();practice.target='';}});
+window.addEventListener('pagehide',()=>{clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}});
+if(isDiary()||location.hash.startsWith('#library'))window.setTimeout(()=>{if(isDiary()||location.hash.startsWith('#library')){const route=isDiary()?V.diary:V.library;route();}},0);
+})();
