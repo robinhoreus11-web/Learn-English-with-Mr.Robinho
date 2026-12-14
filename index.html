@@ -1,5 +1,61 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(()=>{const h=location.hash,r=h.slice(1).split('/')[0].split('?')[0];const legacy=new Set(['auth','account','onboard','verify','ccert','cert','admin','community','member','events','call','ch','teams','join','newpass']);if(legacy.has(r)||/^#(?:access_token|refresh_token|type|error|error_code|error_description)=/.test(h)||new URLSearchParams(location.search).has('code')){const dest=new URL('account.html',location.href);if(r==='auth'&&h.startsWith('#auth/up'))dest.hash='#auth/in';else if(r==='account')dest.hash='#auth';else dest.hash=h;dest.search=location.search;location.replace(dest.href);}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ar" dir="rtl"><head><script>/* Shortcut receipts are one-use secrets. Strip before any other app script runs. */
+(() => {
+ const receipt=/^#myday-iphone=([a-f0-9]{64})$/.exec(location.hash)?.[1];
+ if(!receipt)return;
+ const clean=new URL(location.href);clean.hash='myday';clean.searchParams.delete('iphone');
+ history.replaceState(null,'',clean.pathname+clean.search+clean.hash);
+ const service='https://robinho-iphone-staging.robinhoreus11.workers.dev/take';
+ const msg={
+  ar:['جاري استلام تسجيل الآيفون…','وصل تسجيلك. اضغط «اسمع صوتك».','انتهت صلاحية التسجيل. شغّل الاختصار وسجّل من جديد.','ما قدرناش نستلم التسجيل.','حاول تاني'],
+  en:['Receiving iPhone recording…','Recording received. Tap Listen to your voice.','This recording expired. Run the shortcut again.','Could not import the recording.','Retry'],
+  bn:['আইফোন রেকর্ডিং আনা হচ্ছে…','রেকর্ডিং এসেছে। নিজের কণ্ঠ শুনুন।','রেকর্ডিংয়ের মেয়াদ শেষ। শর্টকাট আবার চালান।','রেকর্ডিং আনা যায়নি।','আবার চেষ্টা করুন'],
+  hi:['iPhone की रिकॉर्डिंग आ रही है…','रिकॉर्डिंग मिल गई। अपनी आवाज़ सुनें।','रिकॉर्डिंग की अवधि समाप्त हो गई। शॉर्टकट फिर चलाएँ।','रिकॉर्डिंग नहीं मिली।','फिर कोशिश करें']
+ };
+ const send=async method=>{
+  const ctrl=new AbortController(), stop=setTimeout(()=>ctrl.abort(),10000);
+  try{
+   return await fetch(service,{method,headers:{Authorization:'Bearer '+receipt},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  }finally{clearTimeout(stop);}
+ };
+ document.addEventListener('DOMContentLoaded',()=>{
+  const watch=new MutationObserver(attach);
+  watch.observe(document.body,{subtree:true,childList:true});attach();
+  setTimeout(()=>watch.disconnect(),180000);
+  function attach(){
+   const input=document.querySelector('#ds-load-take'), card=input?.closest('.ds-practice');
+   if(!card)return;
+   watch.disconnect();
+   const box=document.createElement('p');box.setAttribute('role','status');box.className='ds-practice-status';
+   card.querySelector('audio')?.before(box);
+   if(!box.isConnected)card.append(box);
+   let busy=false;
+   async function run(){
+    if(busy)return;
+    busy=true;
+    const t=msg[document.documentElement.lang.slice(0,2)]||msg.en;
+    box.textContent=t[0];
+    try{
+     const res=await send('GET');
+     if(res.status===404){box.textContent=t[2];return;}
+     if(!res.ok)throw Error();
+     const blob=await res.blob();
+     if(!blob.size||blob.size>1048576||!['audio/mp4','audio/wav'].includes(blob.type)||!input.isConnected)throw Error();
+     const file=new File([blob],blob.type==='audio/wav'?'iPhone.wav':'iPhone.m4a',{type:blob.type});
+     if(input.dispatchEvent(new CustomEvent('robinho-iphone-take',{detail:file,cancelable:true})))throw Error();
+     void send('DELETE').catch(()=>{});
+     box.textContent=t[1];
+     if(!document.querySelector('#ds-source:focus'))card.scrollIntoView({block:'nearest'});
+    }catch(_){
+     box.textContent=t[3]+' ';
+     const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent=t[4];retry.onclick=run;box.append(retry);
+    }finally{busy=false;}
+   }
+   void run();
+  }
+ },{once:true});
+})();
+</script><script>(()=>{const h=location.hash,r=h.slice(1).split('/')[0].split('?')[0];const legacy=new Set(['auth','account','onboard','verify','ccert','cert','admin','community','member','events','call','ch','teams','join','newpass']);if(legacy.has(r)||/^#(?:access_token|refresh_token|type|error|error_code|error_description)=/.test(h)||new URLSearchParams(location.search).has('code')){const dest=new URL('account.html',location.href);if(r==='auth'&&h.startsWith('#auth/up'))dest.hash='#auth/in';else if(r==='account')dest.hash='#auth';else dest.hash=h;dest.search=location.search;location.replace(dest.href);}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEARN ENGLISH WITH Mr. ROBINHO — by Moataz Fathy El-Kady</title>
 <meta name="description" content="تعلّم الإنجليزية مجانًا مع Mr. Robinho. قصص مصوّرة، دروس A1–C2، فيديوهات وتمارين بدون تسجيل.">
 <meta name="theme-color" content="#f8f1e4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;600&family=Lalezar&family=Hind+Siliguri:wght@400;600&display=swap"><meta property="og:title" content="LEARN ENGLISH WITH Mr. ROBINHO"><meta property="og:description" content="Speak English with confidence, A1 to C2 · اتعلّم إنجليزي خطوة بخطوة · ধাপে ধাপে ইংরেজি শিখুন — free lessons, natural voices, speaking practice."><meta property="og:type" content="website"><meta property="og:url" content="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/"><meta property="og:image" content="og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn English with Mr. Robinho — English, Arabic and Bengali"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mr. Robinho">
@@ -3675,4 +3731,4 @@ addEventListener('pagehide',stopStoryMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
 
 </script><p style="text-align:center;margin:16px 0 96px">
-<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=15" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>
+<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=16" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>

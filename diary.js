@@ -414,14 +414,16 @@ function wirePractice(){
    try{await navigator.clipboard.writeText(link.href);practiceStatus(ah()[3]);}
    catch(_){const input=el('share-diary');if(input){input.value=link.href;input.hidden=false;input.focus();input.select();}}
  };
- el('load-take').onchange=e=>{
-   const input=e.currentTarget,file=input.files?.[0];input.value='';
-   if(!file||practice.capture)return;
-   if(!file.size||file.size>=30000000||(!file.type.startsWith('audio/')&&!/\.(m4a|wav|mp3|aac|ogg|webm|mp4)$/i.test(file.name))){micHelp(ah()[6]);return;}
+ const takeInput=el('load-take');
+ function importTake(file){
+   if(!file||practice.capture)return false;
+   if(!file.size||file.size>=30000000||(!file.type.startsWith('audio/')&&!/\.(m4a|wav|mp3|aac|ogg|webm|mp4)$/i.test(file.name))){micHelp(ah()[6]);return false;}
    pauseHuman();stopGuideVoice();forgetTake();
    practice.take={url:URL.createObjectURL(file),target:practice.target};
-   syncPractice();practiceStatus(pw().saved);
- };
+   syncPractice();practiceStatus(pw().saved);return true;
+ }
+ takeInput.onchange=()=>{const file=takeInput.files?.[0];takeInput.value='';importTake(file);};
+ takeInput.addEventListener('robinho-iphone-take',e=>{if(importTake(e.detail))e.preventDefault();});
  const wav=el('record-wav');if(wav)wav.onclick=()=>recordPractice(true);
  const diag=el('audio-diag');if(diag)diag.textContent=audioTrail.join(' → ');
  el('start-rec').onclick=()=>{if(practice.capture&&!practice.capture.capture){stopCapture(true);practiceStatus(cw().cancelled);}else recordPractice();};
