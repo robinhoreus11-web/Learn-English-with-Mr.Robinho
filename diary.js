@@ -74,6 +74,18 @@ const captureCopy={
  hi:{cancel:'माइक्रोफ़ोन अनुरोध रद्द करें',cancelled:'माइक्रोफ़ोन अनुरोध रद्द हुआ।',timeout:'ब्राउज़र ने माइक्रोफ़ोन अनुरोध का जवाब नहीं दिया। लिंक सीधे Safari या Chrome में खोलें।',denied:'ब्राउज़र ने माइक्रोफ़ोन रोक दिया। साइट सेटिंग में अनुमति दें।'}
 };
 const cw=()=>captureCopy[LANG]||captureCopy.en;
+const audioHelp={
+ ar:['لو الميكروفون مش متاح هنا','لو فاتح من فيسبوك، اضغط ⋯ واختار «فتح في المتصفح الخارجي» لو موجود. أو انسخ الرابط وافتحه في Safari. النص المحفوظ هنا ممكن ما يظهرش هناك؛ انسخ نصك لو محتاجه.','انسخ رابط القسم','اتنسخ الرابط.','اختار تسجيلًا من جهازك','على الآيفون: سجّل في «المذكرات الصوتية»، ثم مشاركة ← حفظ في «الملفات»، واختاره هنا. الموقع ما بيرفعش الملف.','اختار ملف صوت صالح حجمه أقل من ٣٠ ميجابايت.','القراءة جاهزة. اضغط «شغّل القراءة» لسماعها.','خلّي التطبيق يفتح الميكروفون أو استخدم تسجيلًا من جهازك.'],
+ en:['If the microphone is unavailable here','In Facebook, tap ⋯ and choose the external browser if offered, or copy the link and open it in Safari. Saved text may not carry over; copy what you need.','Copy this section’s link','Link copied.','Choose a recording from your device','On iPhone, record in Voice Memos, then Share → Save to Files and choose it here. This site does not upload it.','Choose a valid audio file under 30 MB.','Your reading is ready. Tap “Play my reading” to hear it.','Allow microphone access in the app or choose a recording from your device.'],
+ bn:['এখানে মাইক্রোফোন না চললে','ফেসবুকের ⋯ মেনু থেকে বাইরের ব্রাউজারে খুলুন, অথবা লিঙ্ক কপি করে Safari-তে খুলুন। প্রয়োজন হলে লেখাটিও কপি করুন।','লিঙ্ক কপি করুন','লিঙ্ক কপি হয়েছে।','ডিভাইস থেকে রেকর্ডিং বাছুন','আইফোনে Voice Memos-এ রেকর্ড করে Share → Save to Files করুন, তারপর এখানে বাছুন। সাইটটি ফাইল আপলোড করে না।','৩০ এমবির কম আকারের অডিও ফাইল বাছুন।','পাঠ প্রস্তুত। শুনতে চালানোর বোতাম চাপুন।','অ্যাপে মাইক্রোফোনের অনুমতি দিন অথবা ডিভাইস থেকে রেকর্ডিং বাছুন।'],
+ hi:['अगर यहाँ माइक्रोफ़ोन उपलब्ध न हो','Facebook में ⋯ से बाहरी ब्राउज़र चुनें या लिंक कॉपी करके Safari में खोलें। ज़रूरत हो तो अपना पाठ भी कॉपी करें।','लिंक कॉपी करें','लिंक कॉपी हो गया।','डिवाइस से रिकॉर्डिंग चुनें','iPhone पर Voice Memos में रिकॉर्ड करें, Share → Save to Files चुनें और यहाँ फ़ाइल चुनें। साइट फ़ाइल अपलोड नहीं करती।','३० एमबी से छोटी ऑडियो फ़ाइल चुनें।','पाठ तैयार है। सुनने के लिए चलाएँ दबाएँ।','ऐप में माइक्रोफ़ोन की अनुमति दें या डिवाइस से रिकॉर्डिंग चुनें।']
+};
+const ah=()=>audioHelp[LANG]||audioHelp.en;
+const inFacebook=()=>/FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent||'');
+function micHelp(message){
+ practiceStatus(message);
+ const help=el('mic-help');if(help){help.hidden=false;help.open=true;}
+}
 const practicePrompt='Tell me about your day.';
 const practiceIcon=shape=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+({
  mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/>',
@@ -101,21 +113,21 @@ function pauseHuman(reset=false){
 function runNarration(){
  const player=el('narration-player'),text=practice.target;
  if(!player||!text||practice.capture)return;
- if(narration.pending||!player.paused){pauseHuman();practiceStatus('');syncPractice();return;}
+ if(narration.pending||!player.paused){pauseHuman();readStatus('');syncPractice();return;}
  stopGuideVoice();el('practice-player')?.pause();narration.failed=false;
  if(narration.clip?.text===text&&narration.clip.voice===narration.voice){
    player.src=narration.clip.url;
-   player.play().catch(()=>practiceStatus(nw().play));syncPractice();return;
+   player.play().catch(()=>readStatus(nw().play));syncPractice();return;
  }
  pauseHuman(true);
- if(text.length>5500){practiceStatus(nw().long);return;}
+ if(text.length>5500){readStatus(nw().long);return;}
  const id=++narration.id,voice=narration.voice;
- narration.pending=true;syncPractice();practiceStatus(narration.warmed?nw().working:nw().loading);
+ narration.pending=true;syncPractice();readStatus(narration.warmed?nw().working:nw().loading);
  const fail=()=>{
    if(id!==narration.id)return;
-   pauseHuman();narration.failed=true;practiceStatus(nw().failed);syncPractice();
+   pauseHuman();narration.failed=true;readStatus(nw().failed);syncPractice();
  };
- const renew=()=>{clearTimeout(narration.deadline);narration.deadline=setTimeout(fail,120000);};
+ const renew=()=>{clearTimeout(narration.deadline);narration.deadline=setTimeout(fail,narration.warmed?120000:300000);};
  renew();
  try{
    if(!narration.worker)narration.worker=new Worker(new URL('diary-narrator.mjs?v=13',document.baseURI),{type:'module'});
@@ -123,24 +135,24 @@ function runNarration(){
    narration.worker.onmessage=({data:d})=>{
     if(d?.id!==id||id!==narration.id||!narration.pending||practice.target!==text)return;
     if(d.error){fail();return;}
-    if(!d.output){narration.warmed=true;renew();practiceStatus(nw().working+(d.current?' '+d.current+'/'+d.total:''));return;}
+    if(!d.output){narration.warmed=true;renew();readStatus(nw().working+(d.current?' '+d.current+'/'+d.total:''));return;}
     clearTimeout(narration.deadline);narration.pending=false;
     const blob=new Blob([d.output],{type:'audio/wav'});
-    if(blob.size<44){narration.failed=true;practiceStatus(nw().failed);syncPractice();return;}
+    if(blob.size<44){narration.failed=true;readStatus(nw().failed);syncPractice();return;}
     narration.clip={text,voice,url:URL.createObjectURL(blob)};
     player.src=narration.clip.url;syncPractice();
-    player.play().then(()=>{if(id===narration.id){practiceStatus('');syncPractice();}}).catch(()=>{if(id===narration.id){practiceStatus(nw().play);syncPractice();}});
+    player.play().then(()=>{if(id===narration.id){readStatus('');syncPractice();}}).catch(()=>{if(id===narration.id){readStatus(ah()[7]);syncPractice();}});
    };
    narration.worker.postMessage({id,parts:hearingParts(text),voice});
  }catch(_){fail();}
 }
 function practiceHTML(){
- const l=pw();
+ const l=pw(), h=ah();
  return '<section class="card daily ds-practice" id="ds-practice" aria-labelledby="ds-practice-title">'
  +'<div class="row"><h3 id="ds-practice-title">'+practiceIcon('mic')+l.title+'</h3></div>'
  +'<div class="row ds-practice-line"><button class="ib" type="button" id="ds-hear-final" aria-label="'+nw().listen+'" title="'+nw().listen+'" hidden>'+practiceIcon('sound')+'</button>'
  +'<div class="en ds-practice-prompt" id="ds-practice-prompt" lang="en" dir="ltr">'+practicePrompt+'</div></div>'
- +'<div id="ds-voice-kind" class="ds-narrator" hidden><label>'+nw().voice+' <select class="inp" id="ds-narration-voice" dir="ltr"><option value="af_heart">Heart</option><option value="am_michael">Michael</option></select></label><small class="mut">'+nw().note+'</small><button type="button" class="btn ghost" id="ds-narration-fallback" hidden>'+nw().fallback+'</button><audio id="ds-narration-player" controls preload="none" hidden></audio></div>'
+ +'<div id="ds-voice-kind" class="ds-narrator" hidden><label>'+nw().voice+' <select class="inp" id="ds-narration-voice" dir="ltr"><option value="af_heart">Heart</option><option value="am_michael">Michael</option></select></label><small class="mut">'+nw().note+'</small><div role="status" id="ds-read-status" class="ds-practice-status"></div><button type="button" class="btn ghost" id="ds-play-ready" hidden>'+nw().play+'</button><button type="button" class="btn ghost" id="ds-narration-fallback">'+nw().fallback+'</button><audio id="ds-narration-player" controls preload="none" hidden></audio></div>'
  +'<div role="status" id="ds-practice-status" class="ds-practice-status"></div>'
  +'<div class="row ds-practice-buttons">'
  +'<button class="btn pri" type="button" id="ds-start-rec">'+practiceIcon('mic')+l.record+'</button>'
@@ -148,8 +160,10 @@ function practiceHTML(){
  +'<button class="btn ghost" type="button" id="ds-play-self" hidden>'+practiceIcon('play')+l.replay+'</button>'
  +'<button class="btn ghost" type="button" id="ds-drop-rec" hidden>'+l.discard+'</button></div>'
  +'<p class="xs mut">'+l.hint+'</p>'
+ +'<details id="ds-mic-help"><summary>'+h[0]+'</summary><p class="xs">'+h[1]+'</p><button type="button" class="btn ghost" id="ds-copy-diary">'+h[2]+'</button><input id="ds-share-diary" class="inp" type="url" dir="ltr" readonly hidden aria-label="'+h[2]+'"><p class="xs">'+h[5]+'</p><label class="xs">'+h[4]+' <input type="file" id="ds-load-take" accept="audio/*,.m4a,.wav,.mp3,.aac,.ogg,.webm,.mp4"></label></details>'
  +'<audio id="ds-practice-player" controls preload="metadata" hidden aria-label="'+l.replay+'"></audio></section>';
 }
+function readStatus(message){const node=el('read-status');if(node)node.textContent=message;}
 function practiceStatus(message){const node=el('practice-status');if(node)node.textContent=message;}
 function syncPractice(){
  const listen=el('hear-final'), start=el('start-rec');
@@ -161,7 +175,9 @@ function syncPractice(){
  listen.setAttribute('aria-label',label);listen.setAttribute('title',label);
  listen.innerHTML=practiceIcon(narration.pending||reading||practice.saying?'stop':'sound');
  const voiceLabel=el('voice-kind');if(voiceLabel)voiceLabel.hidden=!practice.target;
- const fallback=el('narration-fallback');if(fallback)fallback.hidden=!narration.failed;
+ const fallback=el('narration-fallback');if(fallback){fallback.hidden=!window.speechSynthesis||!window.SpeechSynthesisUtterance;fallback.disabled=!!rec;}
+ const ready=el('play-ready');if(ready){ready.hidden=!narration.clip||!!reading;ready.disabled=!!rec;}
+ const load=el('load-take');if(load)load.disabled=!!rec;
  if(read)read.hidden=!narration.clip;
  const prompt=el('practice-prompt');
  if(prompt)prompt.textContent=practice.target||practicePrompt;
@@ -199,9 +215,9 @@ function hearFinal(){
  const s=window.speechSynthesis, say=window.SpeechSynthesisUtterance;
  const voices=(s?.getVoices?.()||[]).filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang||''));
  const voice=voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en-US$/i.test(v.lang))||voices[0];
- if(!s||!say||!voice){practiceStatus(pw().noVoice);return;}
+ if(!s||!say||!voice){readStatus(pw().noVoice);return;}
  el('practice-player')?.pause();
- const token={parts:hearingParts(practice.target),utterance:null};practice.saying=token;syncPractice();practiceStatus('');
+ const token={parts:hearingParts(practice.target),utterance:null};practice.saying=token;syncPractice();readStatus('');
  const next=()=>{
    if(practice.saying!==token)return;
    const text=token.parts.shift();
@@ -209,9 +225,9 @@ function hearFinal(){
    try{
      const u=new say(text);token.utterance=u;u.lang=voice.lang;u.voice=voice;u.rate=.87;
      u.onend=next;
-     u.onerror=()=>{if(practice.saying===token){stopGuideVoice();practiceStatus(pw().noVoice);}};
+     u.onerror=()=>{if(practice.saying===token){stopGuideVoice();readStatus(pw().noVoice);}};
      s.speak(u);
-   }catch(_){stopGuideVoice();practiceStatus(pw().noVoice);}
+   }catch(_){stopGuideVoice();readStatus(pw().noVoice);}
  };
  next();
 }
@@ -253,20 +269,22 @@ function stopCapture(discard=false){
 }
 async function recordPractice(){
  if(practice.capture)return;
- if(document.featurePolicy?.allowsFeature?.('microphone')===false){practiceStatus(cw().denied);return;}
- if(!navigator.mediaDevices?.getUserMedia||typeof voxStart!=='function'||typeof voxWav!=='function'){practiceStatus(pw().mic);return;}
+ const policy=document.permissionsPolicy||document.featurePolicy;
+ const canNative=typeof window.MediaRecorder==='function', canLegacy=typeof voxStart==='function'&&typeof voxWav==='function';
+ if(policy?.allowsFeature?.('microphone')===false){micHelp(inFacebook()?ah()[8]:cw().denied);return;}
+ if(!navigator.mediaDevices?.getUserMedia||(!canNative&&!canLegacy)){micHelp(inFacebook()?ah()[8]:pw().mic);return;}
  pauseHuman();stopGuideVoice();el('practice-player')?.pause();
  const p={target:practice.target,capture:null,stopping:false,deadline:0};
  const here=()=>practice.capture===p&&isDiary()&&!!el('practice')?.isConnected;
  practice.capture=p;syncPractice();practiceStatus(pw().opening);
- p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);practiceStatus(cw().timeout);},14000);
+ p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);micHelp(cw().timeout);},14000);
  try{
    // Same microphone engine as the platform recorder, but no transcription/upload.
    const opts={auto:false,max:120,active:here,setupTimeout:5000};
    let capture;
-   if(typeof window.MediaRecorder==='function'){
+   if(canNative){
      try{capture=await captureNative(opts);}
-     catch(e){if(!/NotSupported|Encoding/i.test(e?.name||'')||!here())throw e;capture=await voxStart(opts);}
+     catch(e){if(!canLegacy||!/NotSupported|Encoding/i.test(e?.name||'')||!here())throw e;capture=await voxStart(opts);}
    }else capture=await voxStart(opts);
    clearTimeout(p.deadline);
    if(!here()||!capture){capture?.stop('route');if(practice.capture===p)practice.capture=null;syncPractice();return;}
@@ -282,13 +300,14 @@ async function recordPractice(){
  }catch(e){
    clearTimeout(p.deadline);
    if(practice.capture===p){
-     if(practice.capture===p)practice.capture=null;
-     p.capture?.stop('route');syncPractice();practiceStatus(!p.capture&&/NotAllowed|SecurityError/i.test(e?.name||'')?cw().denied:p.capture?pw().failed:pw().mic);
+     practice.capture=null;
+     p.capture?.stop('route');syncPractice();
+     micHelp(p.capture?pw().failed:/NotAllowed|SecurityError|PermissionDenied/i.test(e?.name||'')?(inFacebook()?ah()[8]:cw().denied):pw().mic);
    }
  }
 }
 function updatePractice(corrected){
- if(corrected!==practice.target){stopGuideVoice();pauseHuman(true);narration.failed=false;}
+ if(corrected!==practice.target){stopGuideVoice();pauseHuman(true);narration.failed=false;readStatus('');}
  practice.target=corrected;syncPractice();
  if(!practice.capture)practiceStatus(practice.take?(!practice.take.target||practice.take.target===corrected?pw().saved:pw().old):'');
 }
@@ -296,11 +315,25 @@ function wirePractice(){
  if(!el('practice'))return;
  const voice=el('narration-voice'),read=el('narration-player');
  voice.value=narration.voice;
- voice.onchange=()=>{pauseHuman(true);stopGuideVoice();narration.voice=voice.value;narration.failed=false;try{localStorage.setItem('rb_diary_narrator',voice.value);}catch(_){}practiceStatus('');syncPractice();};
+ voice.onchange=()=>{pauseHuman(true);stopGuideVoice();narration.voice=voice.value;narration.failed=false;try{localStorage.setItem('rb_diary_narrator',voice.value);}catch(_){}readStatus('');syncPractice();};
  read.onplay=()=>{if(practice.capture)read.pause();else{stopGuideVoice();el('practice-player')?.pause();}syncPractice();};
  read.onpause=read.onended=syncPractice;
  el('hear-final').onclick=()=>{if(practice.saying){stopGuideVoice();return;}runNarration();};
  el('narration-fallback').onclick=hearFinal;
+ el('play-ready').onclick=()=>{if(narration.clip&&read.paused)runNarration();};
+ el('copy-diary').onclick=async()=>{
+   const link=new URL(location.pathname,location.origin);link.hash='myday';
+   try{await navigator.clipboard.writeText(link.href);practiceStatus(ah()[3]);}
+   catch(_){const input=el('share-diary');if(input){input.value=link.href;input.hidden=false;input.focus();input.select();}}
+ };
+ el('load-take').onchange=e=>{
+   const input=e.currentTarget,file=input.files?.[0];input.value='';
+   if(!file||practice.capture)return;
+   if(!file.size||file.size>=30000000||(!file.type.startsWith('audio/')&&!/\.(m4a|wav|mp3|aac|ogg|webm|mp4)$/i.test(file.name))){micHelp(ah()[6]);return;}
+   pauseHuman();stopGuideVoice();forgetTake();
+   practice.take={url:URL.createObjectURL(file),target:practice.target};
+   syncPractice();practiceStatus(pw().saved);
+ };
  el('start-rec').onclick=()=>{if(practice.capture&&!practice.capture.capture){stopCapture(true);practiceStatus(cw().cancelled);}else recordPractice();};
  el('stop-rec').onclick=()=>stopCapture();
  el('drop-rec').onclick=()=>{forgetTake();practiceStatus(pw().deleted);};
@@ -312,6 +345,7 @@ function wirePractice(){
  };
  const player=el('practice-player');
  player.onplay=()=>{if(practice.capture)player.pause();else stopGuideVoice();};
+ player.onerror=()=>{if(practice.take)micHelp(pw().playError);};
  syncPractice();
 }
 function endpoint(){
@@ -549,7 +583,7 @@ style.textContent+='.ds-practice.card.daily{margin-top:8px;background:var(--sunb
 style.textContent+='.ds{--ds-accent:var(--pri);--ds-ink:var(--ink);--ds-border:var(--line);--ds-calm:var(--pri);max-width:760px}.ds .ds-hero{padding:clamp(16px,5vw,30px);background:var(--soft);border:1px solid var(--line);border-radius:var(--r)}.ds .ds-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}.ds .ds-answer{border-inline-start:3px solid var(--pri)}.ds textarea{background:var(--bg);border-color:var(--line);font-size:16px}.ds .ds-date span,.ds .ds-step,.ds .ds-type{background:var(--soft);border-color:var(--line)}.ds .ds-primary{border-radius:999px}.ds .ds-top{align-items:center}.ds .ds-top a{font-size:.87rem}.ds .ds-hint,.ds .ds-privacy{color:var(--mut);opacity:1}.robinho-store .md-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;background:var(--soft)}.robinho-store .md-entry h2,.robinho-store .md-entry p{margin:0}.ds #ds-voice-kind{display:block;margin-top:5px;font-size:.74rem}';
 style.textContent+='.ds-human{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ds-human summary{cursor:pointer;font-weight:700;font-size:.9rem}.ds-human-list{display:grid;gap:6px;margin:8px 0}.ds-human-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ds-human-row span{text-align:left}.ds-human small{font-size:.72rem}';
 style.textContent+='.ds .ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;padding:0;overflow:hidden}.ds .ds-hero-copy{min-width:0;padding:clamp(17px,4vw,30px)}.ds .ds-hero h1{letter-spacing:normal;font-size:clamp(1.85rem,4.7vw,2.7rem)}.ds .ds-cover{width:100%;height:100%;min-height:190px;max-height:255px;object-fit:cover;display:block}.robinho-store .md-entry-art{width:118px;height:78px;object-fit:cover;border-radius:12px}.robinho-store .md-entry>div{flex:1 1 130px}.robinho-store .md-entry a{flex:none}@media(max-width:500px){.ds .ds-hero{grid-template-columns:1fr}.ds .ds-cover{min-height:0;height:144px;object-position:50% 44%}.robinho-store .md-entry-art{width:88px;height:64px}}';
-style.textContent+='.ds-narrator{display:grid;gap:6px;margin-top:8px}.ds-narrator label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem}.ds-narrator select{width:auto;min-height:42px;font-size:16px}.ds-narrator small{font-size:.76rem}.ds-narrator .btn{justify-self:start}';
+style.textContent+='.ds #ds-mic-help{margin:.55rem 0}.ds #ds-mic-help summary{cursor:pointer}.ds #ds-load-take{display:block;max-width:100%;margin-top:.35rem}.ds-narrator{display:grid;gap:6px;margin-top:8px}.ds-narrator label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem}.ds-narrator select{width:auto;min-height:42px;font-size:16px}.ds-narrator small{font-size:.76rem}.ds-narrator .btn{justify-self:start}';
 document.head.append(style);
 V.diary=V.myday=()=>render();
 const lib=V.library;
@@ -564,3 +598,4 @@ window.addEventListener('pagehide',()=>{clearWork();automatic=false;pauseHuman(t
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}});
 if(isDiary()||location.hash.startsWith('#library'))window.setTimeout(()=>{if(isDiary()||location.hash.startsWith('#library')){const route=isDiary()?V.diary:V.library;route();}},0);
 })();
+
