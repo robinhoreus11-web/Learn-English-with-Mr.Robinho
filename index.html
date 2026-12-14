@@ -30,7 +30,7 @@
    card=next;box=null;
    if(!card)return;
    box=document.createElement('p');box.setAttribute('role','status');box.className='ds-practice-status';
-   card.querySelector('audio')?.before(box);
+   card.querySelector('#ds-practice-player')?.before(box);
    if(!box.isConnected)card.append(box);
    show();
    if(!kicked){kicked=true;void run();}
