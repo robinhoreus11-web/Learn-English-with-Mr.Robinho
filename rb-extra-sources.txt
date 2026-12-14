@@ -1,0 +1,6 @@
+LEARN ENGLISH WITH MR. ROBINHO — Extra Courses B1–C2
+Course material, exercises, projects and answers: original for this platform. The business cases and data are fictional teaching scenarios. No external textbook pages, commercial tests, photographs, recordings or video assets were copied into these courses.
+Design benchmark (reference only, not reproduced): Council of Europe, CEFR Companion Volume, https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14. Level labels indicate difficulty, not certification.
+Further reading (external link, not reproduced): Critical Reading, Writing, and Thinking, Zhenjie Weng, Josh Burlile and Karen Macbeth, Ohio State University Pressbooks, CC BY 4.0 except where otherwise noted; https://ohiostate.pressbooks.pub/criticalreadingwritingthinking/front-matter/introduction/
+New cover art: five original generated illustrations for the platform. Other weekly art stays in the existing platform asset collection. No change to story covers or video thumbnails.
+Lesson narration: pre-rendered locally for the original course text using Kokoro-82M v1.0 (Apache 2.0; https://huggingface.co/hexgrad/Kokoro-82M) and kokoro-onnx (MIT; https://github.com/thewh1teagle/kokoro-onnx). Synthetic voices, no live generation or student text sent.

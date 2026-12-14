@@ -82,8 +82,8 @@ const audioHelp={
 };
 const ah=()=>audioHelp[LANG]||audioHelp.en;
 const inFacebook=()=>/FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent||'');
-function micHelp(message){
- practiceStatus(message);
+function micHelp(message,code=''){if(code)audioStep(code);
+ practiceStatus(code?message+' ['+code+']':message);
  const help=el('mic-help');if(help){help.hidden=false;help.open=true;}
 }
 const practicePrompt='Tell me about your day.';
@@ -147,7 +147,10 @@ function runNarration(){
  }catch(_){fail();}
 }
 function practiceHTML(){
- const l=pw(), h=ah();
+ const l=pw(), h=ah(), diagnostic={
+   ar:['جرّب تسجيل WAV على الجهاز','نتيجة فحص الصوت على الجهاز'],en:['Try local WAV recording','Local audio diagnostic'],
+   bn:['ডিভাইসে WAV রেকর্ড করে দেখুন','ডিভাইসের অডিও পরীক্ষার ফল'],hi:['डिवाइस पर WAV रिकॉर्डिंग आज़माएँ','डिवाइस पर ऑडियो जाँच']
+ }[LANG]||['Try local WAV recording','Local audio diagnostic'];
  return '<section class="card daily ds-practice" id="ds-practice" aria-labelledby="ds-practice-title">'
  +'<div class="row"><h3 id="ds-practice-title">'+practiceIcon('mic')+l.title+'</h3></div>'
  +'<div class="row ds-practice-line"><button class="ib" type="button" id="ds-hear-final" aria-label="'+nw().listen+'" title="'+nw().listen+'" hidden>'+practiceIcon('sound')+'</button>'
@@ -161,6 +164,7 @@ function practiceHTML(){
  +'<button class="btn ghost" type="button" id="ds-drop-rec" hidden>'+l.discard+'</button></div>'
  +'<p class="xs mut">'+l.hint+'</p>'
  +'<details id="ds-mic-help"><summary>'+h[0]+'</summary><p class="xs">'+h[1]+'</p><button type="button" class="btn ghost" id="ds-copy-diary">'+h[2]+'</button><input id="ds-share-diary" class="inp" type="url" dir="ltr" readonly hidden aria-label="'+h[2]+'"><p class="xs">'+h[5]+'</p><label class="xs">'+h[4]+' <input type="file" id="ds-load-take" accept="audio/*,.m4a,.wav,.mp3,.aac,.ogg,.webm,.mp4"></label></details>'
+ +'<details><summary>'+diagnostic[1]+'</summary><output id="ds-audio-diag" dir="ltr"></output><p><button type="button" class="btn ghost" id="ds-record-wav">'+diagnostic[0]+'</button></p></details>'
  +'<audio id="ds-practice-player" controls preload="metadata" hidden aria-label="'+l.replay+'"></audio></section>';
 }
 function readStatus(message){const node=el('read-status');if(node)node.textContent=message;}
@@ -178,6 +182,7 @@ function syncPractice(){
  const fallback=el('narration-fallback');if(fallback){fallback.hidden=!window.speechSynthesis||!window.SpeechSynthesisUtterance;fallback.disabled=!!rec;}
  const ready=el('play-ready');if(ready){ready.hidden=!narration.clip||!!reading;ready.disabled=!!rec;}
  const load=el('load-take');if(load)load.disabled=!!rec;
+ const wav=el('record-wav');if(wav){wav.disabled=!!rec;wav.hidden=!(window.AudioContext||window.webkitAudioContext)?.prototype?.createScriptProcessor;}
  if(read)read.hidden=!narration.clip;
  const prompt=el('practice-prompt');
  if(prompt)prompt.textContent=practice.target||practicePrompt;
@@ -231,69 +236,149 @@ function hearFinal(){
  };
  next();
 }
+const audioTrail=[];
+function audioStep(code){
+ audioTrail.push(code);if(audioTrail.length>12)audioTrail.shift();
+ const trace=el('audio-diag');if(trace)trace.textContent=audioTrail.join(' → ');
+}
+const audioError=name=>Object.assign(new Error(name),{name});
+const routeAbort=()=>new DOMException('Recording cancelled','AbortError');
+const readableTracks=s=>s.getAudioTracks?.()||s.getTracks();
+async function acquirePractice(opt){
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ const tracks=stream.getTracks(),audio=readableTracks(stream);
+ let released=false;
+ const release=()=>{if(released)return;released=true;for(const track of tracks)try{track.stop();}catch(_){}};
+ if(!opt.active()||opt.signal.aborted){release();throw routeAbort();}
+ if(!audio.length||audio.every(t=>t.readyState==='ended')){release();throw audioError('NotReadableError');}
+ opt.step(audio.every(t=>t.muted===true)?'STREAM-MUTED':'STREAM-LIVE');
+ return {stream,release,audio};
+}
+function fallbackWav(chunks,rate){
+ const n=chunks.reduce((n,c)=>n+c.length,0);
+ if(!n)return null;
+ const buf=new ArrayBuffer(44+n*2),v=new DataView(buf),ascii=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+ ascii(0,'RIFF');v.setUint32(4,36+n*2,true);ascii(8,'WAVE');ascii(12,'fmt ');v.setUint32(16,16,true);
+ v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
+ v.setUint16(32,2,true);v.setUint16(34,16,true);ascii(36,'data');v.setUint32(40,n*2,true);
+ let o=44;for(const chunk of chunks)for(const v0 of chunk){const x=Math.min(1,Math.max(-1,v0));v.setInt16(o,x<0?x*32768:x*32767,true);o+=2;}
+ return new Blob([buf],{type:'audio/wav'});
+}
+// Independent of the legacy speaking/ASR engine. Keeps intentional pauses and only writes a local WAV.
+async function capturePracticeWav(opt){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)throw audioError('NotSupportedError');
+ let ctx,input,processor,gain,release=()=>{},timer,ended=false,settle,reject;
+ const chunks=[],done=new Promise((r,j)=>{settle=r;reject=j});done.catch(()=>{});
+ const clean=err=>{
+   if(ended)return;ended=true;clearTimeout(timer);opt.signal.removeEventListener('abort',abort);
+   if(processor)processor.onaudioprocess=null;
+   for(const n of [input,processor,gain])try{n?.disconnect();}catch(_){}
+   release();
+   if(ctx&&ctx.state!=='closed')try{ctx.close()?.catch(()=>{});}catch(_){}
+   err?reject(err):settle({blob:fallbackWav(chunks,ctx.sampleRate)});
+ };
+ const abort=()=>clean(routeAbort());opt.signal.addEventListener('abort',abort,{once:true});
+ try{
+   // Start resume from the trusted click, but do not wait on it before asking the browser for input.
+   ctx=new AC(); const resumed=ctx.state==='suspended'?Promise.resolve(ctx.resume()).then(()=>true,()=>false):Promise.resolve(true);
+   const got=await acquirePractice(opt);release=got.release;
+   if(ended||!opt.active()){release();throw routeAbort();}
+   opt.step('REC-PCM-SETUP');
+   input=ctx.createMediaStreamSource(got.stream);processor=ctx.createScriptProcessor(2048,1,1);gain=ctx.createGain();gain.gain.value=0;
+   processor.onaudioprocess=e=>{if(!ended)chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));};
+   input.connect(processor);processor.connect(gain);gain.connect(ctx.destination);
+   if(!await resumed)throw audioError('AudioContextError');
+   if(ended||!opt.active())throw routeAbort();
+   timer=setTimeout(()=>clean(),opt.max*1000);
+   return {stop:reason=>clean(reason==='route'?routeAbort():null),done};
+ }catch(e){clean(e);throw e;}
+}
 function forgetTake(){
  if(!practice.take)return;
  URL.revokeObjectURL(practice.take.url);practice.take=null;
  syncPractice();
 }
 async function captureNative(opt){
- const stream=await navigator.mediaDevices.getUserMedia({audio:true});
- const release=()=>{for(const t of stream.getTracks())t.stop();};
- if(!opt.active()){release();return null;}
- let recorder,settle,reject,timer,ended=false;
- const chunks=[], done=new Promise((r,j)=>{settle=r;reject=j});done.catch(()=>{});
- const stop=()=>{
-   if(ended)return;
-   if(recorder.state!=='inactive')try{recorder.stop()}catch(e){finish(e);}
- };
+ const {stream,release,audio}=await acquirePractice(opt);
+ let recorder,settle,reject,timer,watchdog,muteTimer,ended=false,stopping=false;
+ const failMute=()=>{if(!stopping&&audio.every(t=>t.muted===true))stop('muted');};
+ const mute=()=>{clearTimeout(muteTimer);muteTimer=setTimeout(failMute,2500);};
+ const unmute=()=>{clearTimeout(muteTimer);opt.step('STREAM-LIVE');};
+ const abort=()=>stop('route');
+ const chunks=[],done=new Promise((r,j)=>{settle=r;reject=j});done.catch(()=>{});
  function finish(error){
-   if(ended)return;ended=true;clearTimeout(timer);release();
+   if(ended)return;
+   ended=true;clearTimeout(timer);clearTimeout(watchdog);clearTimeout(muteTimer);
+   opt.signal.removeEventListener('abort',abort);
+   audio.forEach(t=>{t.removeEventListener?.('mute',mute);t.removeEventListener?.('unmute',unmute);});
+   if(recorder){recorder.ondataavailable=null;recorder.onstop=null;recorder.onerror=null;}
+   release();
    if(error){reject(error);return;}
-   settle({blob:new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||'application/octet-stream'})});
+   settle({blob:new Blob(chunks,{type:recorder?.mimeType||chunks[0]?.type||'application/octet-stream'})});
  }
+ const stop=(reason)=>{
+   if(ended)return;
+   if(reason==='muted'){
+     const shouldStop=recorder.state!=='inactive';finish(audioError('MicrophoneMutedError'));
+     if(shouldStop)try{recorder.stop();}catch(_){}
+     return;
+   }
+   if(reason==='route'){
+     const shouldStop=recorder.state!=='inactive';
+     finish(new DOMException('Recording cancelled','AbortError'));
+     if(shouldStop)try{recorder.stop();}catch(_){}
+     return;
+   }
+   if(stopping)return;
+   stopping=true;opt.step?.('stop');
+   watchdog=setTimeout(()=>{
+     const error=new Error('Recorder stop event did not arrive');error.name='RecorderStopTimeout';
+     finish(chunks.length?undefined:error);
+   },2500);
+   if(recorder.state!=='inactive')try{recorder.stop();}catch(e){finish(e);}
+ };
  try{
    recorder=new window.MediaRecorder(stream);
-   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+   recorder.ondataavailable=e=>{if(!ended&&e.data?.size)chunks.push(e.data);};
    recorder.onstop=()=>finish();
    recorder.onerror=e=>finish(e.error||new Error('Audio recording failed'));
+   opt.signal.addEventListener('abort',abort,{once:true});
+   audio.forEach(t=>{t.addEventListener?.('mute',mute);t.addEventListener?.('unmute',unmute);});
    recorder.start();
-   timer=setTimeout(stop,opt.max*1000);
+   if(audio.every(t=>t.muted===true))mute();
+   if(!ended)timer=setTimeout(stop,opt.max*1000);
    return {stop,done};
- }catch(e){release();throw e;}
+ }catch(e){finish(e);throw e;}
 }
 function stopCapture(discard=false){
  const p=practice.capture;if(!p)return;
- if(discard||!p.capture){clearTimeout(p.deadline);practice.capture=null;p.capture?.stop('route');syncPractice();return;}
+ if(discard||!p.capture){clearTimeout(p.deadline);practice.capture=null;p.controller.abort();p.capture?.stop('route');syncPractice();return;}
  if(p.stopping)return;
  p.stopping=true;p.capture.stop('user');syncPractice();
 }
-async function recordPractice(){
+async function recordPractice(wav=false){
  if(practice.capture)return;
  const policy=document.permissionsPolicy||document.featurePolicy;
- const canNative=typeof window.MediaRecorder==='function', canLegacy=typeof voxStart==='function'&&typeof voxWav==='function';
- if(policy?.allowsFeature?.('microphone')===false){micHelp(inFacebook()?ah()[8]:cw().denied);return;}
- if(!navigator.mediaDevices?.getUserMedia||(!canNative&&!canLegacy)){micHelp(inFacebook()?ah()[8]:pw().mic);return;}
+ const canNative=typeof window.MediaRecorder==='function', canWav=!!(window.AudioContext||window.webkitAudioContext)?.prototype?.createScriptProcessor;
+ if(policy?.allowsFeature?.('microphone')===false){micHelp(inFacebook()?ah()[8]:cw().denied,'MIC-POLICY');return;}
+ if(!navigator.mediaDevices?.getUserMedia||(!canNative&&!canWav)){micHelp(inFacebook()?ah()[8]:pw().mic,'MIC-API');return;}
  pauseHuman();stopGuideVoice();el('practice-player')?.pause();
- const p={target:practice.target,capture:null,stopping:false,deadline:0};
+ const p={target:practice.target,capture:null,stopping:false,deadline:0,phase:'request',controller:new AbortController()};
  const here=()=>practice.capture===p&&isDiary()&&!!el('practice')?.isConnected;
- practice.capture=p;syncPractice();practiceStatus(pw().opening);
- p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);micHelp(cw().timeout);},14000);
+ practice.capture=p;audioTrail.length=0;audioStep('MIC-REQUEST');syncPractice();practiceStatus(pw().opening);
+ p.deadline=setTimeout(()=>{if(!here()||p.capture)return;stopCapture(true);micHelp(cw().timeout,p.phase==='request'?'MIC-REQUEST-TIMEOUT':'REC-SETUP-TIMEOUT');},14000);
  try{
-   // Same microphone engine as the platform recorder, but no transcription/upload.
-   const opts={auto:false,max:120,active:here,setupTimeout:5000};
-   let capture;
-   if(canNative){
-     try{capture=await captureNative(opts);}
-     catch(e){if(!canLegacy||!/NotSupported|Encoding/i.test(e?.name||'')||!here())throw e;capture=await voxStart(opts);}
-   }else capture=await voxStart(opts);
+   const opts={max:120,active:here,signal:p.controller.signal,step:code=>{p.phase=code;audioStep(code.toUpperCase());}};
+   const capture=wav||!canNative?await capturePracticeWav(opts):await captureNative(opts);
    clearTimeout(p.deadline);
    if(!here()||!capture){capture?.stop('route');if(practice.capture===p)practice.capture=null;syncPractice();return;}
-   p.capture=capture;syncPractice();practiceStatus(pw().recording);
+   p.capture=capture;p.phase='record';audioStep('REC-START');syncPractice();practiceStatus(pw().recording);
    const raw=await capture.done;
    if(!here())return;
-   const audio=raw.blob||(raw.pcm?.length?voxWav(raw.pcm,raw.sr):null);
-   if(!audio?.size){practice.capture=null;practiceStatus(pw().failed);syncPractice();return;}
-   const url=URL.createObjectURL(audio);
+   const audio=raw.blob;
+   if(!audio?.size){practice.capture=null;micHelp(pw().failed,'REC-EMPTY');syncPractice();return;}
+   audioStep('REC-DATA');const url=URL.createObjectURL(audio);
    practice.capture=null;
    forgetTake();practice.take={url,target:p.target};syncPractice();
    practiceStatus(!p.target||p.target===practice.target?pw().saved:pw().old);
@@ -302,7 +387,10 @@ async function recordPractice(){
    if(practice.capture===p){
      practice.capture=null;
      p.capture?.stop('route');syncPractice();
-     micHelp(p.capture?pw().failed:/NotAllowed|SecurityError|PermissionDenied/i.test(e?.name||'')?(inFacebook()?ah()[8]:cw().denied):pw().mic);
+     const permission=/^(NotAllowedError|SecurityError|PermissionDeniedError)$/.test(e?.name||'');
+     const device=/^(NotReadableError|TrackStartError|NotFoundError|DevicesNotFoundError)$/.test(e?.name||'');
+     const code=e?.name==='MicrophoneMutedError'?'MIC-MUTED':e?.name==='RecorderStopTimeout'?'REC-STOP-TIMEOUT':p.phase==='request'?(permission?'MIC-DENIED':device?'MIC-DEVICE':'MIC-REQUEST'):p.capture?'REC-ERROR':'REC-SETUP';
+     p.controller.abort();micHelp(!p.capture&&p.phase==='request'&&permission?(inFacebook()?ah()[8]:cw().denied):p.capture?pw().failed:pw().mic,code);
    }
  }
 }
@@ -334,18 +422,20 @@ function wirePractice(){
    practice.take={url:URL.createObjectURL(file),target:practice.target};
    syncPractice();practiceStatus(pw().saved);
  };
+ const wav=el('record-wav');if(wav)wav.onclick=()=>recordPractice(true);
+ const diag=el('audio-diag');if(diag)diag.textContent=audioTrail.join(' → ');
  el('start-rec').onclick=()=>{if(practice.capture&&!practice.capture.capture){stopCapture(true);practiceStatus(cw().cancelled);}else recordPractice();};
  el('stop-rec').onclick=()=>stopCapture();
  el('drop-rec').onclick=()=>{forgetTake();practiceStatus(pw().deleted);};
  el('play-self').onclick=()=>{
    if(!practice.take||practice.capture)return;
    pauseHuman();stopGuideVoice();const player=el('practice-player');
-   try{player.currentTime=0;const promise=player.play();if(promise?.catch)promise.catch(()=>practiceStatus(pw().playError));}
-   catch(_){practiceStatus(pw().playError);}
+   try{player.currentTime=0;const promise=player.play();if(promise?.catch)promise.catch(()=>micHelp(pw().playError,'PLAY-BLOCKED'));}
+   catch(_){micHelp(pw().playError,'PLAY-BLOCKED');}
  };
  const player=el('practice-player');
- player.onplay=()=>{if(practice.capture)player.pause();else stopGuideVoice();};
- player.onerror=()=>{if(practice.take)micHelp(pw().playError);};
+ player.onplay=()=>{if(practice.capture)player.pause();else{stopGuideVoice();audioStep('PLAY-START');}};
+ player.onerror=()=>{if(practice.take)micHelp(pw().playError,'PLAY-BLOCKED');};
  syncPractice();
 }
 function endpoint(){

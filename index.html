@@ -957,7 +957,7 @@ function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||'home';const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','listen20','episode','pairs','events'].includes(r));
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','pairs','events'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}">${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
@@ -1280,7 +1280,7 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
  try{await fetchUser(u)}catch(e){console.error(e)}}
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
   await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash))){const back=ls.get('rb_after_login','');ls.set('rb_after_login','');if(back&&!/^#(auth|home)/.test(back)){S.backOnce=true;location.hash=back}else go('path')}else render()});
- await loadUser(await API.session());if(XL())await loadBnContent();S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
+ await loadUser(await API.session());if(XL())await loadBnContent();if(document.readyState==='loading'||!V.extra)await new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
 
 /* ===== Voice engine: clean recording for speech recognition on every phone =====
    The microphone is captured as raw audio (no MediaRecorder codecs, so iPhone and Android behave the same).
@@ -2916,8 +2916,9 @@ addEventListener('hashchange',()=>{const r=location.hash.slice(1);const x=recent
 /* cards: each opens a sheet first (title, short description, "start") */
 const shItem=(o)=>`<a class="shc${o.img?' img':''}${o.book?' book':''}" href="${o.href}" data-sheet="${esc(JSON.stringify(o))}">${o.img?`<span class="shthumb" style="background-image:url('${o.img}')${o.book?`,linear-gradient(160deg,hsl(${o.book} 55% 42%),hsl(${o.book+40} 60% 22%))`:''}">${o.badge?`<span class="shb">${esc(o.badge)}</span>`:''}</span>`:`<span class="shicon">${o.icon||'📘'}</span>`}<b>${esc(o.title)}</b>${o.sub?`<span class="xs mut">${esc(o.sub)}</span>`:''}${o.prog!=null?`<span class="prog"><i style="width:${o.prog}%"></i></span>`:''}</a>`;
 const shRow=(icon,title,all,items)=>items.length?`<section class="shrow"><div class="row shh"><h2>${icon} ${title}</h2><span class="sp"></span>${all?`<a class="sm" href="#${all}">${pick('عرض الكل','See all','সব দেখুন')} ›</a>`:''}</div><div class="shscroll">${items.map(shItem).join('')}</div></section>`:'';
+const rbWeeklyArt=Object.freeze({"emergency": "rb-shelf-topic-emergency.webp", "events": "rb-shelf-topic-events.webp", "feelings": "rb-shelf-topic-feelings.webp", "films": "rb-shelf-topic-films.webp", "food": "rb-shelf-topic-food.webp", "future": "rb-shelf-topic-future.webp", "health": "rb-shelf-topic-health.webp", "home": "rb-shelf-topic-home.webp", "me": "rb-shelf-topic-me.webp", "news": "rb-shelf-topic-news.webp", "papers": "rb-shelf-topic-papers.webp", "planet": "rb-shelf-topic-planet.webp", "shop": "rb-shelf-topic-shop.webp", "sport": "rb-shelf-topic-sport.webp", "study": "rb-shelf-topic-study.webp", "tech": "rb-shelf-topic-tech.webp", "travel": "rb-shelf-topic-travel.webp", "weather": "rb-shelf-topic-weather.webp", "work": "rb-shelf-topic-work.webp", "hotel": "rb-weekly-hotel.webp"});
 function libBanner(){const d=Math.floor(Date.now()/864e5);const slides=[];
- const cur=tpById(tpCur())||TPD.topics[0];if(cur&&cur.ready)slides.push({bg:'b1',icon:cur.icon,k:pick('موضوع الأسبوع','Topic of the week','সপ্তাহের বিষয়'),t:tpName(cur),s:pick(`يوم ${Math.min(tpDay(cur.id),10)} من 10`,`Day ${Math.min(tpDay(cur.id),10)} of 10`,`দিন ${Math.min(tpDay(cur.id),10)}/10`),href:'#topic/'+cur.id});
+ const cur=tpById(tpCur())||TPD.topics[0];if(cur&&cur.ready)slides.push({bg:'b1 weekly-art',img:rbWeeklyArt[cur.id],icon:cur.icon,k:pick('موضوع الأسبوع','Topic of the week','সপ্তাহের বিষয়'),t:tpName(cur),s:pick(`يوم ${Math.min(tpDay(cur.id),10)} من 10`,`Day ${Math.min(tpDay(cur.id),10)} of 10`,`দিন ${Math.min(tpDay(cur.id),10)}/10`),href:'#topic/'+cur.id});
  if(MS.length){const st=MS[d%MS.length];slides.push({bg:'b2',icon:'🎧',k:pick('قصة النهارده','Today\'s story','আজকের গল্প'),t:st.title,s:pick(st.ar||'',st.title,st.bn||st.title),href:'#ms/'+st.id})}
  const vs=VDB.base.filter(v=>v.kind!=='fb');if(vs.length){const v=vs[d%vs.length];slides.push({bg:'b3',img:vidThumb(v),k:pick('فيديو النهارده','Today\'s video','আজকের ভিডিও'),t:v.title,s:v.ch,href:'#video/'+v.id})}
  slides.push({bg:'b4',icon:'⏱️',k:pick('اسمع وانت ماشي','Listen on the go','চলার পথে শুনুন'),t:pick('20 دقيقة سماع على مستواك','20 minutes at your level','আপনার লেভেলে ২০ মিনিট'),s:pick('حتى والشاشة مقفولة','Even with the screen off','স্ক্রিন বন্ধ থাকলেও'),href:'#listen20'});
@@ -2962,7 +2963,9 @@ V.library=async()=>{const D=await needLib();const lv=startLevel();
   {icon:'📖',title:pick('القصص والقراءة','Stories & reading','গল্প ও পড়া'),sub:`${D.reading.texts.length}`,href:'#read',desc:pick('قصص وروايات وقراءة آيلتس.','Stories, classics and IELTS reading.','গল্প ও পড়া।')},
   {icon:'✍️',title:pick('ورشة القصة','Story studio','গল্পের স্টুডিও'),href:'#write',desc:pick('اتعلم كلمات واكتب قصتك.','Learn words and write your story.','গল্প লিখুন।')},
   {icon:'🧪',title:t('placement'),href:'#placement',desc:pick('اعرف مستواك من A1 لـ C2.','Find your level A1–C2.','লেভেল জানুন।')}];
- const courses=[{icon:'📅',title:pick('المحاضرات والفعاليات','Live classes & events','লাইভ ক্লাস'),href:'#events',desc:pick('جدول المحاضرات المباشرة.','The live class schedule.','লাইভ ক্লাসের সময়সূচি।')},...DATA.lib.filter(c=>c.id!=='c-overview').map(c=>({icon:'📘',title:pick(c.title,c.title_en,c.title_en),sub:`${c.lessons.length} ${pick('درس','lessons','পাঠ')}`,href:'#lib/'+c.id,desc:pick(c.title,c.title_en,c.title_en)}))];
+ const courses=(window.RB_EXTRA_COURSES||[]).filter(c=>c.lessons.length>=6||window.RB_XC_REVIEW).map(c=>({img:'rb-extra-course-'+c.level.toLowerCase()+'.webp',badge:c.level,title:LANG==='ar'?c.titleAr:c.title,sub:pick(c.lessons.length+' دروس',c.lessons.length+' lessons'),href:'#extra/'+c.id,desc:LANG==='ar'?c.goalAr:c.goal}));
+const oldCourseArt={"c-foundation": "rb-open-courses.webp", "c-advanced": "rb-shelf-topic-study.webp", "c-pron": "rb-open-podcast.webp", "c-speaking": "rb-open-speaking.webp", "c-listening": "rb-open-listening.webp", "c-reading": "rb-open-reading.webp", "c-writing": "rb-open-writing.webp", "c-grammar": "rb-shelf-topic-papers.webp", "c-vocab": "rb-shelf-topic-news.webp", "c-ielts": "rb-shelf-topic-future.webp", "c-hotel": "rb-open-hotel.webp"};
+const existingCourses=DATA.lib.filter(c=>c.id!=='c-overview').map(c=>({img:oldCourseArt[c.id],title:pick(c.title,c.title_en,c.title_en),sub:c.lessons.length+' '+pick('درس','lessons','পাঠ','पाठ'),href:'#lib/'+c.id,desc:pick(c.title,c.title_en,c.title_en)}));
  set(`<h1>📚 ${t('library')}</h1>${libBanner()}
  ${shRow('↩️',pick('كمّل من حيث وقفت','Continue where you left off','যেখানে ছিলেন'),'',rec)}
  ${shRow('🗣️',pick('مواضيع الحياة','Life topics','জীবনের বিষয়'),'topics',topics)}
@@ -2973,7 +2976,8 @@ V.library=async()=>{const D=await needLib();const lv=startLevel();
  ${shRow('🎬',pick('فيديوهات','Videos','ভিডিও'),'videos',vids)}
  ${shRow('🎙️',pick('بودكاست وأخبار','Podcasts & news','পডকাস্ট ও খবর'),'listen',pods)}
  ${shRow('🎮',pick('العب واقرا واكتب','Play, read & write','খেলুন, পড়ুন, লিখুন'),'',play)}
- ${shRow('🎓',pick('كورسات ومحاضرات','Courses & live classes','কোর্স ও ক্লাস'),'',courses)}`);heroRun()};
+ ${shRow('🎓',pick('كورسات إضافية','Extra courses','অতিরিক্ত কোর্স','अतिरिक्त कोर्स'),'extra',courses)}
+ <details class="xc-existing"><summary>${pick('الكورسات السابقة','Existing courses','আগের কোর্স','मौजूदा कोर्स')}</summary>${shRow('📚',pick('الكورسات السابقة','Existing courses','আগের কোর্স','मौजूदा कोर्स'),'',existingCourses)}</details>`);heroRun()};
 /* the sheet that slides up from the bottom */
 let storePrevFocus=null;
 function sheetClose(immediate=false){const s=$('#shsheet');if(s){s.classList.remove('open');if(storePrevFocus?.isConnected)storePrevFocus.focus({preventScroll:true});storePrevFocus=null;if(immediate)s.remove();else setTimeout(()=>{if(!s.classList.contains('open'))s.remove()},240)}}
@@ -3671,4 +3675,4 @@ addEventListener('pagehide',stopStoryMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
 
 </script><p style="text-align:center;margin:16px 0 96px">
-<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=14" defer></script></body></html>
+<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=15" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>
