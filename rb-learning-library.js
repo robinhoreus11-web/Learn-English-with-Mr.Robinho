@@ -109,6 +109,26 @@
       b.append(icon,node('strong','',label),node('small','',info));cardGrid.append(b);
     }
     launch.append(cardGrid);
+    // Keep the direct reading-group link; this featured card uses the original library sheet.
+    if (typeof shItem === 'function') {
+      const novel = {
+        href: 'novels/',
+        img: 'novels/treasure.webp',
+        badge: 'B1–B2',
+        title: words('روايات إنجليزية','English novels','ইংরেজি উপন্যাস','अंग्रेज़ी उपन्यास'),
+        sub: words('٣٠ رواية للقراءة والاستماع','30 novels to read and listen to','পড়া ও শোনার জন্য ৩০টি উপন্যাস','पढ़ने और सुनने के लिए 30 उपन्यास'),
+        desc: words('اختار من ١٥ رواية B1 و١٥ رواية B2. اقرأ مع الراوي، واضغط على الكلمات المعلّمة عشان تعرف معناها.',
+          'Choose from 15 B1 and 15 B2 novels. Read along with the narrator and tap highlighted vocabulary for its meaning.',
+          '১৫টি B1 ও ১৫টি B2 উপন্যাস থেকে বেছে নিন। বর্ণনার সঙ্গে পড়ুন ও চিহ্নিত শব্দের অর্থ দেখুন।',
+          '15 B1 और 15 B2 उपन्यासों में से चुनें। ऑडियो के साथ पढ़ें और चिह्नित शब्दों का अर्थ देखें।')
+      };
+      const rail = node('div','shscroll rbpl-novel-feature');
+      rail.innerHTML = shItem(novel);
+      const card = rail.firstElementChild;
+      card.setAttribute('aria-haspopup','dialog');
+      card.style.setProperty('flex-basis','min(100%, 22rem)');
+      launch.append(rail);
+    }
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
