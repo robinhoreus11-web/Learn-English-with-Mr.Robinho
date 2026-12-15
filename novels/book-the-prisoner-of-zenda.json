@@ -1,0 +1,992 @@
+{
+  "id": "the-prisoner-of-zenda",
+  "title": "The Prisoner of Zenda",
+  "author": "Anthony Hope",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/95",
+  "summaryEn": "A British traveller called Rudolf Rassendyll looks so much like the new king of Ruritania that he can take his place for a day. When the king disappears, the visitor must continue the deception and help rescue him. Falling in love with Princess Flavia makes it harder to return a life that was never his.",
+  "summaryAr": "مسافر بريطاني اسمه رودولف راسنديل شبه ملك روريتانيا الجديد لدرجة إنه يقدر ياخد مكانه يوم واحد. لما الملك يختفي، المسافر يضطر يكمل التمثيل ويساعد في إنقاذه. حبّه للأميرة فلافيا بيصعّب عليه يرجّع حياة ما كانتش بتاعته أصلًا.",
+  "characters": [
+    {
+      "name": "Rudolf Rassendyll",
+      "descriptionEn": "A British visitor who takes the king's place and learns what it costs to make a promise.",
+      "descriptionAr": "مسافر بريطاني بياخد مكان الملك ويتعلّم إن الوفاء بوعد ممكن يكلفه كتير."
+    },
+    {
+      "name": "King Rudolf",
+      "descriptionEn": "The lawful ruler whose disappearance puts the country in danger.",
+      "descriptionAr": "الحاكم صاحب الحق في العرش، واختفاؤه يعرّض البلد للخطر."
+    },
+    {
+      "name": "Princess Flavia",
+      "descriptionEn": "A thoughtful princess who takes her duty seriously but is not blind to what it costs.",
+      "descriptionAr": "أميرة بتاخد واجبها بجد ومش بتتجاهل تمنه."
+    },
+    {
+      "name": "Colonel Sapt",
+      "descriptionEn": "An experienced officer who understands that a crown alone cannot protect a king.",
+      "descriptionAr": "ضابط مخضرم فاهم إن التاج وحده مش بيحمي الملك."
+    },
+    {
+      "name": "Fritz von Tarlenheim",
+      "descriptionEn": "A loyal officer who keeps the false king safe while looking for the real one.",
+      "descriptionAr": "ضابط مخلص بيحمي الملك المزيّف ويدوّر على الحقيقي."
+    },
+    {
+      "name": "Duke Michael",
+      "descriptionEn": "The king's half-brother, who wants to claim the crown.",
+      "descriptionAr": "الأخ غير الشقيق للملك وعايز يستولي على التاج."
+    },
+    {
+      "name": "Rupert of Hentzau",
+      "descriptionEn": "An ambitious follower of Michael who is willing to betray him.",
+      "descriptionAr": "تابع طموح لمايكل ومستعد يخونه."
+    },
+    {
+      "name": "Antoinette de Mauban",
+      "descriptionEn": "A guest of Michael who tries to prevent a worse crime.",
+      "descriptionAr": "ضيفة مايكل وبتحاول تمنع جريمة أكبر."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "resemblance",
+      "lemma": "resemblance",
+      "pos": "noun",
+      "en": "a likeness between people or things",
+      "ar": "شبه",
+      "examples": [
+        "There is a clear resemblance between them.",
+        "The child bears a resemblance to her father."
+      ],
+      "aliases": [
+        "resemblances"
+      ]
+    },
+    {
+      "word": "count on",
+      "lemma": "count on",
+      "pos": "phrasal verb",
+      "en": "trust someone to do what you need",
+      "ar": "يعتمد على",
+      "examples": [
+        "Can I count on your help?",
+        "You can count on Sara."
+      ],
+      "aliases": [
+        "counted on",
+        "counting on"
+      ]
+    },
+    {
+      "word": "coronation",
+      "lemma": "coronation",
+      "pos": "noun",
+      "en": "a ceremony at which someone becomes king or queen",
+      "ar": "حفل تتويج",
+      "examples": [
+        "Crowds came for the coronation.",
+        "The coronation took place in May."
+      ],
+      "aliases": [
+        "coronations"
+      ]
+    },
+    {
+      "word": "unconscious",
+      "lemma": "unconscious",
+      "pos": "adjective",
+      "en": "not awake or aware of what is happening",
+      "ar": "فاقد الوعي",
+      "examples": [
+        "He was unconscious for a minute.",
+        "An unconscious man lay on the floor."
+      ]
+    },
+    {
+      "word": "straightened",
+      "lemma": "straighten",
+      "pos": "verb",
+      "en": "made something straight or neat",
+      "ar": "عدّل أو سوّى",
+      "examples": [
+        "She straightened her collar.",
+        "He straightened the picture."
+      ],
+      "aliases": [
+        "straightening",
+        "straightens"
+      ]
+    },
+    {
+      "word": "suspicion",
+      "lemma": "suspicion",
+      "pos": "noun",
+      "en": "a feeling that something is wrong without proof",
+      "ar": "شك",
+      "examples": [
+        "His silence raised suspicion.",
+        "There was no suspicion at first."
+      ],
+      "aliases": [
+        "suspicions"
+      ]
+    },
+    {
+      "word": "impostor",
+      "lemma": "impostor",
+      "pos": "noun",
+      "en": "someone pretending to be another person",
+      "ar": "منتحل شخصية",
+      "examples": [
+        "The card belonged to an impostor.",
+        "She realised he was an impostor."
+      ],
+      "aliases": [
+        "impostors"
+      ]
+    },
+    {
+      "word": "surrender",
+      "lemma": "surrender",
+      "pos": "verb",
+      "en": "stop fighting and give in",
+      "ar": "يستسلم",
+      "examples": [
+        "The guards refused to surrender.",
+        "He chose to surrender."
+      ],
+      "aliases": [
+        "surrendered",
+        "surrendering"
+      ]
+    },
+    {
+      "word": "a bargain",
+      "lemma": "bargain",
+      "pos": "noun",
+      "en": "an agreement in which both sides give or receive something",
+      "ar": "صفقة أو اتفاق",
+      "examples": [
+        "They made a bargain over breakfast.",
+        "It was a bargain between friends."
+      ],
+      "aliases": [
+        "bargains",
+        "bargain"
+      ]
+    },
+    {
+      "word": "a debt",
+      "lemma": "debt",
+      "pos": "noun",
+      "en": "something owed, including a duty to thank someone",
+      "ar": "دَين أو جميل واجب ردّه",
+      "examples": [
+        "I have a debt to repay.",
+        "We owe her a debt of gratitude."
+      ],
+      "aliases": [
+        "debts",
+        "debt"
+      ]
+    },
+    {
+      "word": "stumbled",
+      "lemma": "stumble",
+      "pos": "verb",
+      "en": "nearly fell when trying to walk or run",
+      "ar": "اتعثر",
+      "examples": [
+        "He stumbled in the dark.",
+        "I stumbled over a stone."
+      ],
+      "aliases": [
+        "stumbles",
+        "stumbling"
+      ]
+    },
+    {
+      "word": "regret",
+      "lemma": "regret",
+      "pos": "verb",
+      "en": "feel sorry about a choice or event",
+      "ar": "يندم",
+      "examples": [
+        "I regret what I said.",
+        "She did not regret leaving."
+      ],
+      "aliases": [
+        "regretted",
+        "regrets",
+        "regretting"
+      ]
+    },
+    {
+      "word": "engagement",
+      "lemma": "engagement",
+      "pos": "noun",
+      "en": "an arrangement to be at a particular place or event",
+      "ar": "موعد أو ارتباط",
+      "examples": [
+        "I have an engagement this evening.",
+        "She had to cancel a work engagement."
+      ]
+    },
+    {
+      "word": "in private",
+      "lemma": "in private",
+      "pos": "phrase",
+      "en": "without others present or listening",
+      "ar": "على انفراد",
+      "examples": [
+        "Can we talk in private?",
+        "They settled the matter in private."
+      ]
+    },
+    {
+      "word": "across a border",
+      "lemma": "across a border",
+      "pos": "phrase",
+      "en": "from one side of a boundary to the other",
+      "ar": "عبر الحدود",
+      "examples": [
+        "They carried the message across a border.",
+        "Birds can fly across a border."
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "A name already in use",
+      "titleAr": "اسم حد تاني بيستخدمه",
+      "questionEn": "Why does the friendly toast at the lodge lead you to expect danger rather than a quiet evening?",
+      "questionAr": "ليه نخب الترحيب في الاستراحة بيخلّيك تتوقع خطر بدل سهرة هادية؟",
+      "answerEn": "Rudolf notices that the king needs friends he can rely on, and Sapt stays worried even in private. Jokes about their resemblance cannot erase what is at stake the next morning.",
+      "answerAr": "رودولف بيلاحظ إن الملك محتاج ناس يثق فيهم، وسابت قلقان حتى بعيد عن الناس. الهزار عن الشبه ما يلغيش خطورة اليوم اللي جاي.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "The borrowed crown",
+      "titleAr": "التاج المستعار",
+      "questionEn": "Does Rassendyll’s resemblance give him the right to rule? How does his final choice answer the question?",
+      "questionAr": "هل شبه راسنديل بالملك يدي له حق الحكم؟ اختياره الأخير جاوب إزاي؟",
+      "answerEn": "The resemblance lets him convince a crowd, but it gives him no right to take a country or a life. He proves worthy of the people's trust by returning the crown, not by keeping it.",
+      "answerAr": "الشبه خلّاه يقنع الناس، لكنه ما ادّاهوش حق ياخد بلد أو حياة غيره. أثبت إنه يستحق ثقتهم لما رجّع التاج، مش لما احتفظ بيه."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Man With My Face",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Until I travelled to Ruritania, my family treated our red hair as the result of a story we did not repeat in front of strangers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "An ancestor of mine had known a royal prince of that country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The old family portraits had left little doubt about the result."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was curious enough to go and see the place, but I told my friends merely that I wanted a holiday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I stopped near the castle of Zenda on the evening before the coronation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the inn a woman took one look at my head and asked how I could mean to stay there when everyone was travelling to the capital."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said I disliked crowds and took a walk in the woods."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Three men came along the path with their dogs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One, whom the others treated with special respect, looked almost exactly like me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took off his hat first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I took off mine and could not think what to say."
+        },
+        {
+          "speaker": "King Rudolf",
+          "text": "There is a resemblance."
+        },
+        {
+          "speaker": "King Rudolf",
+          "text": "I still hope you will let me keep the name."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "Rudolf is the name I came with."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "You may keep the rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He laughed and took me to a hunting lodge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His companions were Colonel Sapt and a young officer, Fritz."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At supper I discovered that the king's half-brother, Michael, was popular in parts of the capital."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king said it was a pity a man could not count on his own brother, then lifted his glass as if the matter amused him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt did not smile."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When a fine bottle arrived from Michael, the king insisted on drinking his brother's health."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a friendly gesture on the surface."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt looked at the bottle and rang for water, even though no one had asked him to."
+        }
+      ]
+    },
+    {
+      "title": "One Day in Another Life",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In the morning Sapt knocked so hard that I thought the lodge was on fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I came downstairs and found King Rudolf unconscious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wine had been tampered with, and no one could wake him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had only a few hours to reach the capital for the public ceremony."
+        },
+        {
+          "speaker": "Sapt",
+          "text": "If Michael can show the country a king who fails to appear, he will say the man is unfit to rule."
+        },
+        {
+          "speaker": "Sapt",
+          "text": "We must get a king there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I waited for him to explain which king he meant."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fritz answered by bringing a razor and standing behind my chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The royal beard was like my own; the moustache was not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew that agreeing to one morning's work might leave me with a much longer duty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not occur to me how soon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We left the king where he could be looked after and took the morning train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt used the journey to tell me whose hand I should shake first and whom I should speak to last."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the carriage met us, Fritz straightened my collar and guaranteed that so long as I spoke little, nobody would think me unlike the king they knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the road to the cathedral I could see the different quarters of the city by how they greeted us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some people cheered without restraint."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others looked for Michael and did not understand why he rode behind me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside the cathedral they placed the crown on my head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I remembered how the real king had laughed at my joke about his name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ought to have been there to make the best joke of all, but his place was full of a man trying not to turn his head too quickly."
+        }
+      ]
+    },
+    {
+      "title": "A Princess Takes My Arm",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Princess Flavia was waiting for me when I left the cathedral."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew her from Sapt's description, but that did not tell me what she would say or whether the sound of my voice would raise suspicion."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She quietly took my arm."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "You looked serious in there."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "That is not what most people expected."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "Then I have done at least one useful thing this morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Between the building and the carriage there were only a few yards, but her greeting affected more than my nerves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had expected a princess to see me mainly as a crown."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was watching the man underneath, and I feared what she might notice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the palace, Michael greeted me with great courtesy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For one moment we looked directly at each other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew what he had expected to happen to the king that morning, so he had more reason than anyone to question my appearance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither of us said a word about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt and I left the city secretly and rode back to the hunting lodge after dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who had stayed behind to watch the king was dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My task had been to borrow a face for a few hours; now I could not give it back until we found its owner."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "Michael has him?"
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "Then why not say so publicly?"
+        },
+        {
+          "speaker": "Sapt",
+          "text": "Say you are an impostor and notice who sits on that throne tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We returned to the city without waking half the palace."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fritz helped me back into borrowed clothes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning the newspapers announced that the new king had gone for a ride before breakfast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time in my life I wished they had been less interested in me and more interested in the man they thought I was."
+        }
+      ]
+    },
+    {
+      "title": "A Letter Without a Signature",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "As king, I could walk into most rooms in the palace."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not walk out of the building alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt would find a footman to follow me, or Fritz would remind me aloud of an engagement I did not have."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king's life shrank to the rooms in which a man pretending to be him could safely be seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A warning came through Antoinette de Mauban, a guest of Michael and a woman with reason not to trust him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told me that the king was held at the old castle of Zenda."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She also warned me that some of Michael's men were looking for a chance to get me out of the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Without me, they could tell the world that the real king had died and that Michael had no choice but to take the crown."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went to meet her one night and had to leave in a hurry when armed men arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at the palace I found Flavia waiting for news of my return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was more direct than most of the people around me."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "Some days you speak to me as if you mean every word."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "Some days you act as if someone is about to tell you what you are allowed to say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the time, I thought I had hidden my feelings better than that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said I wished I could speak to her without anyone listening, and she told me the room was empty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I nearly told her everything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I imagined her having to stand in front of the country and defend a lie she had not agreed to tell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked her instead what she thought the country needed if the king were ever unable to rule."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gave me an answer about duty when she had been hoping for one about love."
+        }
+      ]
+    },
+    {
+      "title": "The Cost of Telling",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We moved closer to Zenda under the excuse of hunting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From a distance it was easy to see that the new house and the old castle were separate buildings joined by a bridge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king was kept on the older side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We decided any open move would make the men guarding him kill him before we could reach him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rupert of Hentzau, one of Michael's followers, came to our house with smooth compliments."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had the air of a man who could offer a bargain even when someone was telling him to leave."
+        },
+        {
+          "speaker": "Rupert",
+          "text": "There is a way you and I can both end this very comfortably."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "For me to be comfortable, you would probably have to leave the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought he might murder his own employer if he found another winner to support."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We could not free the king by promising Rupert a share of the country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, I was tempted for one ugly minute by the thought that nobody would ever need to know the truth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I would keep the place I held, and perhaps Flavia with it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later she came to the house herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was talk of her safety, and she made the men guarding the door uneasy by asking to see me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told her that if anything happened to the king, she must not surrender the country to Michael."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked again what that possibility meant for the two of us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We spoke as honestly as we could inside the lie I had built."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she loved a man who was willing to lose something for the right reason."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After she went, I saw that loving him was not the same as asking her to accept whatever he wanted."
+        }
+      ]
+    },
+    {
+      "title": "Night at the Castle",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Antoinette agreed that on a certain night she would help us find a way into the castle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no guarantee our plans would survive once anyone raised the alarm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We arranged where Fritz and Sapt should look for me if I failed to return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the water below, I could see a lamp in a window but no faces."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Voices on the bridge drifted down through the dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first they were quiet enough to sound like people settling a bet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I heard a woman cry out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rupert had broken with Michael."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two men fought, and by the time their followers understood that it was not an attack from outside, Michael was fatally wounded."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Antoinette's cries brought other people out of their rooms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sound gave our side the moment of confusion we had needed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I made my way to the king's prison while the guards were shouting over one another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king was weak, and there was no time for explanations."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he recognised me, he asked first whether I had got to the coronation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I admitted that they had had to do it without him."
+        },
+        {
+          "speaker": "King Rudolf",
+          "text": "Does that mean I ought to pay you for wearing my own crown?"
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "We can settle a debt when we are somewhere with more chairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way out I stumbled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rupert got across the grounds and slipped away despite the men looking for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wanted to follow and finish what we had started."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I saw how slowly the king was moving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not Rupert that we had come for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I turned back, took Rudolf's weight, and heard Fritz call out from the darkness."
+        }
+      ]
+    },
+    {
+      "title": "The Man in the Other Room",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They brought the king to a place where he could recover."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had injuries of my own and lay in another room thinking that if the two beds had been moved, the servants might still have carried the wrong tray to the wrong man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt saw to it that everyone who knew the truth understood what it would mean to speak."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Flavia arrived and learned there were two Rudolfs under the same roof."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sapt could no longer keep her in ignorance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She understood before I had a chance to explain that the man she had spoken to since the coronation was the visitor, not the man whose name the country had put on its coins."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "If you had told me when I asked, would any of this have changed?"
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "I would have said what I wanted, and you might have believed it was a choice we were free to make."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She considered that without forgiving me too quickly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The king had been wronged, but so had she."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I owed her an apology separate from whatever reward the country thought I had earned."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "I do not regret helping him."
+        },
+        {
+          "speaker": "Rassendyll",
+          "text": "I regret the times I let you trust my words without knowing whose mouth they came from."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said that she loved me now that she knew who I was, which made our decision harder rather than easier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could not leave with me without running from her country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not stay without making the secret a burden that she and the king would carry every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had both imagined a happy ending in which somebody else gave up what we wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no way to call that ending just."
+        }
+      ]
+    },
+    {
+      "title": "A Crown Returns",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The king took his place openly again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "To most people it looked like a recovery from an illness, and there was no need for them to be told everything we had done while he was away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thanked me in private."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was glad to hear him say my name without having to answer as if it belonged to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before leaving I saw Flavia once more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither of us knew what to do with the ordinary words intended for people who will soon see each other again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked me to remember her without turning her into an excuse for an empty life."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "You would not thank me if I let you have the crown."
+        },
+        {
+          "speaker": "Flavia",
+          "text": "Thank me instead for asking you to go home as yourself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fritz took me to the station."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I passed through the woods where I had first met the king."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One branch hung across the road exactly as it had on my walk that day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not believe how normal the country looked while my own plans for my life had changed so completely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In later years Fritz and I exchanged news without writing more than we needed to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I heard that Flavia was safe and that the people trusted her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes a rose came to me through friends; I knew who meant me to have it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I sent one in return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the sort of gift that can be carried quietly across a border."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People have asked me whether I was sorry never to enter Ruritania again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was sorry often, and there were days when I could not say it without stopping halfway through."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But the country belonged to the people who lived there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had helped give them back their king, and I had to let them keep him."
+        }
+      ]
+    }
+  ]
+}

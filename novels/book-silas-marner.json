@@ -1,0 +1,840 @@
+{
+  "id": "silas-marner",
+  "title": "Silas Marner",
+  "author": "George Eliot",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/550",
+  "summaryEn": "A weaver betrayed by his closest friend builds a lonely life around the gold he earns. When the gold vanishes and an abandoned child enters his cottage, Silas discovers a form of belonging that cannot be stored in a bag.",
+  "summaryAr": "يعيش نسّاج خانه أقرب أصدقائه حياة منعزلة لا تشغله فيها إلا مدخراته. وعندما يختفي الذهب وتدخل طفلة وحيدة بيته، يكتشف سِيلاس معنى للانتماء لا يمكن حفظه في كيس.",
+  "chapters": [
+    {
+      "title": "The Weaver from Elsewhere",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On the edge of Raveloe there was a cottage where a loom went on beating after most of the village had gone to bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its owner was a man called Silas Marner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He bought his bread and carried his cloth to the people who paid him, but he had few reasons to speak to them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children stared at him through the window until he turned his pale eyes in their direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas had once lived in a religious community in a town called Lantern Yard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had believed its people knew his character as well as he knew theirs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "William Dane, a friend he trusted like a brother, sometimes finished sentences for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One night Silas was watching a dying man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He woke suddenly to find the man dead and his own knife beside an empty bag."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Money belonging to the community had been taken."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas knew William had borrowed the knife."
+        },
+        {
+          "speaker": "Silas",
+          "text": "You can tell them where you got it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "William looked at the other men and did not answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They drew lots in the belief that God would show them the truth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The result went against Silas."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His fiancée broke off their engagement and later married William."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Raveloe no one asked Silas to defend himself, but no one asked what he had left behind either."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He discovered that work left less room for thought if he did it in the coldest part of the cottage, with nothing ready for his supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the end of the week he counted his pay."
+        }
+      ]
+    },
+    {
+      "title": "The Squire’s Sons",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Squire Cass lived in the largest house in the village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His sons, Godfrey and Dunstan, had learned how differently a father could speak in a crowded room and behind a door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey was expected to make a good marriage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dunstan knew he had already made a secret one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey’s wife, Molly, lived far enough away for him to pretend nothing required his immediate attention."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had a little girl."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey hoped to marry Nancy Lammeter, a woman he admired precisely because she would never solve a difficulty by hiding it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dunstan had borrowed money Godfrey owed the Squire and used the secret to make sure his brother would not complain."
+        },
+        {
+          "speaker": "Dunstan",
+          "text": "Tell Father about the money if you like. I can tell him the rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey sent him to sell a valuable horse instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dunstan took the horse hunting before the sale, tried a jump he could have avoided and came away on foot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In failing light he passed the weaver’s cottage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew Silas must have saved a considerable amount and noticed the door was not locked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas had gone out for a necessary errand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had turned his eyes towards an account of the week’s work many times that day, and thought again of the coins he would arrange beside the fire before he went to bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As he approached the cottage, he saw its light, thought of his supper and took the damp wood off his shoulders."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He heard nothing on the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then Dunstan was gone."
+        }
+      ]
+    },
+    {
+      "title": "The Empty Hiding Place",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "There was a loose place in the floor of the cottage where Silas had kept his gold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every evening he dug out the bags, poured the coins onto the table and handled them as carefully as his best thread."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not ask him to explain why he lived alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He never considered that they might one day leave him without warning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When his fingers reached the hiding place and found it empty, he searched the cottage in a deliberate order."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked behind the furniture, then searched the same places again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody had taught him how to look for something he knew he had not lost."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went to the village inn and tried to tell the men there what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time he wanted them to look at him and listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of them offered him a place by the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone asked if there were footprints, but rain would soon have washed them away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dolly Winthrop came to the cottage in the following days with something to eat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not think she could talk him out of his grief, and so much of her time was spent waiting for him to feel ready to talk back."
+        },
+        {
+          "speaker": "Dolly",
+          "text": "If you don’t want it tonight, leave it by the fire and try it in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not replace the bags."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could accept the food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doing this made it a little harder to think of the people of Raveloe as strangers he never needed to see again."
+        }
+      ]
+    },
+    {
+      "title": "The Child at the Hearth",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At the Squire’s party on New Year’s Eve, Godfrey was thinking about Nancy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the road outside the village, Molly struggled on through snow with their child in her arms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She meant to tell everyone at the party who she was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cold and the drug she depended on overcame her before she reached the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The child moved towards the nearest light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It came from Silas’s cottage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas had opened the door to look at the weather and stood unaware of his surroundings for a little while, as he sometimes did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he turned back to the fire, he saw gold on the hearth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment he thought he had recovered his treasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he reached down and touched soft hair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went outside and followed the small marks in the snow until he found Molly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor came from the Squire’s house but could do nothing for her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey recognised his wife and understood that the child was his."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked no question that might require him to say so before other people."
+        },
+        {
+          "speaker": "Godfrey",
+          "text": "Someone will have to find a place for the little girl."
+        },
+        {
+          "speaker": "Silas",
+          "text": "She’s found one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He held her under his coat while they talked around him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dolly offered to come the next morning and show him how to wash a child without filling the whole kitchen with water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home, Silas kept looking down to see whether the girl was still asleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had no experience of what to do when she woke."
+        }
+      ]
+    },
+    {
+      "title": "Learning to Belong",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Silas named the girl Eppie after his little sister."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he could not work for long without looking over his shoulder to see what she was doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If he lowered his head to the loom, she lowered hers too, though she had no work in front of her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she learned to walk, he noticed how many enticing things still stood within reach."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dolly told him that love did not excuse a child from learning what was safe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She suggested a punishment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas soon discovered that he found it harder to watch Eppie sit unhappily in a corner than Eppie found it to sit there."
+        },
+        {
+          "speaker": "Dolly",
+          "text": "Don’t make a rule you won’t keep. She’ll learn that better than the rule."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eppie made him ask people for things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She needed shoes, plants for a garden and help finding the people whose dogs she knew by name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Without noticing the moment it happened, Silas found himself invited into houses where once he had handed cloth over the doorstep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey married Nancy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They built a quiet life together but had no living children."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He felt sorrow each time he thought of the child walking to the weaver’s house and of the words he had not spoken at the Squire’s party."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Years passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eppie grew to be a young woman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted flowers by the cottage and asked Dolly’s son Aaron to help her make a garden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas stood beside them and held the strongest post, while Eppie decided where the gate should open."
+        }
+      ]
+    },
+    {
+      "title": "Something the Water Gave Up",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The land near Silas’s cottage was being drained for work on the fields."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As water ran out of an old pit, the men uncovered a body."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were things in the wet earth that Godfrey recognised as belonging to his brother Dunstan, and beside them were Silas’s two bags of gold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The news went around Raveloe quickly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas had thought about the money often when he first lost it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now he could still remember the exact weight of a bag, but he could not imagine putting it back under the floor each evening and calling that a life."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey returned to Nancy and told her that Eppie was his daughter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had hoped to tell her only when it could do no damage, and at last understood that waiting had made the damage worse."
+        },
+        {
+          "speaker": "Nancy",
+          "text": "I wish you had told me when she needed us."
+        },
+        {
+          "speaker": "Godfrey",
+          "text": "I was afraid I would lose you."
+        },
+        {
+          "speaker": "Nancy",
+          "text": "And you left her to someone who was more afraid of losing the child than of what people would say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went with him to Silas, not to punish him but to help him explain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They offered Eppie the chance to live with them and have what they could give her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey spoke of how much easier he could make her future."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas sat without saying anything, because he feared that anything he said would sound like a claim."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eppie took his hand before she answered."
+        }
+      ]
+    },
+    {
+      "title": "Eppie Answers for Herself",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey tried to say exactly what he could offer without claiming more than he deserved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A room in their house, clothes, help if she wished to marry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to be understood, and he wanted Eppie to be grateful before she had decided what she felt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Those two wishes made it hard for him to listen."
+        },
+        {
+          "speaker": "Eppie",
+          "text": "I know I’m your daughter. But I can’t choose a different father now just because his house is bigger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey looked at Silas."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Until then, he had imagined that if he was fair about the cost of raising Eppie, the weaver would see a good bargain."
+        },
+        {
+          "speaker": "Silas",
+          "text": "I didn’t bring her up so she would owe me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told Eppie that if she wanted to go, he would not stand in her way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him how he could still imagine she wished to live elsewhere when she had planned the garden around the place where he sat in the afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy heard the whole answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thanked Eppie for speaking plainly, asked if they could come and see her sometimes and walked home with Godfrey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had lost an expectation he could not properly call a right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eppie still hoped to marry Aaron."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not ask for a grander wedding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They wanted to know if he could live at the cottage so that Silas did not have to be alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The change left one practical question: there would have to be another chair in the kitchen."
+        }
+      ]
+    },
+    {
+      "title": "A Road That Led Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Eppie went with Silas on a visit to Lantern Yard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to know whether anyone had found out the truth about the theft for which he had been blamed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to see the place he had described and meet one person who remembered the young man he had been."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found busy streets and a factory on the ground where he thought the old rooms had stood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody could tell him where the congregation had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He walked around the corner a second time in case the road came back to him from a different direction, but it did not."
+        },
+        {
+          "speaker": "Silas",
+          "text": "I thought I would be able to go home knowing something."
+        },
+        {
+          "speaker": "Eppie",
+          "text": "You can go home knowing that we looked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he told Dolly about the visit, she did not insist that every loss needed an explanation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked if he and Eppie had found their way back together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was an answer he could give without any doubt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On their wedding day, Aaron and Eppie led their friends through the garden, which was now full of flowers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fruit trees were still young."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The gate Eppie had planned opened easily even for people carrying dishes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silas stood aside to let everyone pass and then noticed that he had been standing with his back to the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The village did not feel like a room full of strangers any more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could leave the people behind him to find their own way in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be a place for them by the time they reached the cottage."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "loom",
+      "lemma": "loom",
+      "pos": "noun",
+      "en": "a machine used to make cloth by crossing threads",
+      "ar": "نول لنسج القماش",
+      "examples": [
+        "The loom stood near a window.",
+        "She made a scarf on a small loom."
+      ]
+    },
+    {
+      "word": "drew lots",
+      "lemma": "draw lots",
+      "pos": "phrase",
+      "en": "made a decision by chance using slips or objects",
+      "ar": "أجروا قرعة عشوائية لاتخاذ قرار",
+      "examples": [
+        "We drew lots for the last seat.",
+        "Let’s draw lots to decide who goes first."
+      ],
+      "aliases": [
+        "draw lots"
+      ]
+    },
+    {
+      "word": "hearth",
+      "lemma": "hearth",
+      "pos": "noun",
+      "en": "the floor area in and around a fireplace",
+      "ar": "موقد البيت أو أرضيته",
+      "examples": [
+        "The dog slept beside the hearth.",
+        "She sat at the hearth to dry her shoes."
+      ]
+    },
+    {
+      "word": "drained",
+      "lemma": "drain",
+      "pos": "verb",
+      "en": "made water flow out of a place",
+      "ar": "صرّف الماء من مكان",
+      "examples": [
+        "They drained the flooded field.",
+        "The plumber drained the tank."
+      ],
+      "aliases": [
+        "drain"
+      ]
+    },
+    {
+      "word": "fiancée",
+      "lemma": "fiancée",
+      "pos": "noun",
+      "en": "a woman who has agreed to marry someone",
+      "ar": "خطيبة؛ امرأة وافقت على الزواج من شخص",
+      "examples": [
+        "He introduced us to his fiancée.",
+        "Her fiancée arrived from London."
+      ]
+    },
+    {
+      "word": "on foot",
+      "lemma": "on foot",
+      "pos": "phrase",
+      "en": "by walking rather than in a vehicle",
+      "ar": "سيرًا على الأقدام",
+      "examples": [
+        "We reached the station on foot.",
+        "Visitors must continue on foot."
+      ]
+    },
+    {
+      "word": "valuable",
+      "lemma": "valuable",
+      "pos": "adjective",
+      "en": "worth a lot of money",
+      "ar": "ثمين أو مرتفع القيمة المالية",
+      "examples": [
+        "They found a valuable coin.",
+        "A valuable painting hung in the hall."
+      ]
+    },
+    {
+      "word": "deliberate",
+      "lemma": "deliberate",
+      "pos": "adjective",
+      "en": "done slowly and with careful thought",
+      "ar": "متأنٍّ ومقصود",
+      "examples": [
+        "She took deliberate steps on the ice.",
+        "His answer was calm and deliberate."
+      ]
+    },
+    {
+      "word": "overcame",
+      "lemma": "overcome",
+      "pos": "verb",
+      "en": "became too strong for someone to resist",
+      "ar": "غلب شخصًا وأصبح أقوى من قدرته على المقاومة",
+      "examples": [
+        "Tiredness overcame him at the desk.",
+        "Fear overcame her when the lights went out."
+      ],
+      "aliases": [
+        "overcome"
+      ]
+    },
+    {
+      "word": "enticing",
+      "lemma": "enticing",
+      "pos": "adjective",
+      "en": "attractive in a way that makes someone want it",
+      "ar": "مغرٍ أو جذاب يدفع للرغبة فيه",
+      "examples": [
+        "An enticing smell came from the kitchen.",
+        "They sent an enticing offer."
+      ]
+    },
+    {
+      "word": "uncovered",
+      "lemma": "uncover",
+      "pos": "verb",
+      "en": "found something that had been hidden or covered",
+      "ar": "كشف شيئًا كان مخفيًا أو مغطّى",
+      "examples": [
+        "Workers uncovered an old wall.",
+        "The inquiry uncovered a mistake."
+      ],
+      "aliases": [
+        "uncover"
+      ]
+    },
+    {
+      "word": "claim",
+      "lemma": "claim",
+      "pos": "noun",
+      "en": "a statement that someone has a right to something",
+      "ar": "مطالبة بحق أو ادعاء الاستحقاق",
+      "examples": [
+        "She had a claim to part of the land.",
+        "His claim to the property was rejected."
+      ]
+    },
+    {
+      "word": "grander",
+      "lemma": "grand",
+      "pos": "comparative adjective",
+      "en": "larger or more impressive in appearance",
+      "ar": "أضخم أو أكثر فخامة في المظهر",
+      "examples": [
+        "The new hall was grander than the old one.",
+        "They wanted a grander celebration."
+      ],
+      "aliases": [
+        "grand"
+      ]
+    },
+    {
+      "word": "congregation",
+      "lemma": "congregation",
+      "pos": "noun",
+      "en": "people who gather for religious worship",
+      "ar": "جماعة تجتمع للعبادة",
+      "examples": [
+        "The congregation met on Sunday.",
+        "A member of the congregation brought flowers."
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Silas Marner",
+      "descriptionEn": "A betrayed weaver who finds connection by raising Eppie.",
+      "descriptionAr": "نسّاج تعرّض للخيانة ويجد صلة بالناس حين يربي إيبي."
+    },
+    {
+      "name": "Eppie",
+      "descriptionEn": "A spirited child who grows up and chooses to remain with the man who raised her.",
+      "descriptionAr": "طفلة مرحة تكبر وتختار البقاء مع الرجل الذي ربّاها."
+    },
+    {
+      "name": "Godfrey Cass",
+      "descriptionEn": "Eppie’s biological father, who hides his first marriage and later regrets his silence.",
+      "descriptionAr": "والد إيبي البيولوجي يخفي زواجه الأول ثم يندم على صمته."
+    },
+    {
+      "name": "Nancy Cass",
+      "descriptionEn": "Godfrey’s second wife, who responds to his confession with honesty and care.",
+      "descriptionAr": "زوجة غودفري الثانية، تستقبل اعترافه بالصراحة والاهتمام."
+    },
+    {
+      "name": "Dolly Winthrop",
+      "descriptionEn": "A patient neighbour who teaches Silas practical care and friendship.",
+      "descriptionAr": "جارة صبورة تعلّم سِيلاس كيف يعتني بالطفلة ويصادق الناس."
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "The noise after dark",
+      "titleAr": "الصوت بعد حلول الظلام",
+      "questionEn": "What does the loom still running at night suggest about Silas?",
+      "questionAr": "ماذا يوحي استمرار النول في العمل ليلًا عن سِيلاس؟",
+      "answerEn": "He gives almost all of his time to work because it gives him a routine without asking him to trust anybody.",
+      "answerAr": "يكرس معظم وقته للعمل لأنه يمنحه روتينًا لا يجبره على الوثوق بأحد.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Two kinds of inheritance",
+      "titleAr": "نوعان من الإرث",
+      "questionEn": "Why does Eppie refuse a richer house?",
+      "questionAr": "لماذا ترفض إيبي بيتًا أغنى؟",
+      "answerEn": "She already has a home made by years of care. Godfrey can offer money now, but cannot replace the life she and Silas made together.",
+      "answerAr": "لديها بالفعل بيت صنعته سنوات الرعاية. يستطيع غودفري تقديم المال، لكنه لا يستطيع استبدال الحياة التي بناها سِيلاس وإيبي معًا."
+    }
+  ]
+}

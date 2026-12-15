@@ -1,0 +1,829 @@
+{
+  "id": "cranford",
+  "title": "Cranford",
+  "author": "Elizabeth Cleghorn Gaskell",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/394",
+  "summaryEn": "Mary Smith visits a small town where good manners matter so much that people hardly admit they need help. Through friendship, loss and a bank failure, Cranford’s women discover how kindness can be both practical and discreet.",
+  "summaryAr": "تزور ماري سميث بلدة صغيرة لا يكاد الناس فيها يعترفون بحاجتهم إلى المساعدة حرصًا على المظاهر. وعبر الصداقة والفقد وإفلاس بنك، تكتشف نساء كرانفورد كيف يكون العطاء عمليًا ويحفظ الكرامة.",
+  "chapters": [
+    {
+      "title": "Rules for a Visit",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In Cranford there were rules for everything except grief."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I came back for a visit, the ladies explained that a call should last only a quarter of an hour, and that nobody ever spoke of needing to save money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If a household could afford one candle instead of two, the second candle was said to hurt the eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Captain Brown arrived with his two daughters and ruined that comfortable arrangement."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He declared that he lived on a modest income, as openly as if he had said it was raining."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Deborah Jenkyns regarded this as an unfortunate habit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She changed the subject to books."
+        },
+        {
+          "speaker": "Deborah",
+          "text": "I dare say you have read Dr Johnson, Captain."
+        },
+        {
+          "speaker": "Captain Brown",
+          "text": "I have, ma’am, but I’d rather read Dickens after supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Deborah looked at me as though he had said he preferred to eat his supper in the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Yet when a visitor’s parcel split open, it was the Captain who got down on the carpet and helped gather what had fallen out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His younger daughter Jessie joined him without looking around to see who was watching."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain’s eldest daughter was often ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I noticed that when Jessie came to talk at the door, she never let it close behind her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If her sister called, she could be upstairs in an instant."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Townspeople spoke of the Captain’s poor manners far more often than they spoke of that attention."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For my part, I could not decide that an exact quarter of an hour was always the correct length for a visit."
+        }
+      ]
+    },
+    {
+      "title": "A Book for Jessie",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Captain read stories in little pieces as he went about his business."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon near the railway, he saw a child in danger and ran to help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The child lived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain did not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We heard the news before anyone knew what to tell Jessie’s ill sister."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Deborah put aside the work in her lap, went to their house and came back with requests for linen, food and someone to sit quietly in the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not mention that she and the Captain had disagreed about books."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the elder daughter died soon afterwards, Jessie had no good reason to remain in Cranford and no clear place to go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A friend of the Captain, Major Gordon, came to see her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had known each other years before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He offered her a home, and in time she accepted him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I remember Jessie bringing Deborah a book she had found among her father’s things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not the kind of book Deborah would have chosen for herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took it with both hands."
+        },
+        {
+          "speaker": "Deborah",
+          "text": "You must tell me which part he liked best."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jessie looked down the page, but her eyes had filled and she could not read."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Deborah drew a chair close and began reading aloud, in the firm voice she used when she was determined not to cry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After they went away, I asked if she had changed her opinion of the book."
+        },
+        {
+          "speaker": "Deborah",
+          "text": "I have a new reason to finish it, Mary. That is not quite the same thing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She marked her place and did finish it, though I never heard her recommend it to anyone."
+        }
+      ]
+    },
+    {
+      "title": "The Man from the Farm",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "By my next long visit, Deborah was dead and her sister Matty had taken over their house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At times she still turned before she answered a question, as if Deborah might be in her usual chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew what her sister would have said about most things, but she was less certain what she believed herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "An invitation came from Mr Holbrook, who lived on a farm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty folded it along the old crease before giving it to me to read."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In their youth he had wanted to marry her, and her family had thought he was not a suitable match."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had not been cruel; they had been quite sure of themselves, which did almost as well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the farm, Mr Holbrook gave us an enormous dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When peas proved difficult to pick up with a fork, he used his knife, so naturally that everyone else had to decide whether to laugh or follow him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty, who would not have touched the peas that way at home, tried it and smiled."
+        },
+        {
+          "speaker": "Holbrook",
+          "text": "You always enjoyed the garden best, Matty. Will you see what I’ve done with it?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He showed her a tree he had planted many years earlier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I walked far enough ahead to give them a few minutes alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He later went to Paris, returned ill and died before Matty saw him again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked me once to help find an old handkerchief she had folded away years ago."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I found it beside a ribbon, and said nothing when she wore the ribbon, faded side out, the following Sunday."
+        }
+      ]
+    },
+    {
+      "title": "The Letters in a Drawer",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One evening Matty showed me a small bundle of family letters which she meant to put in the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reading them, we grew so interested in the people who had kept them that we let the fire go out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her brother Peter had once tried to make his classmates laugh by dressing in Deborah’s clothes and carrying an imitation baby out in public."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The town stared, his father punished him harshly, and Peter ran away to sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty read one letter from their mother in a voice hardly louder than a breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had written that there would always be a place for her son if only he would come home."
+        },
+        {
+          "speaker": "Mary",
+          "text": "Did none of you know where he was?"
+        },
+        {
+          "speaker": "Matty",
+          "text": "We heard of him sometimes, but never in time to send an answer. Then we heard nothing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had been young when he left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There had been a vase in the room when his father caught him, and for years she had been unable to look at it without thinking how quickly the house had changed that afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked what she remembered about Peter himself when she was not thinking of the trick."
+        },
+        {
+          "speaker": "Matty",
+          "text": "He used to bring me things he thought I might like. Not good things, always. Things he’d noticed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day I spoke to my father about men who knew the ships and trading houses abroad."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A letter could go much farther than a visit in Cranford."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I only had to find someone who would know where to start looking."
+        }
+      ]
+    },
+    {
+      "title": "The Night of the Alarms",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Miss Pole heard of robberies in neighbouring towns and came over with news of an important discovery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A suspicious man had looked through a window, she said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As the window was hers, she had immediately drawn the curtain and could tell us little else about him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was also a story about Signor Brunoni, a travelling conjuror who advertised extraordinary tricks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At an entertainment he made an object vanish in front of our eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Pole decided there was a clear connection between this skill and the missing property people had talked about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A little while later we learned that Brunoni was really Samuel Brown, an Englishman who had served abroad."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was now seriously ill and had been unable to earn money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His wife had a daughter to care for and few people to call on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was hard to reconcile the frightening person of the stories with the tired man lying in a borrowed bed."
+        },
+        {
+          "speaker": "Miss Pole",
+          "text": "I always said there might be a proper explanation, if only someone made the inquiries."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ladies made the useful inquiries at last."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They sent broth and wine, found a better doctor and arranged help for Mrs Brown."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told us about India and about a kind Englishman she had known near the place where she had lived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Something in her account made me wonder if he could be Peter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wrote another letter with what she had told me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty did not need a new uncertainty put beside the old one, so I told her only that I had some writing to finish."
+        }
+      ]
+    },
+    {
+      "title": "A Promise on Paper",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Matty had placed her money in a bank that people described as safe mainly because it had always been there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it failed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The notices were put up near the bank door, and men stood around reading them without speaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty saw a frightened farmer with one of the bank’s notes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She accepted it and gave him money she could ill afford to part with."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She felt the name printed on it ought to stand for a promise; when it did not, she wanted to honour that promise as far as she could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, at home, she asked me whether she might have made a great mistake."
+        },
+        {
+          "speaker": "Mary",
+          "text": "You could have kept the money. You could not have kept your reason for being glad of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That did not change the sums."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Without her investments Matty would have very little to live on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked some friends to meet me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ladies arrived at different times so that Matty would not see a procession going past."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Everybody could give something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody wanted her to know exactly how much."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first we tried to decide who had been most generous."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This did not last: each woman seemed to think the amount she could give was too small to name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Martha, Matty’s servant, offered something different."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was going to marry Jem Hearn, and they planned to have a home of their own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty could live with them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The person who had been least expected to understand the difficulties of keeping a house turned out to have thought through them first."
+        }
+      ]
+    },
+    {
+      "title": "Tea and Accounts",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We decided Matty could sell tea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The counter was not impressive, but I liked the small tins my father had recommended and the careful labels we made for them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty worried that another shopkeeper would take her business as an insult."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to ask him before she bought any stock, and he assured her he sold many other things besides tea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The first customer brought a child."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty spent longer choosing a piece of sugar for him than she spent measuring what his mother had come to buy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I added the sums that evening, I found that her wish to round every amount down had made her profit disappear."
+        },
+        {
+          "speaker": "Mary",
+          "text": "If you mean to go on helping people through the shop, there has to be something left over for the shop."
+        },
+        {
+          "speaker": "Matty",
+          "text": "Then we must find a rule I can remember while someone is looking at me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We marked the prices plainly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Martha kept the household moving and protected Matty’s quiet hours as fiercely as if quiet were something she had been paid to guard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A stranger might have thought the house changed only by the arrival of tea tins."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought it had changed because more people were looking after it than ever before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then an unfamiliar man came in from the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His clothes showed a long journey and he carried no parcel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matty asked if he wished to buy something."
+        },
+        {
+          "speaker": "Peter",
+          "text": "If you have a cup to spare, that will do nicely, Matty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She looked at him a second time before she remembered to put the cup down."
+        }
+      ]
+    },
+    {
+      "title": "A Place for Peter",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Peter had been away so long that he knew little of the rooms he was entering, although Matty remembered exactly where he used to stand in them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had received a letter I had sent after speaking to Mrs Brown."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He talked about his travels with great confidence and sometimes filled a gap in his recollection with a story better than the truth was likely to be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What he remembered without any need to improve it was the way Matty had waited for him at a window when they were children."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to make sure she would not have to earn her living across a counter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could provide for her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The tea trade ended, but no one spoke sharply of the enterprise that had kept her looking forward to the next morning."
+        },
+        {
+          "speaker": "Matty",
+          "text": "I don’t know how I shall thank all the people who helped me. Some of them have never admitted they did."
+        },
+        {
+          "speaker": "Peter",
+          "text": "Then we must arrange for them to come often enough to be thanked in other ways."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was very successful at this work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He brought friends together who had quarrelled and found splendid reasons for doing what had merely seemed kind to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cranford remained proud of its customs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People still attempted to make calls of fifteen minutes and still talked about keeping an elegant household."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew which of those customs mattered to me now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I visited again, I stayed well beyond a quarter of an hour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody mentioned how late it was until somebody wanted another pot of tea."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "modest income",
+      "lemma": "modest income",
+      "pos": "phrase",
+      "en": "a small but steady amount of money a person earns",
+      "ar": "دخل محدود لكنه منتظم",
+      "examples": [
+        "She lived on a modest income.",
+        "They managed well on a modest income."
+      ]
+    },
+    {
+      "word": "match",
+      "lemma": "match",
+      "pos": "noun",
+      "en": "a suitable person to marry in this context",
+      "ar": "شريك زواج مناسب في هذا السياق",
+      "examples": [
+        "Her family thought he was a good match.",
+        "She wanted to choose her own match."
+      ]
+    },
+    {
+      "word": "conjuror",
+      "lemma": "conjuror",
+      "pos": "noun",
+      "en": "a performer who makes things appear or disappear by tricks",
+      "ar": "مؤدّي خدع سحرية",
+      "examples": [
+        "The conjuror borrowed my hat.",
+        "The children watched the conjuror quietly."
+      ]
+    },
+    {
+      "word": "inquiries",
+      "lemma": "inquiry",
+      "pos": "plural noun",
+      "en": "questions asked to learn what happened",
+      "ar": "استفسارات لمعرفة ما حدث",
+      "examples": [
+        "I made inquiries about the lost package.",
+        "Her inquiries led to the owner."
+      ],
+      "aliases": [
+        "inquiry"
+      ]
+    },
+    {
+      "word": "parcel",
+      "lemma": "parcel",
+      "pos": "noun",
+      "en": "something wrapped for carrying or sending",
+      "ar": "طرد أو رزمة مغلّفة",
+      "examples": [
+        "The parcel arrived at noon.",
+        "She left a parcel at the door."
+      ]
+    },
+    {
+      "word": "put aside",
+      "lemma": "put aside",
+      "pos": "phrasal verb",
+      "en": "stopped using something and moved it out of the way",
+      "ar": "وضع شيئًا جانبًا وتوقف عن استخدامه",
+      "examples": [
+        "I put aside the map to help him.",
+        "She put aside her book when the door opened."
+      ]
+    },
+    {
+      "word": "linen",
+      "lemma": "linen",
+      "pos": "uncountable noun",
+      "en": "household cloth items, especially sheets and towels",
+      "ar": "أقمشة المنزل مثل الملاءات والمناشف",
+      "examples": [
+        "She changed the linen before the guests arrived.",
+        "The nurse asked for fresh linen."
+      ]
+    },
+    {
+      "word": "crease",
+      "lemma": "crease",
+      "pos": "noun",
+      "en": "a line made by folding paper or cloth",
+      "ar": "أثر طيّ في الورق أو القماش",
+      "examples": [
+        "There was a crease in the letter.",
+        "Iron out the crease before the meeting."
+      ]
+    },
+    {
+      "word": "faded",
+      "lemma": "fade",
+      "pos": "adjective",
+      "en": "having lost some of its original colour",
+      "ar": "باهت اللون أو فقد بعض لونه",
+      "examples": [
+        "The faded curtains needed replacing.",
+        "He wore a faded blue shirt."
+      ],
+      "aliases": [
+        "fade"
+      ]
+    },
+    {
+      "word": "imitation",
+      "lemma": "imitation",
+      "pos": "noun",
+      "en": "a copy made to look or seem like the real thing",
+      "ar": "تقليد أو نسخة تشبه الأصل",
+      "examples": [
+        "The ring was an imitation.",
+        "They made an imitation of a famous painting."
+      ]
+    },
+    {
+      "word": "procession",
+      "lemma": "procession",
+      "pos": "noun",
+      "en": "a group of people moving in an orderly line",
+      "ar": "موكب أو طابور يسير بانتظام",
+      "examples": [
+        "We watched the procession cross the bridge.",
+        "There was a procession through the town."
+      ]
+    },
+    {
+      "word": "ill afford",
+      "lemma": "ill afford",
+      "pos": "phrase",
+      "en": "can hardly afford to lose, spend or do something",
+      "ar": "بالكاد يستطيع تحمّل خسارة أو إنفاق أو فعل شيء",
+      "examples": [
+        "We can ill afford another delay.",
+        "She could ill afford to lose the only key."
+      ]
+    },
+    {
+      "word": "profit",
+      "lemma": "profit",
+      "pos": "noun",
+      "en": "the money left after the costs are paid",
+      "ar": "الربح بعد خصم التكاليف",
+      "examples": [
+        "The bakery made a small profit.",
+        "They used their profit to buy equipment."
+      ]
+    },
+    {
+      "word": "stock",
+      "lemma": "stock",
+      "pos": "noun",
+      "en": "goods kept ready to sell",
+      "ar": "بضاعة أو مخزون جاهز للبيع",
+      "examples": [
+        "The shop ordered more stock.",
+        "They have no winter coats in stock."
+      ]
+    },
+    {
+      "word": "admitted",
+      "lemma": "admit",
+      "pos": "verb",
+      "en": "accepted or said that something was true",
+      "ar": "أقرّ أو اعترف بحقيقة شيء",
+      "examples": [
+        "He admitted he had missed the train.",
+        "She admitted that she was worried."
+      ],
+      "aliases": [
+        "admit"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Mary Smith",
+      "descriptionEn": "The observant visitor and narrator, who organises help without humiliating anyone.",
+      "descriptionAr": "الزائرة والراوية الملاحِظة، تنظم المساعدة دون إحراج."
+    },
+    {
+      "name": "Miss Matty",
+      "descriptionEn": "A shy and generous woman who lets others help when the bank fails.",
+      "descriptionAr": "امرأة خجولة وكريمة تقبل المساعدة بعد انهيار البنك."
+    },
+    {
+      "name": "Deborah Jenkyns",
+      "descriptionEn": "Matty’s formal elder sister, whose kindness is stronger than her prejudices.",
+      "descriptionAr": "شقيقة ماتي الكبرى الرسمية التي يغلب لطفها أحكامها."
+    },
+    {
+      "name": "Peter Jenkyns",
+      "descriptionEn": "Matty’s long-absent brother who returns and restores her security.",
+      "descriptionAr": "شقيق ماتي الغائب طويلًا، يعود ويعيد إليها الاستقرار."
+    },
+    {
+      "name": "Martha",
+      "descriptionEn": "A practical servant who offers Matty a home rather than pity.",
+      "descriptionAr": "خادمة عملية تعرض على ماتي بيتًا بدل الشفقة."
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "The extra candle",
+      "titleAr": "الشمعة الإضافية",
+      "questionEn": "Why do the ladies say the second candle hurts their eyes?",
+      "questionAr": "لماذا تقول السيدات إن الشمعة الثانية تؤذي عيونهن؟",
+      "answerEn": "They need to save money but would rather describe using one candle as a choice about comfort.",
+      "answerAr": "يحتجن إلى التوفير لكنهن يفضلن وصف استعمال شمعة واحدة بأنه اختيار للراحة.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Help without an audience",
+      "titleAr": "مساعدة بلا جمهور",
+      "questionEn": "Why do the friends meet separately before helping Matty?",
+      "questionAr": "لماذا تتوافد الصديقات في أوقات مختلفة لمساعدة ماتي؟",
+      "answerEn": "They want her to have enough money without feeling that her problems are being watched. The careful timing protects her privacy.",
+      "answerAr": "يردن أن تحصل على ما يكفيها دون أن تشعر أن الجميع يراقب مشكلتها؛ التوقيت المتفرق يحفظ خصوصيتها."
+    }
+  ]
+}

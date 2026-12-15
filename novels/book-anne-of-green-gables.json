@@ -1,0 +1,910 @@
+{
+  "id": "anne-of-green-gables",
+  "title": "Anne of Green Gables",
+  "author": "L. M. Montgomery",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/45",
+  "summaryAr": "آن توصل مزرعة الجملونات الخضراء بالخطأ. مع مارِيلا وماثيو وديانا، تتعلم إن الانتماء مش معناه إنها تبطل تحلم؛ وفي النهاية تختار طريقًا جديدًا يقرّبها من بيتها من غير ما تتخلى عن دراستها.",
+  "characters": [
+    {
+      "name": "Anne Shirley",
+      "descriptionAr": "بطلة واسعة الخيال تتعلم الفرق بين خسارة حلم واختيار طريق مختلف.",
+      "descriptionEn": "An imaginative girl who learns the difference between losing a dream and choosing a different path."
+    },
+    {
+      "name": "Marilla Cuthbert",
+      "descriptionAr": "صريحة وعملية، واهتمامها بآن بيظهر في الأفعال قبل الكلام.",
+      "descriptionEn": "Direct and practical. She shows that she cares about Anne through what she does before she says it aloud."
+    },
+    {
+      "name": "Matthew Cuthbert",
+      "descriptionAr": "هادئ وخجول، وأول شخص يطلب إن آن تفضل في البيت.",
+      "descriptionEn": "Quiet and shy. He is the first person to ask that Anne be allowed to stay."
+    },
+    {
+      "name": "Diana Barry",
+      "descriptionAr": "صديقة آن المقرّبة؛ صداقتهما تعدّي سوء تفاهم كبير.",
+      "descriptionEn": "Anne’s closest friend. Their friendship survives a serious misunderstanding."
+    },
+    {
+      "name": "Gilbert Blythe",
+      "descriptionAr": "زميل ومنافس، ثم صديق يساعد آن من غير ما يطلب مقابل.",
+      "descriptionEn": "A classmate and rival who becomes a friend. He helps Anne without asking for anything in return."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "battered",
+      "lemma": "batter",
+      "pos": "adjective",
+      "en": "Old and damaged from repeated use.",
+      "ar": "قديم ومتهالك من كثرة الاستخدام.",
+      "examples": [
+        "He carried a battered suitcase.",
+        "I found a battered old book."
+      ]
+    },
+    {
+      "word": "orchard",
+      "lemma": "orchard",
+      "pos": "noun",
+      "en": "A place where fruit trees are grown.",
+      "ar": "بستان أشجار فاكهة.",
+      "examples": [
+        "We walked through an orchard.",
+        "The orchard is full of apple trees."
+      ]
+    },
+    {
+      "word": "quarrel",
+      "lemma": "quarrel",
+      "pos": "noun",
+      "en": "An angry disagreement.",
+      "ar": "خلاف أو مشاجرة.",
+      "examples": [
+        "They had a quarrel at school.",
+        "The two friends ended their quarrel."
+      ]
+    },
+    {
+      "word": "homesick",
+      "lemma": "homesick",
+      "pos": "adjective",
+      "en": "Sad because you are away from home.",
+      "ar": "مشتاق للبيت وزعلان لبعدك عنه.",
+      "examples": [
+        "I felt homesick on the first day.",
+        "She called her family when she felt homesick."
+      ]
+    },
+    {
+      "word": "scholarship",
+      "lemma": "scholarship",
+      "pos": "noun",
+      "en": "Money or support that helps someone study.",
+      "ar": "منحة دراسية.",
+      "examples": [
+        "She won a scholarship to study music.",
+        "He applied for a scholarship."
+      ]
+    },
+    {
+      "word": "bend",
+      "lemma": "bend",
+      "pos": "noun",
+      "en": "A place where a road turns.",
+      "ar": "منحنى أو لفة في الطريق.",
+      "examples": [
+        "The shop is just after the bend.",
+        "Slow down before the bend."
+      ]
+    },
+    {
+      "word": "unpack",
+      "lemma": "unpack",
+      "pos": "verb",
+      "en": "To take things out of a bag or box.",
+      "ar": "يفرّغ الشنطة أو الصندوق.",
+      "examples": [
+        "You can unpack your bag here.",
+        "I need to unpack before dinner."
+      ]
+    },
+    {
+      "word": "slate",
+      "lemma": "slate",
+      "pos": "noun",
+      "en": "A flat board that pupils once wrote on with chalk.",
+      "ar": "لوح صغير كان الطلاب يكتبوا عليه بالطباشير.",
+      "examples": [
+        "He wrote his name on the slate.",
+        "The pupil cleaned her slate."
+      ]
+    },
+    {
+      "word": "cordial",
+      "lemma": "cordial",
+      "pos": "noun",
+      "en": "A sweet fruit drink, often mixed with water.",
+      "ar": "شراب فاكهة مُحلّى، غالبًا بيتخفف بالمية.",
+      "examples": [
+        "She poured some orange cordial.",
+        "Add cold water to the cordial."
+      ]
+    },
+    {
+      "word": "recited",
+      "lemma": "recite",
+      "pos": "verb",
+      "en": "Said a poem or other text aloud, usually from memory.",
+      "ar": "ألقى نصًا أو قصيدة من الذاكرة.",
+      "examples": [
+        "She recited a short poem.",
+        "He recited the first two lines."
+      ]
+    },
+    {
+      "word": "admitting",
+      "lemma": "admit",
+      "pos": "verb",
+      "en": "Saying that something is true, often when it is hard to say.",
+      "ar": "يعترف بحاجة حتى لو صعب يقولها.",
+      "examples": [
+        "She is admitting she made a mistake.",
+        "Admitting you need help is normal."
+      ]
+    },
+    {
+      "word": "collapsed",
+      "lemma": "collapse",
+      "pos": "verb",
+      "en": "Fell down suddenly because the body was too weak to stand.",
+      "ar": "وقع فجأة لأن جسمه ما قدرش يقف.",
+      "examples": [
+        "He collapsed after the race.",
+        "She collapsed on the stairs."
+      ]
+    },
+    {
+      "word": "bearable",
+      "lemma": "bearable",
+      "pos": "adjective",
+      "en": "Not so hard or unpleasant that you cannot put up with it.",
+      "ar": "ممكن تتحمّله.",
+      "examples": [
+        "The wind made the heat bearable.",
+        "A short break made the work bearable."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Surprise at the Station",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Matthew Cuthbert reached the station as the last passengers were leaving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was supposed to collect a boy who could help on the farm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, a thin girl sat on a wooden bench with a battered bag at her feet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She stood up as soon as she saw him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had been imagining that, if nobody came, she would sleep in the cherry tree beside the platform."
+        },
+        {
+          "speaker": "Anne",
+          "text": "I hope you don't mind that I made up a story about you before you arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matthew was too shy to explain the mistake in public."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He lifted her bag into the carriage and drove towards Green Gables."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The road passed under white branches that nearly touched above their heads."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne talked about all the places she had lived, but stopped suddenly when the evening light fell across a pond."
+        },
+        {
+          "speaker": "Anne",
+          "text": "Could I call it the Lake of Shining Waters?"
+        },
+        {
+          "speaker": "Matthew",
+          "text": "You can call it anything you like."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the farm, Marilla came out wiping flour from her hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She looked behind Anne, as if the boy might be hiding in the carriage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Anne understood what had happened, her face changed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was not the first house where someone had wanted a different child."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked whether she ought to keep her shoes on for the journey back."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "You aren't going anywhere tonight."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "There is supper on the table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the little upstairs room, Anne set her bag down without opening it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Matthew stayed in the kitchen after his usual bedtime."
+        },
+        {
+          "speaker": "Matthew",
+          "text": "We asked for someone to help us."
+        },
+        {
+          "speaker": "Matthew",
+          "text": "Perhaps we're the ones who could help her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marilla made no promise, but she carried a second blanket upstairs and left it at the end of the bed."
+        }
+      ]
+    },
+    {
+      "title": "A Kindred Spirit",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next day Marilla heard that a neighbour might take Anne instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she met the woman, however, she saw how quickly the woman began listing jobs for a child to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the drive home, Anne tried to keep herself from asking questions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She counted the fence posts until she lost her place."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "You can unpack when we get back."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "You may stay, if you want to try living with us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne wanted to say something grand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the end she pressed her face against Marilla's coat and said nothing at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her first visitor was Rachel Lynde, who took one look at Anne and criticised her thin arms and red hair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne told Rachel exactly what she thought of people who gave cruel opinions nobody had asked for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening Marilla sent Anne to apologise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne made the speech unusually dramatic, but the words at its centre were honest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel admitted that her own words had been unkind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Across the fields lived Diana Barry, who was the same age as Anne."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The girls met among the trees at the edge of the orchard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Diana listened while Anne described the sort of friend she had always wanted: someone who could share a secret and still laugh when a plan went wrong."
+        },
+        {
+          "speaker": "Diana",
+          "text": "You mean a friend who won't laugh at you?"
+        },
+        {
+          "speaker": "Anne",
+          "text": "A friend who knows the difference between laughing at me and laughing with me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Diana offered her a berry from her basket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne accepted it as if she had been given a medal."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After that, a light in either bedroom window meant the other girl should look towards the orchard the next morning."
+        }
+      ]
+    },
+    {
+      "title": "The School Slate",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Anne arrived at the village school ready to learn all the names in the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She soon learnt one boy's name for a different reason."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gilbert Blythe wanted her attention."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she would not look round, he tugged her braid and made a joke about its colour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heat rose to her face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before she had time to think, she brought her slate down on his head and broke it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The teacher punished Anne in front of the class without asking how the quarrel had started."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gilbert tried to explain his share of the blame, but the teacher sent him back to his seat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After school, Gilbert waited by the gate."
+        },
+        {
+          "speaker": "Gilbert",
+          "text": "I wanted to make you laugh."
+        },
+        {
+          "speaker": "Gilbert",
+          "text": "I should have stopped when you turned away."
+        },
+        {
+          "speaker": "Anne",
+          "text": "Then you must find someone else to amuse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For several days she insisted she would study at home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marilla let the quarrel cool, then took her into town to buy a new slate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not pretend that Gilbert's joke was harmless."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She also asked what Anne would do the next time someone tried to embarrass her."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "You can choose not to break your own things over somebody else's foolishness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne went back to class and began watching the marks the teacher wrote beside their names."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gilbert usually came first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next month Anne beat him in spelling, and he beat her in arithmetic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He gave her a little nod when the results went up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne folded her hands on her desk and looked very hard at the blackboard, but the competition had already made both of them better."
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Bottle",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Marilla let Anne invite Diana to tea while the adults were away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne set out the best plates and found a bottle she believed contained raspberry cordial."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Diana drank several glasses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long she complained that the room seemed to move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne helped her home and was horrified to discover that the bottle had contained wine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Barry decided that Anne had done it on purpose, and forbade the friendship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne tried to apologise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Barry heard her out, but closed the door without changing her mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For weeks the girls spoke only in passing at school."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne had never known that a room full of people could feel so empty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One evening Diana rushed to Green Gables."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her little sister Minnie May was struggling to breathe, and the adults were away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne had cared for young children before she came to the farm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went straight to the Barry house, recognised what was wrong and stayed with the child while Matthew found a doctor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not stop to think about the quarrel."
+        },
+        {
+          "speaker": "Diana",
+          "text": "Will she be all right?"
+        },
+        {
+          "speaker": "Anne",
+          "text": "The doctor is coming."
+        },
+        {
+          "speaker": "Anne",
+          "text": "Hold my hand if it helps."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the doctor arrived, he said Anne's quick action had mattered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Afterwards Mrs Barry visited Green Gables to apologise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had judged Anne's intention without listening to her explanation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne did not make her repeat the apology."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was already watching the path, hoping to see Diana at the gate."
+        },
+        {
+          "speaker": "Mrs Barry",
+          "text": "If you're free this afternoon, I think Diana would like you to stay for tea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time the jug on the table held water and the girls could hardly stop laughing."
+        }
+      ]
+    },
+    {
+      "title": "A Dress with Full Sleeves",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At school, Anne wrote stories so full of disasters that Diana sometimes had to put the pages down to catch her breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their new teacher, Miss Stacy, liked the girls' energy but asked Anne to describe what really happened in one ordinary room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne stared at the blank paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A real teaspoon on a real table felt much harder to write about than a castle on fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matthew noticed another difficulty that Anne never mentioned to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At a village gathering, all the other girls wore dresses with full sleeves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne's best dress was plain and narrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went into the village to buy cloth, lost his nerve at the counter and came home with something he had never meant to buy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last he asked Rachel for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She chose the material and made the dress in secret."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Anne opened the parcel, she first looked at the sleeves and then at Matthew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew that standing in a shop and asking for something unusual took more courage from him than making a speech took from anybody else."
+        },
+        {
+          "speaker": "Anne",
+          "text": "I shall remember that you noticed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the concert she recited a poem beautifully, though a few hours earlier she had been sure she would forget every line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She used the little pause that Miss Stacy had taught her and could hear the room grow quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home she talked less than usual."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The night felt large and clear, and for once she didn't need to invent anything to make it interesting."
+        }
+      ]
+    },
+    {
+      "title": "The Race to Queen's",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Miss Stacy offered to help the older students prepare for Queen's Academy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Exams meant extra lessons and evenings indoors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne wanted to do well, not only to finish ahead of Gilbert, but because a scholarship might make university possible."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marilla made space on the kitchen table for her books and pretended she did not notice when study ran past bedtime."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Queen's, Anne found that she missed the sound of Matthew's boots outside the kitchen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her first room was much smaller than she had imagined."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She unpacked her books, looked out at an unfamiliar street and wondered whether wanting a larger life had been a mistake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her classmates were homesick too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once Anne discovered that, she could invite someone over without feeling that she was admitting defeat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She worked beside the others in the library."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gilbert was still among the best students, but Anne began to understand that his good marks took work, not just cleverness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the end of the course, Anne learnt she had won the scholarship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gilbert had won a medal."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two pieces of news did not cancel each other, and Anne quietly congratulated him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither knew how to turn that brief moment into a longer conversation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at Green Gables, Matthew listened to her tell the story twice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was tired and looked older than she remembered, but he smiled whenever she mentioned the scholarship."
+        },
+        {
+          "speaker": "Matthew",
+          "text": "I wouldn't trade you for all the boys in the world."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne had spent years collecting beautiful words."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could think of none she wanted more than those."
+        }
+      ]
+    },
+    {
+      "title": "A Different Road",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The following morning bad news arrived about the bank where Matthew and Marilla kept their savings."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Matthew tried to go about his ordinary work, but collapsed and died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After the funeral, Anne kept expecting to hear a familiar footstep at the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She caught herself starting sentences for someone who could no longer answer them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marilla's eyes had also been troubling her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A doctor told her that she must stop reading and sewing so much if she wanted to protect her sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She began talking about selling Green Gables."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no sense, she said, in keeping a farm she could not manage by herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne walked up the road until she could see the roof through the trees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought about university, about the work that had earned her scholarship and about the woman who had once put a second blanket on her bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she went home and told Marilla she would teach near Avonlea and study in her own time."
+        },
+        {
+          "speaker": "Marilla",
+          "text": "Don't make a decision just because you're afraid I can't bear mine."
+        },
+        {
+          "speaker": "Anne",
+          "text": "I'm not giving up learning."
+        },
+        {
+          "speaker": "Anne",
+          "text": "I'm choosing where to do it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not an easy decision."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That made it feel more real, not less."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That night Anne sat with Marilla outside the house after supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The orchard was turning dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a while each of them felt free to grieve without trying to protect the other."
+        }
+      ]
+    },
+    {
+      "title": "The Bend in the Road",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The nearest school needed a teacher, but the job had already been offered to Gilbert."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he learnt Anne's plans, he gave up the post and accepted work farther away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That allowed Anne to teach in Avonlea and still spend evenings at Green Gables with Marilla."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not asked anyone to tell Anne what he had done."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel told her anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne met him on the road near the farm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For once she spoke before she had prepared a speech."
+        },
+        {
+          "speaker": "Anne",
+          "text": "Thank you."
+        },
+        {
+          "speaker": "Anne",
+          "text": "I think I owe you an apology that is years late."
+        },
+        {
+          "speaker": "Gilbert",
+          "text": "I earned the first half of that quarrel."
+        },
+        {
+          "speaker": "Gilbert",
+          "text": "But I've had enough of the second half."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne laughed and offered him her hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They continued walking and found that they had plenty to say when neither was trying to win."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They spoke about the pupils they might teach, the books they meant to read and the places they still wanted to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At her gate, Anne looked back towards the bend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she first came to Green Gables, she had needed to invent all kinds of wonders to make the road bearable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now she knew it by heart, and it could still surprise her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the same road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What lay beyond the bend was not the future she had just imagined at Queen's, but she would no longer mistake a different future for the end of one."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Anne arrives at the Green Gables farm by mistake. With Marilla, Matthew and Diana, she learns that belonging somewhere does not mean she has to stop dreaming. In the end she chooses a new path that keeps her close to home without giving up her education.",
+  "reflections": [
+    {
+      "titleEn": "A second blanket",
+      "titleAr": "بطانية تانية",
+      "questionEn": "Marilla does not promise that Anne can stay. What does the second blanket tell us that her words do not?",
+      "questionAr": "ماريلا ما وعدتش آن إنها هتفضل. البطانية التانية بتقول لنا إيه الكلام ما قالوش؟",
+      "answerEn": "Marilla is not ready to make a decision, but she notices what Anne needs and quietly makes sure she is warm. Her action shows care before she is ready to express it in words.",
+      "answerAr": "ماريلا لسه مش جاهزة تاخد قرار، بس لاحظت آن محتاجة إيه وحرصت من غير كلام إنها تدفّى. تصرّفها بيبيّن اهتمامها قبل ما تبقى جاهزة تعبّر عنه بالكلام.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "The bend in the road",
+      "titleAr": "المنعطف في الطريق",
+      "questionEn": "What does the bend in the road come to represent for Anne? Why is it important that the road itself has not changed?",
+      "questionAr": "المنعطف في الطريق بقى بيرمز لإيه بالنسبة لآن؟ وليه مهم إن الطريق نفسه ما اتغيّرش؟",
+      "answerEn": "On the first journey, Anne uses her imagination to make an uncertain road easier to face. At the end, the familiar road can still surprise her. The bend represents a future she cannot fully see: a change of direction, not the end of her plans.",
+      "answerAr": "في الرحلة الأولى، آن بتستخدم خيالها عشان تقدر تواجه طريق ما تعرفوش. في النهاية الطريق المألوف لسه يقدر يفاجئها. المنعطف بيمثّل مستقبل مش شايفاه بالكامل: تغيير اتجاه، مش نهاية خططها."
+    }
+  ]
+}

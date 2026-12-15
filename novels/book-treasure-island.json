@@ -1,0 +1,2178 @@
+{
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/120",
+  "summaryAr": "عندما يجد جيم هوكينز خريطة في صندوق بحّار، يبحر إلى جزيرة بحثًا عن كنز القبطان فلنت. يكتشف أن الطباخ لونغ جون سيلفر ليس الصديق الذي ظنه، وأن بعض أفراد الطاقم يخططون للاستيلاء على السفينة. بين الخريطة والتمرد ولقاء رجل تُرك في الجزيرة لسنوات، يتعلّم جيم الفرق بين الشجاعة والتهور، ولماذا يصعب أحيانًا الحكم على الناس من موقف واحد.",
+  "characters": [
+    {
+      "name": "Jim Hawkins",
+      "descriptionAr": "راوي القصة وبطلها؛ يبدأ صبيًا يساعد أسرته في النُّزل ثم يتعلّم أن الفضول والشجاعة يحتاجان إلى حسن التقدير.",
+      "descriptionEn": "Jim tells the story and is at the centre of it. He starts out as a boy helping his family at their inn, then learns that curiosity and courage need good judgement."
+    },
+    {
+      "name": "Long John Silver",
+      "descriptionAr": "طباخ السفينة وقائد المتمرّدين؛ ذكي ودود حين يناسبه ذلك، ويخلط المصلحة بالخوف والوفاء على نحو يصعّب الحكم عليه.",
+      "descriptionEn": "The ship’s cook leads the mutineers. He is clever and friendly when it suits him, and his choices mix self-interest, fear and loyalty in ways that make him hard to judge."
+    },
+    {
+      "name": "Billy Bones",
+      "descriptionAr": "بحّار هارب يحمل خريطة فلنت؛ يظهر أثر الخوف من الماضي حتى في اللحظات التي يحاول فيها السيطرة على الجميع.",
+      "descriptionEn": "A sailor on the run who carries Flint’s map. Fear of his past shows through even when he is trying to control everyone around him."
+    },
+    {
+      "name": "Doctor Livesey",
+      "descriptionAr": "طبيب رزين يعتني بالجرحى من الطرفين، ويختار التفاوض عندما يفيد أكثر من إظهار القوة.",
+      "descriptionEn": "A calm doctor who cares for injured people on both sides and chooses to negotiate when it is more useful than showing strength."
+    },
+    {
+      "name": "Captain Smollett",
+      "descriptionAr": "قبطان السفينة؛ يبدو قليل المجاملة، لكن احتياطه وتحملّه للمسؤولية يحميان من معه.",
+      "descriptionEn": "The captain can seem blunt, but he keeps people safe by thinking ahead and taking responsibility for them."
+    },
+    {
+      "name": "Squire Trelawney",
+      "descriptionAr": "مموّل الرحلة، كريم ومتحمس؛ ثقته الزائدة وسرعة كلامه تضع الطاقم في خطر.",
+      "descriptionEn": "He pays for the voyage and is generous and enthusiastic. His confidence in other people and his habit of speaking too freely put the crew at risk."
+    },
+    {
+      "name": "Ben Gunn",
+      "descriptionAr": "بحّار تُرك في الجزيرة ثلاث سنوات، وخبرته بها تغيّر مصير الجميع.",
+      "descriptionEn": "A sailor who has been left on the island for three years. What he knows about the island changes everyone’s plans."
+    },
+    {
+      "name": "Mrs Hawkins",
+      "descriptionAr": "أم جيم؛ تتمسك بحق أسرتها وتختار أن تثق بابنها من غير أن تخفي خوفها عليه.",
+      "descriptionEn": "Jim’s mother insists on what her family is owed. She chooses to trust Jim without hiding that she is worried about him."
+    },
+    {
+      "name": "Israel Hands",
+      "descriptionAr": "بحّار خبير يحتاج جيم إلى معرفته بالملاحة، بينما يحاول هو استعادة السيطرة على السفينة.",
+      "descriptionEn": "An experienced sailor whose guidance Jim needs to steer the ship, even as Hands tries to take control of it himself."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "headland",
+      "lemma": "headland",
+      "pos": "noun",
+      "en": "a high point of land extending into the sea",
+      "ar": "رأس بري مرتفع ممتد داخل البحر",
+      "examples": [
+        "We walked to the headland before sunset.",
+        "You can see the headland from the boat."
+      ]
+    },
+    {
+      "word": "chest",
+      "lemma": "chest",
+      "pos": "noun",
+      "en": "a large strong box used for storing or carrying things",
+      "ar": "صندوق كبير ومتين لحفظ الأغراض أو نقلها",
+      "examples": [
+        "She left her boots inside the wooden chest.",
+        "The old chest was too heavy to carry alone."
+      ]
+    },
+    {
+      "word": "magistrate",
+      "lemma": "magistrate",
+      "pos": "noun",
+      "en": "an official who deals with cases in a local court",
+      "ar": "قاضٍ أو مسؤول قضائي ينظر في القضايا المحلية",
+      "examples": [
+        "The magistrate listened to both witnesses.",
+        "He explained what had happened to the magistrate."
+      ]
+    },
+    {
+      "word": "chart",
+      "lemma": "chart",
+      "pos": "noun",
+      "en": "a map used for finding a route at sea",
+      "ar": "خريطة ملاحية لتحديد المسار في البحر",
+      "examples": [
+        "Check the chart before you enter the harbour.",
+        "The chart shows two rocks near the coast."
+      ]
+    },
+    {
+      "word": "crutch",
+      "lemma": "crutch",
+      "pos": "noun",
+      "en": "a support that helps someone walk when they cannot put full weight on both legs",
+      "ar": "عكاز يساعد على المشي عند صعوبة الاعتماد على الساقين",
+      "examples": [
+        "He leaned on a crutch while he waited.",
+        "She used a crutch after hurting her ankle."
+      ]
+    },
+    {
+      "word": "shore",
+      "lemma": "shore",
+      "pos": "noun",
+      "en": "the land along the edge of a sea, lake or river",
+      "ar": "الشاطئ أو الضفة عند حافة الماء",
+      "examples": [
+        "The waves carried the little boat towards the shore.",
+        "We watched the boats from the shore."
+      ]
+    },
+    {
+      "word": "ashore",
+      "lemma": "ashore",
+      "pos": "adverb",
+      "en": "onto or on land from the water or a ship",
+      "ar": "إلى اليابسة أو على البر بعد مغادرة السفينة أو الماء",
+      "examples": [
+        "The crew went ashore for lunch.",
+        "The boat brought the travellers safely ashore."
+      ]
+    },
+    {
+      "word": "spring",
+      "lemma": "spring",
+      "pos": "noun",
+      "en": "a place where water flows naturally out of the ground",
+      "ar": "نبع ماء يخرج طبيعيًا من الأرض",
+      "examples": [
+        "We filled our bottles at the spring.",
+        "The path follows a stream back to its spring."
+      ]
+    },
+    {
+      "word": "mutineers",
+      "lemma": "mutineer",
+      "pos": "plural noun",
+      "en": "members of a crew who rebel against their captain or other person in command",
+      "ar": "أفراد طاقم يتمرّدون على قائدهم",
+      "examples": [
+        "The captain had lost the trust of the mutineers.",
+        "The crew refused to join the mutineers."
+      ]
+    },
+    {
+      "word": "anchor",
+      "lemma": "anchor",
+      "pos": "noun",
+      "en": "a heavy object lowered from a boat to hold it in one place",
+      "ar": "مرساة تُنزل من القارب لتثبيته في مكانه",
+      "examples": [
+        "They raised the anchor at dawn.",
+        "The anchor held the boat in the bay."
+      ]
+    },
+    {
+      "word": "ground",
+      "lemma": "ground",
+      "pos": "verb (nautical)",
+      "en": "to make a ship touch the bottom so that it cannot move freely",
+      "ar": "يجعل السفينة تلامس القاع فتجنح أو تتوقف",
+      "examples": [
+        "The captain grounded the boat on a sandy beach.",
+        "At low tide the boat might ground in the channel."
+      ]
+    },
+    {
+      "word": "rigging",
+      "lemma": "rigging",
+      "pos": "uncountable noun",
+      "en": "the ropes and other equipment that support and control a sailing ship’s masts and sails",
+      "ar": "الحبال والمعدات التي تثبّت الصواري وتتحكم في الأشرعة",
+      "examples": [
+        "A sailor checked the rigging before the storm.",
+        "The wind whistled through the rigging."
+      ]
+    },
+    {
+      "word": "stand between",
+      "lemma": "stand between",
+      "pos": "phrasal expression",
+      "en": "to protect someone by putting oneself between them and a threat",
+      "ar": "يقف بين شخص وما يهدده لحمايته",
+      "examples": [
+        "I stood between the dog and the frightened child.",
+        "The lawyer stood between the family and a costly mistake."
+      ]
+    },
+    {
+      "word": "break cover",
+      "lemma": "break cover",
+      "pos": "idiom",
+      "en": "to leave a hiding place and become visible",
+      "ar": "يخرج من مخبئه فيصبح ظاهرًا",
+      "examples": [
+        "The rabbit broke cover when it heard the gate.",
+        "They waited for the fox to break cover."
+      ],
+      "aliases": [
+        "broke cover"
+      ]
+    },
+    {
+      "word": "put in",
+      "lemma": "put in",
+      "pos": "phrasal verb (nautical)",
+      "en": "to stop at a harbour during a voyage",
+      "ar": "ترسو أو تتوقف في ميناء أثناء رحلة بحرية",
+      "examples": [
+        "The ship put in at a small port for the night.",
+        "We put in at Plymouth to buy food."
+      ]
+    },
+    {
+      "word": "handful",
+      "lemma": "handful",
+      "pos": "noun",
+      "en": "An amount that can fit in one hand, or a small number.",
+      "ar": "حفنة تملأ إيد واحدة، أو عدد قليل.",
+      "examples": [
+        "She dropped a handful of stones.",
+        "Only a handful of people came."
+      ]
+    },
+    {
+      "word": "telescope",
+      "lemma": "telescope",
+      "pos": "noun",
+      "en": "An instrument for seeing things that are far away.",
+      "ar": "منظار للأشياء البعيدة.",
+      "examples": [
+        "He watched the ship through a telescope.",
+        "They bought a small telescope."
+      ]
+    },
+    {
+      "word": "packet",
+      "lemma": "packet",
+      "pos": "noun",
+      "en": "A small wrapped collection of things.",
+      "ar": "رزمة صغيرة ملفوفة.",
+      "examples": [
+        "A packet of letters lay on the desk.",
+        "She bought a packet of seeds."
+      ]
+    },
+    {
+      "word": "precaution",
+      "lemma": "precaution",
+      "pos": "noun",
+      "en": "Something done now to reduce the risk of trouble later.",
+      "ar": "احتياط بيتعمل لتقليل خطر بعدين.",
+      "examples": [
+        "Take some water as a precaution.",
+        "They locked the gate as a precaution."
+      ]
+    },
+    {
+      "word": "barrel",
+      "lemma": "barrel",
+      "pos": "noun",
+      "en": "A large round container, often made of wood.",
+      "ar": "برميل كبير، غالبًا خشبي.",
+      "examples": [
+        "Water was kept in a barrel.",
+        "He rolled the barrel into the yard."
+      ]
+    },
+    {
+      "word": "aboard",
+      "lemma": "aboard",
+      "pos": "adverb",
+      "en": "On or onto a ship, train, or aircraft.",
+      "ar": "على متن سفينة أو وسيلة نقل.",
+      "examples": [
+        "They climbed aboard.",
+        "Everyone aboard was safe."
+      ]
+    },
+    {
+      "word": "bandages",
+      "lemma": "bandage",
+      "pos": "noun",
+      "en": "Strips of cloth used to cover or support an injury.",
+      "ar": "ضمادات بتغطي الإصابة أو تسندها.",
+      "examples": [
+        "We need fresh bandages.",
+        "The nurse changed the bandages."
+      ]
+    },
+    {
+      "word": "current",
+      "lemma": "current",
+      "pos": "noun",
+      "en": "A movement of water in one direction.",
+      "ar": "تيار مائي ماشي في اتجاه معيّن.",
+      "examples": [
+        "The current carried the leaves away.",
+        "They swam against the current."
+      ]
+    },
+    {
+      "word": "worthless",
+      "lemma": "worthless",
+      "pos": "adjective",
+      "en": "Having no value or practical use.",
+      "ar": "مالهوش قيمة أو فائدة.",
+      "examples": [
+        "The broken clock was worthless.",
+        "They found worthless pieces of paper."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Guest at the Admiral Benbow",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Before the island, there was an inn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It stood above a small bay in the west of England, with a road at the back and a strip of wet sand at the foot of the hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On calm days I could hear the sea from my bed; on rough ones I heard the shutters all night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had never travelled farther than the next town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a stranger came up the road with a sailor’s chest on a little cart, and nothing seemed quite as far away as it used to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His coat was stained with salt, and a pale scar ran down one cheek."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He stood in our doorway and examined the bay as though he were buying it."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Does your door shut properly, lad?"
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "When the wind isn’t against it, sir."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Good enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He tipped a handful of coins onto the table and told my father to call him Captain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning he climbed the hill with a small telescope, and in the afternoon he sat with his back to the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At night he sang to himself, slowly at first and then so loudly that the fishermen could hear him from the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought he was lonely until he made me an offer."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "A silver coin every month, if you keep an eye out for a sailor with one leg."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "A friend of yours?"
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "You won’t ask me that a second time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After that, every shadow on the road looked like a man with a wooden leg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I dreamed that one was coming up the stairs, pausing outside each room to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile my father grew weaker, and my mother was often up before sunrise to do the work of two people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain stopped paying for his room, but she had too much else to think about to challenge him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One evening Doctor Livesey came to see my father and stayed by the fire after his visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the Captain tried to silence the room with a shout, the doctor simply carried on talking."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Do you mean to ignore me, sir?"
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "I mean to finish my sentence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain rose so quickly that his chair fell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Livesey put down his cup."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Look at me, Captain."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "If you make another threat in this house, you’ll have to explain it to a magistrate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain looked from the doctor to the door, then picked up his chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I’d never seen him give way before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later that night, when I took him a candle, he seemed ashamed of himself."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Your doctor has a clear head."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Keep people like that near you, Jim."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the first kind advice he had given me, and I wish I’d asked what was troubling him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead I looked out of the window, half expecting a figure on the hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The person who eventually came looking for the Captain had two legs, and I let him in myself."
+        }
+      ]
+    },
+    {
+      "title": "The Man by the Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The stranger arrived on a clear morning, while the Captain was out on the cliff."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said he was an old friend and then asked me to stand where he could see both of my hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I noticed two fingers were missing from his left hand, but it was the way he watched the window that made me wish I had called my mother."
+        },
+        {
+          "speaker": "Black Dog",
+          "text": "Where does your friend Billy sleep?"
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "There’s no Billy here."
+        },
+        {
+          "speaker": "Black Dog",
+          "text": "Then tell me what you call the fellow who looks at the sea all day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was still trying to think of an answer when the latch lifted."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Black Dog, is it?"
+        },
+        {
+          "speaker": "Black Dog",
+          "text": "It’s been a long time, Bill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain’s weather-brown face went grey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They began to speak quietly, so I could hear only a word or two, and one of them was Flint."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then there was a crash, the door flew open, and Black Dog ran for the road with the Captain behind him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Captain stopped halfway across the yard and caught hold of the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A moment later he was on the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Livesey told him that he might not survive another shock, but the Captain cared more about the chest upstairs."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Flint was my captain once, Jim."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "The men who sailed with him believe I have something that belongs to them."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Can’t we take it to the doctor?"
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "You think I haven’t thought of that?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When my father died a few days later, I was so tired I could no longer tell which of my fears belonged to a dream."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a blind man called Pew caught my arm on the road and made me lead him inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He pressed a piece of paper into the Captain’s palm and left before I could follow him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The paper had a black circle on one side and a time on the other."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "Ten o’clock."
+        },
+        {
+          "speaker": "Billy Bones",
+          "text": "If they’d only given me till morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He tried to stand, but fell before I could reach him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time my mother came down, he was dead."
+        },
+        {
+          "speaker": "Mrs Hawkins",
+          "text": "He owes us for weeks, Jim."
+        },
+        {
+          "speaker": "Mrs Hawkins",
+          "text": "We’ll take what is due and not a penny more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody in the village would come back with us, although one man rode away to warn the coast officers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother and I unlocked the chest ourselves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beneath two fine pistols and a coat that looked unworn, I found a bag of coins and a flat packet wrapped against the weather."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother counted while I listened to the clock."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Leave it, Mother."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "There’s somebody outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We made it as far as the little bridge before her knees gave way, so I helped her down behind its low stone wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A party of men broke into the inn and began calling to Pew from upstairs."
+        },
+        {
+          "speaker": "Dick",
+          "text": "The money’s here, but the paper’s gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pew ordered them to look again, certain the paper mattered more than any of the money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then horses came rattling down the hill, and the men scattered, leaving him in the road where one of the riders struck him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I held my mother’s hand until I could no longer hear them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only then did I remember that the flat packet was inside my coat."
+        }
+      ]
+    },
+    {
+      "title": "A Cross in Red Ink",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I took the packet to Doctor Livesey as soon as my mother was safe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was dining with Squire Trelawney, whose front room was bigger than the whole ground floor of our inn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I meant to wait in the passage, but the Squire pulled up a chair and asked me what I had brought."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor put another log on the fire before he opened the wrappings."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Let Jim tell it from the beginning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I reached the part about the men searching the chest, the Squire was no longer touching his dinner."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "Do you think it could be Captain Flint’s money?"
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "I think we should look before we decide what to call it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were two things inside: a little book full of dates and sums, and a folded chart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The figures in the book suggested that Flint had divided the money from many captured ships."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The chart showed an island with two narrow harbours, a hill in the middle and a cross drawn in red ink."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A few words near the cross said that most of Flint’s fortune lay there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Livesey smoothed the corner of the page, but the Squire was already on his feet."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "I’ll go straight to Bristol and buy a ship."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "We’ll have the finest crew in England."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "What do you think the men who came to Jim’s inn will do if they hear about it?"
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "Who’s going to tell them?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor looked directly at him."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "Very well, Doctor."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "I’ll say as little as I can."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was to go as cabin boy, and the doctor promised to keep an eye on me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Even that promise did not make it easy to tell my mother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had lost her husband and had to repair a damaged inn, and now she was being asked to watch her son go away."
+        },
+        {
+          "speaker": "Mrs Hawkins",
+          "text": "Is it the gold you want, Jim?"
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "A little, perhaps."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Mostly I want to see what’s beyond the headland."
+        },
+        {
+          "speaker": "Mrs Hawkins",
+          "text": "Then remember that wanting to come home is just as sensible as wanting to leave."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Squire arranged for someone to help her while I was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That simple kindness made me trust him more than anything he had said about treasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Weeks later a letter came announcing that he had bought the Hispaniola and found us a cook named Long John Silver, who had helped him hire several men."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The letter said that Silver had lost a leg in his years at sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I read that sentence three times, but the Squire described him as respected and honest, and I wanted to believe him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I left the inn, the tide was low and the boats stood crooked on the sand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The mark on the chart was no bigger than the head of a pin, yet it had drawn my eyes away from everything I knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother walked with me as far as the bend in the road, gave me the scarf she had mended the previous night, and went back without waving."
+        }
+      ]
+    },
+    {
+      "title": "The Man at the Spyglass",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In Bristol the masts stood so close together that they looked like bare trees in winter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had to push past fish sellers, men carrying ropes and women selling hot pies before I found the inn called the Spyglass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver was behind the counter, shifting his weight onto a plain wooden crutch as he reached for a plate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His sleeves were rolled up, and he was laughing at a joke I hadn’t heard."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "You’re the boy the Squire wrote about."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Jim Hawkins, sir."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "John will do, Jim."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "If you spend a month calling the cook sir, the rest of them will think I’ve bought the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was nothing frightening about his smile until I caught sight of Black Dog slipping out at the other end of the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver sent two men after him at once."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "He was in my inn; I saw his hand."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Then you did well to speak up."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "A man who owes me for his breakfast is very likely to have more serious habits."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two men returned without him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I accepted Silver’s explanation, and by the time we reached the ship I had told him about my mother and nearly told him about the chart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He didn’t ask about the chart, which was one of the reasons I trusted him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who didn’t trust the situation at all was Captain Smollett, the captain hired by the Squire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He called us into his cabin before we sailed."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "Everybody on the docks seems to know the purpose of this voyage, yet no one asked me about the men you took on."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "I bought a sound ship and employed experienced sailors."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "All the more reason to put the people you know in the cabins nearest yours and keep the supplies beside them."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Does that mean you doubt the crew?"
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "It means I’ve never needed to announce what I doubt in order to take a sensible precaution."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Trelawney objected to his manner but agreed to his requests."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought Smollett a cold man because he never tried to be liked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the same reason I thought Silver warm: he remembered which sailor’s son was ill and could make a gloomy room laugh before he put the dinner on the table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of his better tricks was to know when the joke should end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When a small green parrot came marching along his forearm, I was the one who asked his name."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Captain Flint."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "After the pirate?"
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "A parrot doesn’t choose his own name."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "And this one knows more voyages than most men on the dock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the turn of the tide the ship began to move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I watched the last warehouses pass and wondered how I would tell my mother how it felt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not one of the words I thought of seemed large enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver held out a mug of tea and told me to drink it before I went off to find a quiet corner to be homesick in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I laughed because the idea seemed impossible."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the end of the first day, I had found the corner."
+        }
+      ]
+    },
+    {
+      "title": "What the Apple Barrel Heard",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We sailed for weeks without seeing more than a passing ship and a line of seabirds."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I learned to carry a full plate along a sloping deck and to tell which ropes not to step on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If the ship rolled harder than usual, Silver moved twice as carefully and finished the job before the rest of us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was easy to imagine that, with him aboard, even a quarrel would turn out well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then on the evening before we sighted land, I climbed into an almost empty apple barrel to reach the last fruit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I sat down inside it for a minute and must have closed my eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I heard Silver’s voice coming closer, I wondered whether it would make him laugh to find me there."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "How old are you, Dick?"
+        },
+        {
+          "speaker": "Dick",
+          "text": "Old enough to take my share."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I didn’t ask if you could count it."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I asked if you knew what you stood to lose if we moved too soon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The deck creaked as another man came near."
+        },
+        {
+          "speaker": "George Merry",
+          "text": "We’ve waited long enough, John."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Let the captain get us to the right harbour."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Let the gentleman with the chart do the work of finding the chest."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Then we can tell them who’s sailing home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had never before heard Silver’s voice go quite so flat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He named several men who had sailed with Flint, men I had seen laughing around a table in Bristol."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he said a younger sailor who refused to join would soon learn what loyalty meant, and I felt the inside of the barrel grow cold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone reached down past my shoulder, feeling for an apple."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I drew my arm back so sharply that my elbow hurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the hand could come any lower, a man shouted from above us that land was ahead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The others went running to the rail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I waited until I could count to ten without losing my place, then pulled myself out and walked, as slowly as I could, towards the captain’s cabin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor had to ask me twice what I wanted."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "I need to tell you something, and they mustn’t see you stop me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He kept his eyes on the chart and asked me to bring a light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once the door was closed, I repeated every word I could remember."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "I hired those men myself."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Then you can help us count the people you hired who still answer to the captain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We could only be sure of a small group."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Smollett gave no sign that this was a surprise he had half expected."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "Tomorrow I’ll give the crew leave to go ashore."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "They’re impatient, and men can’t seize a ship they aren’t standing on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside the cabin I could smell the first scent of the island, a rank, damp smell that reached us long before dawn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought of the red cross I had wanted so badly to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was still where Flint had drawn it, but everything it promised had changed."
+        }
+      ]
+    },
+    {
+      "title": "The Man Who Had Been Left",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The island appeared in the morning as a green hump cut across by a grey hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its trees seemed to grow straight from the water, and birds called deep inside them where we couldn’t see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Captain Smollett gave leave to some of the crew as planned, and when their boats went down I made my first serious mistake as a sailor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I slipped into one of them without asking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told myself I could find out what the mutineers meant to do, but mostly I could not stand another minute of waiting aboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver called after me as I jumped into the shallows."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Easy, Jim."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "There’s no prize for the first man to lose his way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I left him to his laugh and ran inland."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The leaves were so thick that, after a little while, I couldn’t see the water and had to listen for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I heard voices and stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver was talking to a steady sailor called Tom, one of the men the captain had hoped to keep."
+        },
+        {
+          "speaker": "Tom",
+          "text": "I won’t promise anything to you I haven’t already promised to the captain."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "If you walk away, I can’t answer for what happens."
+        },
+        {
+          "speaker": "Tom",
+          "text": "You never could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I heard a shout and after it a terrible silence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I dared to look, Tom lay motionless with Silver standing over him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I ran again, but now I was running away from something and not towards anything at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A figure moved between the bushes at my right, fast as an animal."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "Wait, wait, will you?"
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "Is your ship English?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He stepped into the light wearing pieces of cloth tied together where his clothes had worn out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had fair hair, a burnt face and the manner of a man who had saved everything he meant to say for a single conversation."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I’m Ben Gunn."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I’ve been on this island three years, and I can still tell you exactly how good a piece of cheese would taste."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "How did you get here?"
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I came with Flint the first time."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "The second time I told another crew we could find his money, and when we didn’t, they left me here to look for it on my own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked whether he knew Silver, and Ben drew back as if I had said the name of a dangerous animal."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "Tell your decent gentleman I want a passage home."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "Tell him I have something he’ll want to hear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before I could ask what he meant, the sound of a shot carried from the shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben pointed past the trees to where a flag had appeared above a wooden fence."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "There’s Flint’s old fort down there, and a spring inside it."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I should think your friends have moved themselves in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took me far enough to see the gate, then refused to come any closer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he vanished, he told me that if I ever needed a boat, he’d made one himself and hidden it under the white rock by the shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Just then a figure at the gate recognised my scarf and called me by name."
+        }
+      ]
+    },
+    {
+      "title": "The Flag over the Fence",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "It was the doctor who let me into the fort."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside the fence a log house stood on a patch of sand, and beside it water bubbled from a spring."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ship’s party had brought in supplies and lost a good man in the landing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had also lifted the flag above the roof where the mutineers could see it."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Doesn’t that tell them exactly where we are?"
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "They know where we are."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "It tells them we know it too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told them what had happened to Tom and what I had learned from Ben."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor listened closely, but would ask me nothing more about Ben until he had seen for himself what sort of man he was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The night was hot despite a wind off the water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Two sailors took turns watching while the rest of us tried to sleep with the sand creeping through the boards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning, a man’s white cloth appeared in the trees, and behind it came Silver."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He walked carefully across the open ground and sat down without an invitation."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I’ve come to see what we can save between us."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "You can save the time it takes me to ask why you’re here."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I want Flint’s chart."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "You all sail home with us, or we leave you here with supplies and send a ship back."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "If your men surrender, I’ll answer for their lives until they can be taken before a court."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "You won’t get the chart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver looked at the low roof and the gaps in the fence, then at each of us."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "You were a wise man at sea, Captain."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I don’t see that the same rules apply on land."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "I haven’t changed my answer, John."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of us helped Silver stand up, and he never asked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He used the wall and his crutch together, slowly enough to show us he had time to spare."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I tried to keep my temper when he passed me."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Give my regards to the Squire, Jim."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His men rushed the fence later that morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the smoke cleared I saw the captain fall, and the doctor and I pulled him into the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The attack did not last long, but the hours after it seemed to take all day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wounded men spoke in quiet voices, and the water at the spring was no longer enough to cool anybody’s face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Livesey said the captain would live if he stayed still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he put more bandages beside me, left the fort and headed straight in the direction of Ben’s hiding place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I looked through the trees towards the harbour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Hispaniola still lay at anchor, with men on board who could sail her away whenever they chose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "And to my left the white rock stood so clearly above the low water that I thought I could walk straight to it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew I should tell the Squire what I meant to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I also knew he would tell me to stay."
+        }
+      ]
+    },
+    {
+      "title": "The Ship without a Master",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I took bread, left by the back of the fence and kept the white rock between myself and the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Near the shore I found Ben’s boat under a mat of dead leaves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was low and round, a skin stretched over a light frame, and it turned in a circle the first time I tried to move it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It carried me all the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I waited until the light had gone and let the current take me close to the ship’s anchor line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Above me two men were quarrelling, each just sober enough to understand the other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were so busy that nobody noticed when the Hispaniola pulled free of her anchor and began to drift."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had meant to return immediately to shore, but the big ship passed too close."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her side rose out of the darkness beside me; my boat spun away, and I caught hold of hanging rope with both hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next thing I knew, I was halfway up the ship and there was nothing underneath me I could trust to fall into."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On deck I found a sailor I knew as Israel Hands, badly hurt and unable to rise, and the other man did not move at all."
+        },
+        {
+          "speaker": "Israel Hands",
+          "text": "Water, if you’ve brought any."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "I haven’t."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "I’ll fetch some if you tell me where we are."
+        },
+        {
+          "speaker": "Israel Hands",
+          "text": "You’re master of the ship, by the look of it."
+        },
+        {
+          "speaker": "Israel Hands",
+          "text": "You tell me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was water in the cabin, but no one to take the wheel and no one on the shore who knew where I was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Hands drank, then watched me with a different kind of interest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew a narrow beach on the northern side and thought we could ground the ship there if the wind held."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I needed him to tell me when to turn; he needed me to stand and do it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For half an hour we spoke to each other as politely as men carrying a tray between them."
+        },
+        {
+          "speaker": "Israel Hands",
+          "text": "Slower now, Jim."
+        },
+        {
+          "speaker": "Israel Hands",
+          "text": "Hold her where she is."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The trees slid so near I thought I could touch them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I saw his reflection in the cabin glass, and realised he had never meant to share the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I scrambled up the rigging as he came after me, shouting the name of a man I was not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the struggle I took a cut across my shoulder, and he fell into the water beside the ship and did not rise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said his name once when everything was still, as if that might change what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Hispaniola settled on the soft ground without breaking apart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At low tide she would be easy to leave, and at high tide perhaps we could float her again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I climbed down when I could reach the bottom and waded to shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then I had stopped thinking of how pleased my friends would be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I began to wish that one of them had known where to come looking."
+        }
+      ]
+    },
+    {
+      "title": "The Door That Opened the Wrong Way",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I walked across the island in darkness, keeping the hill on my right and listening for the spring I remembered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I saw the fort’s fence, the relief I felt almost knocked the sense out of me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went straight in at the gate, surprised to find it loose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside the house a parrot called from above my head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had heard that voice often enough on the ship to know who would be somewhere near it."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Well, look who’s come in for supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver lit a small fire, and in its light I counted six men I would never have chosen to meet together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither the doctor nor the captain was there."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Your friends moved out."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I didn’t have to force the door."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Where are they?"
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Safe enough to bargain, which will have to satisfy you for the moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said I could join his men and share what they found."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said I would not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I saw what that answer did to their faces, I was angry enough to tell them what I had done with the ship."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "If you can’t find her, that’s because I took her away."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "And whatever you do to me, you won’t learn where she is by shouting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One man moved too quickly towards me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver stood in his way, and neither of them spoke until the other men had stopped moving."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "He’s worth something alive, and you’d do well to remember it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men went outside to talk, and I heard them arguing about whether Silver still deserved to lead them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the space beside the fire he told me, in a much lower voice, that he expected to face the law if he ever reached home."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I stand between you and them tonight."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "You may be able to stand between me and a court when all this is over."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "I’ll tell the truth about what you do."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "That’s not quite what I asked for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He accepted it all the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When his men came back, they handed him a black mark like the one Pew had given Billy Bones."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They blamed him for losing the ship, allowing me to speak and failing to find the treasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver listened without shifting his face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he took a folded chart from inside his coat and held it out towards the light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men recognised Flint’s writing at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They crowded around him, talking like friends again and forgetting, for a few minutes, what they had come in to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The chart was the very one the doctor had opened in the Squire’s house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I tried to understand why Doctor Livesey had given it up, and could think of no answer that made me feel less alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver went to sleep with his back against the wall and a hand on the chart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I stayed by the fire, listening to his breathing and waiting for daylight."
+        }
+      ]
+    },
+    {
+      "title": "A Song among the Trees",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The doctor arrived the next morning calling to the men as though he had come to an ordinary house to see ordinary patients."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He dressed a wound, handed out the last of some medicine and asked if he might speak to me outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver had someone move back from the gate and went with us as far as the fence."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Jim, did you hide the ship?"
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "She’s on a beach at the north end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor’s face showed his surprise for only a moment."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Come with me now."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "I can bring you back by a different road."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Silver trusted me to stay while I spoke to you."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Points for keeping your word, Jim, although I wish you had chosen a better man to give it to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He would not explain why he had surrendered the chart with Silver close enough to hear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He just told me that when we reached the cross I ought to pay attention to what was in front of me."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "And see that you keep the boy close, John."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "He was the one who said he’d stay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the doctor went back into the woods and the mutineers took the chart to the spring, where the light was better."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They seemed to have imagined their gold so often that they were already quarrelling about how to spend it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went with them because I was still their prisoner, though Silver now spoke of me as his companion."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We climbed through wet trees to open ground with long views of the bay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every time we stopped, Silver checked the directions against a place he could see, and I looked for any sign of the captain’s people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the foot of a great tree we found a sailor’s bones, oddly placed so that they pointed across the island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One man said Flint had left the body as a sign."
+        },
+        {
+          "speaker": "George Merry",
+          "text": "If he knew we’d come, he might still know we’re here."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "A man who can think shouldn’t be afraid to do it."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "There’s nothing in these woods that isn’t there in daylight too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nevertheless he spoke more quietly when we went on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We reached a shaded part of the hill and heard someone singing the old tune Billy used to sing by the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The voice was far away, then near again, as if the wood had no fixed size."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men stopped with their eyes on the leaves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Even I could almost believe that Flint had come back to take charge of his island."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "That isn’t Flint."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I know that voice, and so do some of you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He called out Ben Gunn’s name without waiting for an answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I understood then that Silver had been turning old fear into jokes as long as he had been at sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The frightened men began to walk again, faster than before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last we saw a break in the trees and a patch of disturbed earth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was indeed a hole where Flint had buried his chest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But somebody else had been there first."
+        }
+      ]
+    },
+    {
+      "title": "Beneath the Wrong Tree",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A broken board lay at the bottom of the hole, with a mark on it that one of the sailors said was Flint’s."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men dropped down to search the soil with their hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They turned up a few worthless pieces and one old coin that seemed to make them angrier than finding nothing at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver looked into the pit for a long time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he moved close beside me and handed me back the small knife I had lost the night I came into the fort."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "Best stick together now, Jim."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "You brought them here."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "The map brought them."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "They won’t bother making the distinction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A red-faced sailor named George Merry climbed out of the hole and turned to face Silver."
+        },
+        {
+          "speaker": "George Merry",
+          "text": "You could have walked us round this island all day."
+        },
+        {
+          "speaker": "George Merry",
+          "text": "Is that what you wanted?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before Silver answered, a shout came from the trees behind us, and several men broke cover."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I recognised the doctor’s hat and the quick shape of Ben at his elbow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The mutineers scattered down the hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver and I waited until our rescue party stepped into the open, not quite believing that the change could come so fast."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I hope you’ll all remember that I put in a great many lonely mornings on that hole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben had found the gold during his years alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had carried it in small loads to a cave across the island, in a stretch of rock the mutineers never bothered to search."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the doctor found Ben and heard what he had done, the chart had become worth giving away."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "Letting them have an empty hole seemed a reasonable price for getting our wounded safely out of the fort."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We followed Ben along a ledge above the sea until a dark opening appeared below a shelf of rock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beside a little fire inside it sat the captain, pale but smiling for the first time since we had left England."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "So I hear you’ve been sailing my ship, Hawkins."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "Not very well, Captain."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "You kept her off the rocks and found a beach."
+        },
+        {
+          "speaker": "Captain Smollett",
+          "text": "That sounds like sailing to me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told me not to let the praise go to my head; next time, he said, I was to tell somebody where I was going."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Squire came to the cave entrance and looked at Silver without offering his hand."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "You’ll have a place on the ship as far as the next port."
+        },
+        {
+          "speaker": "Squire Trelawney",
+          "text": "That’s more than you ever offered us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver rubbed the brim of his hat."
+        },
+        {
+          "speaker": "Long John Silver",
+          "text": "I’ll take it, sir."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The cave smelled of salt, damp canvas and the food Ben had kept ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only after I had eaten did I get up to look at the treasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were coins of different sizes, some so old I couldn’t read them, stacked where their cold shine caught the light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I imagined Ben coming back through the dark with another heavy bag, with no one to see or thank him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The gold looked different to me then, and not because there was any less of it."
+        }
+      ]
+    },
+    {
+      "title": "What I Carried Home",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We needed days to move the gold to the Hispaniola, and after each trip the cave seemed no less full."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I sorted coins into bags a single handful at a time, learning which were light enough to deceive a man and which cut into a pocket before he had walked a mile."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At high water the ship came free of the beach, and Captain Smollett had himself carried on deck to see the anchor set."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben stood by the rail, marvelling at the ordinary sound of men calling to one another about rope."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We left food and useful supplies for the three mutineers who remained on the island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They stood on the shore as we sailed, getting smaller without saying a word that reached us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not decide whether it was kinder to watch them or to turn away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor told me that one reason for rules is to keep a decision from depending on how angry a man happens to be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had thought the sea might teach me a simpler way of looking at people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead I found I had more to think about on the voyage home than I had on the way out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we put in at a foreign port to hire sailors, I went ashore with the doctor and the Squire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The streets were bright and crowded, and for the first time in weeks I could walk straight without waiting for the ground to move beneath me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at the ship, Ben met us with the news that Silver had gone."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I helped him into a boat, Doctor."
+        },
+        {
+          "speaker": "Ben Gunn",
+          "text": "I thought we’d all sleep sounder with him off the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Silver had taken one bag of coins."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not taken the parrot, which sat in the galley turning its head to listen every time the door opened."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "We’ll let the authorities know when we get home."
+        },
+        {
+          "speaker": "Doctor Livesey",
+          "text": "For tonight, find the thing some water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I never met Silver again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I owe him my life, which doesn’t settle what I think of him, though I once believed that such a debt could settle anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Captain Smollett retired from the sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben spent most of his share sooner than he meant to, and found work where people would let him tell the same story more than once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As for me, I brought my mother enough to repair the inn and laid her old scarf beside it."
+        },
+        {
+          "speaker": "Mrs Hawkins",
+          "text": "Did you find out what was beyond the headland?"
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "More coast."
+        },
+        {
+          "speaker": "Jim Hawkins",
+          "text": "And a few things I wouldn’t have believed if you’d told me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She picked up the scarf and felt the place where the doctor had cut it into a strip for my hurt shoulder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not ask whether I planned to go away again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Years later it is not the gold I hear when the sea keeps me awake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I hear a voice outside a barrel, a man laughing before he asks a question, and the quiet of the island after the birds have settled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I won’t go back for the silver we left in the rock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If I am lucky, I will never have to find out how tempting it still is."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "When Jim Hawkins finds a map in a sailor’s chest, he sails to an island to look for Captain Flint’s treasure. He discovers that the cook, Long John Silver, is not the friend he thought he was, and that some of the crew plan to take control of the ship. As Jim faces a mutiny and meets a man who has been left on the island for years, he learns the difference between courage and acting without thinking. He also learns why a single deed does not always tell you what kind of person someone is.",
+  "reflections": [
+    {
+      "titleEn": "What does the captain’s seat tell us?",
+      "titleAr": "ماذا يخبرنا المكان الذي يجلس فيه القبطان؟",
+      "questionEn": "The captain watches the bay through a telescope, then sits with his back to the wall. Which details suggest he is worried, not just fond of looking at the sea?",
+      "questionAr": "يراقب القبطان الخليج بالمنظار، ثم يجلس وظهره إلى الحائط. ما التفاصيل التي توحي بأنه قلق، لا أنه يحب النظر إلى البحر فحسب؟",
+      "answerEn": "Sitting against the wall means nobody can approach him from behind. He also pays Jim to watch for one particular sailor, so he is not simply enjoying the view. Together, these details suggest he is afraid of being surprised. They do not yet tell us why, and that gap makes us want to read on.",
+      "answerAr": "جلوسه وظهره إلى الحائط يعني أن أحدًا لا يستطيع الاقتراب منه من الخلف. وهو يدفع لجيم كي يراقب بحّارًا بعينه، فلا يبدو أنه يستمتع بالمنظر فحسب. توحي هذه التفاصيل مجتمعة بأنه يخاف أن يفاجئه أحد. لكنها لا تكشف السبب بعد، وهذا ما يدفعنا إلى متابعة القراءة.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "The scarf Jim brings home",
+      "titleAr": "الوشاح الذي عاد به جيم",
+      "questionEn": "Jim brings his mother money to repair the inn, but he also lays her scarf beside it. Why does the damaged scarf matter beside the treasure?",
+      "questionAr": "يحضر جيم لأمه مالًا لإصلاح النُّزل، لكنه يضع وشاحها بجانبه أيضًا. لماذا يهمّ الوشاح الذي قُطع جزء منه، إلى جانب الكنز؟",
+      "answerEn": "Jim’s mother mends the scarf just before he leaves, and part of it is later used to bandage his shoulder. The money can repair the inn, but the scarf shows what Jim cannot easily tell his mother: that he was hurt, that others helped him, and that something she gave him stayed useful far from home. The final chapter’s title, ‘What I Carried Home,’ therefore means more than the gold he brought back.",
+      "answerAr": "تصلح الأم الوشاح قبل سفر جيم، ثم يُستخدم جزء منه لتضميد كتفه. يستطيع المال إصلاح النُّزل، لكن الوشاح يعبّر عمّا يصعب على جيم قوله لأمه: أنه أُصيب، وأن آخرين ساعدوه، وأن هديتها بقيت نافعة له بعيدًا عن البيت. لذلك لا يشير عنوان الفصل الأخير، «ما حملته معي إلى البيت»، إلى الذهب وحده."
+    }
+  ]
+}

@@ -1,0 +1,955 @@
+{
+  "id": "the-story-of-the-treasure-seekers",
+  "author": "E. Nesbit",
+  "title": "The Story of the Treasure Seekers",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/770",
+  "summaryEn": "Six Bastable children try to repair their family's fortune. Their plans fail in surprising ways, but treating a stranger kindly brings a change they could not have planned.",
+  "summaryAr": "يحاول أبناء آل باستابل الستة إنقاذ ثروة أسرتهم. تفشل خططهم بطرق طريفة غير متوقعة، لكن لطفهم مع ضيف غريب يغيّر حياتهم.",
+  "characters": [
+    {
+      "name": "Oswald",
+      "descriptionEn": "A Bastable child who narrates and is very proud of his plans.",
+      "descriptionAr": "طفل من أسرة باستابل يروي القصة ويفخر بخططه."
+    },
+    {
+      "name": "Dora",
+      "descriptionEn": "The eldest sister, often careful about other people's feelings.",
+      "descriptionAr": "الأخت الكبرى وتنتبه لمشاعر الآخرين."
+    },
+    {
+      "name": "Noel",
+      "descriptionEn": "A young poet whose writing becomes a treasure-seeking idea.",
+      "descriptionAr": "صبي يحب الشعر ويقترح أن يكون مصدر دخل."
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A plan of their own",
+      "titleAr": "خطّة من صنعهم",
+      "questionEn": "Why do the children decide to act rather than tell Father what they heard?",
+      "questionAr": "لماذا قرر الأطفال أن يتصرفوا بأنفسهم بدل إخبار أبيهم بما سمعوه؟",
+      "answerEn": "They see that Father already has bills and worries. They hope to surprise him by finding something valuable themselves. Their wish to help is real, even if their plans are not very practical yet.",
+      "answerAr": "يرون أن أباهم مثقل بالفعل بالفواتير والهموم. ويأملون مفاجأته بالعثور بأنفسهم على شيء ثمين. رغبتهم في مساعدته حقيقية، حتى لو لم تكن خططهم عملية بعد."
+    },
+    {
+      "titleEn": "Help without a reward",
+      "titleAr": "مساعدة من دون مكافأة",
+      "questionEn": "Which act of kindness helps the children most, even though they do not expect to earn anything from it?",
+      "questionAr": "أي تصرف لطيف كان أنفع للأطفال مع أنهم لم يتوقعوا أن يكسبوا منه شيئاً؟",
+      "answerEn": "They welcome the visitor and give him a place to sit. They do not know what he can do for them. It matters because this time they help first instead of trying to win a reward.",
+      "answerAr": "يستقبلون الزائر ويقدّمون له مكاناً يجلس فيه. لا يعرفون ماذا يستطيع أن يفعل من أجلهم. ويهمّ هذا التصرف لأنهم هذه المرة يساعدون أولاً بدلاً من محاولة الحصول على مكافأة."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "fortune",
+      "lemma": "fortune",
+      "pos": "noun",
+      "en": "wealth or a large sum of money",
+      "ar": "ثروة",
+      "examples": [
+        "They lost a fortune.",
+        "She built a small fortune."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "crockery",
+      "lemma": "crockery",
+      "pos": "noun",
+      "en": "plates and cups made of clay or china",
+      "ar": "أوانٍ فخارية أو خزفية",
+      "examples": [
+        "The crockery was clean.",
+        "We packed the crockery."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "venture",
+      "lemma": "venture",
+      "pos": "noun",
+      "en": "a new activity involving uncertainty",
+      "ar": "مشروع ينطوي على مخاطرة",
+      "examples": [
+        "She started a venture.",
+        "The venture failed."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "convincing",
+      "lemma": "convincing",
+      "pos": "adjective",
+      "en": "able to make people believe something",
+      "ar": "مقنع",
+      "examples": [
+        "He gave a convincing reason.",
+        "The story sounded convincing."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "dignified",
+      "lemma": "dignified",
+      "pos": "adjective",
+      "en": "calm and worthy of respect",
+      "ar": "وقور",
+      "examples": [
+        "She gave a dignified reply.",
+        "He stayed dignified."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "suspicious",
+      "lemma": "suspicious",
+      "pos": "adjective",
+      "en": "feeling that something may be wrong",
+      "ar": "مرتاب",
+      "examples": [
+        "He grew suspicious.",
+        "She gave a suspicious look."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "refusal",
+      "lemma": "refusal",
+      "pos": "noun",
+      "en": "a decision to say no",
+      "ar": "رفض",
+      "examples": [
+        "His refusal surprised us.",
+        "She accepted the refusal."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "genuinely",
+      "lemma": "genuinely",
+      "pos": "adverb",
+      "en": "really or sincerely",
+      "ar": "بصدق أو فعلًا",
+      "examples": [
+        "She was genuinely pleased.",
+        "He genuinely wanted to help."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "reward",
+      "lemma": "reward",
+      "pos": "noun",
+      "en": "something given for a helpful action",
+      "ar": "مكافأة",
+      "examples": [
+        "They offered a reward.",
+        "She did not want a reward."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "enterprise",
+      "lemma": "enterprise",
+      "pos": "noun",
+      "en": "energy and skill in starting things",
+      "ar": "روح المبادرة",
+      "examples": [
+        "The project showed enterprise.",
+        "They admired her enterprise."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "scheme",
+      "lemma": "scheme",
+      "pos": "noun",
+      "en": "a plan, often one made in secret",
+      "ar": "خطة أو حيلة",
+      "examples": [
+        "They discussed the scheme.",
+        "His scheme failed."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "expedition",
+      "lemma": "expedition",
+      "pos": "noun",
+      "en": "a planned journey for a purpose",
+      "ar": "بعثة أو رحلة استكشافية",
+      "examples": [
+        "The expedition left at noon.",
+        "We planned an expedition."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "detectives",
+      "lemma": "detective",
+      "pos": "noun",
+      "en": "people who investigate crimes or mysteries",
+      "ar": "محققون",
+      "examples": [
+        "The detectives called at noon.",
+        "Two detectives took notes."
+      ],
+      "aliases": []
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Council in the Garden",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "There were six of us Bastables, and in those days we lived in a house with a garden in Lewisham."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother had died, and Father had lost money in his business."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Adults could speak of both matters in a voice that meant we were not supposed to hear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could not stop us from noticing what had changed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A person only had to watch Father putting a bill away without opening it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We sat behind the house to talk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dora brought the youngest child a scarf because it was getting cold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dicky wanted to settle everything before supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Noel announced that people in poems often found treasure after somebody had lost a fortune."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I will not tell you at first which Bastable is saying all this, although Oswald's ideas were generally among the soundest."
+        },
+        {
+          "speaker": "Alice",
+          "text": "What shall we do with the treasure when we get it?"
+        },
+        {
+          "speaker": "Dora",
+          "text": "Give it to Father."
+        },
+        {
+          "speaker": "Dora",
+          "text": "We don't need new things unless he can afford them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We could agree on that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The difficulty was knowing how to find enough money to be of any use."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Somebody suggested digging."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Somebody else said it would be easier to write a book."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought we might rescue a rich person who would reward us, though we would first have to find one in danger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the end we decided to try ideas in turn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That way nobody could say we had failed because we had chosen the wrong plan first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We were certain one plan would work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our garden was not very big, but we started there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It seemed the best place to put an important plan into action without letting Father know what we were up to."
+        }
+      ],
+      "reflections": [
+        {
+          "en": "Why do the children decide on action rather than telling Father what they heard?",
+          "ar": "لماذا قرر الأطفال التصرف بأنفسهم بدل إخبار أبيهم بما سمعوه؟"
+        }
+      ]
+    },
+    {
+      "title": "Something Bright in the Soil",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We began digging behind a bush so nobody could see from the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A grown man might have fetched a proper spade, but we had to work with what we could find."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A long spoon from the kitchen was good at pushing loose earth aside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It bent when Dicky tried it on a root."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dora said it would have to go back to the kitchen looking as though nobody had used it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the first afternoon we found stones."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the next we found an old piece of broken crockery and a button that might have belonged to anyone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Noel said a button was an encouraging sign."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If something had once fallen out of a pocket, other things might have followed it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No one wanted to tell him how long the pocket would have had to remain over one small spot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last, a boy next door became interested."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Albert had an uncle who saw what we were doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A little later we were astonished to find a coin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The coin was real enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What was not quite real was the story we wanted to tell about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Albert's uncle had let it find its way to the right bit of garden, and in time we understood that there had never been a buried chest."
+        },
+        {
+          "speaker": "Dicky",
+          "text": "Is it still treasure if somebody puts it there for you?"
+        },
+        {
+          "speaker": "Alice",
+          "text": "It is still money."
+        },
+        {
+          "speaker": "Alice",
+          "text": "But if everybody has to put it there first, we are wasting a lot of time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We filled in the hole before Father could see it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not look like the rest of the ground, so we scattered a few leaves on top."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The expedition taught us that finding a coin did not prove there was a fortune underneath it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It also taught Dora to keep the good spoons somewhere we would not think of looking."
+        }
+      ]
+    },
+    {
+      "title": "The Price of a Poem",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Noel wrote poems on bits of paper and forgot where he had put them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If you asked what one meant, he sometimes looked annoyed, but he was not annoyed with the paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said the poem was usually quite clear to anyone willing to think."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Since he was the Bastable who had already written something, it made sense to try selling what he wrote."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We chose examples and discussed whether a magazine or a newspaper would offer the better price."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of us knew the regular price of a poem."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We imagined an editor reading the first line, putting down his tea, and calling someone to bring money right away."
+        },
+        {
+          "speaker": "Noel",
+          "text": "It is not a crime to write a poem that takes time to understand."
+        },
+        {
+          "speaker": "Dicky",
+          "text": "No, but it might be hard to sell one that takes all afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had other plans for writing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "An advertisement, we thought, might bring us a person with money, someone who wanted to invest it or someone who wished to reward old-fashioned enterprise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We learned how very different a sensible advertisement sounds from a grand one written by people who do not yet know what they can offer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the grown-ups we met took the children more seriously than we expected, but that was not the same thing as agreeing to pay for everything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When money did arrive for a piece of writing, it made us proud, not rich."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had spent so long imagining the large amount that we had forgotten it was possible to be glad about a small one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Noel went on writing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I believe he would have gone on even if nobody had wanted to buy anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That made me wonder whether his plan had failed at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had failed only if the sole point of a poem was to pay one of Father's bills."
+        }
+      ]
+    },
+    {
+      "title": "The Road and the Secret",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "If treasure would not come out of the ground, and the newspapers would not make us rich, we thought we might find it on the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Stories were full of brave people who stopped rich travellers and took their money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We did not actually intend to frighten anybody very much."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We expected our victims to understand that a game was being played and give us something without having to be asked twice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was one of the schemes which sounded better when we discussed it at home than when we took it out of doors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A young child in a coat with the buttons done wrong does not make a very convincing highway robber."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some people laughed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others were displeased to be stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Those who gave us advice were less interested in our fortunes than in keeping us from doing something foolish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We tried another plan involving work as private detectives."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A detective, we thought, could discover a secret and earn a reward."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The trouble is that when you look at somebody in a suspicious way long enough, every ordinary thing they do can begin to look suspicious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That is a good way to make a mystery but a bad way to solve one."
+        },
+        {
+          "speaker": "Dora",
+          "text": "Have we any reason at all to say he did it?"
+        },
+        {
+          "speaker": "Oswald",
+          "text": "We have a reason to follow him."
+        },
+        {
+          "speaker": "Oswald",
+          "text": "We want to know what he did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dora was not satisfied with that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She made us notice that people had not asked to be followed just because we were curious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time we returned home, we had neither treasure nor proof."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had a good story to tell one another, though we were careful not to tell it loudly enough for Father to hear."
+        }
+      ]
+    },
+    {
+      "title": "A Business With Bottles",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Another plan promised to make money directly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We knew that some people paid for medicines."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They also liked labels with fine words on them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It seemed possible to sell something if it had a convincing name and if enough people believed that taking it would do them good."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We went to work with bottles and labels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In our heads the business was already large enough to fill a shop."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the house, it was small enough for us to hide behind something else when a servant came in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That should have warned us that we did not want any grown person looking closely at what we were doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As soon as we tried to explain our plan aloud, it began to fall apart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What were the customers supposed to buy?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "How did we know it would help them?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Would we want to take it ourselves?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "An important difficulty about a medicine is that somebody may believe you when you say it works."
+        },
+        {
+          "speaker": "Alice",
+          "text": "If it does you good, why haven't you taken a whole bottle?"
+        },
+        {
+          "speaker": "Oswald",
+          "text": "I am not ill."
+        },
+        {
+          "speaker": "Alice",
+          "text": "Neither is the person you are trying to sell it to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The business did not make Father's fortune."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It made some children feel rather foolish, which was useful even if we did not admit it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We decided that it would be better to try a venture in which we could actually give somebody something that they needed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time, we had thought more about the person who would buy it than the person who would collect the money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later we went past a real shop."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man was carefully measuring something into a bottle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had never noticed how slowly a professional worked when there was a chance of getting a thing wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I watched until he had shut the lid and put the bottle upright."
+        }
+      ]
+    },
+    {
+      "title": "The Generous Businessman",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "It was not always possible to guess which grown person would prove useful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we tried asking for business help directly, we expected long explanations and probably a refusal."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, we met a man who talked to us seriously."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not say we were silly for caring about Father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to know why we thought we needed money and what we intended to do when we got it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was hard to answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We knew a lot about the size of our hopes and not nearly as much about the size of the bills."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When you make a promise on another person's behalf, you may find that you have promised the wrong thing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man could see that our pride made it hard to ask."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He helped without pretending that we had already become clever business people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home, some of us wanted to count the help as a success for the Treasure Seekers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others felt that a success you did not fully understand ought not to be treated as proof that your scheme was good."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dora was more concerned that we should remember the man's kindness."
+        },
+        {
+          "speaker": "Noel",
+          "text": "A person can give you help without asking you to give anything back."
+        },
+        {
+          "speaker": "Dicky",
+          "text": "He can."
+        },
+        {
+          "speaker": "Dicky",
+          "text": "But I would like to be able to give something back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then we had looked for treasure under grass, on the road, in print and in bottles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had learned what adults looked like when they were amused, troubled, or genuinely ready to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had made mistakes, but Father's future still seemed just beyond the reach of anything we could do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was when a stranger came to the house and gave us an opportunity quite different from the ones we had been trying to invent."
+        }
+      ]
+    },
+    {
+      "title": "The Man From India",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The stranger who came to the house did not look like the uncle children imagine when they hear there is a rich relative abroad."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had come from India."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked tired and needed somebody to make him welcome."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Father was not at hand to explain anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We could not be sure whether to regard our new visitor as an opportunity or as somebody who simply wanted his dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The question became less difficult once he was in the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was cold outside, and we had food we could share."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We put a meal before him and tried to behave as though we received visitors every day without first working out what they were worth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If one thing on the table looked poor, there was usually something better we could move in front of it."
+        },
+        {
+          "speaker": "Visitor",
+          "text": "Did anyone tell you that you ought to do all this for me?"
+        },
+        {
+          "speaker": "Dora",
+          "text": "No."
+        },
+        {
+          "speaker": "Dora",
+          "text": "But we would have wanted somebody to do it for us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I cannot say we were all equally thoughtful, but we did give the man a welcome."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He watched how we spoke about Father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We said that he was worried, and that we meant to help him as soon as a scheme succeeded."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We did not put the matter in a particularly dignified way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The visitor did not seem to mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Father saw him, the face he made was not the one he made when a man had called about a bill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was surprise in it, and then pleasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man from India was our own uncle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It would turn out that he had more to offer Father than any of our plans had earned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We were glad to have treated him well before we knew who he was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had tried hard to find a rich person who needed our help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When one came, he first needed only what we already had."
+        }
+      ]
+    },
+    {
+      "title": "A Different Kind of Fortune",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Our uncle took an interest in Father's affairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time Father was not left alone with an opened bill and a quiet room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They talked as grown people do when they can actually decide something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Help from our uncle made it possible for Father to stop waiting for bad news from his business."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It made it possible for the family to have easier days together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were changes in where and how we lived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was pleasant to think that a good meal could come without somebody worrying about its price."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The best change, perhaps, was hearing Father laugh again from another room, before any of us had tried to make him do it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our uncle asked about earlier adventures."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone had to tell him about the hole in the garden and the money we thought writing would bring in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He laughed at some things, but he did not tell us it had been wrong to try to help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could tell the difference between meaning well and knowing what you were about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was a great comfort, because the Bastables had often had plenty of one and not much of the other."
+        },
+        {
+          "speaker": "Dora",
+          "text": "If we ever make another council, we should remember that the people in our plans are real."
+        },
+        {
+          "speaker": "Oswald",
+          "text": "We should also choose a plan with a proper spade."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By now you may have guessed who has been telling the story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If you guessed Oswald early on, there is no need to boast about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A writer may give himself away even when he thinks he has been especially clever."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That first council had been called because we wanted to restore the family fortune."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We did find treasure, but it was not waiting underneath a bush."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It came through a front door, cold and hungry, and for once we had enough sense to offer it a seat."
+        }
+      ]
+    }
+  ],
+  "chapterReflections": {
+    "1": [
+      {
+        "en": "Why do the children decide on action rather than telling Father what they heard?",
+        "ar": "لماذا قرر الأطفال التصرف بأنفسهم بدل إخبار أبيهم بما سمعوه؟"
+      }
+    ]
+  }
+}

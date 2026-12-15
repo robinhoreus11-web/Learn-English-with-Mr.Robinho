@@ -1,0 +1,953 @@
+{
+  "id": "five-children-and-it",
+  "title": "Five Children and It",
+  "author": "E. Nesbit",
+  "source": "https://www.gutenberg.org/ebooks/778",
+  "summaryEn": "Five children find a sand-fairy that can give them what they wish for. The magic lasts until sunset, but the trouble it brings can be harder to undo. When one wish upsets their mother, the children have to think of someone besides themselves.",
+  "summaryAr": "يعثر خمسة أطفال على جنيّ رمل يستطيع تحقيق أمنياتهم. يدوم سحره حتى الغروب، لكن المشكلات التي يسبّبها لا تزول دائماً بسهولة. عندما تزعج إحدى الأمنيات أمهم، عليهم أن يفكّروا في غير أنفسهم.",
+  "characters": [
+    {
+      "name": "Anthea",
+      "descriptionEn": "She often notices what the others have missed, and listens to the fairy when it needs help.",
+      "descriptionAr": "تلاحظ كثيراً ما يفوت الآخرين، وتصغي إلى الجنيّ عندما يحتاج إلى المساعدة."
+    },
+    {
+      "name": "Cyril",
+      "descriptionEn": "The oldest boy likes to make plans, even when he does not know how they will end.",
+      "descriptionAr": "أكبر الصبيان، يحب وضع الخطط حتى حين لا يعرف عواقبها."
+    },
+    {
+      "name": "Robert",
+      "descriptionEn": "He wants to look strong and often learns what strength cannot do.",
+      "descriptionAr": "يريد أن يبدو قوياً ويتعلّم في مواقف كثيرة أن القوة لا تحلّ كل شيء."
+    },
+    {
+      "name": "Jane",
+      "descriptionEn": "The youngest sister often says aloud what everyone else is thinking.",
+      "descriptionAr": "الأخت الصغرى تقول بصوت عالٍ ما يفكّر فيه الآخرون."
+    },
+    {
+      "name": "Psammead",
+      "descriptionEn": "A furry sand-fairy who would rather rest than grant more wishes.",
+      "descriptionAr": "جنيّ رمل مكسوّ بالفرو يفضّل الراحة على تحقيق المزيد من الأمنيات."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "gravel",
+      "lemma": "gravel",
+      "pos": "noun",
+      "en": "Small loose stones.",
+      "ar": "حصى",
+      "examples": [
+        "We walked across the gravel.",
+        "The path was covered with gravel."
+      ]
+    },
+    {
+      "word": "stalks",
+      "lemma": "stalk",
+      "pos": "noun",
+      "en": "Long thin parts that hold something up, such as a flower or an animal's eye.",
+      "ar": "أعناق رفيعة تحمل زهرة أو عيناً",
+      "examples": [
+        "The flowers have long stalks.",
+        "Its eyes sit on short stalks."
+      ],
+      "aliases": [
+        "stalk"
+      ]
+    },
+    {
+      "word": "go away",
+      "lemma": "go away",
+      "pos": "verb phrase",
+      "en": "To leave or disappear.",
+      "ar": "يرحل أو يختفي",
+      "examples": [
+        "I waited for the pain to go away.",
+        "The clouds will go away soon."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "ordinary",
+      "lemma": "ordinary",
+      "pos": "adjective",
+      "en": "Normal and not especially unusual.",
+      "ar": "عاديّ",
+      "examples": [
+        "It was an ordinary day.",
+        "She wore ordinary shoes."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "took turns",
+      "lemma": "take turns",
+      "pos": "verb phrase",
+      "en": "Did it one after another instead of all doing it together.",
+      "ar": "تناوب",
+      "examples": [
+        "They took turns washing the dishes.",
+        "We took turns driving."
+      ],
+      "aliases": [
+        "take turns"
+      ]
+    },
+    {
+      "word": "depend on",
+      "lemma": "depend on",
+      "pos": "verb phrase",
+      "en": "To rely on something or someone to work or help when needed.",
+      "ar": "يعتمد على",
+      "examples": [
+        "You can depend on my sister.",
+        "We depend on the river for water."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "shouted",
+      "lemma": "shout",
+      "pos": "verb",
+      "en": "Spoke very loudly.",
+      "ar": "صاح",
+      "examples": [
+        "He shouted for help.",
+        "They shouted across the river."
+      ],
+      "aliases": [
+        "shout",
+        "shouting"
+      ]
+    },
+    {
+      "word": "defend",
+      "lemma": "defend",
+      "pos": "verb",
+      "en": "To protect a person or place from attack or harm.",
+      "ar": "يدافع عن",
+      "examples": [
+        "They stayed to defend the town.",
+        "She tried to defend her friend."
+      ],
+      "aliases": [
+        "defended"
+      ]
+    },
+    {
+      "word": "made a wish",
+      "lemma": "make a wish",
+      "pos": "verb phrase",
+      "en": "Expressed a hope for something, often silently.",
+      "ar": "تمنّى أمنية",
+      "examples": [
+        "She made a wish before blowing out the candles.",
+        "He made a wish when he saw the star."
+      ],
+      "aliases": [
+        "make a wish"
+      ]
+    },
+    {
+      "word": "convince",
+      "lemma": "convince",
+      "pos": "verb",
+      "en": "To make someone believe or agree with something.",
+      "ar": "أقنع",
+      "examples": [
+        "We convinced him to stay.",
+        "Her story convinced me."
+      ],
+      "aliases": [
+        "convinced",
+        "convincing"
+      ]
+    },
+    {
+      "word": "jewels",
+      "lemma": "jewel",
+      "pos": "noun",
+      "en": "Valuable stones or objects made using them.",
+      "ar": "جواهر",
+      "examples": [
+        "She kept the jewels in a box.",
+        "The necklace had red jewels."
+      ],
+      "aliases": [
+        "jewel",
+        "jewellery"
+      ]
+    },
+    {
+      "word": "at sunset",
+      "lemma": "at sunset",
+      "pos": "phrase",
+      "en": "At the time in the evening when the sun goes below the horizon.",
+      "ar": "عند غروب الشمس",
+      "examples": [
+        "The birds came back at sunset.",
+        "We left the beach at sunset."
+      ],
+      "aliases": [
+        "sunset"
+      ]
+    },
+    {
+      "word": "peace",
+      "lemma": "peace",
+      "pos": "noun",
+      "en": "A calm time or situation without disturbance.",
+      "ar": "هدوء أو سكينة",
+      "examples": [
+        "He wanted a moment of peace.",
+        "The garden gave her peace."
+      ],
+      "aliases": []
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A strange sort of beauty",
+      "titleAr": "نوع غريب من الجمال",
+      "questionEn": "Why does the first wish make it harder for the children to enjoy the house they have just arrived at?",
+      "questionAr": "لماذا تجعل الأمنية الأولى الاستمتاع بالبيت الجديد أصعب على الأطفال؟",
+      "answerEn": "They now look beautiful, but the people at the house do not recognise them. Being admired is not much use if they cannot go home to eat or be with people who know them.",
+      "answerAr": "يبدون جميلين الآن، لكن أهل البيت لا يتعرّفون عليهم. لا يفيدهم الإعجاب كثيراً إذا لم يستطيعوا العودة لتناول الطعام أو البقاء مع من يعرفهم."
+    },
+    {
+      "titleEn": "What other people need",
+      "titleAr": "ما يحتاجه الآخرون",
+      "questionEn": "How is the children's last visit to the Psammead different from their first?",
+      "questionAr": "كيف تختلف زيارة الأطفال الأخيرة لجنيّ الرمل عن زيارتهم الأولى؟",
+      "answerEn": "At first they ask for something to make themselves look special. On the last visit they try to make things right for their mother and protect the fairy’s peace. They think about what others need, not only about what they want.",
+      "answerAr": "في البداية يطلبون شيئاً يجعلهم يبدون مميزين. وفي الزيارة الأخيرة يحاولون إصلاح الأمر لأمهم وأن يحفظوا للجنيّ راحته. يفكرون في حاجات الآخرين، لا في رغباتهم وحدها."
+    }
+  ],
+  "level": "B1",
+  "chapters": [
+    {
+      "title": "Looking Like Someone Else",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Four children and their baby brother came to spend part of the summer in a white house in the country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The grass outside grew higher than their boots."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a garden where they could hear insects working after the adults had gone inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The baby was called the Lamb, though he made far more noise than a lamb when someone put him down before he was ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond the garden the older children found a place full of sand and gravel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They dug there until a small brown creature lifted its head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its eyes were on short stalks and its fur was dusty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It said that it was a Psammead, a sand-fairy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a very long time nobody had come to the pit to ask it for wishes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had been glad of the peace."
+        },
+        {
+          "speaker": "Psammead",
+          "text": "I can give you one wish in a day."
+        },
+        {
+          "speaker": "Psammead",
+          "text": "Most things I give you will go away at sunset."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea wished they could all be beautiful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Psammead filled with air like a round cushion."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When its sides went down again, the children looked at one another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each saw four beautiful strangers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their clothes were still their own, which made it even stranger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the house Martha did not let them in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had been told not to give dinner to strangers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the children tried to tell her their names, she thought they were playing a silly joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "So the four went hungry and sat near the edge of the pit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At sunset they looked ordinary again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Martha knew them as soon as she saw them, and they were happier to hear their own names than they had expected."
+        }
+      ]
+    },
+    {
+      "title": "A Pit Full of Gold",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next day the four went back with a plan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If they had money, they could buy whatever they liked before it disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril wished for a pit full of gold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sand turned yellow in a way that was quite unlike sunlight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Coins caught the light one by one as the children put them in hats and pockets."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They went into town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was tiring to carry what felt like all the money in the world."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the first shop, a man looked at a coin and asked where it had come from."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was real gold but not the sort of coin he saw every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At another shop the owner looked from the hat full of coins to the four dusty children and told them he would send for someone to ask questions."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "We don't need to buy everything."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "Couldn't we buy just four cakes?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The woman behind the counter would have sold them cakes for an ordinary coin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Unfortunately the children had left their ordinary money at home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their great wealth was worth nothing to them at that moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were stopped on the way back by a man who thought somebody had lost a bag of the strange money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children sat on a bench with a grown-up standing nearby and watched the sun move down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the first time they had wanted their money to go away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When there was nothing in their pockets except a little warm sand, it became harder for anyone to believe they had stolen anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They walked home with empty stomachs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At supper, Jane found a penny in her shoe and was much more pleased with it than she had been with a whole hat of gold."
+        }
+      ]
+    },
+    {
+      "title": "Everyone Wanted the Lamb",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Looking after the Lamb took a lot of the children's time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He liked to touch wet paint, or the small stones that were exactly the right size for his mouth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On a walk he always wanted to go in the opposite direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day the children were trying to reach the pit without having to stop and carry him every few minutes."
+        },
+        {
+          "speaker": "Robert",
+          "text": "I wish everybody else wanted him as much as we have to look after him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They heard the familiar sigh of air leaving the fairy's body."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was too late to choose the words more carefully."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the road the first woman they met wanted to take the Lamb home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man with a cart offered to give them all a ride, but he had his eyes on the baby."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Other people came out of their houses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody thought it was strange to want a child they had never seen before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lamb, who usually wanted to go away from the children, held tightly to Anthea's sleeve."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The four began to walk the long way around to avoid the busiest road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took turns carrying him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His weight had been a difficulty an hour before; now they were glad of the weight, because it meant they still had him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they were near home a woman asked politely if she might hold the baby for a moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane was about to say yes, before remembering the other people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They waited together until the last light left the path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the woman went back to her own house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could not remember why she had stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lamb pointed to the four children and laughed, pleased to have his usual audience once more."
+        }
+      ]
+    },
+    {
+      "title": "Wings Until Evening",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They decided that a useful wish must be better than a pretty face or gold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea wished for wings."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time there was no disappointment at first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wings came out through their clothes, felt warm, and carried them over a hedge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had always wanted to see what lay on the other side without walking all the way around."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ground looked very quiet from above."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They saw roofs they knew, roads they did not know and a woman putting out clothes in a garden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The women and men below wished to know what sort of birds had such bright socks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No one understood that the birds were children."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They flew to the top of a church and landed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were some nice things to eat near the tower, but the children had forgotten one important detail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After sunset the wings would be gone, even if they were still on the roof."
+        },
+        {
+          "speaker": "Jane",
+          "text": "Does anyone know how to get down from here without them?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a door, but it was locked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril searched for a way to reach the ground that did not mean jumping the whole distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time they had decided to fly down, their wings felt oddly light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sun touched the edge of a far field."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the feathered shapes behind them were gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They shouted until someone heard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man unlocked the tower and let them down one at a time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked how they had got up there, and none of them had an answer he would believe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Out on the road they found that their feet were very tired from walking down the long stairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nevertheless, they were pleased to have feet they could depend on after dark."
+        }
+      ]
+    },
+    {
+      "title": "The Castle Without Dinner",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When Cyril wished for an adventure in a castle, the white house changed around them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The familiar stairs became stone steps, the door grew heavy and thick, and the garden was suddenly outside a high wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children walked through several cold rooms where everyone was expected to defend the castle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then they saw people on the other side of the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people wanted the castle back and were prepared to wait."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children found that life in a castle meant standing in a cold room and trying not to panic while other people shouted at the gate."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "Where does a castle keep its dinner?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody knew, because they had wished for an adventure, not a cook."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found rooms where it seemed that there ought to be flour or bread, but the only food they could get to was a little something saved from breakfast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Enemies outside the walls meant that they could not simply go and look for more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane stood near a window listening to the men below."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She felt sorry for the people who really had to live in castles during an attack, and not only when they had talked a fairy into making one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it looked as if the people outside might finally get inside, she found the smallest room she could and waited with Anthea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At sunset the house came back as it had been, and the shouting stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Martha had not heard about the attack, but she heard four people running downstairs for dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane noticed that the first good thing about the ordinary house was not the ready food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was being able to open its door without needing to know who was on the other side."
+        }
+      ]
+    },
+    {
+      "title": "A Giant at the Fair",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Robert had an argument with a baker's boy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It ended before Robert felt he had proved anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went back to the pit and said he wished he were bigger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had meant to become a little taller than the other boy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Psammead had not been told how much bigger to make him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In a moment Robert was so tall that the other children had to lift their faces to speak to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could see the roofs from the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He hoped the baker's boy would see him, but the boy had finished his work and gone home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Other people noticed Robert instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man at the fair asked him to come into a tent where crowds would pay to see an enormous boy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert joined the show because he hoped to earn money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people stood around and stared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first this was good, as it was just what he had wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a while he found it tiring to answer the same questions from strangers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he noticed how much time had passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon the paying customers would have no giant to look at."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He slipped away from the tent while the others helped keep people busy outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As the sun went down, he grew small enough to step into the ordinary crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He never found out whether the baker's boy had heard of the giant."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After dinner he helped carry out the chairs in the kitchen and handed Martha the heavy one when she asked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was pleased to be useful without everyone having to see how large he was."
+        }
+      ]
+    },
+    {
+      "title": "The Jewels in Mother's Room",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon the children heard that a rich woman nearby had lost some jewels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane had never seen anything of great value come out of that house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she wished her mother could have jewels too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Psammead heard her and granted the wish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, when the children entered Mother's room, they found jewels all over the dressing table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment Jane was delighted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stones looked bright even before she brought them close to the light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Martha saw a ring."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother asked where it had come from."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children could not tell her that it had appeared because Jane had said a careless sentence near a fairy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, they had to say something when Mother saw fear on their faces."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother thought someone might have brought the missing jewels into her house without asking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She turned pale and decided she must go to the police."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children tried to convince her to wait until sunset."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought that was even more worrying."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could see she wanted to do the right thing and was afraid they had done something wrong."
+        },
+        {
+          "speaker": "Anthea",
+          "text": "This is the first wish in which the person in trouble didn't even know we'd made a wish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane wanted to put the jewels back, but she did not know whose room they had been in before, or whether the fairy had simply made a second set."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two girls left the house in a hurry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boys stayed where they could look after the Lamb."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time Anthea and Jane reached the pit, the air was getting cooler."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It would not be long before the light went."
+        }
+      ]
+    },
+    {
+      "title": "Peace for the Sand-Fairy",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Psammead was getting ready to sleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It began to dig as soon as it heard them, but Anthea asked for one minute to explain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not want another day of entertainment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to stop Mother looking for help she did not need, and to put the jewels where they belonged."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fairy said it was tired of working whenever someone else thought of something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea could see how much effort it took to grant one wish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She offered a promise: if it helped them this last time, none of the children would ever ask for another wish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At that the Psammead stopped trying to get away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It gave the lost jewels back to their owner and made the trouble in Mother's room pass out of her memory."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fairy asked for something too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It wanted the children to keep its existence secret."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If grown-ups heard about it, they would have hundreds of questions, and it would never sleep again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The girls agreed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When there was nothing left to put right, they wished it a good rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening Mother came home and spoke of an ordinary visit to town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody asked why she had left the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The four older children sat on the grass with the Lamb, who had no idea how good it felt to have a day with no magical changes left to deal with."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They still went to the pit after that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They built tunnels in the sand and watched small stones fall down the sides."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes they wondered whether they might meet the fairy again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not try to call it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had finally learnt how to leave a friend in peace."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1050 @@
+{
+  "id": "wizard-of-oz",
+  "title": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "source": "https://www.gutenberg.org/ebooks/55",
+  "summaryEn": "A storm carries Dorothy and her dog from Kansas to Oz. On her way to ask a wizard for help, Dorothy meets three friends who think they are missing something important. Their actions show them what they can already do.",
+  "summaryAr": "تحمل عاصفة دوروثي وكلبها من كانساس إلى أوز. وفي طريقها لطلب مساعدة ساحر، تقابل ثلاثة أصدقاء يظنّ كلٌّ منهم أنه يفتقد شيئاً أساسياً. تكشف لهم الرحلة قدراتهم الحقيقية.",
+  "characters": [
+    {
+      "name": "Dorothy",
+      "descriptionEn": "A girl who wants to go home and keeps her promises to her friends.",
+      "descriptionAr": "فتاة تحاول العودة إلى بيتها وتفي بوعودها لأصدقائها."
+    },
+    {
+      "name": "Scarecrow",
+      "descriptionEn": "He asks for a brain, though he often has the best ideas.",
+      "descriptionAr": "يطلب عقلاً مع أن أفضل الأفكار غالباً ما تأتي منه."
+    },
+    {
+      "name": "Tin Woodman",
+      "descriptionEn": "He asks for a heart, though he cares deeply about others.",
+      "descriptionAr": "يطلب قلباً مع أنه يراعي مشاعر الآخرين."
+    },
+    {
+      "name": "Lion",
+      "descriptionEn": "He wants courage and learns to act even when he is afraid.",
+      "descriptionAr": "يريد الشجاعة ويتعلم أن يتصرّف رغم الخوف."
+    },
+    {
+      "name": "Oz",
+      "descriptionEn": "A man who looks much more powerful than he really is.",
+      "descriptionAr": "رجل يبدو أقوى بكثير مما هو عليه في الواقع."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "cellar",
+      "lemma": "cellar",
+      "pos": "noun",
+      "en": "A room below ground level.",
+      "ar": "قبو",
+      "examples": [
+        "They went into the cellar.",
+        "We keep the old boxes in the cellar."
+      ],
+      "examplesAr": [
+        "نزلوا إلى القبو.",
+        "نحفظ الصناديق القديمة في القبو."
+      ]
+    },
+    {
+      "word": "straw",
+      "lemma": "straw",
+      "pos": "noun",
+      "en": "Dry plant stems used for bedding or filling things.",
+      "ar": "قشّ",
+      "examples": [
+        "There was straw on the floor.",
+        "The basket was full of straw."
+      ],
+      "examplesAr": [
+        "كان هناك قشّ على الأرض.",
+        "كانت السلة مليئة بالقشّ."
+      ]
+    },
+    {
+      "word": "courage",
+      "lemma": "courage",
+      "pos": "noun",
+      "en": "The ability to act even when you are afraid.",
+      "ar": "شجاعة",
+      "examples": [
+        "It took courage to speak.",
+        "She found the courage to try."
+      ],
+      "examplesAr": [
+        "تطلّب الكلام شجاعة.",
+        "وجدت الشجاعة لتجرّب."
+      ]
+    },
+    {
+      "word": "curtain",
+      "lemma": "curtain",
+      "pos": "noun",
+      "en": "A piece of cloth that hangs to hide something or keep out light.",
+      "ar": "ستارة",
+      "examples": [
+        "Please close the curtain.",
+        "He stood behind the curtain."
+      ],
+      "examplesAr": [
+        "أغلق الستارة من فضلك.",
+        "وقف خلف الستارة."
+      ]
+    },
+    {
+      "word": "wide",
+      "lemma": "wide",
+      "pos": "adjective",
+      "en": "With a large distance from one side to the other.",
+      "ar": "واسع أو عريض",
+      "examples": [
+        "The river is very wide.",
+        "They chose a wide table."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "trapdoor",
+      "lemma": "trapdoor",
+      "pos": "noun",
+      "en": "A door in a floor or ceiling.",
+      "ar": "باب في أرضية أو سقف",
+      "examples": [
+        "There is a trapdoor under the rug.",
+        "He opened the trapdoor and looked down."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "frightened",
+      "lemma": "frightened",
+      "pos": "adjective",
+      "en": "Feeling afraid of something.",
+      "ar": "خائف",
+      "examples": [
+        "The sound made her frightened.",
+        "The frightened dog hid."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "bricks",
+      "lemma": "brick",
+      "pos": "noun",
+      "en": "Hard blocks used for making walls or roads.",
+      "ar": "قطع طوب",
+      "examples": [
+        "The wall was made of red bricks.",
+        "The old street still has bricks."
+      ],
+      "aliases": [
+        "brick"
+      ]
+    },
+    {
+      "word": "sensible",
+      "lemma": "sensible",
+      "pos": "adjective",
+      "en": "Showing good judgement or making sense.",
+      "ar": "معقول أو حكيم",
+      "examples": [
+        "That was a sensible suggestion.",
+        "We made a sensible plan."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "branch",
+      "lemma": "branch",
+      "pos": "noun",
+      "en": "One of the parts that grow out of a tree trunk.",
+      "ar": "غصن",
+      "examples": [
+        "A bird landed on the branch.",
+        "The rain broke a low branch."
+      ],
+      "aliases": [
+        "branches"
+      ]
+    },
+    {
+      "word": "ditch",
+      "lemma": "ditch",
+      "pos": "noun",
+      "en": "A long narrow channel in the ground.",
+      "ar": "خندق أو حفرة طويلة",
+      "examples": [
+        "The ball rolled into the ditch.",
+        "A ditch runs beside the road."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "servants",
+      "lemma": "servant",
+      "pos": "noun",
+      "en": "People whose paid work includes helping to run a house.",
+      "ar": "خدم أو عاملون في المنزل",
+      "examples": [
+        "The servants prepared the rooms.",
+        "The servants lived near the kitchen."
+      ],
+      "aliases": [
+        "servant"
+      ]
+    },
+    {
+      "word": "melt",
+      "lemma": "melt",
+      "pos": "verb",
+      "en": "To become liquid, usually because of heat.",
+      "ar": "يذوب",
+      "examples": [
+        "The chocolate began to melt.",
+        "Ice will melt in the sun."
+      ],
+      "aliases": [
+        "melted",
+        "melting"
+      ]
+    },
+    {
+      "word": "promised",
+      "lemma": "promise",
+      "pos": "verb",
+      "en": "Said that something would definitely be done.",
+      "ar": "وعد",
+      "examples": [
+        "She promised to call.",
+        "He promised to help."
+      ],
+      "aliases": [
+        "promise",
+        "promises"
+      ]
+    },
+    {
+      "word": "foot of the hill",
+      "lemma": "foot of the hill",
+      "pos": "noun phrase",
+      "en": "The area right at the bottom of a hill.",
+      "ar": "سفح التل",
+      "examples": [
+        "We met at the foot of the hill.",
+        "The cottage is at the foot of the hill."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "tapped",
+      "lemma": "tap",
+      "pos": "verb",
+      "en": "Hit lightly, usually once or a few times.",
+      "ar": "نقر بخفّة",
+      "examples": [
+        "She tapped the window.",
+        "He tapped me on the shoulder."
+      ],
+      "aliases": [
+        "tap",
+        "taps"
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "What matters first",
+      "titleAr": "ما الذي يأتي أولاً؟",
+      "questionEn": "What does Dorothy’s decision to run after Toto show about her?",
+      "questionAr": "ماذا يكشف قرار دوروثي بالركض وراء توتو عن شخصيتها؟",
+      "answerEn": "She is frightened, but she does not want to leave Toto behind. From the first chapter, protecting a friend matters more to her than thinking only of herself.",
+      "answerAr": "إنها خائفة، لكنها لا تريد التخلّي عن توتو. منذ الفصل الأول نرى أن حماية صديقها أهم عندها من التفكير في نفسها وحدها."
+    },
+    {
+      "titleEn": "What the Lion already has",
+      "titleAr": "ما يمتلكه الأسد بالفعل",
+      "questionEn": "What does the Lion learn about courage before he receives a gift from Oz?",
+      "questionAr": "ماذا يتعلّم الأسد عن الشجاعة قبل أن يتلقّى هدية أوز؟",
+      "answerEn": "He protects his friends even when he is afraid. The gift makes him feel braver, but his choices already show that he has courage.",
+      "answerAr": "يحمي أصدقاءه حتى عندما يشعر بالخوف. تجعله الهدية يشعر بأنه أشجع، لكن اختياراته كانت قد أظهرت شجاعته بالفعل."
+    }
+  ],
+  "level": "B1",
+  "chapters": [
+    {
+      "title": "When the House Left the Ground",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy lived with Aunt Em and Uncle Henry in the middle of a wide, flat part of Kansas."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were days when the sky and the dry land looked almost the same colour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Even the little house had become grey in the sun."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toto, her small black dog, was never grey in spirit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran after whatever moved, including the shadows of the chickens."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon the chickens became suddenly quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Henry stood in the doorway and watched the sky to the north."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he looked south."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dark line was moving towards them from that direction too."
+        },
+        {
+          "speaker": "Uncle Henry",
+          "text": "I have to see to the animals."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Em opened the trapdoor in the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a small cellar below it, where they could wait for the wind to pass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She called Dorothy, but just then Toto ran under the bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy dropped to her knees and caught him by the middle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time she stood up, the floor was shaking and Aunt Em had already gone down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy wanted to follow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took two steps, and the whole house rose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The floor pushed gently against the bottoms of her feet, as though she were on a lift."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the house turned, and she fell against the wall."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "Don't move, Toto."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "We'll stay close together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wind made a terrible sound outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, the bed, the chair and the table were still in their places."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a long time Dorothy grew tired of being frightened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She climbed onto the bed and held Toto until they both fell asleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither of them knew where the wind was taking them."
+        }
+      ]
+    },
+    {
+      "title": "The Road Made of Yellow Bricks",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The house landed with a great bump."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy opened the door and saw flowers much brighter than any that grew near her Kansas home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Three little men and an old woman were waiting in the grass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They thanked her before they even asked her name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The house had landed on the Wicked Witch of the East, and the people there were free."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "I didn't mean to hurt anyone."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "I didn't even know where we were going."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The good Witch of the North understood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gave Dorothy the dead witch's silver shoes and kissed her forehead for protection."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could not send Dorothy to Kansas, but there was a man in the Emerald City who might know how."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy should follow the yellow bricks and ask for Oz."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The road led through a field where a figure in old clothes stood on a pole."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Dorothy stopped, it said hello."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put Toto on the ground so she could lift the figure down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His legs were filled with straw and did not move in the right order at first."
+        },
+        {
+          "speaker": "Scarecrow",
+          "text": "I can hardly decide which foot to use."
+        },
+        {
+          "speaker": "Scarecrow",
+          "text": "I don't have a brain."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "I'm going to ask Oz to send me home."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "Would you like to come and ask for a brain?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He liked the idea at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later a stream cut the road in two and there was no bridge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While Dorothy looked up and down the bank, the Scarecrow pointed out a fallen branch that might reach the other side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy thought it was a sensible idea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not tell him so, because he was already worrying about what he would say to the Wizard."
+        }
+      ]
+    },
+    {
+      "title": "What Was Missing",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In a wood the travellers heard a low sound, like someone trying to speak without opening their mouth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man made of tin stood beside a tree with an axe raised."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had rained a year before and his arms could not move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked them to get the oil from his house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy found the can by the door, and with care they rubbed oil into the places where his arms and legs bent."
+        },
+        {
+          "speaker": "Tin Woodman",
+          "text": "I can move again, but I still haven't got a heart."
+        },
+        {
+          "speaker": "Tin Woodman",
+          "text": "It's difficult to think of anything else when you believe there is nothing inside you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He joined them, hoping Oz might give him one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning, he saw a small beetle on the road and stepped into the mud to avoid it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy did the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither said anything about hearts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later a great Lion jumped out and tried to frighten them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toto barked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the Lion opened his mouth again, Dorothy stood right in front of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lion closed his mouth and moved a step back."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "Why do you need to frighten a dog smaller than your foot?"
+        },
+        {
+          "speaker": "Lion",
+          "text": "Because I'm afraid he might notice that I'm afraid first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lion had wanted courage all his life, but had not known where to look for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The friends made room for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon they reached a deep ditch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lion could jump it, though he did not like the look of the drop."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He carried them across one at a time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he had set Dorothy down, she thanked him for the crossing, not for being fearless."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He remembered that."
+        }
+      ]
+    },
+    {
+      "title": "The Green City",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The air smelled sweet as they entered a field of red flowers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy slowed down and then sat down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she would close her eyes only for a moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The flowers made living creatures sleepy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Scarecrow and the Tin Woodman could not fall asleep, so they carried her and Toto out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lion managed a few more steps before he lay down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Near the road, a little mouse ran out of the grass and straight towards the Tin Woodman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He chased away the cat that was following her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The mouse was a queen, and she asked what she could do in return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon a crowd of mice worked together to pull the sleeping Lion on a cart, all the way to clean air."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Lion woke up with grass in his nose and no idea how he had left the field."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By evening the friends saw a bright green wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The guard at the gate gave each of them green glasses to wear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, even the cakes in the shop windows looked green."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The friends had to see Oz one at a time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy saw an enormous head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Scarecrow saw a beautiful lady."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Tin Woodman saw a great animal, and the Lion saw a ball of fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each visitor made a request; each got the same answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Oz would do nothing for any of them until the Wicked Witch of the West was gone."
+        },
+        {
+          "speaker": "Scarecrow",
+          "text": "Why doesn't someone who can change shape do the job himself?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a sensible question."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nevertheless, they all left the city together in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None wanted another friend to face the Witch alone."
+        }
+      ]
+    },
+    {
+      "title": "The Silver Shoe",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The land to the west was dry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Witch could see them coming and sent her servants to stop them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Tin Woodman and the Scarecrow did what they could to protect Dorothy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last the Witch sent flying monkeys, who were unable to hurt Dorothy because of the kiss on her forehead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took her to the Witch's house instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her friends were left behind, except for the Lion, whom the Witch kept locked up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every day Dorothy worked in the kitchen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every night she saved something for the Lion to eat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wore her silver shoes almost all the time because they were the only things in the place that belonged to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had no idea that the Witch wanted them because they had magic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day the Witch caused Dorothy to trip."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A shoe slipped from Dorothy's foot, and the Witch picked it up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy held out her hand, but the Witch put the shoe on her own foot and laughed."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "That does not belong to you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In anger she threw the water she had been using to wash the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Witch cried out and began to melt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy had not known that water could harm her; she looked at the empty dress with more surprise than joy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she took back her shoe and ran to let the Lion out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people who had worked for the Witch found the pieces of the Tin Woodman and repaired him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found the Scarecrow's clothes and filled them with fresh straw."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Together the friends turned back towards the Emerald City."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They hoped the Wizard would remember everything he had promised."
+        }
+      ]
+    },
+    {
+      "title": "A Voice Behind the Curtain",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In the Wizard's room the same powerful voice told the friends to come back the next day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time Dorothy did not move towards the door."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "You said you would help."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "We kept our promise, and now it's your turn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toto heard a small sound from behind a curtain and ran over to it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he pulled the cloth aside, there was no giant head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A frightened man was standing beside a machine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had come to Oz long ago in a balloon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people thought anyone who fell from the sky must be a great wizard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been too afraid to tell them otherwise."
+        },
+        {
+          "speaker": "Scarecrow",
+          "text": "If you're just a man, can you give me a brain?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Oz said that the Scarecrow already had good ideas, but gave him a little package of bran mixed with pins to put inside his head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He made a soft heart and put it inside the Tin Woodman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the Lion he poured a drink and said it would give him courage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The gifts helped the three friends feel what they had been slow to believe about themselves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy still needed to get home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Oz said he could build a balloon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He worked on it with her until the silk was ready and the basket hung beneath it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people gathered to see them leave."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Toto darted away into the crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy ran to catch him, and before she could climb into the basket the balloon went up without her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Oz called from above that he could not bring it down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy watched the basket grow smaller until she could no longer hear him."
+        }
+      ]
+    },
+    {
+      "title": "A Different Road",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Scarecrow was asked to stay and lead the Emerald City."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had liked no place as much as the city, but he could not rest while Dorothy was still so far from home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The friends decided to take her south to see Glinda, a good witch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy called the flying monkeys with the golden cap the Wicked Witch had left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The monkeys knew the valleys and rivers of Oz, but they could not take her across the desert to Kansas."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The friends went on foot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They passed through a small land where people and houses were made of china."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy thought the figures were beautiful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One little princess told her that the people could break very easily, and that a trip away from their own country would stop them moving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy had thought of taking a figure home; after hearing the princess, she went on without one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Further south, the Lion helped frightened animals in a forest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They asked him to come back and lead them when he had finished his journey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It surprised him that they had seen him as brave without asking what he was afraid of."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the last hill some unfriendly people blocked the way, so the flying monkeys carried the friends over it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the air, the road on the far side looked clear and wide."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy held Toto close, remembering how the house had turned in the sky."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time she could see where she would land."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the foot of the hill stood a quiet palace."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Glinda listened to Dorothy's story there without looking away or telling her to come back tomorrow."
+        }
+      ]
+    },
+    {
+      "title": "The Shoes and the Journey",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When Dorothy had finished, Glinda asked about the silver shoes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy thought of the Witch taking one and of all the miles she had walked in them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had owned the answer for much of the journey without knowing it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Glinda explained that the shoes could carry Dorothy to the place she named."
+        },
+        {
+          "speaker": "Scarecrow",
+          "text": "If you had known that at the beginning, you might never have stopped to lift me down."
+        },
+        {
+          "speaker": "Dorothy",
+          "text": "I would have missed all three of you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Glinda asked for the golden cap."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She used its remaining wishes to send the Scarecrow to the Emerald City, the Tin Woodman back to the people he had helped free, and the Lion to the forest where the animals were waiting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she returned the cap to the monkeys so they would not be called to serve another owner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy thanked her and said goodbye to each friend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she put her arms round the Lion's head, she could feel his heart beating fast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was pleased that he made no effort to hide it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She held Toto under one arm, tapped the silver heels together and asked to go home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wind took her up, but this time she knew where it was going."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she reached Kansas, the shoes were gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She sat for a moment in the dust and heard Toto barking at a person coming from the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was Aunt Em."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had been looking for Dorothy ever since the storm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before Dorothy could tell her what had happened, Aunt Em had taken her into her arms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The dry land still looked almost the same colour as the sky."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dorothy thought she had never seen a better place."
+        }
+      ]
+    }
+  ]
+}

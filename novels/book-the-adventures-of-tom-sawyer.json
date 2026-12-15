@@ -1,0 +1,1032 @@
+{
+  "id": "the-adventures-of-tom-sawyer",
+  "title": "The Adventures of Tom Sawyer",
+  "author": "Mark Twain",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/74",
+  "summaryEn": "Tom Sawyer prefers games to work in his Mississippi River town. He and Huck Finn see something terrible in a graveyard, and their promise to stay silent soon puts an innocent man at risk. Tom gets the adventure he always wanted, but he has to decide what kind of courage a real adventure demands.",
+  "summaryAr": "توم سوير بيفضّل اللعب على الشغل في بلدته على نهر المسيسيبي. هو وصاحبه هاك فين بيشوفوا حاجة مروّعة في المقابر، ووعدهم بالسكوت بيعرّض رجل بريء للخطر. توم أخيرًا يلاقي المغامرة اللي كان عايزها، بس لازم يعرف الشجاعة الحقيقية محتاجة إيه.",
+  "characters": [
+    {
+      "name": "Tom Sawyer",
+      "descriptionEn": "An imaginative boy who is skilled at getting out of trouble and slowly learns to face it.",
+      "descriptionAr": "ولد واسع الخيال وشاطر في الهروب من المشاكل، وبيتعلم تدريجيًا يواجهها."
+    },
+    {
+      "name": "Huck Finn",
+      "descriptionEn": "Tom's independent friend. He avoids other people's rules, but he takes their safety seriously.",
+      "descriptionAr": "صاحب توم المستقل. بيتجنب قواعد الناس، بس بياخد سلامتهم بجد."
+    },
+    {
+      "name": "Aunt Polly",
+      "descriptionEn": "Tom's aunt and guardian. She sees through many of his stories but cares for him deeply.",
+      "descriptionAr": "عمة توم والمسؤولة عنه. بتكشف حكاياته المفبركة كتير، لكنها بتحبه جدًا."
+    },
+    {
+      "name": "Becky Thatcher",
+      "descriptionEn": "Tom's friend at school. The two learn to trust each other during a dangerous visit to a cave.",
+      "descriptionAr": "صديقة توم في المدرسة. الاتنين بيتعلموا يثقوا في بعض لما يضلوا الطريق في كهف."
+    },
+    {
+      "name": "Muff Potter",
+      "descriptionEn": "A vulnerable man wrongly blamed for a crime.",
+      "descriptionAr": "رجل ضعيف اتهموه ظلم بجريمة."
+    },
+    {
+      "name": "Joe",
+      "descriptionEn": "The real attacker in the graveyard, whose actions put Tom and Huck in danger.",
+      "descriptionAr": "المهاجم الحقيقي في المقابر، واللي أفعاله بتعرّض توم وهاك للخطر."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "whitewash",
+      "lemma": "whitewash",
+      "pos": "noun",
+      "en": "a white mixture used to cover walls or fences",
+      "ar": "دهان أبيض بسيط للجدران والسور",
+      "examples": [
+        "The old wall needed whitewash.",
+        "Whitewash covered his boots."
+      ],
+      "aliases": [
+        "whitewashed",
+        "whitewashing"
+      ]
+    },
+    {
+      "word": "closely",
+      "lemma": "closely",
+      "pos": "adverb",
+      "en": "with careful attention or from a short distance",
+      "ar": "بعناية أو من قرب",
+      "examples": [
+        "She looked closely at the map.",
+        "Listen closely to the question."
+      ]
+    },
+    {
+      "word": "spoiled",
+      "lemma": "spoil",
+      "pos": "verb",
+      "en": "damaged something or prevented someone from enjoying it",
+      "ar": "بوّظ أو أفسد",
+      "examples": [
+        "Rain spoiled our picnic.",
+        "I spoiled the surprise."
+      ],
+      "aliases": [
+        "spoiling",
+        "spoils",
+        "spoilt"
+      ]
+    },
+    {
+      "word": "take the blame",
+      "lemma": "take the blame",
+      "pos": "phrase",
+      "en": "accept responsibility for something that went wrong",
+      "ar": "يتحمّل اللوم",
+      "examples": [
+        "Why should you take the blame?",
+        "He took the blame for the mistake."
+      ],
+      "aliases": [
+        "took the blame",
+        "taking the blame",
+        "taken the blame"
+      ]
+    },
+    {
+      "word": "sworn",
+      "lemma": "swear",
+      "pos": "verb",
+      "en": "made a serious promise",
+      "ar": "أقسم أو حلف",
+      "examples": [
+        "I have sworn to tell the truth.",
+        "They had sworn to protect him."
+      ],
+      "aliases": [
+        "swears",
+        "swearing",
+        "swore"
+      ]
+    },
+    {
+      "word": "a raft",
+      "lemma": "raft",
+      "pos": "noun",
+      "en": "a flat floating structure used on water",
+      "ar": "طوّافة",
+      "examples": [
+        "They crossed on a raft.",
+        "The raft carried two people."
+      ],
+      "aliases": [
+        "rafts",
+        "raft"
+      ]
+    },
+    {
+      "word": "held his breath",
+      "lemma": "hold your breath",
+      "pos": "phrase",
+      "en": "stopped breathing for a short time",
+      "ar": "حبس نفسه",
+      "examples": [
+        "He held his breath under water.",
+        "Hold your breath for a second."
+      ],
+      "aliases": [
+        "hold his breath",
+        "held her breath",
+        "held their breath"
+      ]
+    },
+    {
+      "word": "evidence",
+      "lemma": "evidence",
+      "pos": "noun",
+      "en": "facts or information used to show what happened",
+      "ar": "دليل أو أدلة",
+      "examples": [
+        "The judge asked for evidence.",
+        "We need more evidence."
+      ]
+    },
+    {
+      "word": "floorboard",
+      "lemma": "floorboard",
+      "pos": "noun",
+      "en": "a board that forms part of a wooden floor",
+      "ar": "لوح خشب من الأرضية",
+      "examples": [
+        "The floorboard creaked.",
+        "A key fell under a floorboard."
+      ],
+      "aliases": [
+        "floorboards"
+      ]
+    },
+    {
+      "word": "followed at a distance",
+      "lemma": "follow at a distance",
+      "pos": "phrase",
+      "en": "followed someone without getting close",
+      "ar": "تابع من بعيد",
+      "examples": [
+        "We followed at a distance.",
+        "The dog followed at a distance."
+      ],
+      "aliases": [
+        "follow at a distance",
+        "following at a distance"
+      ]
+    },
+    {
+      "word": "narrowed",
+      "lemma": "narrow",
+      "pos": "verb",
+      "en": "became less wide",
+      "ar": "ضاق",
+      "examples": [
+        "The path narrowed near the bridge.",
+        "The river narrowed there."
+      ],
+      "aliases": [
+        "narrowing",
+        "narrows"
+      ]
+    },
+    {
+      "word": "took turns",
+      "lemma": "take turns",
+      "pos": "phrase",
+      "en": "did something one person after another",
+      "ar": "اتناوبوا",
+      "examples": [
+        "We took turns doing the dishes.",
+        "They took turns steering."
+      ],
+      "aliases": [
+        "taking turns",
+        "take turns"
+      ]
+    },
+    {
+      "word": "had his word",
+      "lemma": "have someone's word",
+      "pos": "phrase",
+      "en": "had received a promise",
+      "ar": "معاه وعده",
+      "examples": [
+        "You have my word.",
+        "She had his word that he would come."
+      ],
+      "aliases": [
+        "have his word",
+        "had her word",
+        "have my word"
+      ]
+    },
+    {
+      "word": "superstition",
+      "lemma": "superstition",
+      "pos": "noun",
+      "en": "a traditional belief without evidence, often about luck",
+      "ar": "خرافة أو اعتقاد شعبي من غير دليل",
+      "examples": [
+        "They wanted to test an old superstition.",
+        "A superstition says that breaking a mirror brings bad luck."
+      ]
+    },
+    {
+      "word": "wounded pride",
+      "lemma": "wounded pride",
+      "pos": "noun phrase",
+      "en": "the hurt feeling that follows embarrassment or rejection",
+      "ar": "كرامة مجروحة أو كبرياء مجروح",
+      "examples": [
+        "His silence came from wounded pride.",
+        "Wounded pride made her walk away."
+      ]
+    },
+    {
+      "word": "sturdier",
+      "lemma": "sturdy",
+      "pos": "adjective",
+      "en": "stronger and less likely to break",
+      "ar": "أمتن أو أقوى",
+      "examples": [
+        "This box is sturdier.",
+        "We need a sturdier chair."
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "The value of a brush",
+      "titleAr": "قيمة الفرشة",
+      "questionEn": "Why do the other boys suddenly want to do the same work Tom was trying to avoid?",
+      "questionAr": "ليه الأولاد فجأة عايزين يعملوا نفس الشغل اللي توم كان بيهرب منه؟",
+      "answerEn": "Tom acts as if painting requires a special skill and refuses at first to let Ben try. The work has not changed. What changes is the boys' idea of how rare it is to be allowed to do it.",
+      "answerAr": "توم بيتصرف كأن الدهان محتاج مهارة خاصة، وفي الأول بيرفض يخلّي بن يجرّب. الشغل نفسه ما اتغيّرش. اللي اتغيّر هو نظرتهم لفرصة المشاركة.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Silence and loyalty",
+      "titleAr": "السكوت والوفاء",
+      "questionEn": "Why is telling the truth at Potter's trial a greater act of courage for Tom than some of his more exciting adventures?",
+      "questionAr": "ليه إن توم يقول الحقيقة في محاكمة بوتر محتاج شجاعة أكتر من بعض مغامراته المثيرة؟",
+      "answerEn": "A game lets Tom choose when to stop. At the trial he cannot control what Joe will do to him later, but he speaks because silence would leave an innocent person to take the blame.",
+      "answerAr": "في اللعب توم يقدر يقرر إمتى يوقف. في المحاكمة ما يقدرش يتحكّم في تصرّف جو بعد كده، لكنه بيتكلم عشان السكوت كان هيسيّب واحد بريء يتحمّل التهمة."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Saturday Fence",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly sent Tom into the yard on a Saturday morning with a bucket of whitewash."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fence ran so far that Tom could look at either end and feel tired."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond it he could hear boys calling to each other on the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were on their way to the river, and no boy ever looked so free as one passing another boy at work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom painted a board and a half before Ben Rogers came along eating an apple."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben pretended his arms were the wheels of a steamboat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom turned his head slightly as if the sound of the boat was disturbing a serious piece of work."
+        },
+        {
+          "speaker": "Ben",
+          "text": "You have to paint on a Saturday?"
+        },
+        {
+          "speaker": "Tom",
+          "text": "I get to paint."
+        },
+        {
+          "speaker": "Tom",
+          "text": "A person doesn't get a fence like this to himself every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ben waited for the joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom inspected the work closely, added a stroke with great care and stepped back to look again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long Ben had asked to try."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom shook his head at first and said Aunt Polly wanted the job done right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Ben offered what remained of his apple, Tom found that he could accept the risk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Other boys stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each saw the painter and the crowd and guessed he might be missing something worth doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By afternoon Tom had several small treasures and the fence had more white on it than Aunt Polly could reasonably have expected."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She inspected it, looked back at Tom, and asked whether there was anything she ought to know."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said nothing that spoiled her good mood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gave him something to eat and let him go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he left, he had a new opinion about work: sometimes it was only play that an adult had told a person to do."
+        }
+      ]
+    },
+    {
+      "title": "Night Work in the Graveyard",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At school Tom wanted Becky Thatcher to think he knew exactly what he was doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not help that he sometimes spoke so fast he forgot what he had said to the person before her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Becky discovered he had once made promises to another girl, she turned her chair away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom carried his wounded pride around town until he met Huck Finn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck had nobody waiting at home to count the hours he was absent."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That did not mean he was always happy, but to Tom it looked like a kind of freedom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They planned a late visit to the graveyard to test an old superstition."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a game when they talked about it in daylight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After midnight the boys crouched behind a tree as three men entered the graveyard: Doctor Robinson, Muff Potter, and a man called Joe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boys heard an argument they did not understand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It ended suddenly, and the doctor was killed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Potter had been knocked unconscious and did not see what happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he came round, Joe told him that he himself had killed the doctor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home the boys tried to speak quietly, but neither could keep his voice steady."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They thought Joe would come after them if they told the truth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They made a serious promise to say nothing about what they had seen."
+        },
+        {
+          "speaker": "Huck",
+          "text": "Potter doesn't even remember."
+        },
+        {
+          "speaker": "Huck",
+          "text": "What if they make him take the blame?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom said they had sworn, as if repeating the word made the choice clearer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By daylight he understood that he could be afraid of Joe and afraid of what silence might do at the same time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The trouble was that each fear told him to do the opposite thing."
+        }
+      ]
+    },
+    {
+      "title": "The Boys Who Came Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Tom began to leave small things for Potter near the jail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Potter thanked him for the food, and Tom wished he would not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Becky would hardly look at him, and Aunt Polly blamed him for things he had done and sometimes for things he had only planned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom decided the town did not appreciate him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He invited Huck and Joe Harper to run away and live as pirates."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They crossed to Jackson's Island on a raft."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first every meal eaten outside tasted better than anything at home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They slept near the river, swam when it grew hot and discussed which pirate names would sound worst to their enemies."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then they heard a cannon, and Huck said people were probably searching the water for drowned boys."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom secretly went home and heard Aunt Polly grieving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had meant to leave a note explaining he was alive."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He held his breath at the door and then kept the note, thinking how wonderful it would be to arrive when nobody expected them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only afterwards did he ask himself why his friend's good idea of going home had pleased him less than the idea of a grand entrance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On Sunday the boys walked into the church during their own funeral service."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment the town did not know whether to be angry or delighted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly threw her arms around Tom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He liked hearing people laugh and cry all at once, until he remembered how she had sounded when she thought no one was listening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He tried to tell her about the note."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not answer at first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later she found what he had written in his pocket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The show had been for the whole town, but the note, she saw, had been meant only for her."
+        }
+      ]
+    },
+    {
+      "title": "What the Court Had to Hear",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Summer wore on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Potter went to trial, and the town was sure it knew the story already."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck and Tom stopped talking about the graveyard in daylight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was difficult to say anything ordinary to each other when they were both thinking about what they could not say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom went to Potter's lawyer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not ask Huck to come with him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told the lawyer that if he were asked in court, he would try to answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the morning came, he could see Joe sitting by a window."
+        },
+        {
+          "speaker": "Lawyer",
+          "text": "Were you near the graveyard on the night Doctor Robinson died?"
+        },
+        {
+          "speaker": "Tom",
+          "text": "I was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His voice did not carry, so he said it again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe watched him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The lawyer asked where he had been standing and what he had seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once Tom began, the questions helped him put one true thing after another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said what had happened to the doctor and what had happened to Potter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he finished giving his evidence, Joe was out of the window and running."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Potter went free."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People congratulated Tom for a thing he could not celebrate as freely as they did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was frightened every evening after dark, remembering how fast Joe had moved and how little time anyone had had to stop him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck worried about how the town might explain its own mistakes now that it had a different man to blame."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Potter came to thank Tom, he did not make a long speech."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took Tom's hand and held it a moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom went home thinking that relief was not always a feeling that arrived by itself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes it came into the same room as fear and made them both sit there."
+        }
+      ]
+    },
+    {
+      "title": "Under the Floor",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Once life became quieter, Tom asked Huck to dig for treasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found nothing under the trees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At an empty house they explored an upstairs room with torn paper on the walls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They planned to go downstairs again until they heard voices."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom caught sight of Joe through a crack beside a floorboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe and a companion had come to hide money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While they dug, they found a box of gold that another person had left there long ago."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe decided not to leave it where they found it, because a tool near the hiding place suggested someone else had been there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom knew exactly who had left the tool."
+        },
+        {
+          "speaker": "Huck",
+          "text": "Please tell me it was not your spade."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom made a face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Downstairs the men talked about moving the treasure to a place they called number two."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boys could not identify the place, but they listened until the last sound was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For days they looked for a second room or a door that might carry that number."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were still hoping the treasure would make them rich when Huck saw Joe and his companion going out at night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He followed at a distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were heading towards the home of Widow Douglas, who had done Joe no harm but had once been married to a man Joe blamed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck ran to the house of an older neighbour and woke him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told enough for the man to help, then begged him not to give away his name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The neighbour and his sons went to warn the widow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck had tried to find a box of money and found somebody who needed help instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went home with nothing in his pockets and without wishing he had made a different choice."
+        }
+      ]
+    },
+    {
+      "title": "Lost Underground",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Becky invited Tom and the other children to a picnic near McDougal's Cave."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They carried candles into the entrance and watched the walls shine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some people carved their initials in places they could find again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom liked the thought that a bit of rock would remember who had been there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He and Becky followed a side passage beyond the others."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It narrowed, widened, and split in two."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way back they could not remember which direction they had taken at the last turning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They called until their voices came back to them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When there was nobody left to answer, even the echoes began to frighten them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found water and took turns holding the light so the other could rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Becky grew too tired to walk, Tom looked for another passage on his own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Across a dark space he saw a light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He leaned forward to call for help, then recognised the man who carried it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe went away without noticing him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom did not tell Becky who he had seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told her there might be another way out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he felt air coming through a gap and squeezed through far enough to see the river from the side of the hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He returned for Becky."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they got out, fishermen found them and took them home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People said that Judge Thatcher had secured the cave so no other children could wander in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their news stopped Tom in the middle of a meal."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew somebody had been inside when the entrance was shut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran to tell the judge, hoping that what he had kept to himself underground could still do some good above it."
+        }
+      ]
+    },
+    {
+      "title": "The Hidden Box",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They opened the cave and found Joe dead near the entrance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom had once imagined what it would feel like to be free of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had not included having to stand outside a cave in the sun while neighbours argued about the last hours of a man they had feared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went home without asking what people thought he should feel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Huck recovered from a fever, Tom told him that the treasure's hiding place might be underground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe had carried a light towards a place Tom now recognised."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boys entered by the narrow opening that had let Tom and Becky escape."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time Tom paid attention to each bend instead of trying to make the trip exciting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found a mark near the place where he had seen Joe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not far away the earth had been disturbed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Together they drew out a heavy box."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The gold was real, and there was more of it than either boy knew how to count."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck wished they had brought something sturdier to carry it in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom said it was now the sort of difficulty he hoped would happen to him every week."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they came to dinner at the widow's house carrying the money, the adults listened to both their stories."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck learned that his neighbour had decided to tell everyone who had warned him that night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Widow Douglas said she would like to offer Huck a home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom had thought the treasure would let them do whatever they wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck had thought that, too, but what he wanted included keeping his old shoes and sleeping wherever he chose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They began to learn that the same box could buy two people very different sorts of trouble."
+        }
+      ]
+    },
+    {
+      "title": "A Place for Huck",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Someone put on clean clothes for Huck the first morning he lived with the widow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was kind to him and wanted him to have what other boys had."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck could not see why other boys wanted half of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a few weeks people discovered he was missing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom found him in one of his old hiding places, pleased to be dirty and eating when he felt hungry."
+        },
+        {
+          "speaker": "Huck",
+          "text": "Having a home is all right."
+        },
+        {
+          "speaker": "Huck",
+          "text": "It is everybody telling me how a boy with a home must live that gets in the way."
+        },
+        {
+          "speaker": "Tom",
+          "text": "She means it to be kind."
+        },
+        {
+          "speaker": "Tom",
+          "text": "That doesn't mean it feels kind every minute."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck asked Tom to take his share of the money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom refused."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he spoke of the gang they might start when they were old enough and told Huck that members in good standing ought to live somewhere adults could find them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck thought it was suspicious that this rule had only just come to Tom's mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, he agreed to go back for a little while; Tom had his word."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They walked towards town wondering what to say to the widow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom offered to invent a good story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck said they should tell her he had wanted to run away and then had thought better of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom could not see why anybody would prefer that version."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a moment Huck asked whether Tom was really going to give him orders in the gang as well as out of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They laughed before they reached the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tom had not stopped wanting to turn life into an adventure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Huck had not stopped wanting freedom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had simply learned that friendship meant listening occasionally, even when one of them had already thought of a much better story."
+        }
+      ]
+    }
+  ]
+}

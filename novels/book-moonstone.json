@@ -1,0 +1,872 @@
+{
+  "id": "moonstone",
+  "title": "The Moonstone",
+  "author": "Wilkie Collins",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/155",
+  "summaryEn": "A diamond taken in India disappears from Rachel Verinder’s room on her birthday. The people who tell the story disagree about what they saw, and discovering the truth requires a better question than simply asking who carried the stone away.",
+  "summaryAr": "تختفي ماسة أُخذت من الهند من غرفة راشيل في عيد ميلادها. ويختلف الرواة في تفسير ما رأوه، ولا تنكشف الحقيقة إلا حين يميّزون بين من حمل الماسة ومن استولى عليها.",
+  "chapters": [
+    {
+      "title": "A Gift with a History",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The first written account was not about a theft in England."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It came from an officer who remembered British soldiers entering a city in India."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He saw Colonel John Herncastle beside the bodies of men who had guarded a great yellow diamond."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Herncastle returned to England with the stone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "To the people who had protected it, he had taken more than something valuable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Years later the Colonel left the diamond to his niece, Rachel Verinder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin Blake, a cousin of Rachel’s, brought the package to her family’s house in Yorkshire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He talked about the gift to Gabriel Betteredge, the old steward, who had already noticed strangers asking questions about him."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "Would an uncle give his niece something she had to keep locked up?"
+        },
+        {
+          "speaker": "Franklin",
+          "text": "He might, if keeping her safe was not his purpose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin described the three Indian men he had seen follow him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge could not decide whether they wanted the diamond or merely news of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What worried him was their patience."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had seen people wait outside the house for an answer, but these men seemed prepared to wait for a year."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin had the stone kept safely away from the house until the morning of Rachel’s birthday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At breakfast he found her cheerful, directing people who had been told to make no plans."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had missed her more than he meant to admit."
+        },
+        {
+          "speaker": "Rachel",
+          "text": "If you’ve brought me anything solemn, you’d better give it to my mother. She can make a joke of it without offending anyone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin turned the package over in his hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For once he did not have a joke prepared."
+        }
+      ]
+    },
+    {
+      "title": "The Open Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The diamond’s colour seemed to change when Rachel moved it away from the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She let her mother look, then turned to Franklin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Several people watched her smile before they looked at the jewel itself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Godfrey Ablewhite, another cousin, was among them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was often praised for his good works and spoke as if praise always made him slightly uncomfortable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The evening became uneasy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Three Indian visitors gave a performance, then moved on; unusual lights had a way of making people think they saw more than the performance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A quarrel about medicine broke out between Franklin and Doctor Candy, who thought Franklin’s trouble sleeping should be treated."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin did not want treatment and spoke sharply."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Candy grew quiet and went home in the rain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel put the diamond in a cabinet in the sitting room attached to her bedroom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not lock the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The house had never seemed like a place where danger could come from inside it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning the stone was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge tried to answer questions in an order that made some sense, but people kept interrupting to tell him what they had heard somebody else say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel refused to explain what she had done during the night, and turned away from Franklin when he offered to help."
+        },
+        {
+          "speaker": "Rachel",
+          "text": "Please leave me alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thought she must be frightened about the strangers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not understand that the sight of him frightened and angered her more than any words about the men outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge saw this, but he had no name for what he saw."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wrote down only that Rachel had asked Franklin to go."
+        }
+      ]
+    },
+    {
+      "title": "Sergeant Cuff Notices Paint",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The local police searched the grounds and took an interest in the visitors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sergeant Cuff, a quiet detective from London, noticed a smear on the newly painted door instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The paint had still been wet on the previous night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Somewhere, he said, there should be clothing bearing a mark the same colour and shape."
+        },
+        {
+          "speaker": "Cuff",
+          "text": "I’d like to see what people wore to bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not everyone appreciated the request."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rosanna Spearman, one of the maids, looked especially anxious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had once been convicted of theft before Rachel’s mother gave her work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was easy for anyone who knew this to make her the answer to the mystery without asking many further questions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rosanna had become fond of Franklin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been kind once or twice without meaning anything by it, the way some people offered to hold a door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She spoke to him privately, but he was too concerned about Rachel to understand why she wanted an answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rosanna disappeared by the shore, and the household learned she had died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had left a message for a friend, Limping Lucy, who knew how to reach Franklin if she ever wanted to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then Franklin was preparing to leave England, and Lucy had good reason to mistrust those who promised to pay attention later."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cuff suggested that Rachel knew more than she had chosen to tell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her mother rejected the idea that her daughter had stolen her own gift."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge wanted to reject it too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had seen Rachel grow up, but had never thought to ask whether knowing someone well gave him the right to decide what she could know."
+        }
+      ]
+    },
+    {
+      "title": "The Witness Who Would Not Speak",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "More than a year passed before Franklin could put the accounts together and see what he had missed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In London he heard from Lucy and received the letter Rosanna had left for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had seen a marked nightgown and recognised whose it was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Hoping to protect its owner, she had hidden it near the shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin recovered it from the place Rosanna had specified, and saw his own name in the fabric."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge had come with him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither of them spoke until Franklin asked him whether it would make any difference if he could not remember wearing it."
+        },
+        {
+          "speaker": "Gabriel",
+          "text": "It would make a great deal of difference to you, Mr Franklin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin went to see Rachel and told her he had found something that seemed to accuse him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he asked if she could tell him anything that might make sense of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment Rachel looked as though she had waited a long time to hear this and still did not trust it."
+        },
+        {
+          "speaker": "Rachel",
+          "text": "I saw you take the diamond. I was there. You stood close enough for me to see you put it in your hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had kept silent to protect him, even while she believed he had deceived her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin would have preferred to be contradicted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead he asked her to tell him what he had said, what he had looked at and how he had moved when she saw him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not make himself less ashamed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could at least stop giving her reasons to think he had come only to defend himself."
+        }
+      ]
+    },
+    {
+      "title": "The Doctor’s Assistant",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Franklin had stopped smoking before the birthday and had not slept properly for several nights."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Candy thought he could show him that a little medicine would make a difference."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Candy had become ill after the dinner and afterwards remembered almost nothing about the evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke to Franklin about it several times, forgetting the first conversation before he began the next."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His assistant, Ezra Jennings, offered to show Franklin some notes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "During Candy’s fever, Ezra had listened closely and written down what the doctor said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The words had seemed disconnected at the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Placed together, they suggested that Candy had arranged for Franklin to take a powerful drug without telling him."
+        },
+        {
+          "speaker": "Ezra",
+          "text": "I cannot promise I have put his words together correctly. But his account would explain why you were tired, restless and not yourself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Franklin remembered thinking about the Indians and the danger of leaving the diamond in Rachel’s room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ezra suggested he might have acted on that worry while his judgement was disturbed and without forming a lasting memory."
+        },
+        {
+          "speaker": "Franklin",
+          "text": "Can you make somebody believe it if you cannot prove that it happened?"
+        },
+        {
+          "speaker": "Ezra",
+          "text": "Not by saying I am certain. That would only give them another story to doubt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He proposed an observation at the same house under a doctor’s care, with a substitute stone and people present to report independently what they saw."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It could test what Franklin did under similar circumstances; it could not go back and let them see the actual night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This difference mattered to Ezra."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He insisted on writing it down before agreeing to take part."
+        }
+      ]
+    },
+    {
+      "title": "The Second Night",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The house in Yorkshire had to be made to look as it had on the birthday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge retrieved furniture that had been moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel helped arrange the sitting room and made sure the door would be left the way she remembered it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doing everything again made her realise how much she had been forced to remember alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ezra carefully observed Franklin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a time Franklin lay still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then his attention seemed to settle on the same worry, and he got up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He crossed the passage and reached for the substitute diamond without looking at anyone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel saw him hold it as he had held the real stone a year earlier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He breathed a few words about his need to keep it safe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he could carry the action further, his strength failed him and he lay down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel watched until it was plain he would not get up again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had seen a man walk into her room, but she had not necessarily seen him choose to rob her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning she told Franklin what had been observed."
+        },
+        {
+          "speaker": "Rachel",
+          "text": "I was right about what I saw. I was wrong about what you meant."
+        },
+        {
+          "speaker": "Franklin",
+          "text": "You had a year to make a different explanation out of nothing. I have had help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ezra noted what the test explained and what it did not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the birthday the real diamond had gone somewhere after Franklin picked it up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Doing the first part again could not tell them who had taken it away afterwards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone else had been awake in the house and had not yet given an account anyone could trust."
+        }
+      ]
+    },
+    {
+      "title": "The Man Who Pledged a Diamond",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A London businessman, Mr Luker, had once denied having the Moonstone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stone turned up in records of a valuable object left as security for a loan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The parties watching his office meant to find out who would come to reclaim it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man they followed was dressed as a sailor and had darkened his appearance to avoid recognition."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was Godfrey Ablewhite."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was found dead in a London lodging, and the diamond had been taken from him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cuff used the disguise, the loan and the evidence of people who knew Godfrey’s affairs to reconstruct how it had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the birthday, Franklin had entrusted the stone to Godfrey while in his confused state."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Unlike Franklin, Godfrey had understood what he was doing when he decided to keep it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Accounts of Godfrey had long described him as generous and respectable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had used money that belonged to someone else and needed a large sum to cover his position."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The chance to pledge the diamond gave him time, but it did not give him an honest life."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge thought of all the people who had seen Rosanna’s record and treated it as a reason to stop listening to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If they had looked at the evidence against Godfrey with the same readiness, he wondered how long the matter might have taken."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Indian men who had followed the diamond vanished after Godfrey’s death."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The English investigators could no longer recover it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The question was whether finding it again would have meant returning it to the person who had the right to hold it."
+        }
+      ]
+    },
+    {
+      "title": "A Distance Too Far to Follow",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Rachel and Franklin eventually married."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could describe how they had misunderstood one another without making a joke of the pain it had caused."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gabriel Betteredge might have called this a happy ending, but he could not finish his account without remembering two people who had no chance to see it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rosanna had protected Franklin for reasons he had not understood at the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not thank her or change what he had said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ezra Jennings, whose work had brought Rachel and Franklin together, died soon after the experiment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Much earlier in his life other people had made claims about him that he had been unable to disprove."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had known better than most what it cost to be believed only after evidence had arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The last news of the diamond came in a letter from a traveller, Mr Murthwaite."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In India he had seen a religious ceremony in which a great yellow diamond shone once again where people had guarded it before Herncastle took it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could take no closer look without interrupting the service."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not try."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rachel once received the diamond as though it were a gift among relatives."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now it lay too far away for the family to see, with people to whom it had never been a family possession."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Betteredge had begun his part of the story with the disappearance of a jewel from a house in Yorkshire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The traveller’s letter made it clear that for somebody else the disappearance had happened long before."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "steward",
+      "lemma": "steward",
+      "pos": "noun",
+      "en": "someone responsible for managing a large property or household",
+      "ar": "وكيل أو مشرف على منزل أو أملاك كبيرة",
+      "examples": [
+        "The steward checked the house before dinner.",
+        "Talk to the steward about the missing key."
+      ]
+    },
+    {
+      "word": "smear",
+      "lemma": "smear",
+      "pos": "noun",
+      "en": "an uneven mark made by spreading a wet substance",
+      "ar": "لطخة غير منتظمة من مادة رطبة",
+      "examples": [
+        "A smear of paint marked his sleeve.",
+        "She wiped a smear of ink off her desk."
+      ]
+    },
+    {
+      "word": "substitute",
+      "lemma": "substitute",
+      "pos": "adjective",
+      "en": "used to take the place of an original person or thing",
+      "ar": "بديل يُستعمل مكان الأصل",
+      "examples": [
+        "He brought a substitute key.",
+        "We mixed the colours with a substitute brush."
+      ]
+    },
+    {
+      "word": "pledge",
+      "lemma": "pledge",
+      "pos": "verb",
+      "en": "to give something temporarily as security for a debt",
+      "ar": "يرهن شيئًا ضمانًا لدين",
+      "examples": [
+        "She pledged a ring for a loan.",
+        "The bank let him pledge a bicycle as security."
+      ]
+    },
+    {
+      "word": "quarrel",
+      "lemma": "quarrel",
+      "pos": "noun",
+      "en": "an angry argument",
+      "ar": "شجار أو خلاف غاضب",
+      "examples": [
+        "A quarrel began over the bill.",
+        "Their quarrel was over by morning."
+      ]
+    },
+    {
+      "word": "cabinet",
+      "lemma": "cabinet",
+      "pos": "noun",
+      "en": "a cupboard used for storage",
+      "ar": "خزانة لحفظ الأشياء",
+      "examples": [
+        "She kept the cups in a low cabinet.",
+        "The cabinet had three small doors."
+      ]
+    },
+    {
+      "word": "convicted",
+      "lemma": "convict",
+      "pos": "verb",
+      "en": "found guilty by a court",
+      "ar": "أُدين بحكم محكمة",
+      "examples": [
+        "He was convicted of theft.",
+        "Two people were convicted after the trial."
+      ],
+      "aliases": [
+        "convict"
+      ]
+    },
+    {
+      "word": "mistrust",
+      "lemma": "mistrust",
+      "pos": "verb",
+      "en": "to doubt whether a person or thing can be trusted",
+      "ar": "لا يثق بشخص أو شيء ويشك فيه",
+      "examples": [
+        "Many people mistrust an unproven system.",
+        "She had learned to mistrust large promises."
+      ]
+    },
+    {
+      "word": "accuse",
+      "lemma": "accuse",
+      "pos": "verb",
+      "en": "say or suggest that someone has done something wrong",
+      "ar": "يتّهم شخصًا بفعل شيء خاطئ",
+      "examples": [
+        "Don’t accuse him without evidence.",
+        "They began to accuse each other."
+      ]
+    },
+    {
+      "word": "fever",
+      "lemma": "fever",
+      "pos": "noun",
+      "en": "a higher than normal body temperature caused by illness",
+      "ar": "حمّى أو ارتفاع حرارة بسبب المرض",
+      "examples": [
+        "Her fever went down by morning.",
+        "He stayed home with a fever."
+      ]
+    },
+    {
+      "word": "judgement",
+      "lemma": "judgement",
+      "pos": "noun",
+      "en": "the ability to decide what is sensible",
+      "ar": "حُسن التقدير أو القدرة على اتخاذ قرار معقول",
+      "examples": [
+        "Tiredness affected his judgement.",
+        "I respect her judgement."
+      ]
+    },
+    {
+      "word": "keep it safe",
+      "lemma": "keep something safe",
+      "pos": "phrase",
+      "en": "make sure something is not harmed, lost or stolen",
+      "ar": "يحفظ شيئًا من الضرر أو الضياع أو السرقة",
+      "examples": [
+        "Put the passport here to keep it safe.",
+        "She locked the box to keep it safe."
+      ],
+      "aliases": [
+        "keep something safe"
+      ]
+    },
+    {
+      "word": "entrusted",
+      "lemma": "entrust",
+      "pos": "verb",
+      "en": "gave something to a person and trusted them to look after it",
+      "ar": "ائتمن شخصًا على شيء أو سلّمه له بثقة",
+      "examples": [
+        "He entrusted the keys to his sister.",
+        "I entrusted the letters to a friend."
+      ],
+      "aliases": [
+        "entrust"
+      ]
+    },
+    {
+      "word": "guarded",
+      "lemma": "guard",
+      "pos": "verb",
+      "en": "watched and protected something against danger or theft",
+      "ar": "حرس شيئًا وحماه من الخطر أو السرقة",
+      "examples": [
+        "Two dogs guarded the house.",
+        "They guarded the gate all night."
+      ],
+      "aliases": [
+        "guard"
+      ]
+    },
+    {
+      "word": "interrupting",
+      "lemma": "interrupt",
+      "pos": "verb",
+      "en": "stopping an activity or conversation before it is over",
+      "ar": "مقاطعة حديث أو إيقاف نشاط قبل انتهائه",
+      "examples": [
+        "Sorry for interrupting your work.",
+        "He left without interrupting the lesson."
+      ],
+      "aliases": [
+        "interrupt"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Rachel Verinder",
+      "descriptionEn": "The young owner who sees the diamond taken but reaches the wrong conclusion about why.",
+      "descriptionAr": "صاحبة الماسة الشابة تشاهد أخذها وتخطئ في تفسير السبب."
+    },
+    {
+      "name": "Franklin Blake",
+      "descriptionEn": "Rachel’s cousin who investigates his own actions when evidence appears against him.",
+      "descriptionAr": "قريب راشيل الذي يحقق في أفعاله حين تظهر أدلة ضده."
+    },
+    {
+      "name": "Gabriel Betteredge",
+      "descriptionEn": "The faithful steward whose account records how village certainty changes.",
+      "descriptionAr": "وكيل البيت الوفي الذي يسجل كيف تغيّرت قناعات الناس."
+    },
+    {
+      "name": "Rosanna Spearman",
+      "descriptionEn": "A servant who finds the nightgown and tries to protect Franklin.",
+      "descriptionAr": "خادمة تعثر على ثوب النوم وتحاول حماية فرانكلين."
+    },
+    {
+      "name": "Ezra Jennings",
+      "descriptionEn": "A careful medical assistant who distinguishes a test from proof.",
+      "descriptionAr": "مساعد طبي دقيق يميز بين الاختبار والإثبات."
+    },
+    {
+      "name": "Godfrey Ablewhite",
+      "descriptionEn": "A trusted family cousin whose public image hides his financial misconduct.",
+      "descriptionAr": "قريب موثوق تخفي سمعته العامة مخالفاته المالية."
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "The officer’s account",
+      "titleAr": "رواية الضابط",
+      "questionEn": "Why tell the story of the diamond’s removal from India before the birthday party?",
+      "questionAr": "لماذا تبدأ القصة بأخذ الماسة من الهند قبل حفلة الميلاد؟",
+      "answerEn": "It tells us that Rachel’s family is not the only one with a claim to the stone. A family gift in England began as a loss in India.",
+      "answerAr": "يوضح أن عائلة راشيل ليست الوحيدة التي تدّعي حقًا في الماسة؛ هديتهم في إنجلترا بدأت خسارةً في الهند.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "A witness and a conclusion",
+      "titleAr": "الشاهدة والاستنتاج",
+      "questionEn": "How can Rachel be truthful and still wrong about the theft?",
+      "questionAr": "كيف يمكن أن تكون راشيل صادقة ومخطئة في تفسير السرقة؟",
+      "answerEn": "She really saw Franklin pick up the diamond. She could not see what he intended, whether he understood what he was doing, or what Godfrey did afterwards.",
+      "answerAr": "رأت فرانكلين يحمل الماسة فعلًا، لكنها لم ترَ نيته أو مدى وعيه، ولا ما فعله غودفري بعدها."
+    }
+  ]
+}

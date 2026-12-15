@@ -1,0 +1,878 @@
+{
+  "id": "scarlet-pimpernel",
+  "title": "The Scarlet Pimpernel",
+  "author": "Baroness Orczy",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/60",
+  "summaryEn": "During the French Revolution, a small group smuggles threatened people out of France. In England, Marguerite Blakeney is pressed to reveal the leader’s identity. Saving her brother may put the man she is beginning to understand in the hands of his enemy.",
+  "summaryAr": "تنقل مجموعة صغيرة المهددين سرًا من فرنسا أثناء الثورة. وفي إنجلترا يحاول رجل الضغط على مارغريت بلاكيني لكشف قائدها. وقد تنقذ شقيقها على حساب رجل بدأت تفهمه للتو.",
+  "chapters": [
+    {
+      "title": "A Cart at the Gate",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At a gate in revolutionary Paris, people waiting to leave the city stood in a long line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A guard named Bibot told the others he could recognise a person in disguise just by noticing how they stood while he asked a question."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Most of the people waiting tried not to stand any differently as he approached."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A noisy old woman came up with a cart and asked for space."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her grandson was very ill, she said, and she must get him out into the cooler evening air."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bibot’s hand went towards a cloth that covered the back of the cart."
+        },
+        {
+          "speaker": "Old woman",
+          "text": "Look if you want. You’ll see why his mother wouldn’t come near him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The guards drew back at the suggestion of disease."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The cart passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not long afterwards another guard came running with news that people wanted by the authorities had been seen leaving a nearby house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The description of their cart was very like the one Bibot had let through."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of the refugees was the Countess de Tournay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On a coast road she stepped out of a hiding place, too stiff to walk without help, and found herself addressed courteously in English."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver’s voice no longer sounded like an old woman’s."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The countess was travelling with her children."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her husband was still in France."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What did she know about the people getting her out? Only that they passed messages bearing the picture of a small red flower called a scarlet pimpernel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver had disappeared by the time she reached the English inn where she waited for news of the man she had left behind."
+        }
+      ]
+    },
+    {
+      "title": "At the Fisherman’s Rest",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Fisherman’s Rest was warm and noisy on a rough evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Marguerite Blakeney arrived, the Countess de Tournay drew her children closer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She blamed Marguerite for the death of the Marquis de St Cyr and regarded every French person who spoke kindly to her with new suspicion."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite had reported the Marquis after his men had attacked her brother Armand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not meant to send an entire family to their deaths."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the moment she said only that she hoped the countess’s husband would come home safely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was easier to be generous in a sentence than to persuade someone to believe it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her own husband, Sir Percy Blakeney, arrived late, powdered and carefully dressed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A room could become less solemn in seconds when he talked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That night he amused people by pretending not to understand a joke made at his expense while he turned two sentences into three jokes of his own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite’s smile faded before he noticed it."
+        },
+        {
+          "speaker": "Percy",
+          "text": "My dear, if you won’t wait for me, I shall have to arrive before I start."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once she could have told him when a conversation had hurt her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Since he heard what people said about the Marquis, he had become too polite to her, which was worse than a quarrel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Armand was returning to France."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite met him near the water and asked him to take care."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not ask his business there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been more like a friend than a brother for much of her life, and she did not want him to think she believed he owed her an explanation."
+        }
+      ]
+    },
+    {
+      "title": "Chauvelin’s Offer",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A French official, Chauvelin, approached Marguerite in England."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had known her in Paris, but treated their acquaintance as a useful fact rather than a pleasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He first asked her to find out who led the scarlet pimpernel’s league."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew that some members might go to a ball attended by people she knew."
+        },
+        {
+          "speaker": "Marguerite",
+          "text": "I’m not in the habit of finding informers for people who come to dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin smiled and left her alone for the evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On another day he showed her part of a letter from Armand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The French authorities had found reason to believe her brother was helping the league."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If she found its leader, Chauvelin said, he could see to it that the letter went no further."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite asked what he intended to do with the man she helped him find."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin said that was not her responsibility."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew this was how people persuaded others to take part in things they would never agree to do if asked plainly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was also hard to refuse while reading her brother’s familiar handwriting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Lord Grenville’s ball, she saw Sir Andrew Ffoulkes receive a folded message."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she found a chance to read it, she learned that somebody was to meet the leader in the supper room at one o’clock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gave Chauvelin the time and place, hoping he would keep his promise and afraid she had given him a life in exchange for another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At one he waited in the supper room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody came whom he thought worth arresting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Percy appeared to be asleep."
+        }
+      ]
+    },
+    {
+      "title": "The Flower on the Ring",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When they were alone again, Marguerite asked Percy for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him Armand was in danger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His face changed at the sound of her voice, then recovered its familiar calm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He promised to do what he could and said he would have to go away at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not tell him how she had tried to save her brother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him instead what had happened when the Marquis’s men hurt Armand, and how little she understood of what would follow when she reported it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Percy moved closer when he thought she could not see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He listened, but the distance between them did not disappear in a single conversation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After he left, Marguerite looked at the room he used for work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were papers in very good order, maps and arrangements more careful than anything he pretended to understand when he was dressed for a party."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She found a ring marked with a tiny red flower."
+        },
+        {
+          "speaker": "Marguerite",
+          "text": "It was you in the supper room all the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had thought him asleep and Chauvelin had thought him harmless."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her husband had known how much people missed when they were certain a man could not be serious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Armand’s letter came back to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin had kept one part of his promise, but he had learned enough to send men to France."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite went to Sir Andrew for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He first wanted to know how she had discovered Percy’s secret."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she told him what she had done, he did not tell her to forget it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He offered to help her warn Percy."
+        }
+      ]
+    },
+    {
+      "title": "The Inn at Calais",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Bad weather kept Marguerite and Andrew waiting for a passage until they scarcely had time to speak before reaching Calais."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found an inn where a man might arrive from the road unnoticed if someone else arrived before him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Andrew went to search for Percy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite stayed where she could hear what people said downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She heard Chauvelin order his men to find out whether an English traveller had arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While he was speaking, Percy’s voice floated up from the common room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He made an excellent performance of a man interested only in the quality of his supper."
+        },
+        {
+          "speaker": "Chauvelin",
+          "text": "I did not expect to meet you in France so soon after a dance."
+        },
+        {
+          "speaker": "Percy",
+          "text": "Nor I you, sir. I had thought a diplomat must need some sleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite could not signal without being seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She listened while Percy kept Chauvelin occupied with polite talk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the official had to attend to a sudden discomfort, and Percy was gone before any of his men knew whom they had been meant to watch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The soldiers learned that a traveller had hired transport to the coast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin ordered a local driver to follow, promising payment and threatening him in the same breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite slipped out when the road was clear and followed their voices at a distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was afraid of being seen but more afraid of hearing a shot first and learning who had been taken afterwards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rain collected in her shoes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the turn in the road she could see enough of the soldiers by moonlight to tell how slowly they were moving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin thought this delay was the driver’s fault."
+        }
+      ]
+    },
+    {
+      "title": "The Hut Near the Water",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The people Percy meant to rescue were hiding in a hut not far from the shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Armand was among them, with the Countess de Tournay’s husband and other fugitives."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had been promised a signal, not a certain hour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sea was near enough to hear and too far away to reach without crossing open ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin’s men surrounded the hut at a distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told them to wait for the Englishman rather than rush in as soon as they saw movement."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had become so intent on catching Percy that he could see the people inside only as the reason Percy must come."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marguerite heard one soldier repeat that order to another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought for a moment that she could make a warning reach the hut before the men reached her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She moved closer and called out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The soldiers caught her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not yet seen Armand, and Chauvelin gave her little reason to believe he meant to make another bargain."
+        },
+        {
+          "speaker": "Chauvelin",
+          "text": "You will have a chance to see how this ends."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He waited, keeping his attention on the landward approach, and missed the change of voices inside the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A little later a signal came from the water instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men went closer to the building."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then its occupants were no longer waiting in their hiding place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A written message suggesting another meeting point sent most of the soldiers on towards a different stretch of coast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver, still waiting, said there were several ways down to the water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin accused him of knowing more than he had said, which was true in a way the official did not consider."
+        }
+      ]
+    },
+    {
+      "title": "The Last Watch",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The soldiers looked for the fugitives until they were too far away to hear anything at the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chauvelin left Marguerite beside the driver and went to find where the message had sent them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had no idea whether Armand had reached a boat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could hardly stand, and when she tried, one foot slipped on the wet ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver, who had been bent over for what felt like hours, straightened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke in Percy’s voice, quietly and without the foolish drawl he used in London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She caught his sleeve to see if he was solid."
+        },
+        {
+          "speaker": "Percy",
+          "text": "You made an excellent noise at the wrong moment. It meant they watched us instead of the water."
+        },
+        {
+          "speaker": "Marguerite",
+          "text": "I thought they were going to kill you."
+        },
+        {
+          "speaker": "Percy",
+          "text": "So did I, for a minute."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not stop to boast that he had made no mistakes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His men had led the fugitives along a route they had gone over beforehand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Having Chauvelin’s full attention on a single road gave them the time they needed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He unfastened Marguerite’s hands and helped her down the last uneven piece of coast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They met Andrew near a small boat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Armand was safe aboard Percy’s ship and waited for his sister at the rail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boat rocked against the ship’s side so hard that Percy had to wait before he could help Marguerite up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew how to wait without telling her everything would certainly be all right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then she had learned to value this more than anything clever he might have said."
+        }
+      ]
+    },
+    {
+      "title": "The Voyage Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "As the white coast disappeared, Marguerite found Percy alone and told him exactly what she had given to Chauvelin at the ball."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had helped him because she feared for Armand, but she knew the fear did not excuse everything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to hear Percy without guessing what he thought from the shape of his smile."
+        },
+        {
+          "speaker": "Percy",
+          "text": "I thought you had reported the Marquis knowing what would happen to his family. I was willing to go on being angry rather than ask."
+        },
+        {
+          "speaker": "Marguerite",
+          "text": "And I believed you had nothing serious to ask me about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ship rolled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment they were busy finding a place to sit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Percy told her how often his foolish reputation had made it safer to work, and how badly it had worked between the two of them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It seemed absurd that so many strangers had found his disguise convincing for the same reason his wife had found it painful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Armand came to look for her when England was in sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people they had helped could not know what would happen to other people they loved in France."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were simply free to reach a place where they could wait for news."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For some of them this was the first morning in weeks when nobody would ask for a name at a gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Percy still made jokes later, and Marguerite still laughed at the better ones."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In private he no longer waited for her to make the first serious remark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The red flower would remain a secret to most people, but it no longer stood for a secret he meant to keep from her."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "disguise",
+      "lemma": "disguise",
+      "pos": "noun",
+      "en": "clothing or a change of appearance used to hide someone’s identity",
+      "ar": "تنكّر أو تغيير في المظهر لإخفاء الهوية",
+      "examples": [
+        "A curly wig completed his disguise.",
+        "She saw through his disguise."
+      ]
+    },
+    {
+      "word": "acquaintance",
+      "lemma": "acquaintance",
+      "pos": "noun",
+      "en": "a relationship with someone one knows slightly",
+      "ar": "معرفة أو علاقة سطحية بشخص",
+      "examples": [
+        "They renewed their acquaintance years later.",
+        "Her acquaintance with the host went back to school."
+      ]
+    },
+    {
+      "word": "informers",
+      "lemma": "informer",
+      "pos": "plural noun",
+      "en": "people who secretly give information to someone in authority",
+      "ar": "أشخاص ينقلون معلومات سرًا إلى جهة ذات سلطة",
+      "examples": [
+        "The guards relied on informers.",
+        "The reporter refused to name the informers."
+      ],
+      "aliases": [
+        "informer"
+      ]
+    },
+    {
+      "word": "fugitives",
+      "lemma": "fugitive",
+      "pos": "plural noun",
+      "en": "people escaping someone who is trying to capture them",
+      "ar": "فارّون من جهة تحاول القبض عليهم",
+      "examples": [
+        "The fugitives crossed the border.",
+        "The soldiers searched the village for fugitives."
+      ],
+      "aliases": [
+        "fugitive"
+      ]
+    },
+    {
+      "word": "refugees",
+      "lemma": "refugee",
+      "pos": "plural noun",
+      "en": "people forced to leave their country or home to escape danger",
+      "ar": "لاجئون اضطروا لترك بلدهم أو بيتهم هربًا من الخطر",
+      "examples": [
+        "The refugees looked for a safe place to stay.",
+        "Local families helped the refugees find food."
+      ],
+      "aliases": [
+        "refugee"
+      ]
+    },
+    {
+      "word": "at his expense",
+      "lemma": "at someone’s expense",
+      "pos": "phrase",
+      "en": "in a way that makes him the target of a joke",
+      "ar": "على حسابه، بأن يكون هو موضع المزاح",
+      "examples": [
+        "He laughed at the joke made at his expense.",
+        "The comedian avoided making jokes at his expense."
+      ],
+      "aliases": [
+        "at someone’s expense"
+      ]
+    },
+    {
+      "word": "solemn",
+      "lemma": "solemn",
+      "pos": "adjective",
+      "en": "very serious",
+      "ar": "جاد أو مهيب",
+      "examples": [
+        "She spoke in a solemn voice.",
+        "Nobody laughed at the solemn ceremony."
+      ]
+    },
+    {
+      "word": "in the habit",
+      "lemma": "in the habit of",
+      "pos": "phrase",
+      "en": "regularly doing something",
+      "ar": "معتاد على فعل شيء بانتظام",
+      "examples": [
+        "I’m in the habit of checking the door twice.",
+        "She’s in the habit of walking before breakfast."
+      ],
+      "aliases": [
+        "in the habit of"
+      ]
+    },
+    {
+      "word": "at once",
+      "lemma": "at once",
+      "pos": "adverb",
+      "en": "immediately",
+      "ar": "فورًا دون تأخير",
+      "examples": [
+        "Come here at once.",
+        "He recognised her at once."
+      ]
+    },
+    {
+      "word": "diplomat",
+      "lemma": "diplomat",
+      "pos": "noun",
+      "en": "someone who formally represents their country abroad",
+      "ar": "دبلوماسي يمثل دولته رسميًا في الخارج",
+      "examples": [
+        "A diplomat arranged the visit.",
+        "The diplomat spoke in both languages."
+      ]
+    },
+    {
+      "word": "landward",
+      "lemma": "landward",
+      "pos": "adjective",
+      "en": "on the side towards or nearer to the land",
+      "ar": "جهة البر أو الأقرب إلى اليابسة",
+      "examples": [
+        "Use the landward gate in bad weather.",
+        "They walked along the landward side of the harbour."
+      ]
+    },
+    {
+      "word": "boast",
+      "lemma": "boast",
+      "pos": "verb",
+      "en": "talk with too much pride about something you have done",
+      "ar": "يتباهى أو يتفاخر بما فعله",
+      "examples": [
+        "He likes to boast about his speed.",
+        "She won but did not boast."
+      ]
+    },
+    {
+      "word": "unfastened",
+      "lemma": "unfasten",
+      "pos": "verb",
+      "en": "opened or loosened something that was secured",
+      "ar": "فتح أو فك شيئًا كان مثبتًا",
+      "examples": [
+        "She unfastened the strap.",
+        "He unfastened his seat belt after landing."
+      ],
+      "aliases": [
+        "unfasten"
+      ]
+    },
+    {
+      "word": "in sight",
+      "lemma": "in sight",
+      "pos": "phrase",
+      "en": "visible and close enough to be seen",
+      "ar": "في مرمى البصر أو ظاهر للعيان",
+      "examples": [
+        "At last the village was in sight.",
+        "Keep the other boat in sight."
+      ]
+    },
+    {
+      "word": "excuse",
+      "lemma": "excuse",
+      "pos": "verb",
+      "en": "accept a reason for something and say it is less blameworthy",
+      "ar": "يعذر تصرفًا أو يخفف اللوم عليه",
+      "examples": [
+        "Fear does not excuse his rudeness.",
+        "A traffic delay might excuse his lateness."
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Marguerite Blakeney",
+      "descriptionEn": "A French woman in England who is made to choose between protecting her brother and helping an unknown rescuer.",
+      "descriptionAr": "فرنسية في إنجلترا تُجبر على الاختيار بين حماية شقيقها ومساعدة منقذ مجهول."
+    },
+    {
+      "name": "Sir Percy Blakeney",
+      "descriptionEn": "An English gentleman who disguises his work rescuing threatened people by acting foolish in public.",
+      "descriptionAr": "رجل إنجليزي يتظاهر بالسذاجة أمام الناس ليخفي عمله في إنقاذ المهددين."
+    },
+    {
+      "name": "Chauvelin",
+      "descriptionEn": "A French official who tries to find Percy by threatening Marguerite’s brother.",
+      "descriptionAr": "مسؤول فرنسي يحاول كشف بيرسي بتهديد شقيق مارغريت."
+    },
+    {
+      "name": "Armand St Just",
+      "descriptionEn": "Marguerite’s brother, whose letter gives Chauvelin a way to pressure her.",
+      "descriptionAr": "شقيق مارغريت الذي يمنح خطابه شوفلان وسيلة للضغط عليها."
+    },
+    {
+      "name": "Sir Andrew Ffoulkes",
+      "descriptionEn": "A member of the league who helps Marguerite cross to France.",
+      "descriptionAr": "عضو في المجموعة يساعد مارغريت في العبور إلى فرنسا."
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "A confident guard",
+      "titleAr": "حارس واثق",
+      "questionEn": "How does Bibot’s certainty help the driver?",
+      "questionAr": "كيف يساعد يقين بيبو سائقة العربة؟",
+      "answerEn": "He thinks he can detect anybody in disguise, so he does not test his belief once the driver makes him afraid to look closely.",
+      "answerAr": "يعتقد أن بإمكانه كشف أي متنكر، فلا يختبر اعتقاده حين تجعله السائقة يخاف من النظر من قرب.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Who sees Percy?",
+      "titleAr": "مَن يرى بيرسي على حقيقته؟",
+      "questionEn": "When does Percy’s harmless appearance protect him, and when does it cost him something?",
+      "questionAr": "متى يحمي مظهر بيرسي غير المؤذي صاحبه، ومتى يكلّفه شيئًا؟",
+      "answerEn": "Chauvelin overlooks him in the supper room, but Marguerite stops expecting him to answer honestly. The same performance helps the rescues and hurts their marriage.",
+      "answerAr": "يتجاهله شوفلان في غرفة العشاء، لكن مارغريت تتوقف عن توقع إجابة صادقة منه. أداؤه نفسه يساعد عمليات الإنقاذ ويؤذي زواجهما."
+    }
+  ]
+}

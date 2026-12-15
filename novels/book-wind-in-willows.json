@@ -1,0 +1,948 @@
+{
+  "id": "wind-in-willows",
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "source": "https://www.gutenberg.org/ebooks/289",
+  "summaryEn": "Mole leaves his underground home and discovers friendship and adventure on the river. When their friend Toad loses his freedom and his house through a series of foolish choices, Mole, Rat and Badger help him start again.",
+  "summaryAr": "يترك الخلد بيته تحت الأرض ويكتشف الصداقة والمغامرة عند النهر. وحين يفقد صديقهم العلجوم حرّيته وبيته بسبب قرارات متهوّرة، يساعده الخلد والجرذ والغرير على البدء من جديد.",
+  "characters": [
+    {
+      "name": "Mole",
+      "descriptionEn": "A newcomer to the river who is willing to try things and quietly helps other people.",
+      "descriptionAr": "وافد جديد إلى النهر يحبّ التجربة ويساعد الآخرين بهدوء."
+    },
+    {
+      "name": "Rat",
+      "descriptionEn": "An experienced boatman who shows Mole how to belong by the river.",
+      "descriptionAr": "ملّاح خبير يعرّف الخلد على الحياة عند النهر."
+    },
+    {
+      "name": "Badger",
+      "descriptionEn": "A private but dependable friend who is ready when people need him.",
+      "descriptionAr": "صديق يحب العزلة لكنه جدير بالاعتماد عندما يحتاجه الآخرون."
+    },
+    {
+      "name": "Toad",
+      "descriptionEn": "A rich, excited animal who keeps chasing the newest thing until he learns to be more responsible.",
+      "descriptionAr": "علجوم ثري سريع الحماس يلهث وراء كل جديد حتى يتعلّم أن يتحمّل المسؤولية."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "oar",
+      "lemma": "oar",
+      "pos": "noun",
+      "en": "A long pole with a wide end, used to move a boat.",
+      "ar": "مجداف",
+      "examples": [
+        "She pulled the oar through the water.",
+        "He put the oar in the boat."
+      ]
+    },
+    {
+      "word": "ladder",
+      "lemma": "ladder",
+      "pos": "noun",
+      "en": "A frame with steps for climbing up or down.",
+      "ar": "سلّم متحرك",
+      "examples": [
+        "The ladder is against the wall.",
+        "Hold the ladder while I climb."
+      ],
+      "aliases": [
+        "ladders"
+      ]
+    },
+    {
+      "word": "caravan",
+      "lemma": "caravan",
+      "pos": "noun",
+      "en": "A vehicle with a place to live or sleep inside.",
+      "ar": "عربة مجهزة للسكن",
+      "examples": [
+        "We slept in a caravan.",
+        "The caravan had two small beds."
+      ],
+      "aliases": [
+        "caravans"
+      ]
+    },
+    {
+      "word": "ditch",
+      "lemma": "ditch",
+      "pos": "noun",
+      "en": "A long narrow channel in the ground.",
+      "ar": "خندق",
+      "examples": [
+        "The car stopped near the ditch.",
+        "Water filled the ditch after the rain."
+      ],
+      "aliases": [
+        "ditches"
+      ]
+    },
+    {
+      "word": "recognised",
+      "lemma": "recognise",
+      "pos": "verb",
+      "en": "Knew someone or something from seeing or hearing them before.",
+      "ar": "تعرّف على",
+      "examples": [
+        "I recognised her voice.",
+        "She recognised the building."
+      ],
+      "aliases": [
+        "recognise",
+        "recognized"
+      ]
+    },
+    {
+      "word": "shelter",
+      "lemma": "shelter",
+      "pos": "noun",
+      "en": "A place that protects someone from danger or bad weather.",
+      "ar": "مأوى",
+      "examples": [
+        "We found shelter from the rain.",
+        "The hut offered shelter."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "prison",
+      "lemma": "prison",
+      "pos": "noun",
+      "en": "A building where people must stay as a legal punishment.",
+      "ar": "سجن",
+      "examples": [
+        "He spent years in prison.",
+        "The old prison became a museum."
+      ],
+      "aliases": [
+        "prisons"
+      ]
+    },
+    {
+      "word": "barge",
+      "lemma": "barge",
+      "pos": "noun",
+      "en": "A long flat boat used on rivers or canals.",
+      "ar": "مركب نهري مسطّح",
+      "examples": [
+        "A barge carried wood down the river.",
+        "They lived on a barge."
+      ],
+      "aliases": [
+        "barges"
+      ]
+    },
+    {
+      "word": "underground",
+      "lemma": "underground",
+      "pos": "adjective",
+      "en": "Below the surface of the ground.",
+      "ar": "تحت الأرض",
+      "examples": [
+        "The city has an underground station.",
+        "They found an underground passage."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "made the plan",
+      "lemma": "make the plan",
+      "pos": "verb phrase",
+      "en": "Decided how something should be done.",
+      "ar": "وضع الخطة",
+      "examples": [
+        "I made the plan for the trip.",
+        "We made the plan together."
+      ],
+      "aliases": [
+        "make the plan"
+      ]
+    },
+    {
+      "word": "familiar",
+      "lemma": "familiar",
+      "pos": "adjective",
+      "en": "Easy to recognise because you have seen or heard it before.",
+      "ar": "مألوف",
+      "examples": [
+        "That song sounds familiar.",
+        "I saw a familiar face."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "took turns",
+      "lemma": "take turns",
+      "pos": "verb phrase",
+      "en": "Did it one after another rather than all together.",
+      "ar": "تناوب",
+      "examples": [
+        "We took turns washing the car.",
+        "The children took turns on the swing."
+      ],
+      "aliases": [
+        "take turns"
+      ]
+    },
+    {
+      "word": "habit",
+      "lemma": "habit",
+      "pos": "noun",
+      "en": "Something a person often does in the same way.",
+      "ar": "عادة",
+      "examples": [
+        "I have a habit of arriving early.",
+        "Walking after dinner is a good habit."
+      ],
+      "aliases": [
+        "habits"
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A seat in the boat",
+      "titleAr": "مكان في القارب",
+      "questionEn": "What does Rat's response when Mole falls into the river tell us about him?",
+      "questionAr": "ماذا يبيّن لنا ردّ فعل الجرذ عندما يقع الخلد في النهر؟",
+      "answerEn": "Rat helps Mole out of the water and offers to teach him instead of making him ashamed. He cares more about his new friend than about being right.",
+      "answerAr": "يساعد الجرذ الخلد على الخروج من الماء ويعرض أن يعلّمه بدلاً من إحراجه. صديقه الجديد أهم عنده من إثبات أنه كان على حق."
+    },
+    {
+      "titleEn": "What makes a home?",
+      "titleAr": "ما الذي يجعل المكان بيتاً؟",
+      "questionEn": "Why is Mole's small underground home important, even when his life by the river is good?",
+      "questionAr": "لماذا يظل بيت الخلد الصغير تحت الأرض مهماً رغم أن حياته قرب النهر جميلة؟",
+      "answerEn": "The little rooms hold memories of his life before he met Rat. When Rat chooses to visit too, Mole learns that he can keep what he loved and still make room for new friends.",
+      "answerAr": "تحفظ الغرف الصغيرة ذكريات حياته قبل أن يعرف الجرذ. وحين يختار الجرذ أن يزوره أيضاً، يتعلّم الخلد أنه يستطيع الاحتفاظ بما يحب وإفساح مكان لأصدقاء جدد في الوقت نفسه."
+    }
+  ],
+  "level": "B1",
+  "chapters": [
+    {
+      "title": "The Hole in the Bank",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Mole had been cleaning his home since morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was halfway up a ladder when he noticed that he was thinking about sunlight instead of the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put down his brush and climbed the passage to the world above."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The grass smelled fresh and there was a warm wind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole decided that the last wall could wait."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had never seen the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he thought it was a long path made of moving glass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a head appeared from a hole opposite him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The head belonged to a Water Rat, who came across in a little boat and made room for Mole."
+        },
+        {
+          "speaker": "Rat",
+          "text": "You may have to put one foot in before you trust the other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole did, and soon the boat was in the middle of the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat had packed far too much food for one animal."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They stopped in the grass and ate until Mole could not remember why he had thought the morning belonged to cleaning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way back he asked for an oar."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat said he could teach him at a shallower place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole, who wanted to be good at it before the day was over, stood up and tried to take the oar."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boat turned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole fell into the cold water and came up with no breath left for an apology."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat pulled him to the bank and took him home to dry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not mention the wet food floating downstream."
+        },
+        {
+          "speaker": "Rat",
+          "text": "You can have that lesson in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole was glad, because he had meant to ask whether he could stay till then."
+        }
+      ]
+    },
+    {
+      "title": "A Caravan Beside the Road",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Rat took Mole to meet Toad, who lived in the finest house by the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A new caravan stood outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside there were drawers for cups and plates, shelves that folded down, and three beds that looked far better than their size suggested."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad told them that he had given up boats because the road was where a sensible animal belonged."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The three travelled slowly, with a quiet horse pulling the caravan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole prepared meals while Rat looked after the horse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad had already bought a map, but he turned it around so often that he never could show them exactly where they were."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At night they stopped where they liked and heard rain ticking on the roof."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A motor car appeared behind them on the second afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It went past with a great noise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The horse pulled to one side and the caravan went into a ditch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole expected Toad to be angry about the plates or at least to help with the horse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead Toad sat where he had fallen and looked down the road after the car."
+        },
+        {
+          "speaker": "Toad",
+          "text": "Did you hear it?"
+        },
+        {
+          "speaker": "Toad",
+          "text": "I don't think I've ever heard a more wonderful sound."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took the horse back and left the broken caravan behind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time they reached home, Toad had already started talking about buying a car."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat tried to explain that two days earlier Toad had said he would never give up the road caravan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad replied that two days were enough to make a serious change of mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole looked from him to the expensive furniture in Toad's empty yard and thought that it would not be the last change."
+        }
+      ]
+    },
+    {
+      "title": "A Light in the Wild Wood",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "As winter came, Mole began to want to see Badger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat said that Badger lived in the Wild Wood and did not like unexpected company."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole thought it might be different if a visitor came alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One cold afternoon, while Rat was sleeping, he walked into the wood without telling anyone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were pale faces between the trees and footsteps somewhere behind him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every path looked darker than the one he had just left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole turned back, but he had already lost his way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He found shelter among thick roots and sat very still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time since morning he wished Rat had given him a clear order instead of good advice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat woke, saw how early the light was going, and hurried into the wood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He called until Mole answered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two of them tried to follow the path out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before they could reach the river, snow began to cover the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole put his foot against a hard corner and felt something flat beneath the snow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He bent down and brushed a mat with his sleeve."
+        },
+        {
+          "speaker": "Rat",
+          "text": "Nobody leaves a mat in the middle of a wood unless there is a door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found the door, pulled its bell and waited."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Badger did not like the sound at first, but the moment he recognised their voices he let them in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was food, dry clothing and a fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole had thought it might be hard for Badger to offer friendship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not understood that someone could dislike visitors and still know exactly what to do when a friend needed one."
+        }
+      ]
+    },
+    {
+      "title": "The Smell of Home",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Rat and Mole went home through the fields."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A cold evening made the way seem longer than usual."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had nearly passed the small path where they needed to turn when Mole stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was something in the air he knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not a smell he could name, but it made him remember the rooms he had left behind in the spring."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat had gone on ahead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The little house by the river was warm, and he could see smoke from its chimney."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole tried to follow, but his feet kept slowing down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Rat finally looked back, he saw that Mole was no longer walking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole told him, with some effort, why he had stopped."
+        },
+        {
+          "speaker": "Rat",
+          "text": "We can have our supper at your place as easily as at mine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole was not sure about that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At his old home there was no fire and there was only a little food in the cupboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat put his bag down, looked for wood, and spoke about the rooms as if they were the best he had seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long some young field mice called at the door to sing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat invited them to share what food there was and sent one of them to find more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the mice left, Mole sat near the fire and looked at familiar things from his chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He would be glad to go back to Rat's river home tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was also glad he had stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had thought a new life might mean leaving his old one behind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat's quiet visit showed him he could have both."
+        }
+      ]
+    },
+    {
+      "title": "The Car Toad Could Not Leave Alone",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In the spring, Badger came to Rat's house early."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cars had been broken, bills were growing, and Toad had stopped listening to warnings."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The three friends went to Toad Hall together and asked him to give up driving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad was sorry as soon as Badger was talking to him, but the feeling did not last after Badger left the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took turns staying with him while he rested upstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day Toad said he felt so ill that Rat should run to find a doctor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The moment Rat had gone, Toad escaped through a window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He walked to an inn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A car stood waiting outside and nobody was looking at it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad told himself he would only sit in it for a moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He drove away almost at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The police caught him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad had taken a car that belonged to someone else."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had also driven dangerously and been rude when questioned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of his proud speeches about the importance of his family helped in court."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was sent to prison."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he could not eat or talk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The jailer's daughter eventually brought him proper food and someone to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She proposed that he borrow her aunt's clothes and leave dressed as a washerwoman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad disliked the clothes on sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After one more look through the heavy bars, he changed his mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He left without his money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the station he offered to pay for a ride by washing shirts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver did not believe much of his story, but let him ride in the engine anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By nightfall Toad was further from prison, and no closer to being sensible."
+        }
+      ]
+    },
+    {
+      "title": "The Long Way Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "For a while the train carried Toad away faster than anyone could follow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then another engine appeared behind them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad told the driver a little more of his story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver slowed down in a dark place where Toad could get off safely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad hid until both trains were gone, then began to walk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The clothes had seemed very useful at the prison gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now they made people think Toad actually knew how to wash their things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman on a barge agreed to carry him if he did the washing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She saw he had no idea what he was doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They argued and he ended up in the water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After he got to land, he found a road and was offered another lift in a motor car."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The good feeling of going fast was enough to make him forget all his promises again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long the car was in a pond and Toad was running away on foot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last he fell beside the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Water Rat saw him and brought him home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat listened to his story, but he would not call Toad clever for all the trouble he had caused."
+        },
+        {
+          "speaker": "Rat",
+          "text": "There is something worse than wet clothes waiting for you."
+        },
+        {
+          "speaker": "Rat",
+          "text": "The weasels have taken over Toad Hall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad reached the edge of his garden before anyone could stop him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The new guards had ties around their necks and orders not to let him in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He protested loudly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They laughed louder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back by Rat's fire, he asked his friends for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For once he did not first tell them what a great plan he had of his own."
+        }
+      ]
+    },
+    {
+      "title": "The Other Door to Toad Hall",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Badger knew something about Toad Hall that its new guards did not know."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Long ago, people had built an underground passage into the house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The guards were all watching the front and the garden, but nobody seemed to have thought about a door below ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They learned that the animals in the hall were going to hold a party."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Badger thought the crowd would be too busy eating and talking to hear four friends coming by the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole checked the garden before dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the time they had agreed on, Rat led the way to the small opening, and the four slipped through it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside the hall the weasels and their friends were making speeches."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone said that the owner was never coming back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was when Badger opened the door and interrupted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The party guests had expected laughter, not the four animals standing in front of them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Chairs went over and a big plate fell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It took only a short time for most of the crowd to make for the doors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad was very glad to be home again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He began to tell Rat how the whole thing could not possibly have worked without Toad's quick thinking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Badger calmly asked whether Toad remembered who had made the plan, who had seen the guards and who had opened the little door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Toad found he could remember all three."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He stopped speaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was much harder for him than going into the passage."
+        }
+      ]
+    },
+    {
+      "title": "A Different Speech",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Toad wanted to give another party at the Hall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His plan included a speech about the motor car, a speech about his escape from prison, and some songs he had written about himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His friends said they would come to supper, but not if every dish had to wait for another story about Toad."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a long while Toad walked about the rooms, speaking to himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to remember the exciting bits."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He also remembered his friends walking with him after the caravan broke, coming to speak to him at the Hall and giving him another chance after he refused to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put his best speech away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At dinner he did not sing his songs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thanked his friends and asked whether the young man who worked in the garden had been paid while the house was taken."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he made sure to thank the jailer's daughter and the driver who had helped him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a change, but his friends knew it would take more than one evening to make a new habit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mole and Rat returned to the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before they shut the door, they listened to the wind in the willows."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could hear small sounds from the bank and louder ones from the Hall, but Toad's voice did not rise above all the others."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rat thought that was an excellent sign."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Behind them, the little boat moved on its rope."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Spring would come again, and there would be time for all sorts of adventures."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tomorrow they could have a simple day on the river, which was already quite enough."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1066 @@
+{
+  "id": "around-the-world",
+  "title": "Around the World in Eighty Days",
+  "author": "Jules Verne",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/103",
+  "translator": "George Makepeace Towle",
+  "sourceCredit": "Based on Jules Verne’s novel; George Makepeace Towle’s English translation (1873), Project Gutenberg eBook 103, was consulted. Original B1 adaptation.",
+  "summaryAr": "يراهن الإنجليزي فيلياس فوغ على أن يدور حول العالم في ثمانين يوماً. يرافقه باسبارتو، ويتبعه مفتش يظنه لصاً. أثناء الرحلة، يضطر فوغ إلى الاختيار بين الالتزام بالموعد ومساعدة أصدقائه.",
+  "characters": [
+    {
+      "name": "Phileas Fogg",
+      "descriptionAr": "رجل دقيق المواعيد، يبدو بارداً لكنه يقدّم سلامة رفاقه على الرهان.",
+      "descriptionEn": "He is always on time and seems cold, but he puts his friends’ safety before the bet."
+    },
+    {
+      "name": "Passepartout",
+      "descriptionAr": "مساعده المخلص، يضفي المرح على الرحلة ويكتشف مفاجأتها الأخيرة.",
+      "descriptionEn": "Fogg’s loyal assistant makes the journey more fun and discovers its final surprise."
+    },
+    {
+      "name": "Aouda",
+      "descriptionAr": "رفيقة ذكية وشجاعة تذكّر فوغ بأن الرحلة لا تُقاس بالوقت وحده.",
+      "descriptionEn": "A clever, brave fellow traveller who reminds Fogg that a journey is about more than time."
+    },
+    {
+      "name": "Inspector Fix",
+      "descriptionAr": "مفتش يتبع فوغ، ويعيد النظر في حكمه بعد ظهور الحقيقة.",
+      "descriptionEn": "A detective who follows Fogg and changes his mind when he learns the truth."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "bet",
+      "lemma": "bet",
+      "pos": "noun",
+      "en": "An agreement to win or lose something depending on what happens.",
+      "ar": "رهان",
+      "examples": [
+        "They made a small bet.",
+        "He won the bet."
+      ]
+    },
+    {
+      "word": "route",
+      "lemma": "route",
+      "pos": "noun",
+      "en": "The way you travel from one place to another.",
+      "ar": "مسار أو خط السير",
+      "examples": [
+        "This route is shorter.",
+        "I know the route to school."
+      ]
+    },
+    {
+      "word": "platform",
+      "lemma": "platform",
+      "pos": "noun",
+      "en": "The raised area where passengers wait for a train.",
+      "ar": "رصيف القطار",
+      "examples": [
+        "She waited on the platform.",
+        "We ran to the platform."
+      ]
+    },
+    {
+      "word": "witness",
+      "lemma": "witness",
+      "pos": "noun",
+      "en": "A person who sees or hears an event and can say what happened.",
+      "ar": "شاهد",
+      "examples": [
+        "We talked to a witness.",
+        "The witness heard a noise."
+      ]
+    },
+    {
+      "word": "arrest",
+      "lemma": "arrest",
+      "pos": "verb",
+      "en": "When the police take someone because they think the person has broken the law.",
+      "ar": "يقبض على",
+      "examples": [
+        "They did not arrest him.",
+        "The police can arrest a thief."
+      ]
+    },
+    {
+      "word": "deadline",
+      "lemma": "deadline",
+      "pos": "noun",
+      "en": "The last time or date when you can do something.",
+      "ar": "آخر موعد",
+      "examples": [
+        "The deadline is Friday.",
+        "We finished before the deadline."
+      ]
+    },
+    {
+      "word": "employer",
+      "lemma": "employer",
+      "pos": "noun",
+      "en": "A person or company that pays someone to work.",
+      "ar": "صاحب العمل.",
+      "examples": [
+        "Her employer called this morning.",
+        "His new employer is a small company."
+      ]
+    },
+    {
+      "word": "steamship",
+      "lemma": "steamship",
+      "pos": "noun",
+      "en": "A ship powered by a steam engine.",
+      "ar": "سفينة بتشتغل بمحرك بخاري.",
+      "examples": [
+        "The steamship left at dawn.",
+        "They crossed the sea on a steamship."
+      ]
+    },
+    {
+      "word": "carriages",
+      "lemma": "carriage",
+      "pos": "noun",
+      "en": "Separate parts of a train where people can sit.",
+      "ar": "عربيات القطر اللي بيركب فيها الناس.",
+      "examples": [
+        "The train has six carriages.",
+        "The first two carriages are full."
+      ]
+    },
+    {
+      "word": "relative",
+      "lemma": "relative",
+      "pos": "noun",
+      "en": "A member of your family.",
+      "ar": "قريب أو فرد من العيلة.",
+      "examples": [
+        "A relative helped them move.",
+        "She stayed with a relative in Cairo."
+      ]
+    },
+    {
+      "word": "harbour",
+      "lemma": "harbour",
+      "pos": "noun",
+      "en": "A place where ships can stop safely near land.",
+      "ar": "ميناء تحتمي أو تقف فيه السفن.",
+      "examples": [
+        "Three boats waited in the harbour.",
+        "We walked down to the harbour."
+      ]
+    },
+    {
+      "word": "willing",
+      "lemma": "willing",
+      "pos": "adjective",
+      "en": "Happy or prepared to do something.",
+      "ar": "مستعد يعمل حاجة.",
+      "examples": [
+        "I am willing to wait.",
+        "Are you willing to help?"
+      ]
+    },
+    {
+      "word": "minister",
+      "lemma": "minister",
+      "pos": "noun",
+      "en": "Here, a person who leads religious services and may carry out a wedding.",
+      "ar": "هنا: رجل دين ممكن يعقد مراسم الزواج.",
+      "examples": [
+        "The minister led the service.",
+        "They talked to the minister before the wedding."
+      ]
+    },
+    {
+      "word": "hurried",
+      "lemma": "hurry",
+      "pos": "verb",
+      "en": "Moved or acted quickly because there was little time.",
+      "ar": "أسرع عشان الوقت كان ضيق.",
+      "examples": [
+        "We hurried to the bus stop.",
+        "He hurried home in the rain."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Eight Forty-Five",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On a cold October morning in London, a Frenchman called Passepartout took a new job."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His employer, Phileas Fogg, ate breakfast at the same time every morning and went to the Reform Club at the same time every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout had already had enough of running around for other people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A house where the clock made every decision sounded like a good place to rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening, the men at the club were talking about a bank robbery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A large sum of money had gone missing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One man said that the thief could be anywhere by now because the world had become so easy to travel around."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another replied that the world was still too big for anyone to go around it in eighty days."
+        },
+        {
+          "speaker": "Fogg",
+          "text": "With the new trains and steamships, eighty days is enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men asked if he would put money on it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg laid his paper down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put twenty thousand pounds on the bet, a great part of what he owned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He would be in that room again by eight forty-five in the evening on the twenty-first of December."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he went home to get his coat."
+        },
+        {
+          "speaker": "Passepartout",
+          "text": "When do we leave, sir?"
+        },
+        {
+          "speaker": "Fogg",
+          "text": "The train goes this evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout looked up at the clock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His quiet new life had lasted less than ten hours."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put a few clean shirts into a small bag and ran back downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg waited beside the open door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were no large cases packed for a grand journey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was only the bag, a stack of money for the fares, and a piece of paper with the route."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took the train to the coast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Just before it moved, Passepartout remembered that he had left the gas light on in his room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put one hand to his forehead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg said he could pay for the gas when they got back."
+        }
+      ]
+    },
+    {
+      "title": "The Man at Suez",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They crossed to France, took trains across Europe, and boarded a steamship for Egypt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout liked the air on deck even when it was cold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could smell the sea long before he could see land."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg spent most of his time reading or playing cards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He would not leave the ship unless there was something he had to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Suez, a detective named Fix was watching the passengers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been sent a description of the man wanted for the London bank robbery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not a very good description."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It told him how tall the man was, how he dressed, and how calmly he spoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix thought the description fitted Fogg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout was looking for someone who could tell him where to get his employer's papers stamped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix took him to the right door and asked a few questions on the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout was proud of the bet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He explained the whole thing, down to the hour at which they had to reach the club."
+        },
+        {
+          "speaker": "Fix",
+          "text": "He decided to leave London very quickly, then?"
+        },
+        {
+          "speaker": "Passepartout",
+          "text": "So quickly that my light is still on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix smiled at the little accident and said nothing more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "To him, a sudden journey with a bag of money looked like an escape."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He sent a message asking London for an official order to arrest Fogg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he got back on board the ship without telling Fogg who he was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the next meal, Passepartout saw his friendly guide at the other end of the table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thought it was nice to see a face he knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he stood by the rail and watched the buildings at Suez disappear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The water was calm, so he thought they might reach India ahead of time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not yet learned that a journey can be easy for days and then change in the space of one hour."
+        }
+      ]
+    },
+    {
+      "title": "Where the Railway Ends",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At Bombay, Fogg told Passepartout when to meet him on the station platform."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout went to explore and accidentally entered a place where his shoes were not allowed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he finally made it back, tired and without his shoes, Fogg had no time to ask for the details."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their train was leaving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The carriages ran through a landscape that grew greener by the hour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then, at a small station, the train stopped for good."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The line that appeared to be finished on Fogg's map was not actually finished."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were miles to go before they could catch another train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg hired an elephant and found a guide who knew the area."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout had never sat so high above a road before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As evening came, the guide stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had heard people coming."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He listened, then explained that a young woman called Aouda was going to be forced to die after her husband's death."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the people near her wanted to save her but were too afraid to try."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg checked his watch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could get back on schedule if he kept moving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put the watch in his pocket."
+        },
+        {
+          "speaker": "Fogg",
+          "text": "We have not come this far to leave her here."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They waited until the light was low."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The guide kept the elephant ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout helped Aouda get away, and soon the animal was moving through the trees with all of them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody spoke until they had gone a long way and the sounds behind them had grown faint."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aouda opened her eyes as morning came."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not know the men or why they had helped her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg gave her water and told her they were taking her somewhere safe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked his name before taking the cup."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eventually they reached the second railway and found a seat for her on the train."
+        }
+      ]
+    },
+    {
+      "title": "Two Ships, One Port",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At Calcutta, a court stopped Fogg and Passepartout because of what had happened in Bombay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout listened to a witness speak about his shoes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg paid the money the court demanded so they could leave at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix had hoped the case would keep them there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, he watched them board the ship for Hong Kong with Aouda."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aouda wanted to find a relative who had once lived there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she learned he had moved away, Fogg asked her to come with them as far as Europe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She accepted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Fogg went to find out when their next ship was leaving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix had still not received what he needed to arrest Fogg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took Passepartout aside and told him who he was and why he wanted Fogg to miss the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout did not believe that his employer had robbed a bank."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he could warn Fogg, however, Fix kept him out of the way by getting him drunk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout reached the ship alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it sailed, Fogg and Aouda had not heard that it was leaving early."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the waterfront the next morning, Fogg paid a small boat to take them towards China, where they could catch a different ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix came too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sea grew rough, and Aouda had to hold on with both hands, but they made the connection and came to Yokohama."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile, hungry and alone in Yokohama, Passepartout joined a performance to earn enough for food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He stood at the bottom of a pile of performers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he saw Fogg and Aouda in the audience and forgot the people standing on his shoulders."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The human tower fell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A moment later Passepartout was out of the ring, asking Fogg if he was still allowed to carry the bag."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg gave it to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "All three were together again, and there was another ship to catch."
+        }
+      ]
+    },
+    {
+      "title": "Across America by Train",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The long sea journey took them to San Francisco."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There, Aouda heard a man insult Fogg in a street crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg asked the man his name and said they could meet another time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the way he checked his watch, Aouda guessed he had not truly forgotten the man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He simply refused to miss his train because of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They sat side by side in a railway carriage and watched the land change."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were open spaces where one could see for miles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later they climbed high into mountains covered with snow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man from San Francisco was on the same train, but before his argument with Fogg could go further, a much larger trouble arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A group of men attacked the train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The conductor was hurt, and the carriages were moving too fast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout helped bring the passenger carriages to a stop, but when the attack ended, he was missing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A soldier at a nearby station told Fogg that the passengers could continue soon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The train was Fogg's best chance of reaching New York in time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg asked which way the missing passengers had gone instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aouda waited at the station while Fogg and a party of soldiers went to find them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had spent many hours waiting for trains on their journey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was different."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She kept walking to the door, even when there was nothing to see outside but snow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg came back with the missing passengers, including Passepartout."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The train had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix, who wanted Fogg to reach a place where he could arrest him, helped find a light sled that could move over the snow with a sail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The cold hurt their faces as they crossed the open land, but they reached another railway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From there they travelled east to New York."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the harbour they saw that their ship had left without them."
+        }
+      ]
+    },
+    {
+      "title": "The Last Ship",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Fogg stood by the water in New York long after there was any point in looking for their ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning he found a steamship called the Henrietta."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its captain was going to France, not Liverpool."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For enough money he was willing to carry them as passengers, but he would not change where he was going."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg accepted the passage and waited until they were at sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "With the crew on his side, Fogg took charge of the ship and changed its course."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the weather grew worse and the fuel ran low."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The captain thought this would force Fogg to give up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, Fogg offered to buy the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The captain agreed to a price that made his round face look much happier than before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Parts of the ship that could be removed became fuel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Henrietta came near the coast of Ireland with far less wood than she had left New York with."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There the travellers changed ships again, and they reached Liverpool with very little time to lose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fix had finally reached the place where he could act."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He stepped in front of Fogg and announced that he was under arrest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout tried to push past him, but it was useless."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg was taken to a room where the window was too high to see the street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put his watch on the table and listened to every minute go by."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last Fix hurried back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The real robber had already been caught."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg was free, and the detective had been wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no time to discuss it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg paid for a train to take them straight to London, and it went as quickly as a train could go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Even so, by his watch, they arrived a few minutes after the deadline."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not go to the club."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went home."
+        }
+      ]
+    },
+    {
+      "title": "A Question in the Quiet",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "For most of the journey, Passepartout had thought it almost impossible to imagine Fogg doing nothing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now he saw him sit for hours without picking up a paper or giving an order."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their small bag was still in the hall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The house was cold when they first returned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout wanted to mention his gas light as a joke, but it did not seem like the right time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aouda came to speak to Fogg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had brought her safely across much of the world, and he had once told her that he could help her find a home in England."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now he said that he had lost his bet and had very little money left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not offer her the life he had imagined she would have."
+        },
+        {
+          "speaker": "Aouda",
+          "text": "You keep asking what you can give me, but you haven't asked what I want."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg looked up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him to marry her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His face did not change at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he stood, crossed the room and took her hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had taken trains and ships across the world without showing much feeling."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now his hands were shaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg sent Passepartout to ask a minister if he could arrange the wedding for the following day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke of Monday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout went down the steps very fast, glad to be doing something he understood at last."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But when he spoke to the minister, he found that the man did not understand him after all."
+        },
+        {
+          "speaker": "Minister",
+          "text": "Monday is not tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout thought the minister was making a joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man showed him a calendar."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The day they had spent at home feeling sad was still Saturday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout did not stop to say goodbye."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran back through London as if his feet were chasing the very clock that had caused all this trouble."
+        }
+      ]
+    },
+    {
+      "title": "One Day Ahead",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Passepartout came into the house out of breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg had thought they had reached London on Saturday night, but it had really been Friday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The journey east had changed the date along the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Little by little they had moved into places where the sun rose earlier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Over the whole trip these differences added up to a day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had counted one day more than the people who had stayed in London."
+        },
+        {
+          "speaker": "Fogg",
+          "text": "And what time is it now?"
+        },
+        {
+          "speaker": "Passepartout",
+          "text": "So nearly eight forty-five that you won't get there if you ask me again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They hurried outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the Reform Club the men who had made the bet were watching the clock."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Several had already decided that Fogg would never come."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One man had put his watch out on the table so that nobody could say the club clock was slow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The door opened with only seconds to spare."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg came in with his hat in his hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment nobody spoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then chairs moved, men called out, and the ordinary room where he had spent so many quiet evenings became the loudest place he had heard in all of London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg had won the bet, but the journey had cost so much that he did not come away much richer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He gave some of what was left to Passepartout and to Fix."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had no wish to keep arguing with the detective."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As for Passepartout, Fogg reminded him that a small part of his money was still needed to pay for the gas."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon after that he and Aouda were married."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fogg went on liking a clock that kept good time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aouda liked a clock that helped people know when to stop waiting for things and go out to find them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When someone asked Fogg what he had gained from eighty days of travel, he looked across the room at her before he answered."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "An Englishman named Phileas Fogg bets he can travel around the world in eighty days. His assistant, Passepartout, goes with him, while a detective who thinks Fogg is a thief follows them. Along the way, Fogg has to choose between keeping to his schedule and helping his friends.",
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A quiet new job?",
+      "titleAr": "وظيفة جديدة هادئة؟",
+      "questionEn": "Why does Fogg’s decision to leave that evening come as a surprise to Passepartout? What did he expect from the job?",
+      "questionAr": "لماذا فاجأ قرار فوغ بالسفر في المساء باسبارتو؟ وماذا كان يتوقّع من وظيفته الجديدة؟",
+      "answerEn": "Passepartout thought Fogg’s fixed routine would give him a quiet life. By the end of his first day, he is racing to pack a bag and even forgets to put out his light. His first experience is the opposite of what he expected.",
+      "answerAr": "ظن باسبارتو أن روتين فوغ الثابت سيمنحه حياة هادئة. لكن بنهاية اليوم الأول كان يحزم حقيبته مسرعاً، حتى إنه نسي إطفاء الضوء. كانت تجربته الأولى عكس ما توقّعه."
+    },
+    {
+      "titleEn": "What is worth the time?",
+      "titleAr": "ما الذي يستحق أن نمنحه وقتنا؟",
+      "questionEn": "Choose one time Fogg risks losing the bet to help someone. What does that decision tell us about him?",
+      "questionAr": "اختر موقفاً خاطر فيه فوغ بخسارة الرهان لمساعدة شخص آخر. ماذا يكشف قراره عن شخصيته؟",
+      "answerEn": "In India, Fogg could stay on schedule by leaving Aouda behind, but he chooses to help her. He cares about winning, but he will not put the bet before another person’s safety.",
+      "answerAr": "كان بإمكان فوغ الالتزام بموعده لو ترك عودة خلفه في الهند، لكنه اختار مساعدتها. يهمّه الفوز، لكنه لا يضع الرهان قبل سلامة إنسان آخر."
+    }
+  ]
+}

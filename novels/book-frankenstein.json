@@ -1,0 +1,957 @@
+{
+  "id": "frankenstein",
+  "title": "Frankenstein; or, The Modern Prometheus",
+  "author": "Mary Shelley",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/42324",
+  "summaryEn": "An explorer trapped in the Arctic rescues Victor Frankenstein, who tells him how he gave life to a being and then abandoned him. The creature asks for companionship, but fear and revenge turn the two against each other. As the explorer listens, he has to question what he is prepared to risk for his own great discovery.",
+  "summaryAr": "مستكشف اتحاصر في القطب الشمالي بينقذ فيكتور فرانكنشتاين، اللي بيحكي له إزاي أوجد كائن حي وبعدين سابه. الكائن يطلب رفقة، لكن الخوف والانتقام بيحولوا الاتنين لأعداء. والمستكشف، وهو بيسمع، بيضطر يسأل نفسه مستعد يخاطر بإيه في سبيل اكتشافه.",
+  "characters": [
+    {
+      "name": "Robert Walton",
+      "descriptionEn": "The ship's captain who listens to Victor's story and has ambitions of his own.",
+      "descriptionAr": "قبطان السفينة اللي بيسمع حكاية فيكتور وعنده طموحاته الخاصة."
+    },
+    {
+      "name": "Victor Frankenstein",
+      "descriptionEn": "A young scientist who makes a living being but refuses responsibility for him.",
+      "descriptionAr": "عالم شاب بيخلق كائنًا حيًا لكن يرفض يتحمّل مسؤوليته."
+    },
+    {
+      "name": "The Creature",
+      "descriptionEn": "A being who learns to speak and asks for companionship. In his pain he makes choices that cause others pain too.",
+      "descriptionAr": "كائن بيتعلم الكلام ويطلب رفيق. في ألمه بياخد قرارات بتسبب ألم لغيره."
+    },
+    {
+      "name": "Elizabeth Lavenza",
+      "descriptionEn": "Victor's adopted companion from childhood. She loves him but is not told about the danger he has brought home.",
+      "descriptionAr": "رفيقة طفولة فيكتور اللي تبنّتها عيلته. بتحبه، لكنه ما بيقولهاش عن الخطر اللي جابه لبيته."
+    },
+    {
+      "name": "Henry Clerval",
+      "descriptionEn": "Victor's friend who nurses him and reminds him there is a world outside his work.",
+      "descriptionAr": "صديق فيكتور اللي بيعتني بيه وبيفكّره إن فيه عالم برّه شغله."
+    },
+    {
+      "name": "Justine Moritz",
+      "descriptionEn": "A young woman close to the family who is wrongly blamed for William's death.",
+      "descriptionAr": "شابة قريبة من العيلة اتهموها ظلم بموت ويليام."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "sledge",
+      "lemma": "sledge",
+      "pos": "noun",
+      "en": "a vehicle that slides across snow or ice",
+      "ar": "زلاجة",
+      "examples": [
+        "They pulled the sledge across the snow.",
+        "A dog ran beside the sledge."
+      ],
+      "aliases": [
+        "sledges"
+      ]
+    },
+    {
+      "word": "except",
+      "lemma": "except",
+      "pos": "preposition",
+      "en": "not including someone or something",
+      "ar": "إلا أو ما عدا",
+      "examples": [
+        "Everyone came except Tom.",
+        "The box was empty except for a note."
+      ]
+    },
+    {
+      "word": "abandoned",
+      "lemma": "abandon",
+      "pos": "verb",
+      "en": "left someone or something without care or support",
+      "ar": "تخلّى عن",
+      "examples": [
+        "He abandoned the plan.",
+        "They found an abandoned dog."
+      ],
+      "aliases": [
+        "abandoning",
+        "abandons",
+        "abandon"
+      ]
+    },
+    {
+      "word": "pale",
+      "lemma": "pale",
+      "pos": "adjective",
+      "en": "lighter in colour than usual, often because someone is weak or unwell",
+      "ar": "شاحب",
+      "examples": [
+        "You look pale today.",
+        "Her face grew pale."
+      ],
+      "aliases": [
+        "paler",
+        "palest"
+      ]
+    },
+    {
+      "word": "accused",
+      "lemma": "accuse",
+      "pos": "verb",
+      "en": "said that someone had done something wrong",
+      "ar": "اتهم",
+      "examples": [
+        "They accused him of lying.",
+        "She was accused of stealing."
+      ],
+      "aliases": [
+        "accuses",
+        "accusing"
+      ]
+    },
+    {
+      "word": "a confession",
+      "lemma": "confession",
+      "pos": "noun",
+      "en": "a statement admitting something wrong",
+      "ar": "اعتراف",
+      "examples": [
+        "The police asked for a confession.",
+        "She said the confession was false."
+      ],
+      "aliases": [
+        "confessions",
+        "confession"
+      ]
+    },
+    {
+      "word": "shelter",
+      "lemma": "shelter",
+      "pos": "noun",
+      "en": "a place that offers protection",
+      "ar": "مأوى",
+      "examples": [
+        "We found shelter from the rain.",
+        "They built a small shelter."
+      ],
+      "aliases": [
+        "shelters"
+      ]
+    },
+    {
+      "word": "carried away",
+      "lemma": "carry away",
+      "pos": "phrasal verb",
+      "en": "took something away, or became overly involved by emotion",
+      "ar": "أخذ الشيء بعيدًا، أو انجرف وراء مشاعره حسب السياق",
+      "examples": [
+        "Workers carried away the chairs.",
+        "I got carried away and bought three."
+      ],
+      "aliases": [
+        "carry away",
+        "carries away",
+        "carrying away"
+      ]
+    },
+    {
+      "word": "threat",
+      "lemma": "threat",
+      "pos": "noun",
+      "en": "words or actions that suggest someone may cause harm",
+      "ar": "تهديد",
+      "examples": [
+        "The threat worried her.",
+        "He refused to believe the threat."
+      ],
+      "aliases": [
+        "threats"
+      ]
+    },
+    {
+      "word": "wreckage",
+      "lemma": "wreckage",
+      "pos": "noun",
+      "en": "broken pieces left after something is damaged or destroyed",
+      "ar": "حطام",
+      "examples": [
+        "They searched the wreckage.",
+        "The tide moved the wreckage."
+      ]
+    },
+    {
+      "word": "turn back",
+      "lemma": "turn back",
+      "pos": "phrasal verb",
+      "en": "stop going forward and go back",
+      "ar": "يرجع من الطريق",
+      "examples": [
+        "We had to turn back at the bridge.",
+        "They refused to turn back."
+      ],
+      "aliases": [
+        "turned back",
+        "turning back"
+      ]
+    },
+    {
+      "word": "grief",
+      "lemma": "grief",
+      "pos": "noun",
+      "en": "deep sadness, often after someone dies",
+      "ar": "حزن عميق",
+      "examples": [
+        "She talked openly about her grief.",
+        "His grief took time to ease."
+      ],
+      "aliases": [
+        "griefs"
+      ]
+    },
+    {
+      "word": "unfinished",
+      "lemma": "unfinished",
+      "pos": "adjective",
+      "en": "not completed",
+      "ar": "غير مكتمل",
+      "examples": [
+        "The drawing was unfinished.",
+        "He left an unfinished cup of tea."
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "A question before rescue",
+      "titleAr": "سؤال قبل الإنقاذ",
+      "questionEn": "Why does the stranger ask which way the ship is going before agreeing to be rescued?",
+      "questionAr": "ليه الغريب سأل السفينة رايحة فين قبل ما يوافق إنهم ينقذوه؟",
+      "answerEn": "He wants to continue pursuing the other traveller. His question shows that his purpose matters more to him than his safety, which also warns Walton about his own ambition.",
+      "answerAr": "عايز يكمّل مطاردة المسافر التاني. سؤاله بيبيّن إن هدفه أهم عنده من سلامته، وده إنذار لوالتون عن طموحه هو كمان.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Two men in the ice",
+      "titleAr": "رجلان وسط الجليد",
+      "questionEn": "What does Walton do that Victor repeatedly fails to do?",
+      "questionAr": "والتون عمل إيه وفيكتور ما قدرش يعمله مرارًا؟",
+      "answerEn": "Walton listens to the people whose lives depend on him and agrees to turn back. Victor often keeps others in the dark because he is afraid of losing control of his work or his story.",
+      "answerAr": "والتون سمع الناس اللي حياتهم متعلقة بقراره ووافق يرجع. فيكتور غالبًا بيخبي الحقيقة عن غيره عشان خايف يفقد السيطرة على شغله أو حكايته."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Stranger on the Ice",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Robert Walton had written to his sister before he sailed, promising not to take foolish risks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was easy to make such a promise in a warm room with the ship still tied to the shore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now a field of ice lay around his ship, and the men on watch could not see open water in any direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Walton tried not to count the days."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One morning a sailor pointed to a sledge moving across the plain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man driving it appeared extraordinarily tall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time Walton got his glass, he had reached a bank of mist and vanished."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody on board had expected to see any person in that country except the other men on the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day a second sledge drifted close to them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The traveller on it was so weak that the men called down at once and offered to lift him aboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He raised his head to ask which way the ship was going."
+        },
+        {
+          "speaker": "Walton",
+          "text": "North, if the ice lets us."
+        },
+        {
+          "speaker": "Walton",
+          "text": "You will be safer here."
+        },
+        {
+          "speaker": "Victor",
+          "text": "Then I have not lost him yet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They brought him in and kept him warm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he was strong enough to sit up, Walton told him what he had hoped to discover at the far end of his voyage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted his name to stand for something no other man had managed to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stranger listened with an attention Walton mistook for approval."
+        },
+        {
+          "speaker": "Victor",
+          "text": "I know what it is like to want that."
+        },
+        {
+          "speaker": "Victor",
+          "text": "I wish someone had told me what I was willing to give away to get it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His name was Victor Frankenstein."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By evening Walton had pulled up a chair and taken out the paper on which he usually wrote to his sister."
+        }
+      ]
+    },
+    {
+      "title": "The Door Victor Closed",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Victor had grown up in Geneva with Elizabeth and his younger brothers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He liked puzzles, especially those his teachers declared too large for them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he left for the university at Ingolstadt, his family expected him to study, make friends and come home with news he could share over dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His mother had just died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not bear the way her room looked the same after she had gone, or how people slowly stopped asking him about her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At university, the idea of giving life to something grew until every other idea seemed small."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He worked through seasons he hardly noticed and left letters unopened longer than he meant to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One wet November night, the being Victor had made opened his eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor had imagined that at this moment he would be proud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead he could think only of how different the living face looked from the face he had planned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature drew a breath and tried to move his lips."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor backed out of the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, he woke to find a hand reaching through the curtain beside his bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran downstairs and spent the rest of the night outside, unwilling to return to his own door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning his friend Henry Clerval arrived in town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry talked cheerfully about the friends they would meet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he saw how pale Victor was and walked him back to his rooms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor was so relieved that he began to laugh, and soon he was too ill to get up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry nursed him for months."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor said nothing about the person who had stretched out a hand to him and whom he had abandoned."
+        }
+      ]
+    },
+    {
+      "title": "The Girl Who Was Blamed",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "While Victor was recovering, Elizabeth wrote about life in Geneva."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him that little William still asked when he would come home, and that Justine, who had once cared for the children, was living with the family again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her letter was full of the sort of details Victor had thrown away as unimportant while he worked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His father wrote next."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "William was dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor returned as fast as he could, and because the city gates were shut for the night he walked outside them in a storm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When lightning briefly lit the rocks, he saw a figure he knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could not prove who it was in the dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time he reached home, he was sure the creature had killed William."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Justine was accused of the murder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A small portrait that William had carried was found among her things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she did not know how it came to be there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Elizabeth spoke for her in court."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor listened, thinking that if he told the judges he had made a living being who could have placed the object there, they would not believe him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After the verdict, Justine told Elizabeth that pressure had led her to make a confession."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was innocent, and saying something false had not saved her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She died for a crime she had not committed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor began to see that his silence was doing something quite different from protecting his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went into the mountains, hoping that cold air and distances too great for people would quiet his mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On a glacier he looked up to see someone moving confidently over ground that he himself could cross only with care."
+        }
+      ]
+    },
+    {
+      "title": "The Story Beneath the Story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Victor wanted to drive the creature away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature stood at a distance and asked for a hearing before Victor judged him."
+        },
+        {
+          "speaker": "Creature",
+          "text": "You are the only person who knows why I am here."
+        },
+        {
+          "speaker": "Creature",
+          "text": "You walked out before I could learn even how to ask you to stay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In a rough shelter nearby the creature told Victor what he remembered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first light hurt, warmth pleased him, and hunger sent him looking for food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not understood the frightened people who chased him away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He found a place to hide beside a house and watched the family inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He learned their names, then their words, and finally something about why they were unhappy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The father, De Lacey, was blind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature hoped he might judge him by what he said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a little while the old man listened kindly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then his family came home and saw a huge stranger beside him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They drove him out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he returned later, the family had moved away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No one came to the window he had watched every evening."
+        },
+        {
+          "speaker": "Creature",
+          "text": "I wanted to believe kindness might be a place I could enter."
+        },
+        {
+          "speaker": "Creature",
+          "text": "I saw it from the outside long enough to know what I was missing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature had found William afterwards and hoped that someone so young might not be frightened of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boy was frightened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the creature learned the child's family name, his anger turned against Victor, and William died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature had placed the portrait in Justine's clothes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not deny what he had done."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor could no longer believe that the being had been born beyond understanding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither could he hear the account without thinking of the girl carried away from the court."
+        }
+      ]
+    },
+    {
+      "title": "A Promise on the Mountain",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The creature told Victor that he wanted someone to live beside him who would not be afraid of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If Victor made a companion, he promised that the two would leave people behind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He named far-off places where there would be room for them without taking anything from anyone else."
+        },
+        {
+          "speaker": "Victor",
+          "text": "I cannot undo what you did by giving you what you ask."
+        },
+        {
+          "speaker": "Creature",
+          "text": "No."
+        },
+        {
+          "speaker": "Creature",
+          "text": "You can decide whether there will always be only one person listening when I speak."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor doubted the promise, but he also understood that the creature's loneliness had begun at the moment he himself ran away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He agreed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he went back to Geneva, however, he did not tell his family what he had promised."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His father hoped he would marry Elizabeth and travel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor asked Henry to go with him to Britain, where he could do the promised work far from home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry wanted to visit towns and hear people talk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor seemed to find something to fear in every delay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Scotland he left his friend and travelled to an island to work alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There, with the sea rising against the shore, he wondered what right he had to make another being and to promise, before she existed, that she would live as he and the creature had agreed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the window he caught sight of the creature watching him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In that moment he destroyed the unfinished work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he listened to the creature ask if keeping a promise had ever really been part of his plan."
+        },
+        {
+          "speaker": "Creature",
+          "text": "You will hear from me on your wedding night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor was certain the threat was aimed at him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He worried so much about what the creature might do to him that he hardly considered what the creature might do to anyone else."
+        }
+      ]
+    },
+    {
+      "title": "The Night He Misunderstood",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Victor left the island on a small boat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was carried far from where he had meant to go and landed in Ireland."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people at the shore wanted to know whether he had seen the dead man they had found."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He followed them indoors and recognised Henry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grief and illness kept Victor in bed after that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The authorities eventually cleared him, and his father brought him home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Elizabeth asked if he wished to call off their wedding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had noticed he was avoiding any talk that reached further into the future than tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor told her he loved her and promised that the day after the wedding he would explain his silence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On their wedding night he watched the passage outside their room, expecting a fight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked Elizabeth to go in while he checked the windows."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In doing so, he left her alone in the very room the creature knew he would want to protect."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He heard her cry and reached her too late."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His father did not long survive the news."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor went to a magistrate and told him what he knew, but even a man who wanted to believe him could not see how to find the creature among mountains or ice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor left Geneva once more, this time with nothing he expected to come back for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He crossed countries and followed tracks that were sometimes too clear to be accidental."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As he travelled farther north, there were fewer people to ask and more miles between the places where he could rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When his sledge broke and the ice separated him from his enemy, he believed he had lost the last trace."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he saw the lights of Walton's ship."
+        }
+      ]
+    },
+    {
+      "title": "The Choice on the Ship",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Walton remained awake after Victor stopped speaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the desk a candle burned low, and men were calling to one another outside because the ice pressed against the ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day a group from the crew came to see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If a channel opened, they wanted his word that they would go south."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had signed on for a voyage, not agreed to die rather than end one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor still had enough strength to speak against turning back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He talked to the sailors about fame and resolve, and for a moment they listened in the careful way people do when it is easier to hear a speech than argue with a dying man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he stopped, the man nearest the door asked Walton the same question again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Walton told them that he would turn back if the water opened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a smaller decision than a great voyage looked on paper, and it took more from him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had to listen while his dream became something other people were relieved to see him give up."
+        },
+        {
+          "speaker": "Walton",
+          "text": "I wanted to come home with proof that we could go farther than anyone else."
+        },
+        {
+          "speaker": "Walton",
+          "text": "I cannot bring them home if I make that the only thing that matters."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Victor did not answer at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the next few days he grew too weak to leave his bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked Walton not to take on his pursuit as a duty, then sometimes seemed to ask just that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the end he could not say a last thing that made all the earlier things agree."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The wind changed direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As the ship pulled away from the wreckage of the ice field, Robert Walton went below and found that his guest had died."
+        }
+      ]
+    },
+    {
+      "title": "Someone at the Window",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Later Walton heard a sound in Victor's room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the crew thought the dead man's enemy might still be near, but no one had seen him since the two sledges crossed the horizon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Walton opened the door, a tall shape stood bent beside the bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The creature looked down at Victor without touching him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His voice was rough at first, as if it took effort to speak quietly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said that revenge had never brought him the peace he had expected."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Walton told him that grief could not give William or Elizabeth back their lives."
+        },
+        {
+          "speaker": "Creature",
+          "text": "I know that."
+        },
+        {
+          "speaker": "Creature",
+          "text": "It did not give me back anyone either."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He remembered the De Laceys and the evenings when he had believed he could earn a place near their fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What he had done later had made him afraid to hope for anything like it again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said he would go away across the ice and end his own life where no one would have to see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Walton made no promises and did not pretend he understood everything Victor had told him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He watched the creature get down to the ice and walk into the darkness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ship was moving south."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no way to follow him without starting another voyage for reasons Walton could not explain to the men."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the desk he found the last letter he had put aside for his sister."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not cross out the details about how far he had wanted to go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He added what happened when the crew asked him to come home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It seemed to him that the voyage belonged to them as much as it belonged to him, and that his sister ought to hear about the part they had all survived."
+        }
+      ]
+    }
+  ]
+}

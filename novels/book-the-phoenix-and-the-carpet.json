@@ -1,0 +1,991 @@
+{
+  "id": "the-phoenix-and-the-carpet",
+  "author": "E. Nesbit",
+  "title": "The Phoenix and the Carpet",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/836",
+  "summaryEn": "Four children find a magic carpet and hatch a Phoenix. Their trips take them far from home, but each wish leaves them with something to put right.",
+  "summaryAr": "يعثر أربعة أطفال على سجادة سحرية وتخرج من بيضة عجيبة طائر الفينيق. تأخذهم الرحلات بعيدًا عن البيت، لكن كل أمنية تترك وراءها مشكلة عليهم حلها.",
+  "characters": [
+    {
+      "name": "Cyril",
+      "descriptionEn": "The oldest boy, eager to lead adventures.",
+      "descriptionAr": "أكبر الصبيين ويحب قيادة المغامرات."
+    },
+    {
+      "name": "Anthea",
+      "descriptionEn": "A sister who notices when magic hurts others.",
+      "descriptionAr": "تنتبه حين يسبب السحر المتاعب للآخرين."
+    },
+    {
+      "name": "The Phoenix",
+      "descriptionEn": "A proud talking bird that understands the carpet.",
+      "descriptionAr": "طائر ناطق فخور يعرف أسرار السجادة."
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "An unusual egg",
+      "titleAr": "بيضة غير مألوفة",
+      "questionEn": "What tells the children that the egg is not an ordinary egg, even before it cracks?",
+      "questionAr": "ما الذي يخبر الأطفال بأن البيضة ليست عادية حتى قبل أن تتشقق؟",
+      "answerEn": "It falls from a rug, has a soft gold colour, and feels heavy for its size. Those details explain why Jane thinks it might be stone and Anthea wants to keep it safe.",
+      "answerAr": "تسقط من سجادة، ولونها ذهبي خافت، وهي ثقيلة بالنسبة إلى حجمها. تفسّر هذه التفاصيل لماذا تظن جين أنها من حجر ولماذا تريد أنثيا حفظها في مكان آمن."
+    },
+    {
+      "titleEn": "A more careful wish",
+      "titleAr": "أمنية أكثر دقة",
+      "questionEn": "Which wish would you rewrite, and how would you make it clearer?",
+      "questionAr": "أي أمنية ستعيد صياغتها، وكيف تجعلها أوضح؟",
+      "answerEn": "I would make the wish for treasure more exact. I would ask for something useful and easy to carry, and make clear that it must not already belong to someone else.",
+      "answerAr": "سأجعل أمنية الحصول على كنز أكثر دقة. سأطلب شيئاً نافعاً ويسهل حمله، وأوضح أنه يجب ألا يكون ملكاً لشخص آخر."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "nursery",
+      "lemma": "nursery",
+      "pos": "noun",
+      "en": "a room for children to play in",
+      "ar": "غرفة لعب الأطفال",
+      "examples": [
+        "We played in the nursery.",
+        "The nursery was upstairs."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "unrolled",
+      "lemma": "unroll",
+      "pos": "verb",
+      "en": "opened something that had been rolled",
+      "ar": "فرد شيئًا ملفوفًا",
+      "examples": [
+        "We unrolled the rug.",
+        "She unrolled a map."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "ash",
+      "lemma": "ash",
+      "pos": "noun",
+      "en": "the powder left by a fire",
+      "ar": "رماد",
+      "examples": [
+        "Ash covered the floor.",
+        "The ash was cold."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "pavement",
+      "lemma": "pavement",
+      "pos": "noun",
+      "en": "a path for walking beside a street",
+      "ar": "رصيف",
+      "examples": [
+        "We stood on the pavement.",
+        "My keys fell on the pavement."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "burglar",
+      "lemma": "burglar",
+      "pos": "noun",
+      "en": "someone who enters a building to steal",
+      "ar": "لص يقتحم مبنى للسرقة",
+      "examples": [
+        "The burglar broke a window.",
+        "They caught the burglar."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "hearth",
+      "lemma": "hearth",
+      "pos": "noun",
+      "en": "the floor or space next to a fireplace",
+      "ar": "موقد أو أرضية الموقد",
+      "examples": [
+        "The dog slept on the hearth.",
+        "She sat by the hearth."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "stitches",
+      "lemma": "stitch",
+      "pos": "noun",
+      "en": "loops of thread joining cloth",
+      "ar": "غرز خياطة",
+      "examples": [
+        "The stitches were small.",
+        "He cut two stitches."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "dipped",
+      "lemma": "dip",
+      "pos": "verb",
+      "en": "moved down briefly",
+      "ar": "هبط قليلًا",
+      "examples": [
+        "The bird dipped and rose.",
+        "The boat dipped in the water."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "honour",
+      "lemma": "honour",
+      "pos": "noun",
+      "en": "great respect",
+      "ar": "شرف أو تكريم",
+      "examples": [
+        "The meal was in her honour.",
+        "They built a gate in his honour."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "inconvenient",
+      "lemma": "inconvenient",
+      "pos": "adjective",
+      "en": "causing difficulty or trouble",
+      "ar": "غير ملائم",
+      "examples": [
+        "The time was inconvenient.",
+        "The entrance is inconvenient."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "instruction",
+      "lemma": "instruction",
+      "pos": "noun",
+      "en": "words that say what to do",
+      "ar": "تعليمات",
+      "examples": [
+        "He read the instruction.",
+        "Follow that instruction."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "insurance",
+      "lemma": "insurance",
+      "pos": "noun",
+      "en": "protection against financial loss",
+      "ar": "تأمين",
+      "examples": [
+        "She pays for insurance.",
+        "The shop needs insurance."
+      ],
+      "aliases": []
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Egg by the Fire",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The nursery carpet had been ruined by an accident with fireworks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother had to find another carpet, and the one she bought had a pattern of red and green that was difficult to follow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril tried to follow one red line with his finger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It turned back into the middle every time he thought he had found the end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As they unrolled it, something hard fell out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert picked it up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was an egg, but it did not look like anything the family could eat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had a soft gold colour and felt heavy for its size."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane thought it might be made of stone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea wanted to put it on the shelf where it would be safe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert brought it too close to the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he could step back, the egg rolled into the flames."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children shouted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea looked for something long enough to pull it out, but the egg cracked before she found anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A bird stepped from the middle of the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its feathers looked like gold in the moving light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It shook the ash from its feet, walked onto the carpet, and examined the room as if it belonged there."
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "I have been in that egg for a very long time."
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "Which of you put it in the fire?"
+        },
+        {
+          "speaker": "Robert",
+          "text": "I dropped it."
+        },
+        {
+          "speaker": "Robert",
+          "text": "I didn't mean to wake anybody."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix was more pleased than angry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It told them its name and said it had slept longer than they could imagine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it pointed out that the carpet was no ordinary carpet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It could carry people wherever they wished to go, though each day's magic was limited."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children looked from the bird to the carpet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their youngest brother was downstairs, and their mother expected them to be quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril saw no reason to tell her about a talking bird until he knew what it could do."
+        }
+      ],
+      "reflections": [
+        {
+          "en": "Why do the children keep the strange egg rather than throwing it away?",
+          "ar": "لماذا يحتفظ الأطفال بالبيضة الغريبة بدل رميها؟"
+        }
+      ]
+    },
+    {
+      "title": "A Patch of Hot Sand",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The children wanted to test the carpet without going far."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was what they said at first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane suggested somewhere warm, because she had been looking at rain on the window all afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix warned them that a carpet could not guess how warm a place they meant, but Jane thought the word was clear enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The nursery went away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beneath the carpet there was sand, and above it there was a clear blue sky."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could hear the sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The light was so bright that Robert had to shut his eyes before he could properly open them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment nobody had anything to say."
+        },
+        {
+          "speaker": "Jane",
+          "text": "I wanted sunshine."
+        },
+        {
+          "speaker": "Jane",
+          "text": "I didn't mean to leave England."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "Well, we can go back."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "Let's look around before we do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They followed the beach until they found people who lived on the island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had come with the cook, who had been caught up in the adventure and had not been asked whether she wanted one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She soon proved quicker than any of them at making herself understood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The islanders admired her and gave her a place of honour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it was time to leave, she decided she would rather remain with them than go back to the kitchen."
+        },
+        {
+          "speaker": "Anthea",
+          "text": "Are you sure?"
+        },
+        {
+          "speaker": "Anthea",
+          "text": "We can take you home if you ask."
+        },
+        {
+          "speaker": "Cook",
+          "text": "I have a choice here, and I know which one I want."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children returned without her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The nursery had not changed at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A chair still stood where Cyril had left it, and a damp coat hung near the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But there was an empty place in the kitchen at dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had thought a wish could leave everything at home exactly as it was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now they had to explain why something as ordinary as a meal did not happen in the ordinary way."
+        }
+      ]
+    },
+    {
+      "title": "The Phoenix Fire Office",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix wanted to see whether the people of London still remembered it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children doubted it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Most Londoners knew the word phoenix as the name of a famous bird in stories, not as a bird that might sit on a person's shoulder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then they saw a sign for the Phoenix Fire Office."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The bird heard the name and became quite certain it had found its temple."
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "They have chosen my name and they have put up a sign."
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "What else would a temple need?"
+        },
+        {
+          "speaker": "Anthea",
+          "text": "If it is a fire office, it probably has something to do with insurance."
+        },
+        {
+          "speaker": "Anthea",
+          "text": "I don't think people go there to worship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The difference did not interest the Phoenix."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As far as it could see, any business that put its picture on a sign and dealt with fire was doing something in its honour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children travelled into London to see the place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It stood in an ordinary busy street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People entered to pay bills or speak about money, not to bow to a bird."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, the children heard a great many serious words they did not entirely understand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their companion wanted to be treated as an honoured guest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were afraid that if they tried to introduce it, somebody would decide all four children were wasting the office's time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first they kept the bird out of view."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was difficult because it had been waiting centuries to visit people who used its name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time they left, the Phoenix was still convinced the visit had been successful, though the children felt they had barely escaped having to explain themselves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the street, Jane began to laugh."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The idea that one respectable office could look like a temple to a bird and a place of business to everybody else was funnier than the jokes she had prepared on the way there."
+        }
+      ]
+    },
+    {
+      "title": "More Than They Asked For",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A wish sounded safe if it mentioned animals the children already knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At least that was what Robert thought."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Unfortunately the carpet did not ask how many animals somebody wanted, or what they were going to do with them afterward."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long, far more cats and other living creatures than they could reasonably look after had become their concern."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One cat settled exactly where a door needed to close."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another climbed the curtains."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Every time Anthea caught one, a different animal ran between her ankles and disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert looked under a chair and found two eyes looking back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He backed away when they came toward him faster than he liked."
+        },
+        {
+          "speaker": "Robert",
+          "text": "I thought it would be funny to have a few."
+        },
+        {
+          "speaker": "Anthea",
+          "text": "It might be funny if we had asked whether anybody else wanted a few."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix sat high above the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was very good at explaining how the trouble had started, but it refused to help carry a cat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane put down food, which calmed some of the visitors and attracted more of them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril called the children together and made them stop asking for new wishes until they understood the one they had already made."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They worked until they had undone what they could, with the carpet helping to take the unwanted visitors away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their task involved wet hands, scratched sleeves, and a great deal of counting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert discovered that it was easier to make a grand promise than to find an animal that had hidden in a dark corner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By evening the nursery looked almost as it had that morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Almost was not quite enough to satisfy their mother, who wanted to know why the furniture had been moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As she left, one final small noise came from the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody breathed until it was clear that it belonged to the family's own cat."
+        }
+      ]
+    },
+    {
+      "title": "The Wrong Sort of Treasure",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The idea of getting treasure came next."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They wondered whether the carpet could take them to a place where money had been shut away for years."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril thought they could make life easier for everyone if they brought home something valuable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix asked whether a thing would belong to them just because they found it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril did not have an answer ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the confusion that followed, they were drawn into an adventure with dark rooms, inconvenient doors and a man who had no right to be where they found him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was a burglar, but he was also cold, worried and less clever than he wanted to seem."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children did not know whether he was more afraid of the police or of being left in the dark."
+        },
+        {
+          "speaker": "Burglar",
+          "text": "You've no business here either, by the look of it."
+        },
+        {
+          "speaker": "Cyril",
+          "text": "We didn't come to take what belongs to someone else."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril heard himself say it and thought about the treasure he had been picturing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea insisted they could not simply leave a person in difficulty, even if he had made a bad choice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When magic finally gave them a way out, the children had gained much less money than Robert had imagined and much more to think about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home, the Phoenix made a distinction between a thing being hidden and a thing being free to take."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane listened more closely than usual."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was tired of returning from trips with pockets full of objects they did not know how to explain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning Cyril went to look at the carpet in daylight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One edge was wearing thin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He touched a loose thread and pulled his hand back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The carpet could do things no ordinary thing could do, but it was not going to last forever."
+        }
+      ]
+    },
+    {
+      "title": "Holes in the Pattern",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When the carpet became worn, the children naturally tried to mend it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They put it flat on the nursery floor and tried to match the thread."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea found it difficult to see where the old stitches should end and the new ones should begin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix told them that magic and sewing were two separate arts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not sure a needle could put both right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children used it again anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now a journey could take them through cold air much higher than they had meant to go, and they could not always be certain where the next stop would be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A carpet that had once felt like a solid floor now pulled and dipped as if it had forgotten what shape it was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert, who usually wanted to stand at the front, sat down and held on."
+        },
+        {
+          "speaker": "Jane",
+          "text": "I don't care where the treasure is."
+        },
+        {
+          "speaker": "Jane",
+          "text": "I want to be on a floor that stays still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they got safely home, some of the children thought they should give up the carpet before somebody got badly hurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others argued that there might be a last useful journey left in it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anthea went to the window and looked down at the pavement."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought about how many days they had been able to travel only because someone else swept the floors and brought up food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of them wanted to spend the last journey on another pile of objects."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They thought instead of undoing past trouble and helping people they had already met."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix, which at first had found human worries extremely small, listened without interrupting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children moved the carpet out of the way before their mother came in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then all four of them went downstairs to dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For once, nobody objected to staying in the same ordinary room together."
+        }
+      ]
+    },
+    {
+      "title": "Farewell by Firelight",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix told them one day that it could not stay forever."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had awakened in fire, and fire was part of the way it left the world."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jane was frightened until it explained that the story did not end with a dead bird on the nursery grate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be an egg and a long wait, and one day a Phoenix would step out again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The bird had spent many evenings complaining about the food, the London fog or the children's manners."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now that the time had come, it did not complain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It said that when it remembered them, it would remember the people they had helped as well as the wishes they had made too quickly."
+        },
+        {
+          "speaker": "Anthea",
+          "text": "Will you know us when you wake?"
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "You may not be here to ask me."
+        },
+        {
+          "speaker": "The Phoenix",
+          "text": "That does not make these days less real."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They made a fire and stood back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The room grew warm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Phoenix lifted its head as though it were listening to something a long way beyond the nursery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it went into the light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children stayed together until the flames were smaller, and at last they could look at the place that had been so bright."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The carpet had grown very thin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its journeys, too, were coming to an end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children thought of the first day when they had found an egg rolled up in it like a secret."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Had they known all that was ahead, they were not sure whether they would have left the egg safely on the shelf after all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril folded the torn edge back under itself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was the one who usually told everyone what the next adventure ought to be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That night he said nothing about tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He sat beside the hearth with the others and kept his place until the fire went out."
+        }
+      ]
+    },
+    {
+      "title": "The Box at the Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next morning their mother wanted to know where the carpet had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had noticed its absence long before she noticed the children standing rather close together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children knew exactly where it had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before making the fire, the Phoenix had given the worn carpet its new egg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On a written instruction, the carpet had wrapped itself around the egg and carried it somewhere safe, where it might wait a very long time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could tell their mother that someone had wanted the carpet, which was true."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could not make her believe that it had walked out of the house without a hand to carry it."
+        },
+        {
+          "speaker": "Mother",
+          "text": "If it went to somebody who wanted it, that is all right."
+        },
+        {
+          "speaker": "Mother",
+          "text": "It was not much good to us after it tore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After dark a large box arrived with the children's names on it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who had carried it was gone before they could ask him anything useful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cyril fetched a hammer, and between them they raised the lid."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Under coloured paper were gifts they had wanted for themselves and gifts they had wished they could give to their parents and little brother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the very bottom Robert saw one small golden feather."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He put it inside his jacket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later it was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no need to ask the others who had sent it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A note on the presents thanked them for the carpet, and they understood that the Phoenix's last wish had been answered with the help of the powerful Psammead, a creature they knew from earlier adventures."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The room would be ordinary now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their parents could only guess what sort of person had sent the box."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The four children were content to keep the answer between themselves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Robert closed the lid gently."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time all day, that was quite enough to say goodbye."
+        }
+      ]
+    }
+  ],
+  "chapterReflections": {
+    "1": [
+      {
+        "en": "Why do the children keep the strange egg rather than throwing it away?",
+        "ar": "لماذا يحتفظ الأطفال بالبيضة الغريبة بدل رميها؟"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1113 @@
+{
+  "id": "railway-children",
+  "title": "The Railway Children",
+  "author": "E. Nesbit",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/1874",
+  "summaryAr": "ينتقل ثلاثة إخوة إلى الريف بعد اختفاء والدهم. تصبح محطة القطار مكاناً للصداقة والمغامرات، وتساعد شجاعتهم ولطفهم في الكشف عن الحقيقة التي فرّقت عائلتهم.",
+  "characters": [
+    {
+      "name": "Bobbie",
+      "descriptionAr": "الأخت الكبرى، تلاحظ ما يخفيه الكبار وتبحث عن الحقيقة بهدوء.",
+      "descriptionEn": "The oldest sister notices what the adults are not telling her and quietly looks for the truth."
+    },
+    {
+      "name": "Peter",
+      "descriptionAr": "يحب القطارات ويتصرف بسرعة، لكنه يتعلم أن يسأل قبل أن يحكم.",
+      "descriptionEn": "He loves trains and acts quickly, but he learns to ask questions before he judges people."
+    },
+    {
+      "name": "Phyllis",
+      "descriptionAr": "أصغر الإخوة، صريحة ومحبّة وتساعد بطريقتها.",
+      "descriptionEn": "The youngest of the three is direct and caring, and she finds her own way to help."
+    },
+    {
+      "name": "Perks",
+      "descriptionAr": "عامل المحطة وصديق الأطفال، يريد أن يُعامَل باحترام لا بشفقة.",
+      "descriptionEn": "A station worker and a friend to the children, he wants people to respect him, not feel sorry for him."
+    },
+    {
+      "name": "The Old Gentleman",
+      "descriptionAr": "راكب يبادل الأطفال التلويح ثم يساعدهم حين يحتاجون إليه.",
+      "descriptionEn": "He waves back from the train and later helps the children when they need him."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "platform",
+      "lemma": "platform",
+      "pos": "noun",
+      "en": "The raised place where passengers wait for a train.",
+      "ar": "رصيف القطار",
+      "examples": [
+        "Wait on the platform.",
+        "We met on platform two."
+      ]
+    },
+    {
+      "word": "coal",
+      "lemma": "coal",
+      "pos": "noun",
+      "en": "A hard black material people burn for heat.",
+      "ar": "فحم حجري",
+      "examples": [
+        "The fire burns coal.",
+        "His hands were black with coal."
+      ]
+    },
+    {
+      "word": "wave",
+      "lemma": "wave",
+      "pos": "verb",
+      "en": "To move your hand to say hello or goodbye.",
+      "ar": "يلوّح",
+      "examples": [
+        "Wave to your sister.",
+        "I wave when the train leaves."
+      ]
+    },
+    {
+      "word": "proud",
+      "lemma": "proud",
+      "pos": "adjective",
+      "en": "Feeling pleased about something you did, or unwilling to lose your self-respect.",
+      "ar": "فخور؛ معتز بكرامته",
+      "examples": [
+        "I am proud of my work.",
+        "She was too proud to ask."
+      ]
+    },
+    {
+      "word": "evidence",
+      "lemma": "evidence",
+      "pos": "noun",
+      "en": "Information that helps show what really happened.",
+      "ar": "دليل",
+      "examples": [
+        "We need more evidence.",
+        "The photo was useful evidence."
+      ]
+    },
+    {
+      "word": "tunnel",
+      "lemma": "tunnel",
+      "pos": "noun",
+      "en": "A passage under the ground or through a hill.",
+      "ar": "نفق",
+      "examples": [
+        "The train entered a tunnel.",
+        "It was cold inside the tunnel."
+      ]
+    },
+    {
+      "word": "distant",
+      "lemma": "distant",
+      "pos": "adjective",
+      "en": "Far away in space or time.",
+      "ar": "بعيد في المكان أو الزمن.",
+      "examples": [
+        "A light shone on a distant hill.",
+        "We could hear distant music."
+      ]
+    },
+    {
+      "word": "engine",
+      "lemma": "engine",
+      "pos": "noun",
+      "en": "A machine that supplies power; here, the front part that pulls a train.",
+      "ar": "محرك، وهنا القاطرة اللي بتجر القطر.",
+      "examples": [
+        "The engine stopped suddenly.",
+        "A red engine pulled the train."
+      ]
+    },
+    {
+      "word": "stranger",
+      "lemma": "stranger",
+      "pos": "noun",
+      "en": "A person you do not know.",
+      "ar": "شخص غريب أو مش معروف لك.",
+      "examples": [
+        "A stranger knocked on our door.",
+        "We asked a stranger for directions."
+      ]
+    },
+    {
+      "word": "directions",
+      "lemma": "directions",
+      "pos": "noun",
+      "en": "Words explaining how to get to a place.",
+      "ar": "إرشادات الوصول لمكان.",
+      "examples": [
+        "Can you give me directions to the station?",
+        "We followed her directions."
+      ]
+    },
+    {
+      "word": "hillside",
+      "lemma": "hillside",
+      "pos": "noun",
+      "en": "The sloping side of a hill.",
+      "ar": "الجانب المائل من التل.",
+      "examples": [
+        "The sheep stood on the hillside.",
+        "Trees grow on the hillside."
+      ]
+    },
+    {
+      "word": "condition",
+      "lemma": "condition",
+      "pos": "noun",
+      "en": "Something that must happen or be agreed before a thing can happen.",
+      "ar": "شرط لازم يتحقق الأول.",
+      "examples": [
+        "I will come on one condition.",
+        "Her only condition was to bring the dog."
+      ]
+    },
+    {
+      "word": "accused",
+      "lemma": "accuse",
+      "pos": "verb",
+      "en": "Said that someone had done something wrong.",
+      "ar": "اتّهم شخص إنه عمل حاجة غلط.",
+      "examples": [
+        "They accused him of taking the money.",
+        "Nobody accused her of cheating."
+      ]
+    },
+    {
+      "word": "chimneys",
+      "lemma": "chimney",
+      "pos": "noun",
+      "en": "Structures that carry smoke out of houses or buildings.",
+      "ar": "مداخن بتخرج الدخان من البيوت.",
+      "examples": [
+        "Smoke came from the chimneys.",
+        "Two chimneys stood above the roof."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Knock at the Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Peter put his new toy train on the table and pushed it towards his father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One wheel had come loose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Father turned the engine over and looked at the tiny wheel for a moment."
+        },
+        {
+          "speaker": "Father",
+          "text": "A real train must wait for someone to fix it, and I think this one must wait until morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis was trying to fit three candles into a small piece of birthday cake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie lowered the lamp, hoping the flames would look brighter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then someone knocked at the front door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Two men stood in the hall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They spoke quietly to Father, who took his hat without looking towards the dining room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother followed him outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she came back, she put both hands flat on the table as if she needed it to hold her up."
+        },
+        {
+          "speaker": "Mother",
+          "text": "Your father has to go away for a while."
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "Was he able to take his coat?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother looked down at the empty chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not been thinking about his coat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a short silence, she went upstairs, and Bobbie took the candles out of the cake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Father did not come back in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Days passed, and there were more closed doors and letters."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon Mother gave the children a pile of empty boxes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their house near London was too expensive now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were going to live in a little house in the country called Three Chimneys."
+        },
+        {
+          "speaker": "Phyllis",
+          "text": "Can we take the engine?"
+        },
+        {
+          "speaker": "Mother",
+          "text": "Yes, but give your brother a box of his own for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They arrived after dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who had brought their bags had already gone, and they could not find matches for a while."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They ate a cold supper together in their coats."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, a distant train blew its whistle."
+        },
+        {
+          "speaker": "Peter",
+          "text": "If we can hear it from here, we'll be able to find it in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie put Father's empty chair out of her mind and tried to picture a bright station at the bottom of the hill."
+        }
+      ]
+    },
+    {
+      "title": "A Black Mountain",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In daylight, the children found grass all the way down to the railway fence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The station was further along the valley, past a bridge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They reached it just as an engine came in with a cloud of white steam."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man on the platform had a red face and bright eyes."
+        },
+        {
+          "speaker": "Perks",
+          "text": "I'm Perks, the porter, and you may look at the trains as much as you like from this side of the line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter wanted to know what everything was for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis wanted to know why the man carried flags."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie thought the most interesting thing was how quickly a crowded platform could become empty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A whistle, a door shut, and the children could hear birds again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Three Chimneys there was little to burn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother worked late at the kitchen table, writing stories she could sell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter decided that he, too, could help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He saw a tall pile of coal near the station and treated it as if it were a coal mine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He filled his pockets while the girls watched."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A hand landed gently on his shoulder, but the voice behind him was firm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the station master."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The pile belonged to the railway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter turned his pockets out; the pieces fell at his feet."
+        },
+        {
+          "speaker": "Peter",
+          "text": "I wasn't trying to sell it or anything; I only wanted the house to be warmer."
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "We knew what he was doing, and we didn't stop him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The station master listened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He let them go with a warning, but Bobbie saw that Peter did not want to look at either of his sisters on the walk home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening Peter told Mother everything before anyone could tell her for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him to sit down and help sort her papers near the lamp."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was still ashamed, but at least he no longer had to be afraid of her finding out."
+        }
+      ]
+    },
+    {
+      "title": "Someone Waved Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "There was a bend in the line where the children could see the morning train without entering the railway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They began to wave at it from the high bank."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis thought the train was going to London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If that was true, she said, it could carry their love to Father, even if it could not carry a letter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One passenger waved back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was an old man who sat by the same window each morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After three days he began to have his hand ready before they could lift theirs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Mother fell ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor asked whether she had been eating well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children looked at one another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had seen her put food on their plates and tell them she had already eaten."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now the doctor left a list of things she could eat while she recovered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter took it to the kitchen and checked their money twice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not enough."
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "There is one person we can ask, if we tell him exactly why."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They made a sign with large letters and stood by the line where the train slowed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Please look for a letter at the station, it said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Perks made sure the old gentleman received their note."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had not written their names in the neatest way, but it was clear that they needed help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A basket arrived that afternoon with food and a kind note."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother was glad the children loved her, but she wished they had spoken to her before asking a stranger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie promised she would next time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Together they wrote their thanks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the old gentleman passed the following morning, he did not make a great show of waving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He simply touched his hat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It felt like a private agreement between friends."
+        }
+      ]
+    },
+    {
+      "title": "The Man with No Words",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon a man got off the train at their station."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His coat was too thin for the wind, and he kept taking a piece of paper from his pocket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke to Perks, who shook his head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke to Peter, who shook his head too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man tried a third time, more softly."
+        },
+        {
+          "speaker": "Phyllis",
+          "text": "He looks as if he's been trying to tell someone the same thing for a hundred miles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie noticed that the paper had writing on both sides."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of it was English."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "However, Mother sometimes read books in French."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They pointed up the road and tried to show the man that he could come to their house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He followed slowly, holding the paper out like a kind of ticket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother spoke French with him at the kitchen table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children heard almost nothing they understood until she set another cup beside the teapot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The visitor was Russian."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been sent away from his own home because of things he had written, and the hard journey had separated him from his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They lived somewhere in England."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not know where to find them."
+        },
+        {
+          "speaker": "Peter",
+          "text": "How can he find anyone when he can't even ask for directions?"
+        },
+        {
+          "speaker": "Mother",
+          "text": "First we can give him a room where he doesn't have to ask for anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis carried a blanket upstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie saw the man fold his paper carefully, although there was no longer anyone for him to show it to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the days that followed, Mother and the old gentleman helped him look for his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last a message came with an address."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before leaving he took the children's hands, one at a time, and said their names."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He still knew very little English, but he had practised the names until he could say them clearly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie remembered his face as the train moved away."
+        }
+      ]
+    },
+    {
+      "title": "Red Against the Green",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The wind was warm the day the hillside slipped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had been walking high above the railway when a little stone rolled past Peter's boot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then there was a long, heavy sound."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A mass of wet earth and branches fell across the railway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a second the children could not think of anything to say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter checked the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next train was already on its way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was nobody near enough to call."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie looked at the earth across the railway and then at the red cloth the girls were wearing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A red flag meant danger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They used pieces of the cloth to make a warning that the driver could see."
+        },
+        {
+          "speaker": "Phyllis",
+          "text": "I can hear it now."
+        },
+        {
+          "speaker": "Peter",
+          "text": "Then look at the cloth and keep waving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The train came into view."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first it seemed to be moving exactly as fast as it always did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie's arms grew tired very quickly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She kept watching the front of the engine, hoping to see the driver look towards them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The engine came closer, loud enough to shake the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "And then the wheels began to slow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The train stopped before the part of the line that was blocked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The driver got down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People opened windows, asking what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis tried to answer all of them, but she was cold all over now, even though the day was hot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later the railway invited the children to a small ceremony."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The old gentleman gave each of them a watch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter had plenty to say about his, until he looked up and saw how proud Mother was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After that he found it hard to say anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home, Bobbie put her watch beside Father's toy engine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wished more than ever that he could hear the story from her."
+        }
+      ]
+    },
+    {
+      "title": "Perks and His Birthday",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The children found out that Perks had a birthday coming."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They asked people in the village to give him something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One woman brought eggs, another offered an old coat in very good condition, and a shopkeeper wrapped up a little parcel for the children in his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the people wanted to explain why they were giving their present."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis got tired of waiting and started down the road before they had finished."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children put everything in Perks's front room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His wife smiled when she saw the eggs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But Perks stood in the doorway in his railway clothes and looked from one parcel to the next."
+        },
+        {
+          "speaker": "Perks",
+          "text": "Did you tell everybody that we couldn't buy what we needed?"
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "No, we told them it was your birthday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Perks had worked hard to look after his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was proud of being able to do it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not want the whole village to pity him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter, who had been proud of bringing home the coal before he understood what he'd done, began to see why their surprise had gone wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie sat near the door and told Perks what each person had said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had carried a heavy bag for one woman in the rain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had helped a young boy find his way home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The eggs came from a woman whose parcel he had always set aside for her."
+        },
+        {
+          "speaker": "Perks",
+          "text": "She remembers that, does she?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He sat down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The names of ordinary neighbours had changed the meaning of the gifts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were saying thank you, not feeling sorry for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He picked up one parcel and called his family around him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home Phyllis asked if she might have been wrong to hurry people along."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter said yes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him he was right, but only because it was somebody's birthday."
+        }
+      ]
+    },
+    {
+      "title": "An Old Newspaper",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One day Bobbie opened a parcel that had been wrapped in newspaper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was about to throw the paper away when she saw Father's name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She read the first few words while standing by the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she reached the bottom, she sat down without moving the paper away from her face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Father had been accused of giving government secrets to another country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A court had decided he was guilty, and he had been sent to prison."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie read that part twice, but reading it slowly did not change what it said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took the paper to Mother when the other children had gone out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother did not tell her the newspaper was wrong about the prison."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told her it was wrong about Father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She believed someone else had used him to hide their own actions, but a belief was not proof."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie took her mother's hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had never seen it look so tired."
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "Is there anyone who can look at the evidence again?"
+        },
+        {
+          "speaker": "Mother",
+          "text": "There may be, but I don't know how to reach them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie wrote a letter to the old gentleman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not ask him to take Father's side just because she did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him to find out whether there was more to the story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she gave the letter to Perks, and it went on the next train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At supper Peter wanted to know why Bobbie wasn't eating her bread."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put butter on it to show that she meant to eat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phyllis laughed, because Bobbie had put the butter on the wrong side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie laughed a second later than the others."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For now she kept her promise to say nothing to them and waited."
+        }
+      ]
+    },
+    {
+      "title": "The Boy in Red",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A group of boys ran a race near the railway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children stood above one end of a tunnel and watched them appear one by one on the far side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They waited for the boy in a red jersey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had entered after most of the others."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He never came out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a long wait before they found him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The boy, whose name was Jim, had hurt his leg and could not stand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie stayed close and spoke slowly so he would know she was not panicking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter and Phyllis went to ask for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The grown-ups brought Jim to Three Chimneys, where the doctor could see him."
+        },
+        {
+          "speaker": "Jim",
+          "text": "I thought you'd all gone home."
+        },
+        {
+          "speaker": "Bobbie",
+          "text": "So did Phyllis, and she still came back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mother made a bed for Jim and found out where his family could be reached."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When his grandfather arrived, the children knew him before he spoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the old gentleman from the morning train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thanked them for staying with Jim."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he looked at Bobbie and asked if they might speak privately that evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had made enquiries after receiving her letter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "New evidence showed that another man had been responsible for what Father was accused of doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Father would be coming home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bobbie took a breath and found she had to take another before she could tell Mother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A few days later she stood on the station platform."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The train stopped and the people around her began to move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She stayed quite still until she saw Father get off."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked thinner than she remembered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he smiled, and for that moment he looked exactly the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They walked up to Three Chimneys together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The door was open, and the other children came running out before Bobbie could call."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The departing train sounded far away now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time, she did not need it to carry a message."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Three children move to the country after their father disappears. At the railway station they make friends and find adventure. Their courage and kindness help them discover the truth about what happened to their father.",
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "Clues in chapter 1",
+      "titleAr": "قرائن من الفصل الأول",
+      "questionEn": "Before Mother speaks, what tells us that the men at the door have brought serious news?",
+      "questionAr": "قبل أن تتكلم الأم، ما التفاصيل التي تدل على أن الرجلين عند الباب حملا خبراً خطيراً؟",
+      "answerEn": "The men speak quietly, Father leaves without looking into the dining room, and Mother needs to lean on the table. Their actions show that something is wrong before anyone explains it.",
+      "answerAr": "يتكلم الرجلان بصوت خافت، ويخرج الأب دون أن ينظر إلى غرفة الطعام، وتتكئ الأم على الطاولة. تصرفاتهم توحي بأن أمراً سيئاً حدث قبل أن يشرحه أحد."
+    },
+    {
+      "titleEn": "The train and the family",
+      "titleAr": "القطار والعائلة",
+      "questionEn": "What does the train mean to Bobbie at the beginning, and how does that change by the end?",
+      "questionAr": "ماذا يمثّل القطار لبوبي في البداية؟ وكيف يتغيّر معناه عند النهاية؟",
+      "answerEn": "At first it gives her a way to feel close to a father who is far away. The children imagine it carrying their love. In the end, Bobbie no longer needs to send a message: the train brings Father himself.",
+      "answerAr": "في البداية يمكّنها القطار من الشعور بأنها قريبة من أبيها البعيد، إذ يتخيل الأطفال أنه يحمل محبتهم إليه. وفي النهاية لا تحتاج بوبي إلى إرسال رسالة، فالقطار يعيد أباها نفسه."
+    }
+  ]
+}
