@@ -55,7 +55,6 @@ function shelfListing(catalog){
  }
 }
 const glossDialog=$('gloss-pop');
-let lastGloss=null;
 function pair(en,ar){
  const n=make('div',null,'bilingual-copy');
  if(typeof en==='string'&&en.trim())n.append(langEn(make('p',en)));
@@ -72,19 +71,232 @@ function glossDetails(entry,n){
   n.append(list);
  }
 }
-function showGloss(entry,opener){
- lastGloss=opener;
- $('gloss-title').textContent=entry.word||entry.lemma;
- const body=$('gloss-body');body.replaceChildren();glossDetails(entry,body);
- if(typeof glossDialog.showModal==='function'){glossDialog.showModal();$('gloss-close').focus();}
- else{glossDialog.setAttribute('open','');$('gloss-close').focus();}
+const dictionaryStore='rb_novel_dictionary_v1';
+const chapterText=$('chapter-text'), voiceButton=$('dict-say'), saveButton=$('dict-save');
+const listButton=$('dict-list'), savedStatus=$('dict-status');
+const dictionaryCache=new Map();
+let dictionaryEpoch=0, dictionaryAnchor=null, dictionaryRequest=null, dictionaryClip=null;
+let dictionaryArabicRequest=null;
+let dictionaryKey='', dictionaryEntry=null, wordSound=null;
+const dictionaryText=value=>typeof value==='string'?value.trim().slice(0,350):'';
+const conservativeWord=value=>/^[a-z][a-z'-]{0,39}$/i.test(value);
+function savedWords(){
+ try { const v=JSON.parse(localStorage.getItem(dictionaryStore)||'[]');return Array.isArray(v)?v.filter(e=>e&&typeof e.word==='string').slice(0,200):[]; } catch { return []; }
 }
-$('gloss-close').onclick=()=>{
+function renderSaved(){
+ const list=$('dict-saved-items');list.replaceChildren();
+ for(const entry of savedWords()){
+  const row=make('li',null,'dict-saved-row'),title=langEn(make('strong',entry.word)),remove=make('button','حذف','dict-soft');
+  remove.type='button';remove.setAttribute('aria-label','احذف '+entry.word);
+  remove.onclick=()=>{try{localStorage.setItem(dictionaryStore,JSON.stringify(savedWords().filter(x=>x.word!==entry.word)));renderSaved();updateSavedButton();}catch{savedStatus.textContent='ما قدرناش نحذف الكلمة من الجهاز.';}};
+  row.append(title,pair(entry.en,entry.ar),remove);list.append(row);
+ }
+ $('dict-empty').hidden=!!list.childElementCount;
+}
+if(listButton)listButton.addEventListener('toggle',()=>{if(listButton.open)renderSaved();});
+function updateSavedButton(){
+ const isSaved=savedWords().some(x=>x.word===dictionaryKey);
+ saveButton.disabled=(!dictionaryEntry?.ar&&!dictionaryEntry?.en)||isSaved;
+ saveButton.textContent=isSaved?'✓ محفوظة':'+ أضف لكلماتي';
+}
+function stopWordSound(){
+ if(wordSound){wordSound.pause();wordSound=null;}
+ if(dictionaryClip){try{window.speechSynthesis?.cancel();}catch{}dictionaryClip=null;}
+}
+function closeDictionary(restore=false){
+ if(!glossDialog.open)return;
+ const old=dictionaryAnchor;
+ dictionaryEpoch++;
+ dictionaryArabicRequest?.abort();
+ dictionaryRequest?.abort();
+ dictionaryRequest=null;
  if(typeof glossDialog.close==='function')glossDialog.close();
- else{glossDialog.removeAttribute('open');lastGloss?.focus();}
+ else glossDialog.removeAttribute('open');
+ dictionaryAnchor=null;
+ stopWordSound();
+ if(restore&&old?.isConnected)old.focus({preventScroll:true});
+}
+function positionDictionary(){
+ if(!dictionaryAnchor?.isConnected||!glossDialog.open)return;
+ const r=dictionaryAnchor.getBoundingClientRect(),v=window.visualViewport;
+ const leftEdge=v?.offsetLeft||0,topEdge=v?.offsetTop||0,w=v?.width||innerWidth,h=v?.height||innerHeight;
+ if(r.bottom<topEdge||r.top>topEdge+h){closeDictionary();return;}
+ const box=glossDialog.getBoundingClientRect();
+ const margin=10,gap=8,maxLeft=leftEdge+w-box.width-margin;
+ const left=Math.max(leftEdge+margin,Math.min(maxLeft,r.left+(r.width-box.width)/2));
+ const roomBelow=topEdge+h-r.bottom,roomAbove=r.top-topEdge;
+ const top=roomBelow>=box.height+gap+margin||roomBelow>=roomAbove
+  ?Math.min(topEdge+h-box.height-margin,r.bottom+gap)
+  :r.top-box.height-gap;
+ glossDialog.style.left=left+'px';
+ glossDialog.style.top=Math.max(topEdge+margin,top)+'px';
+}
+let dictionaryFrame=0;
+function schedulePosition(){if(!dictionaryFrame)dictionaryFrame=requestAnimationFrame(()=>{dictionaryFrame=0;positionDictionary();});}
+addEventListener('scroll',schedulePosition,{passive:true});
+addEventListener('resize',schedulePosition,{passive:true});
+window.visualViewport?.addEventListener('resize',schedulePosition);
+window.visualViewport?.addEventListener('scroll',schedulePosition);
+document.addEventListener('pointerdown',e=>{
+ if(glossDialog.open&&!glossDialog.contains(e.target)&&!e.target.closest('#chapter-text button.word'))closeDictionary();
+},true);
+document.addEventListener('keydown',e=>{
+ if(glossDialog.open&&e.key==='Escape'){e.preventDefault();closeDictionary(true);}
+});
+$('gloss-close').onclick=()=>closeDictionary(true);
+function soundURL(value){
+ try{
+  const u=new URL(value.startsWith('//')?'https:'+value:value);
+  return u.protocol==='https:'&&['api.dictionaryapi.dev','ssl.gstatic.com','upload.wikimedia.org'].includes(u.hostname)?u.href:'';
+ }catch{return '';}
+}
+function dictionaryCandidates(raw){
+ const p=raw.replace(/[’]/g,"'");
+ const aliases={went:'go',gone:'go',took:'take',taken:'take',saw:'see',seen:'see',gave:'give',given:'give',found:'find',sat:'sit',stood:'stand',said:'say',wrote:'write',written:'write',heard:'hear',thought:'think',held:'hold',broke:'break',lost:'lose',brought:'bring',bought:'buy',drew:'draw',caught:'catch',left:'leave',felt:'feel',sought:'seek',ran:'run',drove:'drive',was:'be',were:'be'};
+ const suggested=aliases[p];
+ const candidates=[p,suggested];
+ if(p.endsWith('ies'))candidates.push(p.slice(0,-3)+'y');
+ else if(p.endsWith('s')&&p.length>3)candidates.push(p.slice(0,-1));
+ if(p.endsWith('ed')&&p.length>4){candidates.push(p.slice(0,-1),p.slice(0,-2));}
+ return [...new Set(candidates.filter(x=>x&&conservativeWord(x)))].slice(0,3);
+}
+async function lookupWord(raw,signal){
+ for(const key of dictionaryCandidates(raw)){
+  if(dictionaryCache.has(key)){const item=dictionaryCache.get(key);if(item)return item;continue;}
+  const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(key),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(r.status===404){if(dictionaryCache.size<250)dictionaryCache.set(key,null);continue;}
+  if(!r.ok)throw Error('dictionary unavailable');
+  const data=await r.json(); const entries=Array.isArray(data)?data.slice(0,4):[], sounds=entries.flatMap(x=>Array.isArray(x.phonetics)?x.phonetics.slice(0,12):[]);
+  const chosen=sounds.find(p=>typeof p.audio==='string'&&/_uk_?\.|-uk(?:\.|-)|_gb_/i.test(p.audio)&&soundURL(p.audio))||sounds.find(p=>typeof p.audio==='string'&&soundURL(p.audio));
+  const ipa=dictionaryText(chosen?.text)||dictionaryText(entries[0]?.phonetic)||dictionaryText(sounds.find(p=>p.text)?.text);
+  const meanings=entries.flatMap(e=>(Array.isArray(e.meanings)?e.meanings:[])).filter(e=>e.definitions?.[0]?.definition).slice(0,10).map(m=>({pos:dictionaryText(m.partOfSpeech),en:dictionaryText(m.definitions[0].definition),example:dictionaryText(m.definitions[0].example)}));
+  if(!meanings.length)continue;
+  const result={lemma:dictionaryText(entries[0]?.word)||key,ipa,clip:chosen?soundURL(chosen.audio):'',meanings};
+  if(dictionaryCache.size<250)dictionaryCache.set(key,result);
+  return result;
+ }
+ return null;
+}
+const inlineDictionary={
+ 'doctor':{word:'doctor',pos:'noun',ipa:'/ˈdɒk.tə/',en:'a person trained to treat illness or injury',ar:'طبيب، شخص بيعالج المرض أو الإصابة'},
+ 'door':{word:'door',pos:'noun',ipa:'/dɔː/',en:'the part that opens and closes an entrance',ar:'باب، الجزء اللي بنفتحه ونقفله عشان ندخل أو نخرج'},
+ 'angry':{word:'angry',pos:'adjective',ipa:'/ˈæŋ.ɡri/',en:'feeling strong displeasure',ar:'غاضب، حاسس بغضب'}
 };
-glossDialog.addEventListener('close',()=>lastGloss?.focus());
-glossDialog.addEventListener('click',e=>{if(e.target===glossDialog)glossDialog.close?.();});
+const translatedMeanings=new Map();
+async function arabicMeaning(english,signal){
+ if(translatedMeanings.has(english))return translatedMeanings.get(english);
+ const u=new URL('https://api.mymemory.translated.net/get');
+ u.searchParams.set('q',english);
+ u.searchParams.set('langpair','en|ar');
+ const res=await fetch(u.href,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!res.ok)throw Error('translation unavailable');
+ const obj=await res.json();
+ if(Number(obj.responseStatus)!==200||obj.quotaFinished)throw Error('translation unavailable');
+ let value=dictionaryText(obj.responseData?.translatedText);
+ value=value.replace(/&#(?:39|x27);/gi,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+ if(!/[\u0621-\u064A]/.test(value)||value.length<3)throw Error('no Arabic result');
+ if(translatedMeanings.size<250)translatedMeanings.set(english,value);
+ return value;
+}
+function renderOnlineMeanings(body,result,raw,query,anchor,epoch){
+ body.replaceChildren();
+ if(query!==result.lemma)body.append(langEn(make('p','Base form: '+result.lemma,'dict-source')));
+ const around=anchor.closest('p')?.textContent.toLowerCase()||'';
+ const words=around.match(/[a-z'-]+/g)||[];
+ const guessed=around.includes(query+' ones')?'adjective':words.some((w,i)=>w===query&&['a','an','the','another','this','that'].includes(words[i-1]))?'noun':'';
+ const ordered=[...result.meanings].sort((a,b)=>Number(b.pos===guessed)-Number(a.pos===guessed));
+ const distinct=ordered.filter((m,i)=>ordered.findIndex(x=>x.pos===m.pos)===i).slice(0,3);
+ const main=make('div'), credit=make('a','Free Dictionary API','dict-source');
+ credit.href='https://dictionaryapi.dev/';credit.target='_blank';credit.rel='noopener noreferrer';
+ if(distinct.length>1){
+  const label=make('label','معنى القاموس: '), choices=make('select');
+  choices.className='dict-sense';
+  distinct.forEach((m,i)=>{const o=langEn(make('option',(i+1)+' · '+(m.pos||'meaning')));o.value=String(i);choices.append(o);});
+  choices.addEventListener('change',()=>select(Number(choices.value)));label.append(choices);body.append(label);
+ }
+ body.append(main,credit);
+ function select(i){
+  const chosen=distinct[i];if(!chosen)return;
+  dictionaryArabicRequest?.abort();const req=new AbortController();dictionaryArabicRequest=req;
+  const cap=setTimeout(()=>req.abort(),5500);
+  const en=langEn(make('p',chosen.en)), ar=make('p','بنجيب المعنى بالعربي…','dict-translation');
+  ar.lang='ar';ar.dir='rtl';
+  main.replaceChildren(en,ar);
+  if(chosen.example)main.append(langEn(make('p',chosen.example,'dict-example')));
+  dictionaryEntry={en:chosen.en};updateSavedButton();schedulePosition();
+  const isCurrent=()=>epoch===dictionaryEpoch&&glossDialog.open&&dictionaryArabicRequest===req;
+  arabicMeaning(chosen.en,req.signal).then(value=>{
+   if(!isCurrent())return;
+   ar.textContent=value;const creditAr=make('small','ترجمة تقريبية','dict-source');ar.append(document.createTextNode(' · '),creditAr);
+   dictionaryEntry={en:chosen.en,ar:value};
+   const items=savedWords(), pos=items.findIndex(e=>e.word===dictionaryKey&&e.en===chosen.en&&!e.ar);
+   if(pos>=0){try{items[pos].ar=value;localStorage.setItem(dictionaryStore,JSON.stringify(items));if(listButton.open)renderSaved();}catch{}}
+   updateSavedButton();schedulePosition();
+  }).catch(()=>{
+   if(!isCurrent())return;
+   const retry=make('button','جرّب العربي تاني','dict-soft');retry.type='button';retry.onclick=()=>select(i);
+   ar.replaceChildren(document.createTextNode('المعنى بالعربي مش متاح دلوقتي. '),retry);schedulePosition();
+  }).finally(()=>clearTimeout(cap));
+ }
+ select(0);
+}
+
+function openDictionary(raw,anchor,local){
+ dictionaryArabicRequest?.abort();
+ dictionaryRequest?.abort();stopWordSound();const epoch=++dictionaryEpoch;
+ const body=$('gloss-body'), tag=$('dict-ipa');
+ dictionaryAnchor=anchor;
+ dictionaryKey=norm(local?.word||raw);dictionaryEntry=local||null;
+ $('gloss-title').textContent=local?.word||raw;tag.textContent=local?.ipa||'';
+ savedStatus.textContent='';
+ body.replaceChildren();
+ voiceButton.disabled=!('speechSynthesis' in window);
+ voiceButton.dataset.audio='';
+ if(local)glossDetails(local,body);
+ else body.append(make('p','بنجيب المعنى…','dict-loading'));
+ updateSavedButton();
+ if(!glossDialog.open){if(typeof glossDialog.show==='function')glossDialog.show();else glossDialog.setAttribute('open','');}
+ positionDictionary();$('gloss-close').focus({preventScroll:true});
+ const query=norm(local?.lemma||local?.word||raw);
+ if(!conservativeWord(query)){if(!local)body.replaceChildren(make('p','المعنى مش متاح للكلمة دي حاليًا.'));return;}
+ const req=new AbortController();dictionaryRequest=req;
+ const timeout=setTimeout(()=>req.abort(),5500);
+ lookupWord(query,req.signal).then(result=>{
+  if(epoch!==dictionaryEpoch||!glossDialog.open)return;
+  if(!result){if(!local)body.replaceChildren(make('p','ما لقيناش معنى للكلمة دي في القاموس.'));schedulePosition();return;}
+  if(result.ipa&&!local?.ipa&&norm(result.lemma)===query)tag.textContent=result.ipa;
+  if(result.clip&&norm(result.lemma)===query){voiceButton.disabled=false;voiceButton.dataset.audio=result.clip;}
+  if(!local)renderOnlineMeanings(body,result,raw,query,anchor,epoch);
+  updateSavedButton();schedulePosition();
+ }).catch(()=>{
+  if(epoch!==dictionaryEpoch||!glossDialog.open)return;
+  if(!local)body.replaceChildren(make('p','القاموس أونلاين ما ردّش. جرّب الكلمة تاني بعد شوية.'));
+  schedulePosition();
+ }).finally(()=>clearTimeout(timeout));
+}
+voiceButton.onclick=()=>{
+ stopWordSound();const pronounce=()=>{
+  if(!('speechSynthesis' in window)){savedStatus.textContent='النطق مش متاح للكلمة دي.';return;}
+  const u=new SpeechSynthesisUtterance($('gloss-title').textContent);u.lang='en-GB';u.rate=.92;dictionaryClip=u;
+  u.onerror=()=>{if(dictionaryClip===u)savedStatus.textContent='النطق مش متاح على الجهاز حاليًا.';};
+  u.onend=()=>{if(dictionaryClip===u)dictionaryClip=null;};window.speechSynthesis.speak(u);
+ };
+ if(voiceButton.dataset.audio){const a=new Audio(voiceButton.dataset.audio);wordSound=a;a.play().catch(()=>{if(wordSound===a)pronounce();});}else pronounce();
+};
+saveButton.onclick=()=>{
+ if(saveButton.disabled||!dictionaryEntry)return;
+ const list=savedWords();
+ if(list.length>=200){savedStatus.textContent='القائمة ممتلئة. احذف كلمة قديمة الأول.';return;}
+ try{
+  localStorage.setItem(dictionaryStore,JSON.stringify([{word:dictionaryKey,en:dictionaryEntry.en||'',ar:dictionaryEntry.ar||''},...list]));
+  savedStatus.textContent='اتحفظت في «كلماتي من الروايات» على الجهاز ده.';updateSavedButton();if(listButton.open)renderSaved();
+ }catch{savedStatus.textContent='الحفظ مش متاح في المتصفح ده.';}
+};
+chapterText.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('button.word'))return;
+ const p=e.target.closest('.sentence-copy'),nodes=[...p.querySelectorAll('button.word')],i=nodes.indexOf(e.target);
+ const next=nodes[i+(e.key==='ArrowRight'?1:-1)];if(next){e.preventDefault();next.focus();}
+});
 const audio=$('chapter-voice'), speeds=new Set([.75,.9,1,1.25]), playButtons=new Set();
 const wordRE=()=>/[A-Za-z0-9]+(?:[’'\-][A-Za-z0-9]+)*/g;
 const norm=t=>String(t||'').replace(/[’]/g,"'").toLowerCase().trim();
@@ -212,6 +424,7 @@ function reportAudio(){
  status(flattened.length<count?'التحديد بيظهر بس للكلمات اللي لها توقيت مؤكّد.':'جاهز للقراءة والاستماع.');
 }
 function buildText(lines){
+ closeDictionary();
  rows=[];wordNodes=[];playButtons.clear();currentWord=currentLine=-1;
  const frag=document.createDocumentFragment(), usedFocus=new Set(), glossMap=new Map();
  for(const x of book.glossary||[]){
@@ -234,9 +447,15 @@ function buildText(lines){
    if(g){
     n=make('button',m[0],'word as-gloss');n.type='button';n.setAttribute('aria-haspopup','dialog');
     if(matched.tokens.length>1)n.setAttribute('aria-label',m[0]+' · معنى '+g.word);
-    n.setAttribute('title','المعنى: '+(g.ar||g.word));n.onclick=()=>showGloss(g,n);
+    n.setAttribute('title','المعنى: '+(g.ar||g.word));n.onclick=()=>openDictionary(m[0],n,g);
     const label=norm(g.word);
     if(usedFocus.has(label))n.tabIndex=-1;else usedFocus.add(label);
+   }else if(conservativeWord(w)){
+    n=make('button',m[0],'word dict-word');n.type='button';n.tabIndex=position===0?0:-1;n.setAttribute('aria-haspopup','dialog');
+    const contextual=w==='rough'&&/rough ones/i.test(text)
+      ?{word:'rough',ipa:'/rʌf/',pos:'adjective',en:'with strong wind or large waves; not calm',ar:'مضطرب، فيه موج عالي أو رياح قوية',examples:['The sea was rough last night.','We stayed home in the rough weather.']}
+      :null;
+    n.onclick=()=>openDictionary(m[0],n,contextual||(Object.hasOwn(inlineDictionary,w)?inlineDictionary[w]:null));
    }else n=make('span',m[0],'word');
    p.append(n);nodes.push(n);cursor=m.index+m[0].length;
   }
