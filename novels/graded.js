@@ -305,8 +305,27 @@ chChoice.onchange=()=>loadChapter(Number(chChoice.value),0,true);
 $('previous-chapter').onclick=()=>loadChapter(index-1,0,true);
 $('next-chapter').onclick=()=>loadChapter(index+1,0,true);
 
+function loadBookChunks(data) {
+ const section=$('book-chunks'), list=$('chunks-list');
+ fetchJSON('chunks.json?v=1').then(all=>{
+  const items=Object.hasOwn(all,data.id)?all[data.id]:null;
+  if(!Array.isArray(items)||!items.length)return;
+  const frag=document.createDocumentFragment();
+  items.forEach((entry,i)=>{
+   if(typeof entry.word!=='string'||!data.chapters[entry.chapter-1]||!Array.isArray(entry.examples)||entry.examples.length!==2)return;
+   const item=make('li',null,'chunk-card');
+   item.append(make('span',String(i+1),'chunk-number'),langEn(make('h3',entry.word)));
+   item.append(pair(entry.en,entry.ar));
+   const examples=make('ul',null,'chunk-examples');
+   for(const sentence of entry.examples)examples.append(langEn(make('li',sentence)));
+   item.append(examples,pair('From Chapter '+entry.chapter,'من الفصل '+entry.chapter));
+   frag.append(item);
+  });
+  if(frag.childElementCount){list.replaceChildren(frag);section.hidden=false;}
+ }).catch(()=>{ /* Reading and narration remain available if the extra notes cannot load. */ });
+}
 function bookInfo(data,entry){
- book=data;document.title=data.title+' | Mr. Robinho';
+ book=data;loadBookChunks(data);document.title=data.title+' | Mr. Robinho';
  $('book-title').textContent=data.title;$('book-level').textContent='إعادة سرد متدرّجة · '+data.level;
  $('book-by').textContent=entry.author;
  $('book-summary').replaceChildren(pair(data.summaryEn,data.summaryAr));
