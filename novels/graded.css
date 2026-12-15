@@ -20,3 +20,21 @@
 .chunk-card h3,.chunk-card p {margin:0}.chunk-card h3{font-size:1.13rem}.chunk-number {justify-self:start;font-size:.86rem;font-weight:700}
 .chunk-card .bilingual-copy {margin:0}.chunk-card > .bilingual-copy:last-child {font-size:.88rem;opacity:.9}
 .chunk-examples {margin:0;padding-inline-start:1.35rem;direction:ltr;text-align:left}.chunk-examples li+li {margin-top:.3rem}
+
+/* Anchored dictionary only. The reader layout and audio controls keep their existing styles. */
+.sentence-copy .dict-word{display:inline;border:0;background:transparent;padding:0;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+.sentence-copy .dict-word.is-current{background:#c78635;color:#171d12}
+.sentence-copy .dict-word:hover,.sentence-copy .dict-word:focus-visible{outline:1px solid #7c8065;text-decoration:underline;text-underline-offset:.16em}
+.dict-tip bdi{opacity:.85}
+#gloss-pop{position:fixed;inset:auto;margin:0;width:min(24rem,calc(100vw - 20px));max-width:none;max-height:min(66vh,25rem);overflow:auto;border:1px solid #668379;border-radius:.8rem;box-shadow:0 10px 40px #0008;z-index:1000;overscroll-behavior:contain;color-scheme:dark}
+#gloss-pop .gloss-pop{box-sizing:border-box;min-width:0;background:#142b29;color:#eff4ed;padding:.75rem .85rem;overflow-wrap:anywhere}
+#gloss-pop .gloss-top{align-items:flex-start;margin-bottom:.35rem}
+.dict-heading{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;min-width:0}
+#dict-ipa{font-size:.86rem;color:#b7c8bd}
+.dict-soft{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;min-width:38px;padding:.25rem .55rem;background:#193834;color:#eff4ed;border:1px solid #668379;border-radius:.5rem;font:inherit;cursor:pointer}
+.dict-soft:focus-visible{outline:2px solid #f1c982;outline-offset:2px}
+.dict-soft:disabled{opacity:.65;cursor:default}
+#gloss-close{font-size:1.25rem;line-height:1}
+.dict-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.dict-actions small,.dict-source{font-size:.78rem;color:#c1d3c4}.dict-example{color:#d5e4d7}.dict-translation{color:#ffe1a7}.dict-sense{font:inherit;color:inherit;background:#193834;border:1px solid #668379;border-radius:.35rem;padding:.12rem .25rem}
+.dict-saved-row{margin-block:.55rem;padding-block:.4rem;border-bottom:1px solid #668379}
