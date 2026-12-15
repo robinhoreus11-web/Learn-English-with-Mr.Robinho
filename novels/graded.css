@@ -13,3 +13,10 @@
 .bilingual-reflection{margin:.45rem 0 .75rem}.bilingual-reflection summary>span,.bilingual-reflection summary>small{display:block}.bilingual-reflection summary>[lang=en]{text-align:left}.bilingual-reflection summary>small{color:var(--gold);font-size:.72rem}
 @media(max-width:39rem){.is-treasure .book-header{grid-template-columns:1fr}.is-treasure .book-hero-copy{padding-inline:.5rem}.is-treasure .book-hero-copy h1{font-size:clamp(1.8rem,8.5vw,3rem)}}
 .reflection-group,.reflection-group>div{display:contents}.reflection-group .bilingual-reflection{margin:0}
+
+.chunks-intro {padding:.15rem 0 .3rem}.chunks-intro p {margin:.6rem 0}
+.chunks-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;padding:0;list-style:none}
+.chunk-card {min-width:0;display:grid;align-content:start;gap:.45rem;padding:.8rem;border:1px solid #78978a80;border-radius:.75rem;overflow-wrap:anywhere}
+.chunk-card h3,.chunk-card p {margin:0}.chunk-card h3{font-size:1.13rem}.chunk-number {justify-self:start;font-size:.86rem;font-weight:700}
+.chunk-card .bilingual-copy {margin:0}.chunk-card > .bilingual-copy:last-child {font-size:.88rem;opacity:.9}
+.chunk-examples {margin:0;padding-inline-start:1.35rem;direction:ltr;text-align:left}.chunk-examples li+li {margin-top:.3rem}
