@@ -1,0 +1,53 @@
+name: Assemble verified graded novel release
+on:
+  push:
+    branches: [release-graded-novels-30]
+    paths: ['.github/workflows/novels-release-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'robinhoreus11-web/Learn-English-with-Mr.Robinho' && github.ref == 'refs/heads/release-graded-novels-30'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Read exact unpublished transfer asset and assemble the review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="$(gh api --paginate 'repos/robinhoreus11-web/Learn-English-with-Mr.Robinho/releases?per_page=100' --jq '.[] | select(.draft == true and .name == "Graded novels transfer (unpublished)") | .assets[] | select(.name == "Robinho-Graded-Novels-Transfer.zip" and .state == "uploaded" and .size == 185559919) | .id')"
+          [[ "$asset" =~ ^[0-9]+$ ]]
+          export RELEASE_ZIP="$RUNNER_TEMP/novels-verified.zip"
+          gh api -H 'Accept: application/octet-stream' "repos/robinhoreus11-web/Learn-English-with-Mr.Robinho/releases/assets/$asset" > "$RELEASE_ZIP"
+          echo "cf5a6405ada421082abfbce89c9370c4fe58fdfad8b1238aeb04f025388ee288  $RELEASE_ZIP" | sha256sum -c -
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import json, os, re, zipfile
+          h = lambda b: sha256(b).hexdigest()
+          with zipfile.ZipFile(os.environ['RELEASE_ZIP']) as z:
+              raw = z.read('transfer-manifest.json')
+              assert h(raw) == 'a9aa9b684e64154cc985ed603356dfae3d5f974d998f7dc30cc7fb13dbaf5d82'
+              m = json.loads(raw)
+              assert len(m['assets']) == 549 and len(z.infolist()) == 550
+              assert set(m['base']) == {'index.html', 'rb-learning-library.js'}
+              assert set(z.namelist()) == set(m['assets']) | {'transfer-manifest.json'}
+              for name, digest in m['base'].items():
+                  assert h(Path(name).read_bytes()) == digest, ('Release baseline changed', name)
+              for name, expected in m['assets'].items():
+                  assert name in m['base'] or re.fullmatch(r'novels/[a-zA-Z0-9_.-]+', name)
+                  data = z.read(name)
+                  assert len(data) == expected['bytes'] and h(data) == expected['sha256'], name
+                  Path(name).write_bytes(data)
+          cat = json.loads(Path('novels/catalog.json').read_text())
+          assert len(cat) == 30 and sum(b['level'] == 'B1' for b in cat) == 15
+          assert sum(p.suffix == '.mp3' for p in Path('novels').glob('audio-*')) == 244
+          print('Verified 549 assets and 244 narrated chapters')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- novels index.html rb-learning-library.js
+          git commit -m 'Assemble all 30 verified graded novels for review'
+          git push origin HEAD:refs/heads/release-graded-novels-30
