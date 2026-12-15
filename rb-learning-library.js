@@ -1,0 +1,173 @@
+(() => {
+  'use strict';
+  const key = 'rb_library_hotel_continue_v1';
+  const routes = [
+    '#tsub/h-check/dialogue', '#tsub/h-check/words',
+    '#speak/s/hotel-guest', '#speak/s/hotel-staff', '#review'
+  ];
+  const expected = new Set(['#read','#videos','#listen','#speak','#topic/hotel','#write','#listen20','#pairs','#lib']);
+  const words = (ar,en,bn,hi) => ({ar,en,bn,hi})[document.documentElement.lang] || en;
+  const steps = () => [
+    words('اسمع حوار تسجيل الوصول','Hear the check-in dialogue','চেক-ইন সংলাপ শুনুন','चेक-इन संवाद सुनें'),
+    words('راجع الكلمات والتعبيرات','Review key expressions','গুরুত্বপূর্ণ অভিব্যক্তি দেখুন','ज़रूरी अभिव्यक्तियाँ देखें'),
+    words('اتدرّب كضيف','Practise as the guest','অতিথি হিসেবে অনুশীলন','अतिथि बनकर अभ्यास करें'),
+    words('اتدرّب كموظف استقبال','Practise as the receptionist','অভ্যর্থনাকারী হিসেবে অনুশীলন','रिसेप्शनिस्ट बनकर अभ्यास करें'),
+    words('افتح مراجعة اليوم','Open daily review','আজকের রিভিউ খুলুন','आज की समीक्षा खोलें')
+  ];
+  let memory;
+  const read = () => { try { return localStorage.getItem(key) || memory; } catch { return memory; } };
+  const store = route => { memory = route; try { localStorage.setItem(key,route); } catch {} };
+  function node(tag, classes, content) {
+    const el = document.createElement(tag);
+    if (classes) el.className = classes;
+    if (content) el.textContent = content;
+    return el;
+  }
+  function link(route, label, tracked, classes = '') {
+    const a = node('a',classes,label); a.setAttribute('href',route);
+    if (tracked) a.dataset.learningHotel = route;
+    return a;
+  }
+  function jump(target,label,classes) {
+    const b = node('button',classes,label);
+    b.type='button';
+    b.addEventListener('click',() => {
+      const dest=document.getElementById(target)||document.getElementById('rbpl-all');
+      if (!dest) return;
+      dest.focus({preventScroll:true}); dest.scrollIntoView({block:'start'});
+    });
+    return b;
+  }
+  function idHeading(el,id) { if (el) { el.id=id; el.tabIndex=-1; } }
+  function groupHeading(text,id) { const h = node('h2','rbpl-shelf-title',text); idHeading(h,id); return h; }
+  function journey() {
+    const box = node('section','rbpl-bridge');
+    const labels = steps();
+    const heading = groupHeading(words('جرّب رحلة الفندق','Try the hotel journey','হোটেল যাত্রা শুরু করুন','होटल यात्रा आज़माएँ'),'rbpl-hotel');
+    box.append(heading,node('p','rbpl-note',words(
+      'موقف واحد في ٤ خطوات: اسمع، افهم، ردّ، وبعدين راجع.',
+      'One situation in four steps: listen, understand, respond, then review.',
+      'একটি পরিস্থিতি, চার ধাপ: শুনুন, বুঝুন, উত্তর দিন, তারপর রিভিউ করুন।',
+      'एक प्रसंग, चार कदम: सुनें, समझें, जवाब दें और समीक्षा करें।')));
+    const ol=node('ol','rbpl-steps');
+    for(const indexes of [[0],[1],[2,3],[4]]) {
+      const li=node('li','');
+      for(const i of indexes) li.append(link(routes[i],labels[i],true));
+      ol.append(li);
+    }
+    box.append(ol,link('#topic/hotel',words('كل دروس الفندق والضيافة','All hotel and hospitality lessons','হোটেল ও আতিথেয়তার সব পাঠ','होटल और आतिथ्य के सभी पाठ'),false,'rbpl-text-link'));
+    return box;
+  }
+  function appendJourneyNav(main, hash) {
+    const idx = routes.indexOf(hash);
+    if (idx < 0 || main.querySelector('.rbpl-crumb') || !main.querySelector('h1')) return;
+    // Only make daily review part of the journey when the learner opened it from a journey link.
+    if (idx === 4 && !sessionJourneyReview) return;
+    const labels = steps(), nav = node('nav','rbpl-crumb');
+    nav.setAttribute('aria-label',words('خطوات رحلة الفندق','Hotel journey steps','হোটেল যাত্রার ধাপ','होटल यात्रा के कदम'));
+    nav.append(link('#library',words('المكتبة الحرة','Free Library','ফ্রি লাইব্রেরি','मुफ़्त लाइब्रेरी')));
+    const position = idx === 4 ? 4 : Math.min(3,idx+1);
+    nav.append(node('span','',words(`رحلة الفندق · خطوة ${position} من ٤`,`Hotel journey · step ${position} of 4`,`হোটেল যাত্রা · ধাপ ${position}/4`,`होटल यात्रा · कदम ${position}/4`)));
+    const next = idx < 2 ? idx+1 : idx < 4 ? 4 : -1;
+    if(next >= 0) nav.append(link(routes[next],labels[next],true,'rbpl-next'));
+    main.querySelector('h1').after(nav);
+  }
+  function enhance(main) {
+    const title = main.querySelector('h1');
+    if (!title || main.querySelector('.rbpl')) return;
+    const shelves = [...main.querySelectorAll(':scope > .shrow')];
+    if(!shelves.length) return;
+    const intros = [...main.querySelectorAll(':scope > .store-intro')];
+    if(!intros.length) return; // The original synchronous decorator hasn't finished yet.
+    main.classList.add("robinho-store");
+    // Deduplicate only the known start shortcuts. Each child is reused in the All materials index.
+    const starts = shelves.filter(row => {
+      const links=[...row.querySelectorAll('.shscroll a[href]')].map(a=>a.getAttribute('href'));
+      return links.length===expected.size && new Set(links).size===expected.size && links.every(h=>expected.has(h));
+    });
+    const shortcuts = starts.length ? starts[0] : null;
+    starts.slice(1).forEach(row => row.remove());
+    const launch = node('section','rbpl');
+    const resume=routes.indexOf(read());
+    if(resume>=0) {
+      const last = node('div','rbpl-resume');
+      last.append(node('strong','',words('كمّل من آخر خطوة فتحتها','Continue the last step you opened','সর্বশেষ খোলা ধাপটি চালিয়ে যান','पिछला खोला गया कदम जारी रखें')),
+        link(routes[resume],steps()[resume],true,'rbpl-next'));
+      launch.append(last);
+    }
+    launch.append(node('h2','',words('ابدأ من هنا','Start here','এখান থেকে শুরু করুন','यहाँ से शुरू करें')),
+      node('p','rbpl-note',words('اختار هدفك، وهتلاقي المواد اللي تخدمه جنب بعض.','Choose a goal to find related materials together.','একটি লক্ষ্য বেছে নিলে সম্পর্কিত উপকরণ একসাথে পাবেন।','अपना लक्ष्य चुनें और उससे जुड़ी सामग्री एक साथ पाएँ।')));
+    const cardGrid=node('div','rbpl-goals');
+    for(const [dst,emoji,label,info] of [
+      ['rbpl-hotel','🧳',words('مواقف حقيقية','Real situations','বাস্তব পরিস্থিতি','असली परिस्थितियाँ'),words('من سماع الحوار لحد ما ترد بنفسك','From hearing the dialogue to answering yourself','সংলাপ শোনা থেকে নিজের উত্তর','संवाद सुनने से अपना जवाब देने तक')],
+      ['rbpl-listen','🎧',words('استماع وفيديو','Listening & video','শোনা ও ভিডিও','सुनना और वीडियो'),words('بودكاست، أخبار وفيديوهات','Podcasts, news and videos','পডকাস্ট, খবর ও ভিডিও','पॉडकास्ट, ख़बरें और वीडियो')],
+      ['rbpl-read','📚',words('قراءة وقصص','Reading & stories','পড়া ও গল্প','पढ़ना और कहानियाँ'),words('قصص مصوّرة وقصص بأسئلة','Illustrated and question stories','ছবির গল্প ও প্রশ্নের গল্প','चित्रित कहानियाँ और सवाल वाली कहानियाँ')],
+      ['rbpl-practise','✍️',words('تدريب ومراجعة','Practice & review','অনুশীলন ও রিভিউ','अभ्यास और समीक्षा'),words('كتابة، نطق ومراجعة كلمات','Writing, pronunciation and word review','লেখা, উচ্চারণ ও শব্দ রিভিউ','लेखन, उच्चारण और शब्द समीक्षा')]
+    ]) {
+      const b=jump(dst,'','rbpl-goal');
+      const icon=node('span','rbpl-icon',emoji);icon.setAttribute('aria-hidden','true');
+      b.append(icon,node('strong','',label),node('small','',info));cardGrid.append(b);
+    }
+    launch.append(cardGrid);
+    const actions=node('div','rbpl-actions');
+    actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
+    actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
+    launch.append(actions,journey());
+    title.after(launch);
+    intros.forEach(p=>p.remove());
+    const by = href => shelves.find(s=>s.isConnected && !starts.includes(s) && !!s.querySelector(`a[href="${href}"]`));
+    const all=node('section','rbpl-all');
+    all.append(groupHeading(words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'rbpl-all'),
+      node('p','rbpl-note',words('اسحب يمين وشمال لتصفّح الرفوف، واضغط على الكارت عشان تشوف تفاصيله.','Swipe to browse each shelf, then tap a card for details.','তাক দেখতে সোয়াইপ করুন, বিস্তারিত দেখতে কার্ডে চাপুন।','शेल्फ़ देखने के लिए स्वाइप करें और जानकारी के लिए कार्ड दबाएँ।')));
+    if(shortcuts){
+      const label=shortcuts.querySelector('h2');if(label)label.textContent=words('تصفّح الأقسام','Browse sections','বিভাগ দেখুন','अनुभाग देखें');
+      all.append(shortcuts);
+    }
+    const used=new Set();
+    const buckets=[
+      [words('مواقف حقيقية','Real situations','বাস্তব পরিস্থিতি','असली परिस्थितियाँ'),'rbpl-situations',['#topics','#speak']],
+      [words('استماع وفيديو','Listening & video','শোনা ও ভিডিও','सुनना और वीडियो'),'rbpl-listen',['#listen','#videos']],
+      [words('قراءة وقصص','Reading & stories','পড়া ও গল্প','पढ़ना और कहानियाँ'),'rbpl-read',['#read','#ms']],
+      [words('تدريب ومراجعة','Practice & review','অনুশীলন ও রিভিউ','अभ्यास और समीक्षा'),'rbpl-practise',['#pairs','#extra']]
+    ];
+    for(const [name,id,hashes] of buckets){
+      const section=node('section','rbpl-shelf-group');
+      section.append(groupHeading(name,id));
+      for(const href of hashes){
+        const shelf=by(href); if(shelf && !used.has(shelf)){used.add(shelf);section.append(shelf);}
+      }
+      if(id==='rbpl-practise') section.append(link('#review',words('افتح مراجعة اليوم','Open daily review','আজকের রিভিউ খুলুন','आज की समीक्षा खोलें'),false,'rbpl-text-link'));
+      if(section.children.length>1)all.append(section);
+    }
+    // Unclassified/new shelves and legacy course details are preserved, not filtered.
+    for(const child of [...main.children]) {
+      if ((child.matches('.shrow') && !used.has(child)) || child.matches('details.xc-existing')) all.append(child);
+    }
+    const hero=main.querySelector(':scope > .lhero');
+    (hero || launch).after(all);
+  }
+  let sessionJourneyReview=false;
+  document.addEventListener('click',e=>{
+    const item=e.target.closest('[data-learning-hotel]');
+    if(!item || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const route=item.dataset.learningHotel;
+    if(!routes.includes(route)) return;
+    sessionJourneyReview = route === '#review';
+    store(route);
+  },true);
+  // The baseline renderer replaces #main per route and after language changes.
+  const main = document.getElementById('main');
+  if(!main) return;
+  let pending=false;
+  const run=()=>{
+    if(pending)return;pending=true;
+    requestAnimationFrame(()=>{
+      pending=false;
+      if(location.hash==='#library')enhance(main);
+      else appendJourneyNav(main,location.hash);
+    });
+  };
+  new MutationObserver(run).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('hashchange',run);
+  run();
+})();

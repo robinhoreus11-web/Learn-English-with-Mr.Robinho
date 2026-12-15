@@ -612,13 +612,62 @@ html[data-theme="dark"] .free-hero a.btn:not(.ghost):is(:visited,:hover,:active,
 @media(max-width:640px){.ep-head{grid-template-columns:1fr;gap:12px}.ep-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-head .ep-figure{max-height:220px}}
 @media(prefers-reduced-motion:reduce){.ep-figure img.ep-animate{animation:none}}
 </style>
+<style id="rb-learning-release-style">
+.rbpl{margin:1rem 0 1.2rem;padding:clamp(.9rem,3vw,1.45rem);border:1px solid var(--line,#496764);border-radius:1.25rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+.rbpl h2,.rbpl-all>h2,.rbpl-shelf-title{margin:.15em 0 .35em}
+.rbpl-note{margin:.15em 0 .95em;line-height:1.55}
+.rbpl-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.rbpl-goal{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start;text-align:start;font:inherit;color:inherit;border:1px solid var(--line,#496764);background:color-mix(in srgb,currentColor 6%,transparent);padding:.7rem;border-radius:1rem;cursor:pointer;min-height:5.6rem;line-height:1.38;transition:transform .16s ease,border-color .16s ease;overflow-wrap:anywhere}
+.rbpl-goal:hover{border-color:#43b8ab;transform:translateY(-2px)}
+.rbpl-goal small{font-size:.85rem;color:inherit}
+.rbpl-icon{font-size:1.2rem}
+.rbpl-actions,.rbpl-resume,.rbpl-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.rbpl-actions,.rbpl-bridge{margin-top:1rem}.rbpl-resume{margin:0 0 1rem}
+.rbpl-resume,.rbpl-bridge,.rbpl-crumb{padding:.7rem;border:1px solid var(--line,#496764);border-radius:.85rem}
+.rbpl-resume,.rbpl-crumb{background:color-mix(in srgb,#45b7a8 10%,transparent)}
+.rbpl-steps{display:grid;gap:.55rem;margin:.85rem 0;padding-inline-start:1.6rem}
+.rbpl-steps li a{display:inline-block;margin-inline-end:.65rem;min-height:2.2rem;padding:.35rem 0}
+.rbpl-text-link,.rbpl-steps a,.rbpl-crumb a,.rbpl-resume a{text-decoration:underline;text-underline-offset:.15em}
+.rbpl-next{font-weight:700}
+.rbpl-crumb{margin:.45rem 0 .85rem}
+.rbpl-all,.rbpl-shelf-group{margin-block:1.2rem}
+.rbpl-shelf-title{scroll-margin-block-start:6rem}
+.rbpl button:focus-visible,.rbpl a:focus-visible,.rbpl-all a:focus-visible,.rbpl-crumb a:focus-visible,.rbpl-shelf-title:focus-visible{outline:2px solid #45b7a8;outline-offset:3px}
+@media(min-width:750px){.rbpl-goals{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}}
+@media(prefers-reduced-motion:reduce){.rbpl-goal{transition:none}.rbpl-goal:hover{transform:none}}
+
+.action-pilot {--act-base:#102525;--act-surface:#152e2e;--act-ink:#f1f7ef;--act-muted:#bdd3ca;--act-accent:#ffc28d;--act-stroke:#54706a;color:var(--act-ink);max-width:1200px;margin:auto;padding:clamp(.5rem,3vw,1.6rem);line-height:1.65}
+.action-pilot *, .action-pilot *::before,.action-pilot *::after{box-sizing:border-box}
+.act-hero{padding:clamp(1.3rem,5vw,3.4rem);border:1px solid var(--act-stroke);border-radius:1.5rem;background:radial-gradient(ellipse at top right,#294e45,transparent 72%),var(--act-base);text-align:start}
+.act-hero h1{font-size:clamp(2rem,7vw,4.3rem);line-height:1.1;color:var(--act-ink);margin:.5rem 0;text-align:right}
+.act-hero p,.act-panel>p{color:var(--act-muted)}
+.act-kicker{color:var(--act-accent)!important;font-size:.84rem;font-weight:750;letter-spacing:.045em}
+.act-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.act-nav a{display:inline-flex;min-height:44px;align-items:center;padding:.35rem 1rem;border:1px solid var(--act-stroke);border-radius:2rem;color:var(--act-ink);background:var(--act-base);text-decoration:none}.act-nav a[aria-current=page]{color:#1a261e;background:var(--act-accent);font-weight:800;border-color:var(--act-accent)}.act-levels{direction:ltr;justify-content:flex-end}
+.act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;direction:ltr}
+.act-panel{min-width:0;padding:clamp(1rem,3.8vw,1.7rem);border-radius:1.2rem;background:var(--act-base);border:1px solid var(--act-stroke)}
+.act-panel h2{line-height:1.22;color:var(--act-ink);margin-top:.3rem}
+.act-panel .card,.act-model,.act-privacy{margin:.75rem 0;padding:.8rem 1rem;border-radius:.75rem;background:var(--act-surface);border:1px solid var(--act-stroke);box-shadow:none;color:var(--act-ink)}
+.act-panel .card p,.act-model p{margin:.35rem 0}.act-panel details{margin-top:1rem;border-top:1px solid var(--act-stroke);padding-top:.35rem}
+.act-panel summary{min-height:44px;padding:.5rem 0;cursor:pointer;color:var(--act-accent)}
+.act-panel textarea{display:block;width:100%;min-height:8.5rem;resize:vertical;padding:.8rem;font:inherit;font-size:1rem;border:1px solid var(--act-stroke);border-radius:.6rem;background:#0c1d1c;color:var(--act-ink)}
+.act-panel textarea::placeholder{color:#9fb7ad}
+.act-label{display:block;font-weight:750;margin-bottom:.25rem}
+.act-draftmeta{display:flex;min-height:1.5rem;gap:.5rem;justify-content:space-between;color:var(--act-muted);font-size:.86rem}
+.action-pilot :is(a,summary,textarea):focus-visible{outline:3px solid var(--act-accent);outline-offset:4px}
+@media(max-width:760px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.rb-tone-back{color:var(--accent,#66d3cb);font-weight:720;text-decoration:underline;text-underline-offset:.2em}.rb-tone-stack{display:grid;gap:1rem}.rb-tone-options{display:grid;gap:.6rem;margin-top:1rem}.rb-tone-options button{border:1px solid var(--bd,#3a6664);background:transparent;color:inherit;text-align:start;font:inherit;border-radius:.8rem;padding:.85rem;min-height:48px;cursor:pointer}.rb-tone-options button[aria-pressed=true]{outline:2px solid #63c9bf;outline-offset:1px}.rb-tone-feedback:empty{display:none}.rb-tone-feedback{margin:.85rem 0 0;padding:.75rem;border-radius:.75rem;border:1px solid #689081}.rb-tone-feedback[data-result=retry]{border-color:#b18d5f}.rb-tone-draft{display:block;width:100%;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--bd,#648482);border-radius:.7rem;font:inherit;padding:.75rem;margin:.4rem 0;resize:vertical}.rb-tone-model{white-space:pre-line}.rb-tone :is(a,button,textarea,summary):focus-visible{outline:2px solid #63c9bf;outline-offset:3px}
+
+.rb-learning-path{margin-top:1.1rem;border-inline-start:4px solid #e48d60;background:var(--card,#f4f8f5)}
+.rb-learning-kicker{font-weight:750;font-size:.85rem;color:var(--mut,#427467)}
+</style>
 </head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><svg class="bmark" aria-hidden="true" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M26 98V30h28c14 0 23 8 23 20s-9 20-23 20H26M52 70l24 28" fill="none" stroke="#1e3433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <g fill="none" stroke="#e2743c" stroke-width="6" stroke-linecap="round"><path d="M86 38a14 14 0 0 1 0 22"/><path d="M96 28a28 28 0 0 1 0 42"/></g></svg><span class="bt"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></span></div>
 <span class="sp"></span><nav class="tabs" id="tabs"></nav><div class="row" id="topR"></div></div></header>
 <main class="wrap" id="main"><div class="empty">…</div></main><nav class="bnav" id="bnav"></nav>
-<script src="data.js?v=20261212173049"></script>
+<style>.msctl [hidden]{display:none!important}</style>
+<script src="data.js?v=20261215160800"></script>
 <script>const BUILD='20261212173049';const CVV={"c-frank-1":"ead77f87","c-frank-2":"4877c524","c-frank-3":"740b8292","c-hamlet-1":"a8eb4242","c-hamlet-2":"f551c0d7","c-leaf":"ad6a7143","c-macbeth-1":"addecdef","c-macbeth-2":"1b7e3ba1","c-macbeth-3":"dbfe6b79","c-magi":"d7425aef","c-necklace":"8313663c","i-bees":"c1299f68","i-desert":"e4fdd4fb","i-forget":"08d7e620","i-sleep":"8fabda21","o-after-twenty":"ff75b595","o-ali-baba-1":"7efe5d62","o-ali-baba-2":"51476a4c","o-ali-baba-3":"dd07c7ff","o-ant-grasshopper":"5d127378","o-boy-wolf":"8dfb6138","o-crow-pitcher":"23a23219","o-dog-reflection":"6823ef10","o-elephant-blind":"bcce004d","o-fisherman-genie":"027054fd","o-fox-grapes":"bdd46db4","o-gift-nightingale":"ff1bf3da","o-goha-donkey":"ef2c4d68","o-goha-pot":"ac10433b","o-golden-eggs":"70588783","o-gutenberg-jekyll":"40a4cb0a","o-gutenberg-pride":"23b1a1fa","o-jumping-frog":"0f8f2206","o-lion-mouse":"94c494c5","o-milkmaid":"10477077","o-open-window":"f1df96b0","o-red-headed":"1bb29df4","o-shoemaker-elves":"da87cc0f","o-sindbad-1":"06a7d260","o-speckled-band":"9dd85500","o-story-hour":"51c62a57","o-tell-tale":"50bf65e1","o-tortoise-hare":"632be93a","o-town-mouse":"2f25187c","o-wind-sun":"1a49125c","s-letter":"494067c4","s-penalty":"eb9d7f04","s-room404":"d4cf64ca","s-suitcase":"397c5ec1","s-ten":"71979151","s-voice":"df85621a"};/* Placement test A1–C2: 5 questions per level. [level, question, options, correctIndex] */
 window.RB_PLACE=[
 ["A1","She ___ a teacher.",["am","is","are"],1],
@@ -663,7 +712,7 @@ function makeLocalLearning(){
  return {
  kind:'local', onAuth:()=>{},session:async()=>({id:'local-learner',email:''}),profile:async()=>copy(d.me),
  updateProfile:async patch=>{for(const key of ['level','goal','daily_minutes','name'])if(key in patch)d.me[key]=patch[key];save();return copy(d.me)},
- progress:async()=>copy(Object.values(d.progress)),saveProgress:async(code,score)=>{d.progress[code]={lesson_code:code,score,done_at:new Date().toISOString()};save()},
+ progress:async()=>copy(Object.values(d.progress)),saveProgress:async(code,score)=>{const old=d.progress[code];d.progress[code]={lesson_code:code,score:score==null&&old?old.score:score,done_at:old?.done_at||new Date().toISOString()};save()},
  words:async()=>copy(Object.values(d.words)),saveWord:async(word,data,step,next)=>{const w=d.words[word]||{word,step:0,next_review:new Date().toISOString().slice(0,10)};w.data=data;if(step!=null){w.step=step;w.next_review=next}d.words[word]=w;save()},delWord:async word=>{delete d.words[word];save()},
  award:async(reason,ref)=>{const k=reason+':'+(ref||'');if(d.awards[k])return 0;d.awards[k]=1;d.me.points+=5;const today=new Date().toISOString().slice(0,10);if(d.me.last_active!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);d.me.streak=d.me.last_active===yesterday?d.me.streak+1:1;d.me.last_active=today}save();return 5},
  stories:async()=>copy(d.stories),addStory:async(title,body,feedback)=>{const x={id:Date.now().toString(36)+'-'+(++seq),title,body,feedback,created_at:new Date().toISOString()};d.stories.unshift(x);save();return copy(x)},delStory:async id=>{d.stories=d.stories.filter(x=>x.id!==id);save()},
@@ -708,7 +757,7 @@ function errBn(m){if(LANG==='hi')return errHi(m);
 }
 function bnFont(){if(!XL())return;const fam=LANG==='hi'?'Noto+Sans+Devanagari':'Noto+Sans+Bengali';const id='xf-'+LANG;if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+fam+':wght@400;600;800&display=swap';document.head.appendChild(l)}
 function loadBnContent(){const lg=LANG;if(BN_C.lang!==lg){BN_C.goal={};BN_C.units={};BN_C.L={};BN_C.rev=lg==='hi'?'दोहराई + बोलना':'রিভিউ + কথা বলা';BN_C.loaded=false;BN_C.p=null;BN_C.lang=lg}if(BN_C.loaded)return Promise.resolve();if(BN_C.p)return BN_C.p;
- BN_C.p=new Promise(res=>{const s=document.createElement('script');s.src='data_'+lg+'.js?v='+BUILD;s.onload=()=>{const D=window.DATA_BN||{};Object.assign(BN_C.goal,D.goal||{});Object.assign(BN_C.L,D.L||{});Object.assign(BN_C.units,D.units||{});if(D.rev)BN_C.rev=D.rev;BN_C.loaded=true;res()};s.onerror=()=>{BN_C.p=null;res()};document.head.appendChild(s)});return BN_C.p}
+ BN_C.p=new Promise(res=>{const s=document.createElement('script');s.src='data_'+lg+'.js?v=20261215160800';s.onload=()=>{const D=window.DATA_BN||{};Object.assign(BN_C.goal,D.goal||{});Object.assign(BN_C.L,D.L||{});Object.assign(BN_C.units,D.units||{});if(D.rev)BN_C.rev=D.rev;BN_C.loaded=true;res()};s.onerror=()=>{BN_C.p=null;res()};document.head.appendChild(s)});return BN_C.p}
 /* a lesson shown to a Bengali learner: Bengali explanation when ready, otherwise the English parts only (never the Arabic text) */
 function bnLesson(L,code){const b=BN_C.L[code];const AR=/[؀-ۿ]/;const x={...L};
  if(b){x.title=b.title||L.title_en;x.body=b.body||L.body;
@@ -797,7 +846,7 @@ function lessonExs(L,code){if(!L)return[];const base=[...(L.ex||[]),...(L.lis&&L
 function titleFor(code){if(code.startsWith('lib:')){const l=contentFor(code);return l?pick(l.title,l.title_en):code}const l=BYCODE.get(code);return l?l.en:code}
 const goalOf=l=>!XL()?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
 function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return LEVELS.includes(lv)?lv:'A1'}
-function nextLesson(){const from=LEVELS.indexOf(startLevel());const list=PATH.filter(l=>isReady(l.code)&&!S.done.has(l.code));return list.find(l=>LEVELS.indexOf(l.level)>=from)||list[0]||null}
+function nextLesson(lv=startLevel(),exact=false){const from=LEVELS.indexOf(lv);const list=PATH.filter(l=>isReady(l.code)&&!S.done.has(l.code));return exact?(list.find(l=>l.level===lv)||null):(list.find(l=>LEVELS.indexOf(l.level)>=from)||list[0]||null)}
 
 /* ---------- speech: recorded natural voices first, then the browser voice ---------- */
 const IN_BETA=/\/beta\//.test(location.pathname);const NREC={idx:null,p:null,au:null,base:IN_BETA?'../':'',unlocked:false};
@@ -1064,7 +1113,7 @@ addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
  const r=S.route.split('/')[0]||'home';const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
  const current=k=>on(k)?' aria-current="'+(r===k?'page':'location')+'"':'';
- const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','myday','diary','events'].includes(r));
+ const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','myday','diary','events','action','tone'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}>${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}><i>${ico(k)}</i>${t(k)}</a>`).join('');
  $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
@@ -1147,13 +1196,14 @@ function nodeHtml(l){const ready=isReady(l.code),done=S.done.has(l.code),n=S._ne
 const promoOn=()=>false;
 const promoDate=()=>'';
 function promoBanner(){return ''}
-V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;const doneN=doneCount();
- const head=`<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
+V.path=(routeLv)=>{const browseLv=LEVELS.includes(routeLv)?routeLv:'',shown=browseLv||startLevel(),me=S.me,n=nextLesson(shown,!!browseLv);S._next=n&&n.code;const tr=browseLv?'core':S.track;const doneN=doneCount();
+ const levelPicker=`<div class="card mb"><div class="row"><h2 class="sp" style="margin:0">${pick('تصفّح دروس المستوى','Browse levels')}</h2><a class="btn sm" href="#placement">${pick('اختبر مستواك','Find my level')}</a></div><nav class="row mt" aria-label="${pick('مستويات المسار','Path levels')}">${LEVELS.map(lv=>`<a class="btn sm ${lv===shown?'pri':''}" href="#path/${lv}" ${lv===shown?'aria-current="true"':''}>${lv}</a>`).join('')}</nav><div class="row mt"><a href="#me">${pick('غيّر مستواك المحفوظ','Change your saved level')}</a>${browseLv?`<a href="#path">${pick('ارجع لمساري','Return to My Path')}</a>`:''}</div></div>`;
+ const head=`${levelPicker}<div class="grid g2 mb"><div class="card next">${n?`<div class="mut sm">${t('next')} · <span class="en">${n.code}</span></div><h2 class="en" style="margin:4px 0">${esc(fixT(n.en))}</h2><div>${esc(goalOf(n))}</div><a class="btn big mt" href="#lesson/${n.code}">${doneCount()?t('cont'):t('start')} ${LANG==='ar'?'←':'→'}</a>`:`<h2>${browseLv?pick('مفيش دروس جاهزة غير مكتملة في المستوى ده','No unfinished lessons available at this level'):pick('أكملت كل الدروس الجاهزة 🎉','You finished all ready lessons 🎉')}</h2>`}</div>
   <div class="card"><div class="row"><div class="stat"><b>🔥 ${me?.streak||0}</b><span>${t('streak')}</span></div><span class="sp"></span><div class="stat"><b>⭐ ${me?.points||0}</b><span>${t('points')}</span></div><span class="sp"></span><div class="stat"><b>${doneN}</b><span>${t('lessonsDone')}</span></div></div>
   <div class="mt sm mut">${t('level')}: <span class="pill lv lv-${esc(startLevel())}">${esc(startLevel())}</span> · ${pick('هدفك اليومي','Daily goal')}: ${me?.daily_minutes||20} ${pick('دقيقة','min')}</div></div></div>
   ${promoBanner()}${dailyCard()}${pathExtras()}<div class="seg mb">${['core','hotel','ielts'].map(k=>`<button class="${tr===k?'on':''}" data-track="${k}">${t(k)}</button>`).join('')}</div>`;
  if(tr!=='core'){const list=trackList(tr);return set(head+`<div class="nodes">${list.map((l,i)=>nodeHtml({...l,en:l.title,ord:i+1})).join('')}</div>`)}
- const curLv=startLevel();let html='';
+ const curLv=shown;let html='';
  for(const lv of LEVELS){const ls_=PATH.filter(l=>l.level===lv),rd=ls_.filter(l=>isReady(l.code)).length,dn=ls_.filter(l=>S.done.has(l.code)).length;
   const units=[...new Set(ls_.map(l=>l.unit))];const open=lv===curLv||(n&&n.level===lv);
   html+=`<details class="card mb" ${open?'open':''}><summary class="lvhead" style="cursor:pointer;margin:0"><span class="pill lv lv-${lv}" style="font-size:15px">${lv}</span><b>${pick('المستوى','Level')} ${lv}</b><span class="sp"></span><span class="mut sm">${dn}/${ls_.length} · ${rd} ${pick('جاهز','ready')}</span></summary>
@@ -1164,6 +1214,8 @@ V.path=()=>{const me=S.me,n=nextLesson();S._next=n&&n.code;const tr=S.track;cons
 document.addEventListener('click',e=>{const sp=e.target.closest('.spoil');if(sp)sp.classList.add('show')});
 document.addEventListener('keydown',e=>{const sp=e.target.closest&&e.target.closest('.spoil');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sp.classList.add('show')}});
 /* lesson player */
+function taskLevel(L,code){return [L?.task?.level,BYCODE.get(code)?.level,L?.level].find(lv=>LEVELS.includes(lv))||startLevel()}
+function taskRecordingLimit(L,code){const max=Number(L?.task?.recordSeconds);return Number.isFinite(max)&&max>=60?Math.min(max,660):({B2:150,C1:210,C2:210}[taskLevel(L,code)]||60)}
 V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
  if(!L){return set(`<div class="card" style="max-width:640px;margin:0 auto"><a href="#path" class="sm">← ${t('back')}</a><h2 class="en mt">${esc(meta?meta.en:code)}</h2><p>${esc(meta?goalOf(meta):'')}</p><div class="empty">🛠️ ${t('soon')} — ${pick('هذا الدرس قيد الإعداد وسيضاف قريبًا.','This lesson is being prepared.')}</div></div>`)}
  const steps=[['learn',1]];if(L.vocab&&L.vocab.length)steps.push(['vocab',1]);if((L.dlg&&L.dlg.length)||(L.lis&&L.lis.lines))steps.push(['listen',1]);steps.push(['exercises',1]);if(L.task)steps.push(['task',1]);
@@ -1191,7 +1243,7 @@ V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
    ${SI.map((s,q)=>{const r=P.say&&P.say[q];return `<div class="say-it line"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><button class="ib" data-say="${esc(s)}" aria-label="listen">🔊</button><span class="en tap kt" style="flex:1">${wrapWords(s)}</span><button class="btn sm mic" data-sayit="${q}" aria-label="record">🎤</button></div><div class="pr">${r?r.html:''}</div></div>`}).join('')}
    </div>`}}
  if(k==='task'){const tk=L.task;body=`<p><b>${esc(pick(tk.ar,tk.en))}</b></p><p class="en mut sm">${esc(tk.en)}</p>
-  ${tk.type==='speak'?`<button class="btn acc" data-mic>🎙️ ${t('record')}</button><p class="mut xs">${pick('سجّل صوتك واسمعه عشان تراجع نفسك.','Record and replay your answer for self-review.')}</p><div id="taskReplay"></div>`:''}
+  ${tk.type==='speak'?`<button class="btn acc" data-mic>🎙️ ${t('record')}</button><p class="mut xs">${pick('سجّل صوتك واسمعه عشان تراجع نفسك.','Record and replay your answer for self-review.')} ${pick('الحد الأقصى','Maximum')}: <b dir="ltr">${Math.floor(taskRecordingLimit(L,code)/60)}:${String(taskRecordingLimit(L,code)%60).padStart(2,'0')}</b> · ${pick('التسجيل على جهازك فقط. اضغط إيقاف لما تخلص.','The recording stays on this device. Tap Stop when finished.')}</p><div id="taskReplay"></div>`:''}
   <textarea class="inp en mt" id="taskTx" placeholder="${tk.type==='speak'?'…':'Write here…'}">${esc(P.text||'')}</textarea>${AI_PROXY?`<button class="btn pri mt" data-aifix>🤖 ${t('aiFix')}</button>`:''}<div id="aiout" class="mt">${P.fb?`<div class="ai">${esc(P.fb)}</div>`:''}</div>`}
  const last=P.i>=steps.length-1;
  set(`<div style="max-width:760px;margin:0 auto"><div class="row"><a href="#path" class="sm">← ${t('path')}</a><span class="sp"></span>${meta?`<span class="pill lv lv-${meta.level}">${meta.level}</span><span class="en mut sm">${code}</span>`:`<span class="pill">${esc(L.level||'')}</span>`}</div>
@@ -1310,7 +1362,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
  if(d.setlang){$('.langm')?.remove();LANG=d.setlang;ls.set('rb_lang',LANG);S.player=null;if(XL())await loadBnContent();return render()}
  if(d.go)return go(d.go);
  if(d.say!=null){const host=el.closest('.line');return say(d.say,host&&host.querySelector('.kt'))}
- if(d.track){S.track=d.track;ls.set('rb_track',d.track);return V.path()}
+ if(d.track){S.track=d.track;ls.set('rb_track',d.track);return go('path')}
  if('signout' in d){await API.signOut();return}
  if(d.addword){el.disabled=true;await addWord(d.addword,d.ar);el.textContent='✓';return}
  if(d.delword){await API.delWord(d.delword);S.words=null;return V.words()}
@@ -1343,16 +1395,17 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
    const good=Object.values(P.say).filter(x=>x.score>=60).length;const cnt=$('.sayit .cnt');if(cnt)cnt.textContent=good+'/'+sayItems(contentFor(P.code)).length;
    if(good>=2&&S.user&&!P.sayDone){P.sayDone=true;const p=await API.award('speaking','say:'+P.code);if(p)bump(p)}},{keep:true,auto:true,max:20,onState:st=>{el.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
  if(d.gap!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if('mic' in d){return micToggle(el,(_tx,wav)=>localReplay($('#taskReplay'),wav),{max:60,silence:4000})}
+ if('mic' in d){const code=S.player.code;return micToggle(el,(_tx,wav)=>localReplay($('#taskReplay'),wav),{max:taskRecordingLimit(contentFor(code),code),localOnly:true})}
  if('chatmic' in d){return micToggle(el,tx=>{const f=$('#cf');if(!tx||!f)return;f.m.value=tx;f.requestSubmit()},{auto:true,silence:2000,max:45})}
  if('aifix' in d){const L=contentFor(S.player.code);const tx=$('#taskTx').value.trim();S.player.text=tx;if(!tx)return;el.disabled=true;$('#aiout').innerHTML='<div class="mut">…</div>';
-  const prompt=`You are an English teacher for an ${LLN()}-speaking learner at level ${startLevel()}. Task: "${L.task.en}". Learner's answer:\n"""${tx}"""\nGive feedback in this format:\n1) Corrected version (English).\n2) The main mistakes, each with a very short explanation in ${LLN()}.\n3) One tip to sound more natural.\n4) A score out of 10.\nBe kind and concise.`;
+  const prompt=`You are an English teacher for an ${LLN()}-speaking learner at level ${taskLevel(L,S.player.code)}. Task: "${L.task.en}". Learner's answer:\n"""${tx}"""\nGive feedback in this format:\n1) Corrected version (English).\n2) The main mistakes, each with a very short explanation in ${LLN()}.\n3) One tip to sound more natural.\n4) A score out of 10.\nBe kind and concise.`;
   try{S.player.fb=await ai([{role:'user',parts:[{text:prompt}]}],.4);$('#aiout').innerHTML=`<div class="ai">${esc(S.player.fb)}</div>`;if(S.user){const p=await API.award(L.task.type==='speak'?'speaking':'story',S.player.code);if(p)bump(p)}}catch(err){$('#aiout').innerHTML=`<div class="err">${esc(errMsg(err))}</div>`}el.disabled=false;return}
- if(d.finish){const code=d.finish;const L=contentFor(code);const exs=lessonExs(L,code);const sayGood=Object.values((S.player&&S.player.say)||{}).filter(r=>r.score>=60).length,sayAll=sayItems(L).length;const ok=Object.values(S.player.ok).filter(Boolean).length;const score=exs.length?Math.round(ok/exs.length*100):100;
+ if(d.finish){const code=d.finish;const L=contentFor(code);const exs=lessonExs(L,code);const sayGood=Object.values((S.player&&S.player.say)||{}).filter(r=>r.score>=60).length,sayAll=sayItems(L).length;const ok=Object.values(S.player.ok).filter(Boolean).length;const answered=Object.keys(S.player.ans).length,score=answered&&exs.length?Math.round(ok/exs.length*100):null;
   if(!S.user){toast(t('loginNeeded'));return go('auth/up')}
-  el.disabled=true;try{await API.saveProgress(code,score);S.done.set(code,score);const p=await API.award('lesson',code);if(p)bump(p);S.me=await API.profile();saveUserCache()}catch(err){toast(errMsg(err));el.disabled=false;return}
-  S.player=null;const n=code.startsWith('lib:')?null:nextLesson();
-  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p>${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b>${sayAll?` · 🗣️ ${pick('النطق','Speaking','উচ্চারণ')}: <b>${sayGood}/${sayAll}</b>`:''}</p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
+  el.disabled=true;try{await API.saveProgress(code,score);if(score!=null||!S.done.has(code))S.done.set(code,score);const p=await API.award('lesson',code);if(p)bump(p);S.me=await API.profile();saveUserCache()}catch(err){toast(errMsg(err));el.disabled=false;return}
+  S.player=null;const at=PATH.findIndex(x=>x.code===code),n=at<0?null:PATH.slice(at+1).find(x=>isReady(x.code)&&!S.done.has(x.code));
+  const recap=score==null?pick('اتحفظ إكمال الدرس، لكن مفيش نتيجة: ما جاوبتش التمارين.','Lesson completion was saved, but no exercise score was recorded.'):`${pick('نتيجة التمارين','Exercise score')}: <b>${score}%</b> · ${pick('أسئلة مجاب عليها','Exercises answered')} <b>${answered}/${exs.length}</b>. ${pick('دي نتيجة التمارين، مش إثبات لإتقان المستوى.','This is an exercise result, not proof of mastery.')}`;
+  set(`<div class="card c" style="max-width:560px;margin:20px auto"><div style="font-size:54px">🎉</div><h2>${pick('أحسنت! أنهيت الدرس','Well done! Lesson complete')}</h2><p data-lesson-recap>${recap}${sayAll&&sayGood?` · 🗣️ ${pick('النطق','Speaking','উচ্চারণ')}: <b>${sayGood}/${sayAll}</b>`:''}</p>${n?`<a class="btn pri big" href="#lesson/${n.code}">${t('next')}: <span class="en">${esc(fixT(n.en))}</span></a>`:''}<div class="mt"><a href="#path">${t('path')}</a></div></div>`);return}
  /* community & events */
  if(d.delpost){if(!confirm(t('del')+'?'))return;await API.delPost(d.delpost);return V.community()}
  if(d.delcm){await API.delComment(d.delcm);return V.community()}
@@ -1374,6 +1427,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.
 $('.brand').onclick=()=>go('home');
 
 /* ---------- boot ---------- */
+const rbLessonDomReady=new Promise(resolve=>{if(document.readyState!=='loading')resolve();else document.addEventListener('DOMContentLoaded',resolve,{once:true})});
 const SAFE_RERENDER=/^(path|home|me|admin|community|events|library|onboard|)$/;
 function softRerender(){const r=S.route.split('/')[0];if(S.ready&&SAFE_RERENDER.test(r)&&!document.querySelector('.modal')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 async function loadOverrides(){try{const rows=await API.lessons();S.overrides=new Map(rows.map(r=>[r.code,r]));ls.set('rb_ovr',rows);if(window.RB_LIB_BASE)window.RB_LIB=mergeLib()}catch(e){console.warn(e)}}
@@ -1387,7 +1441,7 @@ async function loadUser(u){S.user=u;S.words=null;S.done=new Map();S.me=null;
  try{await fetchUser(u)}catch(e){console.error(e)}}
 (async()=>{API.onAuth(async(ev,u)=>{if(ev==='PASSWORD_RECOVERY')S.recovery=true;if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')return;if((u&&u.id)===(S.user&&S.user.id)&&ev!=='SIGNED_OUT')return;
   await loadUser(u);if(ev==='SIGNED_IN'&&/^#?(auth|home)?/.test(location.hash)&&(!location.hash||/^#(auth|home)/.test(location.hash)||/access_token/.test(location.hash))){const back=ls.get('rb_after_login','');ls.set('rb_after_login','');if(back&&!/^#(auth|home)/.test(back)){S.backOnce=true;location.hash=back}else go('path')}else render()});
- await loadUser(await API.session());if(XL())await loadBnContent();if(document.readyState==='loading'||!V.extra)await new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
+ await loadUser(await API.session());if(XL())await loadBnContent();await rbLessonDomReady;S.ready=true;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#path');render()})();
 
 /* ===== Voice engine: clean recording for speech recognition on every phone =====
    The microphone is captured as raw audio (no MediaRecorder codecs, so iPhone and Android behave the same).
@@ -1502,7 +1556,7 @@ async function micToggle(btn,onText,opt={}){
  if(c.quiet)toast(pick('صوتك واطي شوية، قرّب الموبايل من بُقّك.','Your voice is quiet; hold the phone closer.','আপনার কণ্ঠ একটু নিচু; ফোনটা মুখের কাছে ধরুন।'));
  const wav=voxWav(c.pcm,c.sr);wav.speechMs=c.speechMs;
  btn.disabled=true;opt.onState&&opt.onState('busy');
- try{const out=await transcribe(wav);if(here())await onText(out,wav)}catch(e){if(here())toast(errMsg(e))}
+ try{const out=opt.localOnly?'':await transcribe(wav);if(here())await onText(out,wav)}catch(e){if(here())toast(errMsg(e))}
  btn.disabled=false;opt.onState&&opt.onState('idle')}
 
 /* ---------- word matching for speaking practice ---------- */
@@ -1938,12 +1992,12 @@ async function msShortDelay(r,n,thinking=false){
 }
 
 function msPlay(id){const s=MS.find(x=>x.id===id);if(!s)return set(`<div class="empty">${t('soon')}</div>`);S.msRun=null;
- const qn=s.beats.filter(b=>b.t==='q').length;
+ const qn=s.beats.filter(b=>b.t==='q').length,mode=S.msMode==='listen'?'listen':'speak';
  set(`<div class="mspage"><a href="#ms" class="sm">← ${pick('القصص','Stories','গল্প')}</a><h1 class="en mt">${esc(s.title)}</h1><p class="mut">${esc(pick(s.ar,'',s.bn))} · ${qn} ${pick('سؤال','questions','প্রশ্ন')}</p>
-  <div class="card msctl"><div class="seg"><button class="on" data-msmode="speak">🎤 ${pick('أجاوب بصوتي','I answer out loud','আমি মুখে উত্তর দিই')}</button><button data-msmode="listen">🎧 ${pick('أسمع بس','Just listen','শুধু শুনি')}</button></div>
+  <div class="card msctl"><div class="seg"><button class="${mode==='speak'?'on':''}" data-msmode="speak" aria-pressed="${mode==='speak'}">🎤 ${pick('أجاوب بصوتي','I answer out loud','আমি মুখে উত্তর দিই')}</button><button class="${mode==='listen'?'on':''}" data-msmode="listen" aria-pressed="${mode==='listen'}">🎧 ${pick('أسمع بس','Just listen','শুধু শুনি')}</button></div>
    <label class="row sm mt"><input type="checkbox" id="msText" checked> ${pick('اعرض الكلام مكتوب','Show the words','লেখা দেখান')}</label>
-   <div class="row mt"><button class="btn pri big" data-msgo>▶ ${pick('ابدأ القصة','Start the story','গল্প শুরু')}</button><button class="btn" data-msstop hidden>⏹ ${t('stop')}</button><button class="btn sm mic" id="msMic" hidden>🎤</button>
-      ${MS_SHORT[s.id]?`<button class="btn" data-mspause hidden>⏸</button><button class="btn" data-msretry hidden>${pick('جرّب التسجيل تاني','Retry recording')}</button><button class="btn ghost" data-msdevice hidden>${pick('استخدم صوت الجهاز','Use device voice')}</button>`:''}</div>
+   <div class="row mt"><button class="btn pri big" data-msgo>▶ ${pick('ابدأ القصة','Start the story','গল্প শুরু')}</button><button class="btn" data-msstop hidden>⏹ ${t('stop')}</button><button class="btn sm mic" id="msMic" aria-label="${pick('سجّل صوتك','Record your voice')}" hidden>🎤</button>
+      ${MS_SHORT[s.id]?`<button class="btn" data-mspause aria-pressed="false" hidden>${pick('⏸ وقّف مؤقتًا','⏸ Pause')}</button><button class="btn" data-msretry hidden>${pick('جرّب التسجيل تاني','Retry recording')}</button><button class="btn ghost" data-msdevice hidden>${pick('استخدم صوت الجهاز','Use device voice')}</button>`:''}</div>
       ${MS_SHORT[s.id]?'<p id="msAudioStatus" role="status" aria-live="polite"></p>':''}</div>
   <div id="msLog" class="mslog mt"></div><div id="msEnd"></div></div>`)}
 function msLine(kind,html){const box=$('#msLog');if(!box)return null;const d=document.createElement('div');d.className='msl '+kind;d.innerHTML=html;box.append(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
@@ -1974,7 +2028,7 @@ async function msRun(s,mode){if(S.msRun&&!S.msRun.stop&&S.msRun.active)return;co
  $('#msEnd').scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-msmode],[data-msgo],[data-msstop],[data-mspov],[data-msretell],[data-mspause],[data-msretry],[data-msdevice]');if(!b)return;
  const s=MS.find(x=>x.id===decodeURIComponent((S.route.split('/')[1]||'')));if(!s)return;const d=b.dataset;
- if(d.msmode){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));S.msMode=d.msmode;return}
+ if(d.msmode){b.parentElement.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});S.msMode=d.msmode;return}
  if('msgo' in d)return msRun(s,S.msMode||'speak');
  if('mspause' in d&&S.msRun)return msShortPause(S.msRun);
  if('msretry' in d)return S.msRun?.choice?.('recorded');
@@ -2793,7 +2847,7 @@ const _me=V.me;V.me=async()=>{await _me();const me=S.me;const form=$('#mf');if(!
   $('#main .col').prepend(box)}}};
 
 /* ---------- path: announcements, install tip, import from the old site ---------- */
-const _path=V.path;V.path=async()=>{await _path();const main=$('#main');const top=[];
+const _path=V.path;V.path=async(...args)=>{await _path(...args);const main=$('#main');const top=[];
  const ann=await safe(()=>API.announcements(),[]);const seen=ls.get('rb_ann_hide',[]);const a=(ann||[]).find(x=>!seen.includes(x.id));
  if(a)top.push(`<div class="card mb annc"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span style="font-size:24px">📢</span><div class="sp" dir="auto" style="white-space:pre-wrap">${esc(a.body)}<div class="xs mut">${new Date(a.created_at).toLocaleDateString()}</div></div><button class="ib" data-annhide="${a.id}">✕</button></div></div>`);
  const old=oldSiteData();if(old&&S.user&&!ls.get('rb_imported_'+S.user.id))top.push(`<div class="card mb" style="border-color:var(--acc)"><h3>📦 ${pick('وجدنا تقدّمك من الموقع القديم على هذا الجهاز','We found your progress from the old site')}</h3><p class="sm">${pick(`${old.lessons} درسًا مكتملًا، ${old.words.length} كلمة، ${old.stories.length} قصة.`,`${old.lessons} lessons, ${old.words.length} words, ${old.stories.length} stories.`,`${old.lessons}টি পাঠ, ${old.words.length}টি শব্দ, ${old.stories.length}টি গল্প।`)}</p><div class="row"><button class="btn acc" data-import>⬇️ ${pick('انقله لحسابي','Import to my account')}</button><button class="btn ghost" data-importskip>${pick('لا، شكرًا','No thanks')}</button></div></div>`);
@@ -3796,5 +3850,126 @@ addEventListener('hashchange',stopStoryMusic);
 addEventListener('pagehide',stopStoryMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStoryMusic();else resumeStoryAfterSpeech()});
 
+
+/* English in Action: independent practice activities. */
+(() => {
+'use strict';
+const content={"brief": "<div class=\"card\"><b>The brief</b><p>Harbour Desk, a fictional customer support company, is considering a six-week trial. The proposed week is four days of eight hours with no pay cut. The team would work staggered days off so customers could still get help Monday to Friday. No decision has been made. All details and figures below are fictional and are supplied for the exercise, not presented as research.</p></div>", "sources": "<div class=\"sources\"><div class=\"card\"><b>Source A · Email from Mina, staff representative</b><p>“In our internal poll, 18 out of 24 staff supported a trial. Several people said a regular weekday off would help with childcare or appointments. A few warned that squeezing the same workload into fewer hours could make the other days exhausting. The poll tells us what staff want, not whether the change will work.”</p></div>\n<div class=\"card\"><b>Source B · Note from Lee, operations lead</b><p>“Fridays accounted for about 22% of incoming support requests last month. We can cover Fridays if days off are staggered, but every shift still needs one senior adviser. I’d compare response times and overtime with the six weeks before the trial. If either gets worse, we should check the rota before expanding the scheme.”</p></div></div>", "meaning": "<ol><li>Is the proposal a shorter week or four longer days?</li><li>Why does the staff poll not prove that the plan will work?</li><li>What would Lee measure? What information is still missing?</li></ol>", "check": "<p class=\"note\"><b>Check:</b> It is a shorter week: 32 hours with no pay cut. The poll measures preference, not results. Lee would compare response times and overtime; we do not yet know how the trial will affect either, or whether senior coverage can be maintained on all shifts.</p>", "language": "<p><b>Useful language:</b> <em>stagger days off</em> · <em>run a trial</em> · <em>keep an eye on overtime</em> · <em>on the condition that</em> · <em>the poll suggests, but does not establish</em>.</p>", "levels": {"B1": {"title": "A voice note to a colleague", "goal": "Explain a familiar plan and give a brief reason for an opinion.", "task": "Say your answer aloud in 45–60 seconds, or type 60–80 words here. Explain how the week would work, name one benefit and one concern, and say whether you would try it. Use <em>because</em> and <em>but</em> to connect ideas. Do not say the trial has already started.", "model": "<b>Model</b><p>“Hi, Sam. Our company might try a four-day week for six weeks. We’d work eight hours a day and keep the same pay. People would take different days off, so customers could still reach us on Fridays. I’d like to try it because an extra day off would help with appointments. But I’m worried about having too much work on the other days. I’d check after two weeks to see how everyone is doing.”</p>", "review": "Did my colleague understand the plan? Did I give one reason and one concern? Is it clear that it’s still a proposal?"}, "B2": {"title": "Answer a sceptical team lead", "goal": "Compare options, support a view, and respond to an objection.", "task": "Say your answer aloud in 75–90 seconds, or write 90–130 words here. Compare staggered days off with closing every Friday. Use one detail from each source, acknowledge the staffing objection, and propose a practical condition.", "model": "<b>Model</b><p>“A Friday closure would make scheduling simpler, but I wouldn’t recommend it. Around 22% of last month’s requests came in on Fridays, so customers could face longer waits. Staggering days off protects access, and the staff poll suggests there’s interest in a trial. Your concern about senior cover is valid: a rota that works on paper won’t help if an experienced adviser is missing. I’d trial staggered days off for six weeks, require a senior adviser on every shift and review response times and overtime each week.”</p>", "review": "Did I compare two options fairly? Did both pieces of evidence support the recommendation? Did I respond to the actual objection rather than ignoring it?"}, "C1": {"title": "A decision brief for the director", "goal": "Synthesise evidence from different sources, qualify claims, and recommend an action.", "task": "Write 130–170 words. Make the recommendation first. Integrate both sources, distinguish interest from probable outcomes, identify one unknown, and specify how to review or stop the trial. Don’t invent results.", "model": "<b>Model</b><p><b>Recommendation:</b> Approve a six-week trial with staggered days off, provided every shift retains a senior adviser. The staff poll (18 of 24 in favour) suggests sufficient interest to test the proposal, but it provides no evidence about productivity or workload. Friday accounted for approximately 22% of requests last month, so a Friday closure would expose a substantial share of customers to delayed support. What remains unclear is whether the existing rota can provide reliable senior cover without extra overtime. Before launch, confirm shift coverage and record the previous six weeks’ response times and overtime. Review both measures weekly alongside staff feedback. If either measure deteriorates for two consecutive weeks, check whether staffing or demand explains it and adjust the rota or pause the trial before considering a permanent change.</p>", "review": "Is there a clear decision and a condition? Can the reader distinguish what we measured from what we don’t know? Can someone act on my stop or review rule?"}, "C2": {"title": "Same facts, two audiences", "goal": "Adjust register and emphasis precisely without changing meaning, certainty, or accountability.", "task": "Draft two messages of 55–85 words each, one to the board and one to staff. Keep the same decision status, proposal, safeguard and review measures. Then explain one language choice that changes tone without creating a new promise.", "model": "<b>Model · Board</b><p>“We recommend a six-week trial of a four-day, 32-hour week at unchanged pay, subject to confirmed senior cover on every shift. Staggered days off would preserve Friday support, which handled 22% of last month’s requests. Response times and overtime would be reviewed weekly against the preceding six weeks. Approval would authorise a trial only, not a permanent policy.”</p><b>Model · Staff</b><p>“We’re proposing a six-week trial: four eight-hour days with the same pay. It isn’t confirmed yet. If it goes ahead, we’ll spread days off across the team and make sure a senior adviser is available on every shift. We’ll check overtime and response times each week against the previous six weeks. The trial won’t automatically become permanent.”</p>", "review": "Do both readers get the same decision status and safeguards? Did the tone change without hiding a downside? Example: “subject to confirmed senior cover” becomes “if it goes ahead…”, while the team note still states the senior adviser safeguard explicitly."}}};
+const hotel={
+  brief:'<div class="card"><b>The brief</b><p>It is 9:20 p.m. at the fictional Atlas Hotel. A guest has reported loud ventilation and needs to sleep before an early flight. The facts come from this front desk scenario, not an actual guest.</p></div>',
+  sources:'<div class="sources"><div class="card"><b>Source A · Guest message</b><p>“I called 30 minutes ago about the noise. I have a 6 a.m. flight and need a quiet room. Please tell me what you can actually do, not just that someone will look into it.”</p></div><div class="card"><b>Source B · Duty manager note</b><p>“An engineer can arrive by 9:45. A quiet twin room is available now; offer help moving the luggage. Do not promise a refund: finance can review it tomorrow. Call the guest in ten minutes even if the guest has not replied.”</p></div></div>',
+  language:'<p><b>Useful language:</b> <em>I can offer</em> · <em>by 9:45</em> · <em>subject to review</em> · <em>the guest has not yet accepted</em>.</p>',
+  levels:{
+   C1:{title:'Resolve a guest complaint',goal:'Acknowledge the issue and propose specific, feasible next steps without inventing promises.',task:'Write 90–130 words to the guest. Apologise for the wait, contrast the two available options, and state what you can promise and when you will follow up.',model:'<b>Model</b><p>I’m sorry we left you waiting, especially with a flight so early. I can move you to a quieter twin room now and arrange help with your luggage. If you’d rather stay in your current room, our engineer can come by 9:45 to investigate. I can ask our finance team to review a refund tomorrow, but I can’t confirm one tonight. I’ll call you in ten minutes to confirm how you’d like to proceed, even if you haven’t replied to this message.</p>',review:'Did I acknowledge the delay? Are the options actionable? Did I avoid promising a refund or a successful repair?'},
+   C2:{title:'Reassure the guest and brief the next shift',goal:'Use different registers while preserving commitments, uncertainty, and follow-up.',task:'Write two messages of 55–85 words each: a reply to the guest and a handover to the next shift. Keep the options and commitments consistent. Explain how one phrase changes register without changing meaning.',model:'<b>Model · Guest</b><p>I’m sorry we haven’t resolved this yet. I can arrange a move to a quiet twin room now and help with your luggage, or an engineer can come by 9:45. I’ll call in ten minutes to see what works best. I can request a refund review tomorrow but cannot confirm a refund tonight.</p><b>Model · Handover</b><p>Guest reports ventilation noise and has not yet accepted either option. Quiet twin available immediately with luggage assistance; engineer available by 9:45. Next callback is due at 9:30 regardless of reply. Refer refund request to Finance tomorrow; no refund has been authorised.</p>',review:'Are both audiences told what is confirmed and what is not? Does the handover make ownership and next steps clear without introducing new promises?'}
+  }
+};
+const defaults=Object.keys(content.levels);
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=value=>value.trim().split(/\s+/u).filter(Boolean).length;
+const storageKey=(topic,level,attempt)=>`robinho:english-in-action:v1:${topic}:${level}:${attempt}`;
+const volatileDrafts=new Map();
+function read(key) { if (volatileDrafts.has(key)) return volatileDrafts.get(key); try { return localStorage.getItem(key)||''; } catch { return ''; } }
+function save(key,value) { volatileDrafts.set(key,value); try { if(value) localStorage.setItem(key,value); else localStorage.removeItem(key); return true; } catch { return false; } }
+function draft(topic,level,attempt){
+ const id='action-draft-'+attempt, key=storageKey(topic,level,attempt), value=read(key), label=attempt==='first'?'المحاولة الأولى / First attempt':'المحاولة التانية / Second attempt';
+ return `<label class="act-label" for="${id}">${label}</label><textarea id="${id}" dir="auto" spellcheck="true" maxlength="12000" data-action-draft="${key}" placeholder="Write your response in English…">${esc(value)}</textarea><div class="act-draftmeta"><span data-action-count>${count(value)} words</span><span role="status" data-action-status>${value?'المسودة موجودة على المتصفح ده':''}</span></div>`;
+}
+function render(){
+ const parts=location.hash.slice(1).split('/');
+ const topic=parts[1]==='hotel'?'hotel':'workweek', c=topic==='hotel'?hotel:content, options=topic==='hotel'?['C1','C2']:defaults;
+ const wanted=parts[topic==='hotel'?2:1]?.toUpperCase(), level=options.includes(wanted)?wanted:options[0], item=c.levels[level];
+ const path=topic==='hotel'?'#action/hotel/':'#action/';
+ return `<section class="action-pilot" dir="rtl" lang="ar" aria-labelledby="action-title">
+ <header class="act-hero"><span class="act-kicker">المكتبة الحرة · تجربة تفاعلية</span><h1 id="action-title" lang="en" dir="ltr">English in Action</h1><p>مش مجرد أسئلة اختيار: اقرأ نفس الموقف، اختار مستوى، واكتب رد ممكن تستخدمه في الحياة.</p></header>
+ <nav class="act-nav" aria-label="اختيار النشاط"><a href="#action/${level}"${topic==='workweek'?' aria-current="page"':''}>أسبوع عمل من أربع أيام</a><a href="#action/hotel/${['C1','C2'].includes(level)?level:'C1'}"${topic==='hotel'?' aria-current="page"':''}>موقف من الفندق · C1–C2</a></nav>
+ <nav class="act-nav act-levels" aria-label="اختيار المستوى">${options.map(l=>`<a href="${path+l}"${level===l?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+ <div class="act-grid">
+ <article class="act-panel" dir="ltr" lang="en"><p class="act-kicker">01 / Read the situation</p><h2>${topic==='hotel'?'Handle a late-night hotel complaint':'Should we try a four-day workweek?'}</h2><p>Original practice material · fictional scenario</p>${c.brief}${c.sources}${c.meaning?`<details><summary>Three quick comprehension questions</summary>${c.meaning}<details><summary>Check your understanding</summary>${c.check}</details></details>`:''}${c.language}</article>
+ <article class="act-panel" dir="ltr" lang="en"><p class="act-kicker">02 / Respond · ${level}</p><h2>${item.title}</h2><p><strong>Goal:</strong> ${item.goal}</p><p><strong>Your task:</strong> ${item.task}</p>
+ <p class="act-privacy" dir="rtl" lang="ar">مسودتك بتتحفظ في المتصفح ده، ومش بتغيّر تقدّمك في المسار. مفيش رفع أو تقييم آلي، ومفيش تسجيل صوت في التمرين ده.</p>
+ ${draft(topic,level,'first')}
+ <details><summary>03 / راجع إجابتك <span lang="en">· Self-check</span></summary><p>${item.review}</p><details><summary>اعرض نموذج الإجابة <span lang="en">· Model answer</span></summary><div class="act-model">${item.model}</div></details></details>
+ <details class="act-retry"${read(storageKey(topic,level,'second'))?' open':''}><summary>04 / جرّب مرة تانية <span lang="en">· Try again</span></summary><p>Pick one thing to improve before you rewrite. Your first draft stays above.</p>${draft(topic,level,'second')}</details></article>
+ </div></section>`;
+}
+V.action=render;
+document.addEventListener('input',event=>{
+ const el=event.target;
+ if(!el.matches?.('textarea[data-action-draft]')) return;
+ const row=el.nextElementSibling, persisted=save(el.dataset.actionDraft,el.value);
+ row.querySelector('[data-action-count]').textContent=count(el.value)+' words';
+ row.querySelector('[data-action-status]').textContent=persisted?'اتحفظت على المتصفح ده':'الحفظ الدائم مش متاح؛ المسودة مؤقتة';
+});
+})();
+
+(() => {
+'use strict';
+const lessons=[{"level":"B1","goal":"اطلب تغيير الموعد بوضوح","context":"You booked a hotel room for Friday, but your plans changed. Write to reception and ask to move your booking to Saturday.","q":"Which message makes a clear, polite request?","options":[["Move my booking. Saturday.","واضح جزئيًا، لكن الأمر مباشر ومش بيقول الحجز الحالي."],["Could I move my Friday booking to Saturday, please?","واضح ومهذب: فيه الموعد القديم والجديد وطلب محدد."],["Something came up about the weekend.","بيوحي إن فيه مشكلة، لكن موظف الاستقبال مش هيعرف المطلوب."]],"correct":1,"task":"Write a two-sentence message. Add your booking reference (H72) and ask for confirmation.","model":"Could I move my Friday booking (H72) to Saturday, please? Could you let me know if a room is available?","check":["ذكرت رقم الحجز والموعدين","طلبت رد واضح"]},{"level":"B2","goal":"اعترض من غير ما تصعّد","context":"A colleague proposes sharing an unfinished report with a client today. You’re concerned about two figures, but you don’t want to block all progress.","q":"Which reply pushes back while keeping the work moving?","options":[["I’m not sure this is ready. Let’s do it another time.","بيبيّن الاعتراض لكن من غير سبب محدد أو خطوة عملية."],["If you think it’s ready, that’s fine.","بيخفي اعتراضك، والرقمين ممكن يتبعتوا زي ما هم."],["I’m concerned about two figures. Could we send the summary today and confirm the numbers tomorrow?","بيحدد سبب الاعتراض وبيقترح بديل عملي بموعد."]],"correct":2,"task":"Write a short reply. Acknowledge the deadline, flag the risk, and suggest a next step.","model":"I know the client is expecting an update today. Two figures still need checking, so I’d send the summary now and follow up with verified numbers tomorrow morning.","check":["اعترفت بالموعد ووضحت المخاطرة","اقترحت خطوة محددة من غير لوم"]},{"level":"C1","goal":"اختار نبرة تناسب العلاقة واللحظة","context":"A supplier has twice missed a delivery date. You want to preserve the relationship, but you now need a firm deadline before you can make another promise to your customer.","q":"Which message sets a firm boundary without assigning blame?","options":[["We can’t confirm a date to our customer until we have a firm delivery date. Could you confirm it by noon tomorrow?","بيحط حد واضح وموعد محدد من غير اتهام."],["We’d appreciate an update whenever you have a chance.","لطيف، لكنه مش مناسب لما القرار لازم يتاخد بكرة."],["You’ve left us no choice but to reconsider our relationship.","دي نبرة تصعيد، والموقف محتاج التزام واضح الأول."]],"correct":0,"task":"Write two versions of your request: one to the supplier and one to your own team. Keep the facts the same but change the tone and purpose.","model":"Supplier: Could you confirm a firm delivery date by noon tomorrow? Until then, we won’t be able to update our customer’s schedule.\nTeam: Let’s hold off on promising a date. We’ve asked the supplier to confirm by noon tomorrow, and I’ll update you either way.","check":["حافظت على نفس الحقائق في النسختين","فرّقت بين طلب خارجي وتنسيق داخلي"]},{"level":"C2","goal":"انقل خلافًا بحياد من غير ما تمحيه","context":"The finance team says a pilot is too costly to expand. The operations team says cancelling it now would ignore early signs of improvement. The evidence is promising but incomplete.","q":"Which summary preserves both positions and the uncertainty?","options":[["Both teams agree that the pilot should continue in a more limited form.","ده اتفاق مش موجود في السياق."],["Finance questions whether expansion is affordable, while operations sees enough early promise to avoid ending the pilot outright. Neither view settles whether the gains will last.","بينقل الرأيين، وبيفصل قوة الدليل عن القرار."],["Finance is blocking a promising project, although operations has proved it can work.","بيحمّل فريق اللوم وبيحول دليل أولي لحقيقة محسومة."]],"correct":1,"task":"Write a neutral three-sentence brief for both teams. Distinguish evidence from interpretation and propose one condition for revisiting the decision.","model":"Finance is concerned about the cost of expanding, while operations argues that the early improvements warrant further observation. The pilot has shown encouraging signs, but it is too early to know whether those gains will persist. Let’s revisit expansion once we have four more weeks of results and a cost estimate for a wider rollout.","check":["نقلت الخلاف بدون تحيّز أو اتفاق مختلق","فصلت بين المؤشرات والاستنتاج ووضعت شرطًا للمراجعة"]}];
+const fallback=new Map();
+const key=l=>'rb_tone_draft_v1_'+l;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const read=l=>{if(fallback.has(l))return fallback.get(l);try{return localStorage.getItem(key(l))||'';}catch{return '';}};
+const labels={
+  ar:['مختبر النبرة','اختار رد يناسب الموقف، شوف أثره، وبعدين اكتب ردك أنت.','المكتبة الحرة','اختيار المستوى','اكتب ردّك','راجع نفسك ونموذج الإجابة','المسودة على المتصفح ده بس. مفيش رفع أو تقييم آلي.','مناسب للموقف.','جرّب اختيارًا تاني.','اتحفظت على المتصفح ده','الحفظ الدائم مش متاح'],
+  en:['English Tone Lab','Choose a reply for the situation, see its effect, then write your own.','Free Library','Choose a level','Write your reply','Self-check and model reply','Drafts stay in this browser. No upload or automatic scoring.','Fits the situation.','Try another reply.','Saved in this browser','Persistent storage unavailable'],
+  bn:['ইংরেজি টোন ল্যাব','পরিস্থিতির উপযুক্ত উত্তর বেছে নিন, তারপর নিজের উত্তর লিখুন।','ফ্রি লাইব্রেরি','স্তর বেছে নিন','নিজের উত্তর লিখুন','নিজে যাচাই করুন ও নমুনা উত্তর দেখুন','খসড়া এই ব্রাউজারেই থাকে। আপলোড বা স্বয়ংক্রিয় মূল্যায়ন নেই।','পরিস্থিতির উপযুক্ত।','অন্য একটি উত্তর চেষ্টা করুন।','এই ব্রাউজারে সংরক্ষিত','স্থায়ী সংরক্ষণ সম্ভব নয়'],
+  hi:['इंग्लिश टोन लैब','स्थिति के लिए जवाब चुनें, उसका असर समझें और अपना जवाब लिखें।','मुफ़्त लाइब्रेरी','स्तर चुनें','अपना जवाब लिखें','स्वयं जाँचें और उदाहरण देखें','ड्राफ़्ट इसी ब्राउज़र में रहता है। कोई अपलोड या स्वचालित मूल्यांकन नहीं।','स्थिति के लिए सही है।','दूसरा जवाब आज़माएँ।','इस ब्राउज़र में सहेजा गया','स्थायी रूप से सहेजना उपलब्ध नहीं है']
+};
+const locale=()=>labels[document.documentElement.lang]?document.documentElement.lang:'en';
+V.tone=(level)=>{
+ const item=lessons.find(x=>x.level===String(level).toUpperCase())||lessons[0];
+ const localeId=locale(), t=labels[localeId];
+ set(`<section class="action-pilot rb-tone" data-tone="${item.level}" lang="${localeId}" dir="${localeId==='ar'?'rtl':'ltr'}">
+ <header class="act-hero"><a class="rb-tone-back" href="#library">${t[2]}</a><h1 lang="en" dir="ltr">English Tone Lab</h1><p>${localeId==='ar'?t[0]+' · ':''}${t[1]}</p></header>
+ <nav class="act-nav act-levels" aria-label="${t[3]}">${lessons.map(l=>`<a href="#tone/${l.level}"${l===item?' aria-current="page"':''}>${l.level}</a>`).join('')}</nav>
+ <div class="rb-tone-stack">
+ <article class="act-panel" lang="en" dir="ltr"><h2>01 / Choose your reply · ${item.level}</h2>${localeId==='ar'?'<p lang="ar" dir="rtl">'+e(item.goal)+'</p>':''}<p>${e(item.context)}</p><p><strong>${e(item.q)}</strong></p>
+ <div class="rb-tone-options">${item.options.map(([a],i)=>`<button type="button" aria-pressed="false" data-tone-choice="${i}">${e(a)}</button>`).join('')}</div><p class="rb-tone-feedback" data-tone-feedback role="status"></p></article>
+ <article class="act-panel"><h2 lang="en" dir="ltr">02 / Make it your own</h2><p lang="en" dir="ltr">${e(item.task)}</p>
+ <label for="rb-tone-draft">${t[4]}</label><textarea id="rb-tone-draft" class="rb-tone-draft" rows="5" dir="ltr" lang="en" maxlength="4000">${e(read(item.level))}</textarea>
+ <p class="act-privacy" data-tone-status role="status">${t[6]}</p><details><summary>${t[5]}</summary>
+ <ul lang="${localeId==='ar'?'ar':'en'}">${(localeId==='ar'?item.check:criteria[item.level]).map(x=>`<li>${e(x)}</li>`).join('')}</ul><p class="act-model rb-tone-model" lang="en" dir="ltr">${e(item.model)}</p></details></article>
+ </div></section>`);
+};
+const credits={
+ B1:['It sounds like an order and does not specify the original date.','The request specifies the original and new date and asks politely.','Reception would not know what change you want.'],
+ B2:['The concern is vague and there is no practical next step.','This hides the concern about unverified figures.','This names the risk and offers a practical alternative.'],
+ C1:['It sets a deadline and explains the boundary without assigning blame.','It does not give the supplier the deadline you need.','It escalates before asking for a specific commitment.'],
+ C2:['It invents consensus neither side expressed.','It preserves the disagreement and the limits of the evidence.','It assigns blame and presents early evidence as conclusive.']
+};
+const criteria={B1:['State your booking reference and both dates.','Ask for an explicit confirmation.'],B2:['Acknowledge the deadline and flag the risk.','Offer a specific next step without blame.'],C1:['Keep the same facts in both versions.','Distinguish an external request from internal coordination.'],C2:['Preserve the disagreement without taking sides.','Separate evidence from inference and set a condition for revisiting the decision.']};
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('[data-tone-choice]');if(!button)return;
+ const root=button.closest('[data-tone]'), item=lessons.find(x=>x.level===root?.dataset.tone), i=Number(button.dataset.toneChoice);if(!item||!item.options[i])return;
+ for(const b of root.querySelectorAll('[data-tone-choice]'))b.setAttribute('aria-pressed',String(b===button));
+ const l=locale(),t=labels[l],f=root.querySelector('[data-tone-feedback]');
+ f.lang=l==='ar'?'ar':l;f.dir=l==='ar'?'rtl':'ltr';f.dataset.result=i===item.correct?'fit':'retry';
+ const detail=document.createElement('span');detail.lang=l==='ar'?'ar':'en';
+ detail.textContent=' '+(l==='ar'?item.options[i][1]:credits[item.level][i]);
+ f.replaceChildren(document.createTextNode(i===item.correct?t[7]:t[8]),detail);
+});
+document.addEventListener('input',event=>{
+ const box=event.target;if(!box.matches?.('#rb-tone-draft'))return;
+ const root=box.closest('[data-tone]'),l=root.dataset.tone,t=labels[locale()];
+ fallback.set(l,box.value);
+ const status=root.querySelector('[data-tone-status]');let next;
+ try{if(box.value)localStorage.setItem(key(l),box.value);else localStorage.removeItem(key(l));next=box.value?t[9]:t[6];}catch{next=t[10];}
+ if(status.textContent!==next)status.textContent=next;
+});
+})();
+
+const rbLearningActionRender=V.action;
+V.action=(...parts)=>set(rbLearningActionRender(...parts));
+const rbLearningPathOriginal=V.path;
+V.path=async(...args)=>{
+ await rbLearningPathOriginal(...args);
+ const main=document.querySelector('#main');if(!main||!location.hash.startsWith('#path'))return;
+ const level=startLevel(),recommended=['B1','B2','C1','C2'].includes(level)?level:'B1';
+ const panel=document.createElement('aside');panel.className='card rb-learning-path';
+ panel.innerHTML='<p class="rb-learning-kicker">'+esc(pick('تحدّي من المكتبة الحرة','A challenge from the Free Library','ফ্রি লাইব্রেরির একটি চ্যালেঞ্জ'))+'</p><h2>English in Action</h2><p>'+esc(pick('أسبوع العمل من أربع أيام: اقرا، قرّر، وقدّم رأيك. نفس التمرين في المكتبة، من غير نسخة إضافية.','A four-day workweek: read, decide and make your case. This is the same activity in the Library.','চার দিনের কর্মসপ্তাহ: পড়ুন, সিদ্ধান্ত নিন ও যুক্তি দিন।'))+'</p><a class="btn pri" href="#action/'+recommended+'">'+esc(pick('افتح التحدّي','Open the challenge','চ্যালেঞ্জ খুলুন'))+' · '+recommended+'</a>';
+ main.append(panel);
+};
+
 </script><p style="text-align:center;margin:16px 0 96px">
-<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script></body></html>
+<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script><script defer src="rb-learning-library.js?v=1"></script></body></html>
