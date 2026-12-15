@@ -1,0 +1,1243 @@
+{
+  "id": "baskervilles",
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/2852",
+  "summaryAr": "يعود هنري باسكرفيل إلى بيت عائلته بعد وفاة قريبه السير تشارلز، رغم تحذير غامض وأسطورة عن كلب مرعب. يراقب واتسون أهل المكان، بينما يجمع هولمز الأدلة التي تكشف أن الأسطورة كانت غطاءً لخطة بشرية.",
+  "characters": [
+    {
+      "name": "Dr Watson",
+      "descriptionAr": "طبيب وراوي الحكاية. يسافر مع هنري ويسجّل ما يلاحظه، حتى عندما لا يفهم معنى ما يراه.",
+      "descriptionEn": "A doctor and the storyteller. He travels with Henry and records what he notices, even when he does not yet know what it means."
+    },
+    {
+      "name": "Sherlock Holmes",
+      "descriptionAr": "محقّق يتتبّع الأدلة المادية ويعرف كيف يستفيد شخصٌ من خوف الناس.",
+      "descriptionEn": "A detective who follows physical evidence and understands how a person can use other people’s fear."
+    },
+    {
+      "name": "Sir Henry Baskerville",
+      "descriptionAr": "الوريث القادم من كندا. يريد أن يعود إلى بيت عائلته رغم التحذيرات.",
+      "descriptionEn": "The heir from Canada. He wants to return to his family home despite the warnings."
+    },
+    {
+      "name": "Beryl Stapleton",
+      "descriptionAr": "تحاول إنقاذ هنري، لكنها واقعة تحت ضغط زوجها.",
+      "descriptionEn": "She tries to save Henry while under pressure from her husband."
+    },
+    {
+      "name": "Jack Stapleton",
+      "descriptionAr": "عالم طبيعة يعرف المستنقع جيدًا، ويخفي صلته بعائلة باسكرفيل.",
+      "descriptionEn": "A naturalist who knows the marsh well and hides his connection to the Baskerville family."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "engraved",
+      "lemma": "engrave",
+      "pos": "verb",
+      "en": "cut words or a design into a hard surface",
+      "ar": "نقش على سطح صلب",
+      "examples": [
+        "Her name was engraved on the ring.",
+        "They engraved a date on the stone."
+      ]
+    },
+    {
+      "word": "moor",
+      "lemma": "moor",
+      "pos": "noun",
+      "en": "a broad area of open, uncultivated land",
+      "ar": "أرض برية واسعة ومفتوحة",
+      "examples": [
+        "We walked across the moor.",
+        "Mist covered the moor."
+      ]
+    },
+    {
+      "word": "heir",
+      "lemma": "heir",
+      "pos": "noun",
+      "en": "someone who will receive another person’s property or title",
+      "ar": "الوارث",
+      "examples": [
+        "His son was the heir.",
+        "She became heir to the estate."
+      ]
+    },
+    {
+      "word": "dismiss",
+      "lemma": "dismiss",
+      "pos": "verb",
+      "en": "decide that an idea is not worth considering",
+      "ar": "يستبعد الفكرة أو يرفضها دون اهتمام",
+      "examples": [
+        "Don’t dismiss her idea.",
+        "The doctor dismissed that explanation."
+      ]
+    },
+    {
+      "word": "at their pace",
+      "lemma": "at someone’s pace",
+      "pos": "phrase",
+      "en": "at the same speed as those people",
+      "ar": "بنفس سرعتهم",
+      "examples": [
+        "We walked at their pace.",
+        "The teacher moved at our pace."
+      ]
+    },
+    {
+      "word": "mistaken",
+      "lemma": "mistake",
+      "pos": "verb",
+      "en": "thought one person or thing was another",
+      "ar": "ظنّ شخصًا أو شيئًا شخصًا أو شيئًا آخر",
+      "examples": [
+        "I mistook your coat for mine.",
+        "She mistook the gate for a door."
+      ]
+    },
+    {
+      "word": "recede",
+      "lemma": "recede",
+      "pos": "verb",
+      "en": "move farther away",
+      "ar": "يبتعد أو يتراجع",
+      "examples": [
+        "We watched the boat recede.",
+        "The floodwaters began to recede."
+      ]
+    },
+    {
+      "word": "assumed name",
+      "lemma": "assumed name",
+      "pos": "noun phrase",
+      "en": "a name someone uses instead of their real one",
+      "ar": "اسم مستعار",
+      "examples": [
+        "She published under an assumed name.",
+        "He checked in under an assumed name."
+      ]
+    },
+    {
+      "word": "worth stealing",
+      "lemma": "be worth doing",
+      "pos": "phrase",
+      "en": "valuable enough for someone to steal",
+      "ar": "يستحقّ السرقة في نظر السارق",
+      "examples": [
+        "Only one object was worth stealing.",
+        "That old bike wasn’t worth stealing."
+      ]
+    },
+    {
+      "word": "lure",
+      "lemma": "lure",
+      "pos": "verb",
+      "en": "make someone go somewhere, often by tricking them",
+      "ar": "يستدرج",
+      "examples": [
+        "The false message was meant to lure him outside.",
+        "The scent lured the cat into the garden."
+      ]
+    },
+    {
+      "word": "steady",
+      "lemma": "steady",
+      "pos": "adjective",
+      "en": "regular and not changing suddenly",
+      "ar": "ثابت أو منتظم",
+      "examples": [
+        "I heard a steady beat.",
+        "He spoke in a steady voice."
+      ]
+    },
+    {
+      "word": "handwriting",
+      "lemma": "handwriting",
+      "pos": "noun",
+      "en": "A person's particular way of writing with a pen or pencil.",
+      "ar": "خط إيد الشخص.",
+      "examples": [
+        "I recognised her handwriting.",
+        "His handwriting is hard to read."
+      ]
+    },
+    {
+      "word": "portraits",
+      "lemma": "portrait",
+      "pos": "noun",
+      "en": "Pictures of particular people, especially their faces.",
+      "ar": "صور أو لوحات لأشخاص، خصوصًا وشوشهم.",
+      "examples": [
+        "Several portraits hung in the hall.",
+        "She paints portraits of her friends."
+      ]
+    },
+    {
+      "word": "confessed",
+      "lemma": "confess",
+      "pos": "verb",
+      "en": "Admitted a fact that had been kept secret.",
+      "ar": "اعترف بحاجة كان مخبّيها.",
+      "examples": [
+        "He confessed that he broke the glass.",
+        "She finally confessed to the mistake."
+      ]
+    },
+    {
+      "word": "escaped",
+      "lemma": "escape",
+      "pos": "verb",
+      "en": "Got away from a dangerous place or from someone holding you.",
+      "ar": "هرب أو قدر يفلت.",
+      "examples": [
+        "They escaped through the back door.",
+        "The prisoner escaped at night."
+      ]
+    },
+    {
+      "word": "relieved",
+      "lemma": "relieved",
+      "pos": "adjective",
+      "en": "Feeling less worried after something turns out better than expected.",
+      "ar": "حسّ بالارتياح بعد ما القلق راح.",
+      "examples": [
+        "I was relieved to hear you were safe.",
+        "She looked relieved after the call."
+      ]
+    },
+    {
+      "word": "depended",
+      "lemma": "depend on",
+      "pos": "verb",
+      "en": "Needed something else to happen first, or relied on it.",
+      "ar": "كان بيعتمد على حاجة تانية.",
+      "examples": [
+        "Our plan depended on the weather.",
+        "He depended on his sister for help."
+      ]
+    },
+    {
+      "word": "unnatural",
+      "lemma": "unnatural",
+      "pos": "adjective",
+      "en": "Strange or unlike what normally happens in nature.",
+      "ar": "غريب ومش طبيعي.",
+      "examples": [
+        "The lake had an unnatural colour.",
+        "The room was unnaturally quiet."
+      ]
+    },
+    {
+      "word": "scent",
+      "lemma": "scent",
+      "pos": "noun",
+      "en": "A smell, especially one that an animal can follow.",
+      "ar": "رائحة يمكن تتبّعها",
+      "examples": [
+        "The dog followed the scent.",
+        "The coat still carried her scent."
+      ],
+      "examplesAr": [
+        "تتبّع الكلب الرائحة.",
+        "ظل أثر رائحتها عالقاً بالمعطف."
+      ]
+    },
+    {
+      "word": "trail",
+      "lemma": "trail",
+      "pos": "noun",
+      "en": "A path or a series of marks that shows where someone or something went.",
+      "ar": "أثر أو مسار يمكن تتبّعه",
+      "examples": [
+        "We lost the trail in the snow.",
+        "The trail led down to the water."
+      ],
+      "examplesAr": [
+        "فقدنا الأثر في الثلج.",
+        "قادنا المسار إلى الماء."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Visitor's Walking Stick",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When I came down to breakfast in Baker Street, Sherlock Holmes was examining a heavy walking stick."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It belonged to a visitor who had called while we were out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The handle was worn smooth, and the name James Mortimer was engraved below it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I guessed that its owner was an older country doctor who walked great distances."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "A country doctor, yes."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "But look at those marks near the end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I took the stick to the window and found two rows of small dents."
+        },
+        {
+          "speaker": "Watson",
+          "text": "A dog carried it?"
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Exactly."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "A dog with a mouth large enough to take hold of it, but not a very large dog."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A moment later a young man hurried in, and behind him came a lively brown spaniel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thanked us for finding his stick, but his smile disappeared when he opened his leather bag."
+        },
+        {
+          "speaker": "Mortimer",
+          "text": "I need your advice about a dead man and a living one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The dead man was his friend and patient, Sir Charles Baskerville, who had lived on a remote estate in Devon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mortimer placed a folded document between the tea cups."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It told of Hugo Baskerville, a cruel ancestor who had pursued a young woman across the moor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "According to the family legend, the woman escaped from him, but a monstrous hound killed Hugo there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For generations, Baskerville children had been warned never to cross the moor at night."
+        },
+        {
+          "speaker": "Watson",
+          "text": "Surely Sir Charles did not believe that?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mortimer did not answer at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He unfolded a newspaper, and I saw that a short article had been marked with a pencil."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Charles had been found dead at the end of a long path between two rows of yew trees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The official report said his heart had failed."
+        },
+        {
+          "speaker": "Mortimer",
+          "text": "His heart was weak."
+        },
+        {
+          "speaker": "Mortimer",
+          "text": "But when I examined the ground beside his body, I found the tracks of an enormous dog."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I expected Holmes to dismiss the story, but he set down his cup without taking another drink."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Who is the living man you mentioned?"
+        },
+        {
+          "speaker": "Mortimer",
+          "text": "Sir Henry, the heir."
+        },
+        {
+          "speaker": "Mortimer",
+          "text": "He has arrived from Canada, and I must decide whether it is safe for him to go home."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Bring him here tomorrow morning."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "And until then, tell no one what you found."
+        }
+      ]
+    },
+    {
+      "title": "The Warning in London",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry Baskerville was a strong, direct young man who disliked being told what to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before Mortimer could introduce him, he laid an envelope on Holmes's desk."
+        },
+        {
+          "speaker": "Sir Henry",
+          "text": "Someone has already found me in London, though I have been in England for less than a day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside was a single sheet of paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Most of its words had been cut from a newspaper and pasted in a crooked line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The message warned him to stay away from the moor if he valued his life."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only the word moor was written by hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes held the paper to the light as if it were a map."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "The writer took trouble to hide their handwriting."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "We should ask why they warned you, not merely who they are."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry laughed shortly and mentioned another odd thing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of his new boots had vanished from outside his hotel room before he had even worn it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not imagine how a boot mattered beside a death, but Holmes asked where the pair had been bought."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After our visitors left, Holmes and I followed them through the crowded streets."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A cab moved along at their pace, stopping whenever they stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I caught sight of a dark beard behind its window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Holmes rushed forward, the cab turned a corner and disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By evening, the new boot was back at the hotel, and an old one had been taken in its place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry pushed the remaining old boot across the carpet with his foot."
+        },
+        {
+          "speaker": "Sir Henry",
+          "text": "If someone is trying to frighten me out of my home, they have chosen the wrong man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes agreed that he should go to Devon, but not alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked me to travel with him, watch the people at Baskerville Hall, and send detailed reports."
+        },
+        {
+          "speaker": "Watson",
+          "text": "Do you think the man in the cab is waiting for us there?"
+        },
+        {
+          "speaker": "Holmes",
+          "text": "I think he is already pleased that we have noticed him."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Be careful not to make him pleased for the wrong reason."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While Sir Henry packed, I wrote down the two missing boots in my notebook."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I drew a line under the word old."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the only thing the thief had not returned."
+        }
+      ]
+    },
+    {
+      "title": "A Light in the Dark",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At Baskerville Hall the trees bent under a cold wind, and the front door looked large enough to admit a carriage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, lamps lit dark portraits and long passages."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Barrymore, the butler, greeted us with a bow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had a black beard much like the one I had seen in London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His wife showed us to our rooms, and I noticed the red marks around her eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later that night I heard someone crying behind a closed door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning, Barrymore insisted it could not have been his wife."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I did not like being lied to, but I could not yet tell what the lie was protecting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nearby lived a naturalist called Stapleton, who found me alone on the moor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew the narrow paths and pointed to a green stretch that looked firmer than the rest."
+        },
+        {
+          "speaker": "Stapleton",
+          "text": "Never trust that green."
+        },
+        {
+          "speaker": "Stapleton",
+          "text": "The ground beneath it moves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said that he and his sister, Beryl, lived beyond the marsh."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Beryl saw me approaching the house, she hurried out before her brother could reach us."
+        },
+        {
+          "speaker": "Beryl",
+          "text": "Go back to London."
+        },
+        {
+          "speaker": "Beryl",
+          "text": "Please leave while you still can."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had mistaken me for Sir Henry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As soon as I corrected her, she said it was merely a stranger's advice and asked me not to repeat it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening Sir Henry confessed that he had hoped to see her again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had spoken at tea, and he liked the way she answered a question directly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I did not tell him all she had said, but I asked him to take her warning seriously."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On our second night I heard a floorboard creak and opened my door a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Barrymore walked past with a candle, his face as still as one of the portraits."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At an upstairs window he raised the flame and held it high."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a second light answered from far out on the moor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went back to my room and wrote to Holmes before I slept."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The warning in London, the secret light and Beryl's fear might belong to different people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What frightened me was the growing chance that they belonged to one plan."
+        }
+      ]
+    },
+    {
+      "title": "What Barrymore Was Hiding",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next night I waited in the passage with Sir Henry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Barrymore held his candle to the window again, we stepped in behind him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The butler put it down so hard that hot wax ran over his hand."
+        },
+        {
+          "speaker": "Sir Henry",
+          "text": "Who is out there?"
+        },
+        {
+          "speaker": "Sir Henry",
+          "text": "Tell me, or you cannot stay in this house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Barrymore came to the doorway in her night clothes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She looked at her husband, and he gave a small nod."
+        },
+        {
+          "speaker": "Mrs Barrymore",
+          "text": "The man is my brother, Selden."
+        },
+        {
+          "speaker": "Mrs Barrymore",
+          "text": "We have only been taking him food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew the name at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Selden had escaped from prison, and every farmer on the moor had been told to lock his doors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Barrymore said she remembered the boy she had grown up with, not only what he had done as a man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a painful explanation, but it accounted for the candle and the crying."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not explain the missing boot or Sir Charles's death."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Afterwards Barrymore told us that his wife had found part of a letter in Sir Charles's fireplace."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman with the initials L. L. had asked Sir Charles to meet her at the garden gate on the night he died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That explained why a man who feared the moor had waited beside it so late."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The following afternoon I found the woman, Laura Lyons, in a town near the estate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first she said that her letter had nothing to do with us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I turned to leave, then asked why she had never gone to the gate."
+        },
+        {
+          "speaker": "Laura",
+          "text": "I needed Sir Charles's help to begin a different life."
+        },
+        {
+          "speaker": "Laura",
+          "text": "After I wrote to him, someone promised to help me instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was willing to say that she had not gone to the meeting, but she would not tell me the other person's name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On my way back, a boy carrying a parcel of food took a path away from the village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I followed him to a group of old stone huts and waited until he had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside the nearest hut I found a rough bed and a scrap of paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It described what I had done that very afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Whoever lived there needed more than food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were watching me as closely as I watched the Hall."
+        }
+      ]
+    },
+    {
+      "title": "Holmes in the Hut",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I waited inside the stone hut instead of leaving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, the light faded until I could no longer see the furthest hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I heard footsteps at the entrance."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "It is a lovely evening, Watson."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "You would enjoy it more outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was so relieved that my first words sounded angry."
+        },
+        {
+          "speaker": "Watson",
+          "text": "You left me to believe you were in London."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "I needed someone our enemy would take seriously."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "I also needed our enemy to think you were alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He picked up one of my letters from a pile beside his bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My reports had reached him all along, and they had helped him fit together things he could not discover from the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told me that Beryl was not Stapleton's sister at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was his wife, although he had made her agree to hide the fact."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By presenting her as unmarried, he could welcome Sir Henry into their house and then react with anger whenever the young man came too close."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had just agreed to go back to the Hall when a terrible cry rose from the moor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was followed by a low and distant howl."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We ran towards the sound, slipping on the grass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the bottom of a rocky slope lay a man in a suit I had seen Sir Henry wear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment neither of us spoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Holmes turned him over, I saw a stranger's face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was Selden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Barrymores had given him some of Sir Henry's old clothes, and he had been wearing them when he fell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A figure with a lamp came towards us from the higher ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was Stapleton."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he saw the body, he asked if the dead man was Sir Henry."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "What made you expect Sir Henry here?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Stapleton said he had invited him to supper, and feared that he might be making his way home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He gave us a polite nod and turned back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I watched his lamp recede until the mist hid it."
+        },
+        {
+          "speaker": "Watson",
+          "text": "A dog can mistake two men who wear the same clothes."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "And that, Watson, is why an old boot was worth stealing and a new one was not."
+        }
+      ]
+    },
+    {
+      "title": "A Face from the Past",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Back at the Hall, Holmes asked Sir Henry to let us look at the family portraits."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry carried a lamp while we moved down the long dining room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we came to the picture of Hugo Baskerville, Holmes raised his hand so that it hid the painted man's long hair and collar."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could see the strong brow and the narrow line of the mouth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Without the old clothes, the face looked remarkably like Stapleton's."
+        },
+        {
+          "speaker": "Watson",
+          "text": "Are you saying he is a Baskerville himself?"
+        },
+        {
+          "speaker": "Holmes",
+          "text": "A resemblance is not proof."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "But it tells us which family records we should look at."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he showed me what he had already learned: Stapleton's father was part of the Baskerville family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man had been living under an assumed name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If Sir Henry died without children, Stapleton could try to claim the estate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had a reason to kill, and the old family story gave him a way to make a death look like the work of a curse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes and I went to see Laura Lyons again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told her that Stapleton was married."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not believe him at first, so he explained carefully what he had found about Beryl."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laura went very still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Stapleton had persuaded her to ask for the meeting with Sir Charles and then told her not to attend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had also encouraged her to expect a future with him."
+        },
+        {
+          "speaker": "Laura",
+          "text": "If I had known that, I would never have sent the letter."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Your letter was not a crime."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Now help us prevent the next one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She agreed to repeat what she had told us if it became necessary."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We sent for Inspector Lestrade from London and arranged to meet him near Stapleton's house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our plan depended on Sir Henry's making the visit he had already promised to make."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes asked him to walk back alone along the usual path afterwards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry gave his word, but he pressed us to tell him more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes promised that we would be closer than he could see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the sort of promise that sounds comforting when spoken over a warm fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, a white mist had begun to spread across the ground."
+        }
+      ]
+    },
+    {
+      "title": "The Animal in the Fog",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Lestrade, Holmes and I waited behind a low wall near Stapleton's house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Through the window I could see Sir Henry sitting at supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Stapleton was smiling and leaning forward, as if he had not a care in the world."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fog slid down from the marsh and covered the path in shallow waves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes moved us to higher ground, but each time we found a clear place, the white edge came nearer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last Sir Henry left the house and walked by us without seeing us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For several seconds all I could hear was the steady sound of his steps."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then something moved behind him, fast and low."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A huge dog burst from the fog."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its head and jaws shone with an unnatural light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I understood immediately how a man already afraid of the family legend could die of terror at such a sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry ran, and the animal gained on him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We rushed out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes and Lestrade fired, and before the hound could harm Sir Henry it fell on the path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sir Henry was shaking so badly that I had to hold his arm while he caught his breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was alive, which was the only thing that mattered to me then."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes showed us the shining substance that had been rubbed on the dog's face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was no sign of a ghost, only the work of a man who knew what he was doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we reached the house, Stapleton was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Upstairs we found Beryl bound in a locked room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had refused to help her husband lure Sir Henry there."
+        },
+        {
+          "speaker": "Beryl",
+          "text": "He has taken the path into the marsh."
+        },
+        {
+          "speaker": "Beryl",
+          "text": "In daylight he knows every step, but tonight he will not see the markers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We looked towards the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond it there was nothing to see but fog and, now and then, the faint shape of a branch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Lestrade wanted to follow at once, but Beryl begged him to wait for light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One more life should not be lost, she said, to a man who had spent so long treating other lives as his to risk."
+        }
+      ]
+    },
+    {
+      "title": "The Heir Comes Home",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At dawn Beryl led us along the edge of the marsh."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She showed us the little changes in the ground that marked the only firm way across."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were prints for a distance, and we found the old boot taken from Sir Henry's hotel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond that, the trail disappeared into deep water and soft earth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We never saw Stapleton again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes believed that the fog had hidden his own markers and that he had been swallowed by the ground he knew so well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We also found where the animal had been kept, far enough from the house for its cries to sound as if they came from nowhere."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Long after we returned to London, Sir Henry came to see us in Baker Street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could speak of the dog without shaking now, but he still wanted to know why Holmes had not stopped the visit."
+        },
+        {
+          "speaker": "Sir Henry",
+          "text": "You used me to prove your case."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes did not look away."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "Yes."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "I believed that I could keep you safe."
+        },
+        {
+          "speaker": "Holmes",
+          "text": "I was less certain about the fog than I ought to have been."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a little while Sir Henry looked down at the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he said that he and Mortimer planned to travel together before he returned to the Hall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted, one day, to walk the garden path without thinking that it belonged to the dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Holmes explained the chain of clues for the last time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A strange warning had come from someone trying to protect Sir Henry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The returned new boot and the stolen old one told us that the attacker needed a familiar scent."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laura's letter had brought Sir Charles to the gate, and the story of the hound turned a real animal into an object of terror."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nothing in that account made Sir Charles's fear foolish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone who knew his fear had used it against him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After our guest left, I found Mortimer's walking stick beside the fireplace again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I put it near the door so that he would see it on his next visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A small mark on wood, I thought, could take us further towards the truth than the most terrible story ever told."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Henry Baskerville returns to his family home after the death of his relative Sir Charles, despite a strange warning and a legend about a terrifying dog. Watson keeps an eye on the people nearby, while Holmes gathers the clues that show how someone used the legend to hide a real plot.",
+  "reflections": [
+    {
+      "titleEn": "The cup Holmes puts down",
+      "titleAr": "الفنجان اللي هولمز سابه",
+      "questionEn": "What does Holmes’s reaction to the dog tracks suggest? Is he starting to believe in the curse?",
+      "questionAr": "تصرف هولمز لما سمع عن آثار أقدام الكلب يوحي بإيه؟ هل معناه إنه بدأ يصدّق اللعنة؟",
+      "answerEn": "Not necessarily. He puts his cup down and asks about the living heir. The tracks are real evidence worth following, but they do not tell him whether the legend is true.",
+      "answerAr": "مش بالضرورة. هو ساب فنجانه وسأل عن الوريث اللي لسه عايش. آثار الأقدام دليل حقيقي يستحق المتابعة، لكنها ما تقولش إذا كانت الأسطورة حقيقية.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Fear as a tool",
+      "titleAr": "الخوف كوسيلة",
+      "questionEn": "How do the legend and the stolen old boot work together in Stapleton’s plan? Why does the unused boot not help him?",
+      "questionAr": "الأسطورة والجزمة القديمة المسروقة بيخدموا خطة ستابلتون إزاي؟ وليه الجزمة الجديدة ما كانتش مفيدة له؟",
+      "answerEn": "The hound could follow a scent from a boot Henry had worn, but not from the unused one. The legend made the attack look like a curse. One clue shows how Stapleton could direct the real dog; the other shows how he directed what people believed.",
+      "answerAr": "الكلب يقدر يتتبّع ريحة هنري من جزمة لبسها، مش من واحدة لسه جديدة. والأسطورة خلت الهجوم يبان كأنه لعنة. دليل بيشرح إزاي ستابلتون وجّه الكلب الحقيقي، والتاني بيشرح إزاي وجّه تفسير الناس للهجوم."
+    }
+  ]
+}

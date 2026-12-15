@@ -1,0 +1,931 @@
+{
+  "id": "connecticut-yankee",
+  "title": "A Connecticut Yankee in King Arthur’s Court",
+  "author": "Mark Twain",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/86",
+  "summaryEn": "A factory manager from nineteenth-century Connecticut wakes in King Arthur’s England. His practical knowledge saves his life and earns him influence, but his plan to change the country collides with old loyalties and with his own desire for control. A journey through the kingdom makes both Hank and Arthur see how very differently their subjects live.",
+  "summaryAr": "مدير مصنع من كونيتيكت في القرن التاسع عشر بيفوق في إنجلترا أيام الملك آرثر. معرفته العملية بتنقذه وتديله نفوذ، لكن مشروعه لتغيير البلد بيصطدم بولاءات قديمة وبرغبته هو في السيطرة. رحلة في المملكة بتورّي هانك وآرثر الفروق بين حياة الناس اللي عايشين فيها.",
+  "characters": [
+    {
+      "name": "Hank Morgan",
+      "descriptionEn": "A practical factory manager from Connecticut. He wants to make society fairer, but often thinks he alone knows how.",
+      "descriptionAr": "مدير مصنع عملي من كونيتيكت. عايز مجتمع أعدل، لكنه غالبًا بيفتكر إن هو الوحيد اللي عارف الطريقة."
+    },
+    {
+      "name": "King Arthur",
+      "descriptionEn": "A king who learns about life outside his court, though he never entirely leaves old beliefs behind.",
+      "descriptionAr": "ملك بيتعلم عن الحياة برّه القصر، لكنه ما بيتخلاش عن أفكاره القديمة كلها."
+    },
+    {
+      "name": "Clarence",
+      "descriptionEn": "A young page who helps Hank build and share new ideas. He keeps a record when Hank can no longer tell his story.",
+      "descriptionAr": "صبي في خدمة القصر بيساعد هانك ينفذ أفكاره وينشرها، وبيكمل الرواية لما هانك ما يقدرش يحكي."
+    },
+    {
+      "name": "Sandy",
+      "descriptionEn": "A patient guide who becomes Hank's wife, and who sees human meaning where he often sees only a problem to solve.",
+      "descriptionAr": "مرشدة صبورة تبقى زوجة هانك، وبتشوف مشاعر الناس في مواقف هو شايفها مجرد مشاكل للحل."
+    },
+    {
+      "name": "Merlin",
+      "descriptionEn": "The court magician, who sees Hank's rise as a threat to his influence.",
+      "descriptionAr": "ساحر القصر اللي بيشوف صعود هانك كتهديد لنفوذه."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "worked out",
+      "lemma": "work out",
+      "pos": "phrasal verb",
+      "en": "found an answer or a way to do something",
+      "ar": "توصّل إلى حل",
+      "examples": [
+        "They worked out the answer.",
+        "We worked out how to fit it."
+      ],
+      "aliases": [
+        "work out",
+        "working out"
+      ]
+    },
+    {
+      "word": "prisoner",
+      "lemma": "prisoner",
+      "pos": "noun",
+      "en": "someone who is held and not free to leave",
+      "ar": "سجين أو أسير",
+      "examples": [
+        "The prisoner asked for water.",
+        "They freed the prisoners at dawn."
+      ],
+      "aliases": [
+        "prisoners"
+      ]
+    },
+    {
+      "word": "eclipse",
+      "lemma": "eclipse",
+      "pos": "noun",
+      "en": "a time when the moon hides the sun or Earth's shadow darkens the moon",
+      "ar": "كسوف للشمس أو خسوف للقمر",
+      "examples": [
+        "We watched a solar eclipse.",
+        "Clouds hid the eclipse."
+      ],
+      "aliases": [
+        "eclipses",
+        "solar eclipse"
+      ]
+    },
+    {
+      "word": "in return",
+      "lemma": "in return",
+      "pos": "phrase",
+      "en": "as something given back for a service or thing received",
+      "ar": "في المقابل",
+      "examples": [
+        "She offered help and asked for nothing in return.",
+        "I washed the car and he lent it to me in return."
+      ]
+    },
+    {
+      "word": "out loud",
+      "lemma": "out loud",
+      "pos": "phrase",
+      "en": "so that other people can hear",
+      "ar": "بصوت مسموع",
+      "examples": [
+        "Read the letter out loud.",
+        "He laughed out loud."
+      ]
+    },
+    {
+      "word": "uneasy",
+      "lemma": "uneasy",
+      "pos": "adjective",
+      "en": "worried or not comfortable",
+      "ar": "قلقان أو مش مرتاح",
+      "examples": [
+        "The silence made him uneasy.",
+        "She felt uneasy about delaying the visit."
+      ],
+      "aliases": [
+        "uneasily"
+      ]
+    },
+    {
+      "word": "quarrel",
+      "lemma": "quarrel",
+      "pos": "noun",
+      "en": "an angry disagreement",
+      "ar": "خناقة أو مشادة",
+      "examples": [
+        "They had a quarrel about money.",
+        "An old quarrel divided the family."
+      ],
+      "aliases": [
+        "quarrels",
+        "quarrelled",
+        "quarreled"
+      ]
+    },
+    {
+      "word": "at first",
+      "lemma": "at first",
+      "pos": "phrase",
+      "en": "at the beginning, before a change",
+      "ar": "في الأول",
+      "examples": [
+        "At first I thought it was easy.",
+        "She disliked the town at first."
+      ]
+    },
+    {
+      "word": "the other way",
+      "lemma": "the other way",
+      "pos": "phrase",
+      "en": "in the opposite direction",
+      "ar": "في الاتجاه التاني",
+      "examples": [
+        "Turn the other way.",
+        "He looked the other way."
+      ]
+    },
+    {
+      "word": "cut short",
+      "lemma": "cut short",
+      "pos": "phrase",
+      "en": "ended too soon",
+      "ar": "اتنهى بدري",
+      "examples": [
+        "Rain cut short the trip.",
+        "The meeting was cut short."
+      ],
+      "aliases": [
+        "cutting short",
+        "cuts short"
+      ]
+    },
+    {
+      "word": "put aside",
+      "lemma": "put aside",
+      "pos": "phrasal verb",
+      "en": "saved for later, or stopped dealing with something temporarily",
+      "ar": "حط على جنب أو أجّل",
+      "examples": [
+        "I put aside some money.",
+        "We put aside our quarrel."
+      ],
+      "aliases": [
+        "puts aside",
+        "putting aside"
+      ]
+    },
+    {
+      "word": "in vain",
+      "lemma": "in vain",
+      "pos": "phrase",
+      "en": "without achieving the intended result",
+      "ar": "من غير فايدة",
+      "examples": [
+        "They looked for hours in vain.",
+        "He waited in vain for a reply."
+      ]
+    },
+    {
+      "word": "governed",
+      "lemma": "govern",
+      "pos": "verb",
+      "en": "ruled or managed a country or group",
+      "ar": "حَكم أو أدار",
+      "examples": [
+        "The town was governed by a council.",
+        "They governed for ten years."
+      ]
+    },
+    {
+      "word": "wounded",
+      "lemma": "wound",
+      "pos": "verb or adjective",
+      "en": "injured, especially in a fight",
+      "ar": "أُصيب أو جريح",
+      "examples": [
+        "The guard was wounded in the fight.",
+        "They helped the wounded man."
+      ]
+    },
+    {
+      "word": "mistook",
+      "lemma": "mistake",
+      "pos": "verb",
+      "en": "thought someone or something was something else",
+      "ar": "أخطأ في معرفة شخص أو شيء",
+      "examples": [
+        "I mistook your coat for mine.",
+        "They mistook him for his brother."
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "The wrong kind of joke",
+      "titleAr": "مش هزار بالنسبة لهم",
+      "questionEn": "Why does the knight’s reaction make Hank doubt his idea that people are just pretending?",
+      "questionAr": "ليه رد فعل الفارس خلّى هانك يشك إن الناس مجرد بتمثّل؟",
+      "answerEn": "The knight never steps out of his role, and the people at Camelot are genuinely afraid of the rules. Hank treats the encounter like a performance at first, but nobody is behaving as if the consequences are imaginary.",
+      "answerAr": "الفارس مش بيخرج من دوره، وناس كاميلوت خايفين من القواعد بجد. هانك في الأول فاكرها تمثيل، لكن محدش بيتصرف كأن العواقب خيال.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "The limits of the Boss",
+      "titleAr": "حدود نفوذ المدير",
+      "questionEn": "How do Arthur’s visit to a poor family and Hank’s final battle challenge the idea that progress simply means better tools?",
+      "questionAr": "إزاي زيارة آرثر لعيلة فقيرة ومعركة هانك الأخيرة بيشككوا في فكرة إن التقدّم مجرد أدوات أحسن؟",
+      "answerEn": "Arthur learns by listening and offering help, not by bringing an invention. Hank has the better tools in the battle, yet he cannot repair divided loyalties or bring back those who die. The story values knowledge, but questions power without understanding.",
+      "answerAr": "آرثر بيتعلم لما بيسمع وبيساعد، مش لما بيجيب اختراع. هانك عنده أدوات أقوى في المعركة، بس ما يقدرش يصلّح الانقسام ولا يرجّع اللي ماتوا. الحكاية بتقدّر المعرفة، لكن بتسأل عن قيمة القوة من غير فهم."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Knight Under the Tree",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At Warwick Castle an American visitor told me he had once known the men whose armour hung on the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought he was playing a joke until he pointed to a mark on a piece of armour and said he remembered the day it got there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening he lent me a manuscript."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His name was Hank Morgan, and what follows was written in his own voice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was a manager at a factory in Connecticut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew what to do if a machine stopped working and usually knew how to settle a quarrel among the men."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day a quarrel went the other way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man hit me on the head, and I woke on grass beside a road I had never seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A knight rode up in shining armour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought he was performing for a fair, so I asked him where the rest of the company was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told me he was Sir Kay and demanded I either fight or follow him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had not yet worked out whether it was a joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What I did know was that he was not smiling."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I let him take me to Camelot as a prisoner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Along the way people stared at my clothes, and children ran behind us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the court I heard Merlin tell a story everybody seemed to have heard long ago."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They listened as carefully as if he could punish them for losing interest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A boy called Clarence later told me that the king was Arthur."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I asked the date, he answered as though the year were obvious."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It placed me thirteen centuries from home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I still wanted to believe I had been near a fair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody else seemed to expect the performance to end."
+        }
+      ]
+    },
+    {
+      "title": "A Bargain With the Sun",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They planned to execute me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence brought food to the place where I was held and asked if I had a last message."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked how confident he was about the date he had given me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It matched, if my memory was sound, the date of a solar eclipse I had read about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not afford to remember it a day early or late."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I sent word to the court that if they punished me, I would make the sun disappear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Merlin called it the talk of a frightened man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was right about the fear, even if he did not understand the reason for the threat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could make neither the sky nor my own hands do what I wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day the daylight began to fail in front of the crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People grew quiet, then frightened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur asked what I would take in return for bringing the light back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wanted my life, my freedom, and enough authority not to be placed at the foot of a knight's horse every time I asked an awkward question."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I promised that the sun would return in due course."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it did, the court believed in me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Merlin could not explain an eclipse as a natural event without admitting he had not been able to predict one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said all the same that no good would come of having two magicians at court."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was the day I acquired a great reputation for doing nothing at exactly the right moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Connecticut I had been an ordinary man who knew certain things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Here, simply knowing when one of them would happen put me second to the king."
+        }
+      ]
+    },
+    {
+      "title": "The Boss Opens a School",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "They called me the Boss."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It amused me at first, because that was what people had called me in the factory without supposing I could turn the sun on and off."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Camelot a new title meant people paid attention and also stopped saying certain things in front of me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I asked Clarence to help me find bright young people from families without titles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We set up schools and workshops."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wanted them to read news for themselves and to build things that worked without being called miracles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence liked the machines, but he paid closer attention than I did to what the students said when a lesson ended."
+        },
+        {
+          "speaker": "Clarence",
+          "text": "They can learn to set the type."
+        },
+        {
+          "speaker": "Clarence",
+          "text": "They are less sure they are allowed to read the words out loud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told them to practise all the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "More and more equipment was being made, and we began to send messages over wires."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I did not have to shout down a corridor to reach Clarence any longer, which he told me was his favourite advance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon King Arthur asked if an ordinary person could use one of our new devices."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I explained how simple it was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked again whether he was allowed to, which was a different question."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said of course, before I understood that I had not actually provided any way for most of the country to try it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was planting a future in workshops I did not want everyone to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It seemed to me that I could wait until the new ideas were strong enough before I shared them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence asked, very gently, how we would teach people to choose for themselves if our lessons always began by telling them to keep quiet."
+        }
+      ]
+    },
+    {
+      "title": "Sandy's Rescue",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A young woman came to the court to ask for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy said several ladies were being held in a castle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought that if the king expected me to behave like a knight, I ought to try it before I made another speech against knights."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence helped me into armour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could barely turn my head in it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy knew the road and did not mind leaving early."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By noon I understood that soldiers wore such heavy clothes not only for protection but to make every ordinary activity seem like an effort worthy of a story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not get at my own lunch without asking Sandy to stop and help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we reached the place she described, I saw a farm and a group of pigs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy told me that the pigs were the imprisoned ladies."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was tired and ready to be rude about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I saw how uneasy she looked near the gate, and I understood that proving she had misunderstood was not the same as helping her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We paid the owner and took the animals away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy believed we had won a proper rescue."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told her I was glad nobody had been hurt, which was true as far as it went."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the return journey she asked why I found it so hard to put aside a quarrel with the facts long enough to notice why someone wanted a story to be true."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first I was offended."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at court I heard people retell our journey as an achievement entirely mine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy listened as though she was hearing something newly invented."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Much later, when she and I were married, I remembered that look whenever anyone called me a great magician."
+        }
+      ]
+    },
+    {
+      "title": "Two Men Without Titles",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Arthur agreed to travel with me dressed as an ordinary man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wore plain brown cloth and thought that would be enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had to remind him not to expect chairs to be moved out of his way or voices to fall silent when he walked into a room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He attempted to order breakfast as a common traveller and succeeded only in alarming the man who served him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On our road we entered a poor cottage where illness had left a woman and her children in desperate need of care."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur took water to the bed and helped move one of the children, forgetting for a time that a king was not expected to do such work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside he asked why the family had been left without help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody had a simple answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In another part of the journey, men caught us and sold us into slavery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur announced who he was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It sounded to our captors like the excuse of a man who had nothing else to offer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The disguise that had embarrassed him at breakfast now hid him so well that he could no longer escape from it."
+        },
+        {
+          "speaker": "Arthur",
+          "text": "I thought the law could tell the difference between a king and a common man."
+        },
+        {
+          "speaker": "Hank",
+          "text": "It can when it wants to."
+        },
+        {
+          "speaker": "Hank",
+          "text": "What would you like it to do for the others beside us?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence finally managed to bring help, and our captivity was cut short."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur was glad to be himself again, but he did not forget how little his words had counted when nobody believed his title."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was glad to be myself again, too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was less sure I had ever thought as closely about a factory worker who needed a favour from me."
+        }
+      ]
+    },
+    {
+      "title": "What a Kingdom Can Lose",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The things we had made no longer seemed impossible."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People sent messages over wires, news was printed, and some knights found our new world profitable enough not to mind it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, their old loyalties meant more than the machines did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur could approve one of my plans in the morning and think nothing of judging an ordinary person by his birth that afternoon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sandy and I had a daughter, whom we called Hello-Central after a greeting Sandy remembered me using."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day the child became so ill that travel seemed the only sensible thing we could try."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We went abroad."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was pleased to be away from the noise of the court and thought there would be time to return to unfinished work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I returned, I found that Arthur's household had fallen apart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The quarrel involving Lancelot and Guinevere divided the knights, and Mordred had reached for the throne while the kingdom was weak."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Arthur and Mordred were both dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Men who used to obey the king now answered to different leaders."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Religious authorities condemned my changes, and people I had taught no longer felt safe admitting they knew me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I looked for Sandy and our daughter in vain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No machine could deliver an answer from the place I wanted to find them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence came with news of the few young people still willing to stand beside us."
+        },
+        {
+          "speaker": "Clarence",
+          "text": "You can tell them what you would like to build next."
+        },
+        {
+          "speaker": "Clarence",
+          "text": "At present I think they need to know whether there is anywhere safe to sleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We left with the others for a cavern."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was still trying to think of something we could do that would restore the country as well as protect ourselves."
+        }
+      ]
+    },
+    {
+      "title": "A Victory in the Dark",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At the cavern Clarence and I sent out a message calling for a country governed differently from the one Arthur had left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had put into it every large hope I had carried since the day the sun disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I imagined people reading it in public and recognising that it was about them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Very few came to help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The young people with us began to doubt that they would ever see their families again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the king's former supporters approached us in force, we trusted the equipment we had made to hold them off."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We won the fight in the narrowest sense."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Many people died, and the survivors had no kingdom ready to welcome them out of the cavern."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One morning I was wounded while trying to help a man left behind after the fighting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence and the others took me back inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then the victory had made it harder for anyone to leave or to bring help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the dark, the difference between winning and being trapped became difficult to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman came asking to care for me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was glad somebody wanted to help enough to ask no questions about who was right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence learned too late that the visitor was Merlin in disguise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He claimed that he could make me sleep until the old world had passed away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I remember Clarence's face beside the bed while my eyelids grew heavy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clarence wrote the last part of the story while he still could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said he had trusted my advice for most of his life."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the end he was not sure whether he should follow me, wait for me, or return to the people who did not want our future."
+        }
+      ]
+    },
+    {
+      "title": "The Voice From Connecticut",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When I woke, all the voices I had known were gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I found the country changed by centuries."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had the sort of machines I had once wanted to bring to Arthur, yet it had built them without needing to remember my name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If I had seen those things before I went to Camelot, I would have felt right at home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now there was no place where I could stop missing home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was where Hank's account came to an end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I closed his manuscript and went up to see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was in bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he seemed to be speaking to me, but his voice softened and I understood that he believed Sandy was beside him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was asking where their daughter had gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had no answer that belonged inside his story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He talked for a while about the day he and Sandy had travelled together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He seemed to remember the heat, the dust, and the weight of the armour with more pleasure than the years when a title had made the whole court listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then his speech grew confused, and by morning he was dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I kept the manuscript."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Often afterwards I thought about our first meeting, before he lent the manuscript to me, when he stood beside the armour at Warwick and I mistook his memories for a joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Hank had wanted everybody in the past to see a future they could hardly imagine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he came back to his own age, he wanted one person to believe what he remembered of the past."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not go there with him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reading what he had left was the one thing I could still do."
+        }
+      ]
+    }
+  ]
+}

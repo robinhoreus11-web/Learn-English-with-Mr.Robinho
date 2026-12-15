@@ -1,0 +1,975 @@
+{
+  "id": "alice-wonderland",
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "source": "https://www.gutenberg.org/ebooks/11",
+  "summaryEn": "Alice follows a late rabbit and falls into Wonderland. Neither size nor rules stay the same for long, and almost everyone gives her advice. At the Queen's court, Alice finally has to decide which rules deserve her respect.",
+  "summaryAr": "تتبع أليس أرنباً متأخراً فتسقط في بلاد العجائب. لا يثبت فيها حجم ولا قاعدة، ويقدّم لها الجميع النصائح تقريباً. وفي محكمة الملكة، تختار أليس بنفسها أي القواعد تستحق الاحترام.",
+  "characters": [
+    {
+      "name": "Alice",
+      "descriptionEn": "A curious girl who gradually learns to challenge unfair rules.",
+      "descriptionAr": "فتاة فضولية تتعلم تدريجياً أن تعترض على القواعد الظالمة."
+    },
+    {
+      "name": "White Rabbit",
+      "descriptionEn": "A worried servant who is always running late.",
+      "descriptionAr": "خادم قلق يركض دائماً خوفاً من التأخر."
+    },
+    {
+      "name": "Cheshire Cat",
+      "descriptionEn": "A smiling cat that often leaves Alice with more questions.",
+      "descriptionAr": "قط مبتسم يترك أليس غالباً مع أسئلة أكثر."
+    },
+    {
+      "name": "Queen",
+      "descriptionEn": "A ruler who answers almost every problem by threatening people.",
+      "descriptionAr": "حاكمة تجيب عن كل مشكلة تقريباً بتهديد الآخرين."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "evidence",
+      "lemma": "evidence",
+      "pos": "noun",
+      "en": "Information that helps show whether something is true.",
+      "ar": "دليل",
+      "examples": [
+        "The photo was evidence.",
+        "They looked for more evidence."
+      ]
+    },
+    {
+      "word": "hedge",
+      "lemma": "hedge",
+      "pos": "noun",
+      "en": "A line of bushes grown close together.",
+      "ar": "سياج من الشجيرات",
+      "examples": [
+        "The ball went under the hedge.",
+        "A green hedge surrounds the garden."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "cupboards",
+      "lemma": "cupboard",
+      "pos": "noun",
+      "en": "Pieces of furniture with doors for storing things.",
+      "ar": "خزائن",
+      "examples": [
+        "The cups are in the cupboards.",
+        "We cleaned all the cupboards."
+      ],
+      "aliases": [
+        "cupboard"
+      ]
+    },
+    {
+      "word": "scratch",
+      "lemma": "scratch",
+      "pos": "noun",
+      "en": "A small cut or mark on a surface.",
+      "ar": "خدش",
+      "examples": [
+        "There was a scratch on his hand.",
+        "The table has a long scratch."
+      ],
+      "aliases": [
+        "scratches"
+      ]
+    },
+    {
+      "word": "shallow",
+      "lemma": "shallow",
+      "pos": "adjective",
+      "en": "Not deep.",
+      "ar": "ضحل",
+      "examples": [
+        "Dinah stayed in the shallow water.",
+        "We planted it in a shallow hole."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "distracted",
+      "lemma": "distract",
+      "pos": "verb",
+      "en": "Took attention away from something.",
+      "ar": "شتّت الانتباه",
+      "examples": [
+        "Music distracted me from my work.",
+        "The noise distracted the driver."
+      ],
+      "aliases": [
+        "distract",
+        "distracts"
+      ]
+    },
+    {
+      "word": "caterpillar",
+      "lemma": "caterpillar",
+      "pos": "noun",
+      "en": "A small long animal that will become a butterfly or moth.",
+      "ar": "يرقة فراشة",
+      "examples": [
+        "A green caterpillar ate the leaf.",
+        "We watched a caterpillar on the wall."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "quarrelled",
+      "lemma": "quarrel",
+      "pos": "verb",
+      "en": "Had an angry disagreement.",
+      "ar": "تشاجر أو اختلف بحدّة",
+      "examples": [
+        "They quarrelled over a game.",
+        "The sisters quarrelled and then made up."
+      ],
+      "aliases": [
+        "quarrel",
+        "quarreled"
+      ]
+    },
+    {
+      "word": "riddle",
+      "lemma": "riddle",
+      "pos": "noun",
+      "en": "A puzzle asked as a question with a surprising answer.",
+      "ar": "لغز",
+      "examples": [
+        "Can you solve this riddle?",
+        "The teacher read us a riddle."
+      ],
+      "aliases": [
+        "riddles"
+      ]
+    },
+    {
+      "word": "stems",
+      "lemma": "stem",
+      "pos": "noun",
+      "en": "The parts of plants that hold up leaves or flowers.",
+      "ar": "سيقان النباتات",
+      "examples": [
+        "The flowers have long stems.",
+        "He cut the stems under water."
+      ],
+      "aliases": [
+        "stem"
+      ]
+    },
+    {
+      "word": "witness",
+      "lemma": "witness",
+      "pos": "noun",
+      "en": "Someone who saw an event and can tell others what happened.",
+      "ar": "شاهد",
+      "examples": [
+        "A witness called the police.",
+        "The witness saw the accident."
+      ],
+      "aliases": [
+        "witnesses"
+      ]
+    },
+    {
+      "word": "guilty",
+      "lemma": "guilty",
+      "pos": "adjective",
+      "en": "Responsible for doing something wrong or against the law.",
+      "ar": "مذنب",
+      "examples": [
+        "The court found him guilty.",
+        "She was guilty of taking the bag."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "grunted",
+      "lemma": "grunt",
+      "pos": "verb",
+      "en": "To make a short, low sound in the throat.",
+      "ar": "أصدر صوتاً غليظاً قصيراً",
+      "examples": [
+        "Pigs grunt when they look for food.",
+        "He began to grunt as he lifted the bag."
+      ],
+      "aliases": [
+        "grunted"
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A reason to follow",
+      "titleAr": "سبب لتتبّع الأرنب",
+      "questionEn": "What makes Alice follow this rabbit instead of staying beside her sister?",
+      "questionAr": "ما الذي جعل أليس تتبع هذا الأرنب بدلاً من البقاء إلى جوار أختها؟",
+      "answerEn": "The rabbit has a watch and seems worried about being late. Curiosity wins over caution because Alice wants to know where a rabbit with a watch is going.",
+      "answerAr": "يحمل الأرنب ساعة ويبدو قلقاً من التأخر. يتغلّب الفضول على الحذر لأن أليس تريد أن تعرف إلى أين يذهب أرنب يرتدي ساعة."
+    },
+    {
+      "titleEn": "A fair rule",
+      "titleAr": "القاعدة العادلة",
+      "questionEn": "How does the trial show the difference between a rule and a fair rule?",
+      "questionAr": "كيف تُظهر المحاكمة الفرق بين القاعدة والقاعدة العادلة؟",
+      "answerEn": "The Queen wants to punish someone before the court decides what happened. A fair rule would ask the court to examine evidence first. Alice learns she can question an order that makes no sense.",
+      "answerAr": "تريد الملكة أن تعاقب شخصاً قبل أن تعرف المحكمة ما حدث. أما القاعدة العادلة فتطلب فحص الأدلة أولاً. وتتعلم أليس أن من حقها الاعتراض على الأمر الذي لا معنى له."
+    }
+  ],
+  "level": "B1",
+  "chapters": [
+    {
+      "title": "A Rabbit with a Watch",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Alice was trying to decide whether she was bored enough to make a chain of flowers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was warm by the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her sister was reading a book that had no pictures, and Alice could not imagine why anyone would read it by choice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A white rabbit hurried past without looking at either girl."
+        },
+        {
+          "speaker": "White Rabbit",
+          "text": "Oh, I'll be late again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice did not stand up until the Rabbit took a watch out of a pocket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had seen rabbits before, but she had never seen pockets on one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She followed him across the field and down a hole at the foot of a hedge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ground went away beneath her feet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She fell for what seemed like a very long time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The walls of the hole had shelves and cupboards, like an odd house built from the top down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice caught a jar as she passed, found it empty, and left it on another shelf."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wondered whether her sister would notice how long she had been gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Just then she landed in a pile of dry leaves, without a scratch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Rabbit disappeared around a corner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice followed and found a long room with locked doors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A small gold key lay on a glass table, but it fitted only a very little door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond it she could see a garden with cool water and bright flowers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doorway was too small for her head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the table she found a bottle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "First she checked that it did not say it was dangerous."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a drink she became small enough to enter, and then discovered the key was still on the table."
+        }
+      ]
+    },
+    {
+      "title": "A Sea Made of Tears",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Alice found a cake and ate some of it, hoping to grow just enough to reach the key."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, her head rose nearly to the ceiling."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had the key now, but the little door was further away than ever."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She cried so much that the floor turned into a shallow pool."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew that crying would not help, which made her cry harder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Rabbit hurried through the room again, carrying gloves and a fan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Alice spoke, he dropped them and ran away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice picked up the fan, and after a while she noticed she was shrinking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She threw the fan down just before she became small enough to disappear among the folds of her own dress."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She fell into the pool."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A mouse was swimming nearby."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Hoping to make friends, Alice asked it about cats, which had exactly the opposite effect."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Mouse swam away so quickly that Alice had to swim with both arms to catch up."
+        },
+        {
+          "speaker": "Alice",
+          "text": "I'm sorry."
+        },
+        {
+          "speaker": "Alice",
+          "text": "Tell me what you like talking about instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They reached dry land with a group of wet birds and animals."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Dodo proposed a race to dry their clothes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Everyone could start anywhere and run in any direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eventually the Dodo announced that everyone had won."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice gave out the sweets in her pocket as prizes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Mouse still looked unhappy and started to tell a story about why cats frightened him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice heard only part of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was looking over her shoulder, thinking of her own cat, Dinah."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she said Dinah's name aloud, the birds all found reasons to go home."
+        }
+      ]
+    },
+    {
+      "title": "The Rabbit's House",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Rabbit appeared again, looking for his gloves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took one look at Alice and thought she was his servant."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She tried to explain, but he told her to hurry to his house and fetch a clean pair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice was so surprised to be given orders by a rabbit that she went."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the Rabbit's little upstairs room she found some gloves and another bottle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time there was no sign."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took a sip anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By now she had started to think everything in this country changed her size, and she was right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A second later she had one arm out of the window and a foot up the chimney."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Rabbit came to his door but could not get it open."
+        },
+        {
+          "speaker": "White Rabbit",
+          "text": "Bill can go down the chimney and see who has got inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bill was a lizard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice heard him climbing up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She moved her foot and Bill went flying out again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the people in the garden threw little stones through the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stones turned into tiny cakes on the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice ate one and became small enough to run out past everyone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the wood an enormous puppy bent its head towards her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was only playing, but Alice was smaller than one of its paws."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She distracted it with a stick and slipped away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it stopped barking behind her, she sat down to think."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It would be useful to find something that let her choose how big she was instead of making her guess."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A blue caterpillar was sitting on a large mushroom, looking as if it had waited there all its life."
+        }
+      ]
+    },
+    {
+      "title": "Two Pieces of Mushroom",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Caterpillar looked down at Alice and asked who she was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Usually Alice found that an easy question."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Since breakfast she had been large, small and nearly lost inside a puddle of her own tears."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not feel as sure of the answer as she had that morning."
+        },
+        {
+          "speaker": "Alice",
+          "text": "I know who I was when I got up."
+        },
+        {
+          "speaker": "Alice",
+          "text": "I'm not certain I'm the same size long enough to explain who I am now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Caterpillar was not impressed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It listened a little longer and then told her that one side of its mushroom would make her taller, and the other side would make her shorter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice waited for it to explain which side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It went away without doing so."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The mushroom was round."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice stretched her arms around it and broke off two pieces."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her first bite made her so short that her chin touched her foot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A bite from the other piece made her neck shoot high among the trees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A pigeon saw her head moving between the leaves and shouted that she was a snake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice explained that she was a little girl."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was difficult for the pigeon to believe that while the rest of Alice was somewhere near the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After several careful bites, she got her neck back in the right place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thanked the Caterpillar in her mind, although she thought it could have explained things more clearly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put the two pieces in different pockets."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her size was still not fixed, but for the first time it was not entirely a matter of luck."
+        }
+      ]
+    },
+    {
+      "title": "Pepper, a Pig and a Smile",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Alice arrived at a house where she could hear plates breaking and a baby crying."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the kitchen, a cook was putting so much pepper into the soup that anyone who came near began to sneeze."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Duchess sat in the middle of the room with the baby on her knees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A large cat on the hearth smiled as if it rather liked the noise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Duchess had promised to play a game with the Queen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She handed the baby to Alice and went away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice took it outside to get some air."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As she walked, its nose grew round and its little hands became hard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It grunted twice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long she was carrying a young pig."
+        },
+        {
+          "speaker": "Alice",
+          "text": "I know what to do with a baby, but you might be happier in the woods."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She set it down, and it walked away without looking back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the smiling cat appeared on a branch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice asked which way she should go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Cat said that depended on where she wanted to end up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice wanted to get to a sensible place."
+        },
+        {
+          "speaker": "Cheshire Cat",
+          "text": "People here are rarely sensible."
+        },
+        {
+          "speaker": "Cheshire Cat",
+          "text": "That doesn't stop them from believing they are."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Cat pointed her towards a hare and a hat maker."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it began to disappear from its tail upwards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its smile stayed in the air for a moment after the rest of it was gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice wished she could keep just one small sign of the people she met, instead of always having to take their confusing directions with her."
+        }
+      ]
+    },
+    {
+      "title": "Tea That Never Ends",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The Hare and the Hatter were having tea at a large table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A small Dormouse was asleep between them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were many empty chairs, but the first thing the Hare said was that there was no room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice counted at least six empty places and sat down in one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Hatter asked a question which sounded like a riddle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice was ready to try an answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After she had spent a long time thinking about it, she discovered that the Hatter did not know the answer either."
+        },
+        {
+          "speaker": "Alice",
+          "text": "A real question should be worth asking, not just hard to answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Hatter told Alice that he and Time had quarrelled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was always six in the evening at that table, and six meant tea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they used a cup, they moved to another place instead of washing it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice looked at the dishes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could see why the end of the table was so far away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Dormouse woke up long enough to tell a story about three sisters who lived at the bottom of a well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice asked ordinary questions about their food and their house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The other guests spoke as though these questions were quite rude."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eventually she decided she had given the tea party enough of her time, though for the Hatter none at all had passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On her way back through the wood she found a door in a tree."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It led into the room with the glass table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put the key in her pocket before taking a bite of mushroom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time she fitted through the little door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last she could follow the path into the garden."
+        }
+      ]
+    },
+    {
+      "title": "The Queen's Game",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Three gardeners who looked like playing cards were painting white roses red."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had planted the wrong kind of roses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They kept working even when their paint ran down the stems, because the Queen was coming."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen arrived with a crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she learned what the gardeners had done, she demanded that they lose their heads."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice put the gardeners out of sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had a feeling that there would be many such orders before the Queen noticed that none had been carried out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen invited Alice to play croquet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In this version of the game the balls were hedgehogs and the sticks were flamingos."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Alice tried to hit a hedgehog, the bird turned its head to look at her and the hedgehog walked away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People pushed one another and played whenever they liked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen kept winning, although no one could have said what the rules were."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Cheshire Cat's head appeared above the players."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen gave orders about it, too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While the King and the servants argued about whether a head could be cut off when it had no body, the Cat disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice was sent to meet the Mock Turtle, who was sad over a school he had been to in the sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He and a Gryphon showed Alice parts of a dance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She preferred their strange dance to the game, because nobody wanted to punish her when she got the steps wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before they finished, a voice announced a trial."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen's tarts had been stolen, and everyone was needed in court."
+        }
+      ]
+    },
+    {
+      "title": "A Question for the Court",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The King was the judge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The prisoner was a young servant of the Queen, and the stolen tarts sat on a plate near him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice wished that somebody would ask how they could be stolen and still on the plate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "However, the first witness was the Hatter, who seemed too afraid even to say what he had been doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice began to grow again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time she stayed in her seat and listened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Rabbit read a piece of writing which did not name the prisoner or mention the tarts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The King was going to treat it as evidence, though he could not say what it proved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it was Alice's turn to speak."
+        },
+        {
+          "speaker": "Alice",
+          "text": "You can't decide what that means until you know who wrote it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The King told her that nobody over a certain height could stay in court."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice could see that he had made up this rule because she was getting taller."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not go out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Queen wanted the court to punish the prisoner immediately and decide later if he was guilty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice stood up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "All through the day she had tried to follow rules that changed while she was trying to learn them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The last rule was unfair in a way that even a child could see."
+        },
+        {
+          "speaker": "Alice",
+          "text": "You're only a pack of cards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The cards flew at Alice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She raised her hands and found her sister brushing loose leaves from her face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had been asleep by the river."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alice told her as much as she could remember."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she went home thinking about the garden, and how different things looked once she had stopped treating the Queen as someone she must obey."
+        }
+      ]
+    }
+  ]
+}

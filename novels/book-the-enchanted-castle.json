@@ -1,0 +1,1023 @@
+{
+  "id": "the-enchanted-castle",
+  "author": "E. Nesbit",
+  "title": "The Enchanted Castle",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/3536",
+  "summaryEn": "Three siblings and their new friend Mabel find a ring that makes make-believe real. They spend a holiday trying to control it and helping two adults find each other again.",
+  "summaryAr": "يجد ثلاثة إخوة وصديقتهم مابل خاتمًا يحوّل الخيال إلى حقيقة. يحاولون التحكم به طوال العطلة ويساعدون شخصين بالغين في العثور أحدهما على الآخر من جديد.",
+  "characters": [
+    {
+      "name": "Gerald",
+      "descriptionEn": "The older brother, who confidently leads the first exploration.",
+      "descriptionAr": "الأخ الأكبر ويقود الاستكشاف الأول بثقة."
+    },
+    {
+      "name": "Mabel",
+      "descriptionEn": "The housekeeper's niece, who pretends to be a princess.",
+      "descriptionAr": "قريبة مدبرة المنزل وتتظاهر بأنها أميرة."
+    },
+    {
+      "name": "Kathleen",
+      "descriptionEn": "Gerald and Jimmy's sister, who notices the consequences of wishes.",
+      "descriptionAr": "أخت جيرالد وجيمي، وتنتبه لعواقب الأمنيات."
+    },
+    {
+      "name": "Jimmy",
+      "descriptionEn": "The youngest explorer and an impatient tester of the ring.",
+      "descriptionAr": "أصغر المستكشفين ويستعجل تجربة الخاتم."
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A choice at the hill",
+      "titleAr": "اختيار عند التل",
+      "questionEn": "Why is the underground passage more interesting to the children than the road?",
+      "questionAr": "لماذا بدا الممر تحت الأرض للأطفال أكثر إثارة من الطريق؟",
+      "answerEn": "They already know where the ordinary road goes. A little daylight at the far end of the passage suggests a place they have not seen, and Gerald's story about a castle makes them want to explore it.",
+      "answerAr": "يعرفون بالفعل إلى أين يقود الطريق العادي. يوحي الضوء عند نهاية الممر بمكان لم يروه من قبل، وتشجّعهم حكاية جيرالد عن القلعة على استكشافه."
+    },
+    {
+      "titleEn": "What magic cannot decide",
+      "titleAr": "ما لا يستطيع السحر أن يقرره",
+      "questionEn": "What can the ring change, and what must the children leave to other people?",
+      "questionAr": "ما الذي يمكن للخاتم تغييره، وما الذي يجب على الأطفال تركه للآخرين؟",
+      "answerEn": "The ring can change how people look or bring them into the same place. It cannot decide what two people feel or what they should say. The children learn to offer a chance and then let others make their own choices.",
+      "answerAr": "يمكن للخاتم أن يغيّر مظهر الناس أو يجمعهم في مكان واحد. لكنه لا يستطيع أن يقرّر مشاعر شخصين أو ما ينبغي لهما قوله. ويتعلّم الأطفال أن يهيّئوا الفرصة ثم يتركوا للآخرين حرية الاختيار."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "passage",
+      "lemma": "passage",
+      "pos": "noun",
+      "en": "a narrow way through or between places",
+      "ar": "ممر",
+      "examples": [
+        "We walked through a passage.",
+        "The passage was dark."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "invisible",
+      "lemma": "invisible",
+      "pos": "adjective",
+      "en": "unable to be seen",
+      "ar": "غير مرئي",
+      "examples": [
+        "The stars were invisible.",
+        "The ink became invisible."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "jewellery",
+      "lemma": "jewellery",
+      "pos": "noun",
+      "en": "objects worn for decoration",
+      "ar": "مجوهرات",
+      "examples": [
+        "She kept her jewellery in a box.",
+        "He bought some jewellery."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "rehearsal",
+      "lemma": "rehearsal",
+      "pos": "noun",
+      "en": "practice before a performance",
+      "ar": "بروفة",
+      "examples": [
+        "The rehearsal ended at six.",
+        "They had a rehearsal."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "enchantment",
+      "lemma": "enchantment",
+      "pos": "noun",
+      "en": "the effect of a magic spell",
+      "ar": "سحر أو تعويذة",
+      "examples": [
+        "The enchantment ended.",
+        "The garden was under an enchantment."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "overhead",
+      "lemma": "overhead",
+      "pos": "adverb",
+      "en": "above one's head",
+      "ar": "فوق الرأس",
+      "examples": [
+        "A bird flew overhead.",
+        "We heard a plane overhead."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "sculptors",
+      "lemma": "sculptor",
+      "pos": "noun",
+      "en": "artists who make statues or shapes",
+      "ar": "نحّاتون",
+      "examples": [
+        "The sculptors used stone.",
+        "Several sculptors worked there."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "affairs",
+      "lemma": "affairs",
+      "pos": "noun",
+      "en": "matters or business needing attention",
+      "ar": "شؤون",
+      "examples": [
+        "He put his affairs in order.",
+        "She managed her own affairs."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "blindfolded",
+      "lemma": "blindfolded",
+      "pos": "adjective",
+      "en": "with one's eyes covered",
+      "ar": "معصوب العينين",
+      "examples": [
+        "He walked while blindfolded.",
+        "The player was blindfolded."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "district",
+      "lemma": "district",
+      "pos": "noun",
+      "en": "an area of a town or country",
+      "ar": "حيّ أو منطقة",
+      "examples": [
+        "They live in this district.",
+        "The district is quiet at night."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "persuaded",
+      "lemma": "persuade",
+      "pos": "verb",
+      "en": "convinced someone to do something",
+      "ar": "أقنع",
+      "examples": [
+        "I persuaded him to stay.",
+        "She persuaded us to wait."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "dusk",
+      "lemma": "dusk",
+      "pos": "noun",
+      "en": "the time when daylight begins to disappear",
+      "ar": "الغسق",
+      "examples": [
+        "We came home at dusk.",
+        "Lights appeared at dusk."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "tunnel",
+      "lemma": "tunnel",
+      "pos": "noun",
+      "en": "A passage that goes under the ground or through a hill.",
+      "ar": "نفق",
+      "examples": [
+        "The train went through a tunnel.",
+        "They found a tunnel under the wall."
+      ],
+      "examplesAr": [
+        "مرّ القطار عبر نفق.",
+        "وجدوا نفقاً تحت الجدار."
+      ]
+    },
+    {
+      "word": "take hold",
+      "lemma": "take hold",
+      "pos": "verb phrase",
+      "en": "To begin to have a strong effect.",
+      "ar": "يبدأ في التأثير بقوة",
+      "aliases": [
+        "taking hold",
+        "took hold",
+        "takes hold"
+      ],
+      "examples": [
+        "The idea began to take hold.",
+        "Fear started to take hold."
+      ],
+      "examplesAr": [
+        "بدأت الفكرة تترسّخ.",
+        "بدأ الخوف يسيطر."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Passage in the Hill",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Gerald, Kathleen and Jimmy could not go home in the school holidays because there was illness in the family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They stayed under the care of their French teacher."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gave them enough freedom to go out for a walk, although she did not expect them to find anything more unusual than flowers by the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took some lunch and began to explore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a while they left the road and went through a place where the bushes hung low."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beyond them they found an opening in a hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald went first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could see a little daylight at the other end, and this made the way seem possible, though the stone was cool and the floor a little wet."
+        },
+        {
+          "speaker": "Jimmy",
+          "text": "If you call this a tunnel, it ought to go somewhere."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "Stay near enough for me to hear you, then."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they came out, they found a garden unlike any place they knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The paths went past pools, stone figures and trees that had been cut into shapes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There stood a great house, which the children immediately decided to call a castle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody in the garden ordered them away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no sign to tell them whether they belonged there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald said a castle ought to have a person in it waiting to be rescued."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not fully believe this, but saying it made walking along a silent path more exciting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon they saw a girl lying very still in a place that seemed made for a sleeping princess."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not move until they came quite close."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she had been asleep for a hundred years."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She looked perfectly comfortable when she said it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald was ready to believe her for the length of a game, but Kathleen wondered whether a princess from a hundred years ago would wear shoes so much like her own."
+        }
+      ],
+      "reflections": [
+        {
+          "en": "Why is the underground passage more interesting to the children than the road?",
+          "ar": "لماذا وجد الأطفال الممر تحت الأرض أكثر إثارة من الطريق؟"
+        }
+      ]
+    },
+    {
+      "title": "The Princess Disappears",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The girl led them to rooms in the castle that were full of interesting things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her name was Mabel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She spoke as a princess ought to speak, and she knew where to find a ring."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That gave Gerald no reason to ask which of her other claims might be true."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The ring interested them more than all the other objects together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mabel said she could become invisible by putting it on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The others looked carefully to be sure they would catch the trick."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put the ring on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The place where she had been standing was empty."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "Mabel, say something."
+        },
+        {
+          "speaker": "Mabel",
+          "text": "I am right here."
+        },
+        {
+          "speaker": "Mabel",
+          "text": "Are you pretending you can't see me?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could hear her and touch her hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could not find any trick that would explain the sight of the empty floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mabel felt less pleased than she had expected."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The story about the princess had been pretend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was really the housekeeper's niece and had been playing by herself in the garden before the others arrived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But the disappearing was real."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first she could not get out of the difficulty by pulling the ring off."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had to stay out of sight until the magic let her appear again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children began to understand how uncomfortable it would be to go home and try to tell a grown person that an invisible girl needed supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald stopped calling the ring sensible things like a clever piece of jewellery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kathleen thought they ought to put it down and leave the castle, but they felt responsible for Mabel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They walked with her until she could be seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When at last her face appeared where it belonged, Jimmy laughed with relief."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody asked her to pretend that it had been easy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They still wanted to know what else the ring could do, but they no longer supposed a wish was the same as a game."
+        }
+      ]
+    },
+    {
+      "title": "A Real Difficulty",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The children wanted to understand the ring before using it again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Testing it seemed reasonable until they remembered that testing a wish meant living inside it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald tried invisibility himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He discovered that nobody will move aside for someone who cannot be seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If a door closes in front of him, it is his problem, not the door's."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was also able to follow people without being noticed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There might have been nothing to learn from it except how easily an invisible boy could make more trouble."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But he found himself near a real crime and saw what the people involved were doing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was difficult to decide how to use that knowledge without making the listener wonder how he had obtained it."
+        },
+        {
+          "speaker": "Jimmy",
+          "text": "Tell a policeman."
+        },
+        {
+          "speaker": "Gerald",
+          "text": "And when he asks why I was standing there without anybody seeing me?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did what they could with the facts and tried to leave the story about the ring out of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The distinction between seeing something and being believed was not one they had thought about before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Even after Gerald was visible again, he was not sure that all grown people would listen to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They began keeping a record of what happened after a wish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes the magic seemed to run by a rule, including a period of time during which they had to wait."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes the rule became clear only after they had made another mistake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kathleen's chief observation was that it mattered very much what they said, but that thinking more carefully did not make a careless wish go away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mabel and the others agreed not to pass the ring to a person who did not know about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The trouble was that they kept finding occasions which seemed to call for one small exception."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On those occasions the ring looked exactly as harmless as it had the first time."
+        }
+      ]
+    },
+    {
+      "title": "The Audience Stands Up",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The children wanted to put on a play."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A play in which nobody watches is only a rehearsal, so they made an audience out of whatever they could find."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They used old clothes and objects that might pass for heads when you did not look too closely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their figures did not look beautiful, but at first that was part of the joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then someone used the ring, and the joke came to life."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The figures stood, clapped and began to speak."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had made them without thinking about what it would be like to hear them ask questions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their clothes hung oddly on them, and the faces the children had built looked worse once they began to turn from side to side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of the figures wanted to know where it could get a room for the night."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another wished to be treated with respect, which was a reasonable request but a strange one to receive from an object that had not been able to move that morning."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "We must get them away from people before someone else sees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald tried speaking politely to the new arrivals."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was a little less sure of himself by then."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had never prepared a speech for inviting an audience home after a performance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mabel helped find a place where the figures could wait out of sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It took far more work to deal with the audience than it had taken to build it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the enchantment ended, the children did not cheer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They carried away the clothing and the pieces and looked carefully to see that not one of them could stand again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could still perform the play if they wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But they decided that a small audience of actual people, even people who did not clap very much, would be quite enough."
+        }
+      ]
+    },
+    {
+      "title": "A Few Inches Tall",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The ring sometimes seemed to change its sort of magic according to a person's words."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children thought this meant there was always a way to set a single problem right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It also meant that a person could make a new problem with one careless phrase."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found themselves taking more trouble over plain words like big and little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When one of the girls became small enough to need help among the ordinary objects of the house, the walls and furniture suddenly looked different."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Crossing a room took planning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A shoe set down carelessly could block the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The voices of friends sounded high overhead, and a person who meant to help could still do harm by moving too quickly."
+        },
+        {
+          "speaker": "Mabel",
+          "text": "Don't put me in a box just because I fit."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "I wasn't going to."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "But it is the one place where Jimmy won't tread on you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They found a safe place and took turns watching."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had to wait instead of making five new wishes at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald paced across the floor and wanted to do something more impressive."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The others persuaded him that keeping still and listening was exactly what the small person needed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later they learned how it felt when the ring changed age instead of size."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grown-up clothes, grown-up voices and grown-up troubles did not always come as a set."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was something comic in hearing a child speak in a voice that strangers obeyed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was something unpleasant in finding that looking older did not make it easier to deal with fear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When everything was right again, they went out into the garden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The castle stood where it had always stood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It looked almost more extraordinary without any magic moving visibly through it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A person could get lost in its paths without touching the ring at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From then on, the children began looking outside themselves for the reasons its powers might matter."
+        }
+      ]
+    },
+    {
+      "title": "The Garden After Dark",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On a later visit the children stayed in the garden after the ordinary visiting hours."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The light was different there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Stone figures that had been easy to laugh at by day stood in the dusk with clear faces and long shadows."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had learnt to notice whether a thing was moving before they went near it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long the figures did move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Whatever laws the ring obeyed, there seemed to be an older kind of magic on the grounds as well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The world imagined by the sculptors was near enough to walk into."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children listened and watched."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their earlier adventures had been full of people wanting to know what magic could give them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In this part of the garden, it was more important to find out what they were being shown."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "Shall we tell the others?"
+        },
+        {
+          "speaker": "Mabel",
+          "text": "Which others?"
+        },
+        {
+          "speaker": "Mabel",
+          "text": "The ones who think we invented the ring, or the ones who think we have already broken it?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They heard more about the castle and about Lord Yalding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His affairs had not always allowed him to live as the owner of such a place might be expected to live."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was also a person from long ago whom he wished to find again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children recognized in this story something like the problems that the ring could reveal even when it could not put them right by itself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The French teacher, whom they had known only as someone who decided when they must come back from walks, carried her own history as well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had once known Lord Yalding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had not looked closely enough at either of the adults to discover it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now the difference between an adventure of their own and a chance to help somebody else began to matter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not wish any more magic into the garden that evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They wanted to give the two people a chance to speak."
+        }
+      ]
+    },
+    {
+      "title": "A Meeting at the Castle",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Gerald liked the idea of arranging a meeting much better than waiting for two grown people to make one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But the friends had all seen the result of speaking for someone else."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They knew the ring could set up a scene without knowing which words ought to be spoken in it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They used what they had found out to bring Lord Yalding and the French teacher to the same place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The change in her face when she saw him was enough to show the children that they had not imagined the connection."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not look like a spell taking hold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In fact there was a long time when neither of the two adults said anything at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then they began talking about the years when they had been apart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There had been money troubles and mistaken ideas, as well as a great deal of waiting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children did not hear every word."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was one conversation they were glad to leave alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They walked to another part of the garden and tried not to appear too pleased with themselves."
+        },
+        {
+          "speaker": "Jimmy",
+          "text": "I thought it would be more like a rescue."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "Perhaps it is."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "They just don't need us to do the whole thing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eventually the people who owned the castle were able to make plans in which it would be a home instead of only a place to come and look at."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The fate of the ring was less important than it had first seemed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Whatever remained of its power, they could not use it to keep on deciding other people's lives."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before they went back, Mabel walked to the place where she had lain as a pretend princess."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stone had not moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The trees looked exactly the same."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But she felt rather differently about waiting to be rescued."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had found good friends by making up a story, and she had helped them best when she stopped pretending to know all the answers."
+        }
+      ]
+    },
+    {
+      "title": "A Road They Knew",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The walk back to their lodging took them past the hill where the passage began."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy wanted to go through once more, just to prove that they could reach the castle without any strange help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald said he could find the way blindfolded."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kathleen told him there was no need to prove that by trying it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They took the ordinary road instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was hot, and dust gathered on their shoes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A week earlier the road would have seemed the least interesting part of the whole district."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now they knew how easily something extraordinary could lie beyond a hedge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They also knew how much time it could take to put an extraordinary thing right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mabel did not come with them all the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They said goodbye at a gate and promised to meet again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody knew at first what to make of a goodbye with no flying, no disappearing and no person turned suddenly into something else."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a relief to be able to offer one another a hand and know that the hand would be visible."
+        },
+        {
+          "speaker": "Gerald",
+          "text": "When we tell the story, nobody will believe all of it."
+        },
+        {
+          "speaker": "Jimmy",
+          "text": "We could start with the audience that stood up."
+        },
+        {
+          "speaker": "Kathleen",
+          "text": "We could start with the people who found each other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They kept walking, each trying the story in a different order."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no rule about the right way to tell it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gerald liked the first sight of the strange garden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy liked the jokes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kathleen found that when she imagined the castle later, she remembered the look on the French teacher's face before she remembered the ring."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the turn in the road there was one last view of the trees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They stopped briefly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the castle went out of sight in the ordinary way, and they carried on home."
+        }
+      ]
+    }
+  ],
+  "chapterReflections": {
+    "1": [
+      {
+        "en": "Why is the underground passage more interesting to the children than the road?",
+        "ar": "لماذا وجد الأطفال الممر تحت الأرض أكثر إثارة من الطريق؟"
+      }
+    ]
+  }
+}

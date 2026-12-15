@@ -1,0 +1,1112 @@
+{
+  "id": "robinson-crusoe",
+  "title": "Robinson Crusoe",
+  "author": "Daniel Defoe",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/521",
+  "summaryAr": "يخرج روبنسون كروزو إلى البحر رغم تحذير أبيه. بعد أن تتحطم سفينته، يتعلم كيف يبني مأوى ويزرع طعامه ويعيش وحيدًا على جزيرة. تتغير عزلته حين يساعد رجلًا سمّاه فرايداي، ويكتشف أن النجاة ليست كل ما يحتاج أن يتعلمه. تعالج هذه النسخة العبودية وعلاقة القوة بوضوح، وتُبقي على مسار المغامرة.",
+  "characters": [
+    {
+      "name": "Robinson Crusoe",
+      "descriptionAr": "راوي المغامرة. فضولي وعنيد، يتعلّم الصبر والاعتماد على النفس، ويواجه أيضًا تناقضات قراراته.",
+      "descriptionEn": "The storyteller. Curious and stubborn, he learns patience and how to rely on himself, but he also has to face the contradictions in his own choices."
+    },
+    {
+      "name": "Friday",
+      "descriptionAr": "رجل ينجو بمساعدة كروزو. يعرف البحر والتيارات ويساعد كروزو على رؤية ما كان يغفله.",
+      "descriptionEn": "A man who escapes danger with Crusoe’s help. He understands the sea and its currents, and helps Crusoe notice things he has overlooked."
+    },
+    {
+      "name": "Xury",
+      "descriptionAr": "رفيق كروزو في الهروب الأول. شجاع وواسع الحيلة، ومصيره يطرح سؤالًا عن حق الآخرين في الاختيار.",
+      "descriptionEn": "Crusoe’s companion during his first escape. He is brave and resourceful, and what happens to him raises a question about who has the right to decide another person’s future."
+    },
+    {
+      "name": "The English captain",
+      "descriptionAr": "قبطان يستعيد سفينته بمساعدة كروزو وفرايداي، ثم يفي بوعده بإيصالهما إلى بلادهما.",
+      "descriptionEn": "A captain who recovers his ship with help from Crusoe and Friday and then keeps his promise to take them to England."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "scarcely",
+      "lemma": "scarcely",
+      "pos": "adverb",
+      "en": "hardly; only just",
+      "ar": "بالكاد",
+      "examples": [
+        "We had scarcely arrived when it rained.",
+        "I could scarcely hear her."
+      ]
+    },
+    {
+      "word": "ashore",
+      "lemma": "ashore",
+      "pos": "adverb",
+      "en": "onto or on land from the sea",
+      "ar": "إلى البرّ",
+      "examples": [
+        "The boat came ashore.",
+        "They carried the bags ashore."
+      ]
+    },
+    {
+      "word": "made for",
+      "lemma": "make for",
+      "pos": "phrasal verb",
+      "en": "went towards a place",
+      "ar": "اتّجه نحو",
+      "examples": [
+        "We made for the nearest town.",
+        "They made for the exit when the bell rang."
+      ]
+    },
+    {
+      "word": "took turns",
+      "lemma": "take turns",
+      "pos": "phrase",
+      "en": "do something one person after another",
+      "ar": "يتناوب",
+      "examples": [
+        "We take turns washing the cups.",
+        "They take turns at the wheel."
+      ]
+    },
+    {
+      "word": "raft",
+      "lemma": "raft",
+      "pos": "noun",
+      "en": "a flat floating structure used to travel or carry things on water",
+      "ar": "طوّافة",
+      "examples": [
+        "We crossed on a raft.",
+        "The raft carried two boxes."
+      ]
+    },
+    {
+      "word": "exposed",
+      "lemma": "expose",
+      "pos": "adjective",
+      "en": "not protected from something, such as wind or wave",
+      "ar": "مكشوف أو غير محمي",
+      "examples": [
+        "The hill is exposed to strong wind.",
+        "The plants were exposed to the cold."
+      ]
+    },
+    {
+      "word": "gone along",
+      "lemma": "go along",
+      "pos": "phrasal verb",
+      "en": "accept what others are doing, often without agreeing fully",
+      "ar": "يساير أو يجاري الآخرين",
+      "examples": [
+        "I went along with the plan.",
+        "She did not want to go along with them."
+      ]
+    },
+    {
+      "word": "withdrew",
+      "lemma": "withdraw",
+      "pos": "verb",
+      "en": "moved back or away from a place or situation",
+      "ar": "انسحب أو تراجع",
+      "examples": [
+        "They withdrew to a quiet room.",
+        "The dog withdrew behind the chair."
+      ]
+    },
+    {
+      "word": "rebellion",
+      "lemma": "rebellion",
+      "pos": "noun",
+      "en": "an attempt to resist or overthrow people in authority",
+      "ar": "تمرد",
+      "examples": [
+        "The crew planned a rebellion.",
+        "The rebellion ended that winter."
+      ]
+    },
+    {
+      "word": "prospered",
+      "lemma": "prosper",
+      "pos": "verb",
+      "en": "became successful, especially financially",
+      "ar": "ازدهر أو نجح",
+      "examples": [
+        "The market prospered after it moved.",
+        "Their farm prospered that year."
+      ]
+    },
+    {
+      "word": "vessel",
+      "lemma": "vessel",
+      "pos": "noun",
+      "en": "A large boat or ship.",
+      "ar": "سفينة أو مركب كبير.",
+      "examples": [
+        "A vessel waited near the harbour.",
+        "The rescue vessel arrived at noon."
+      ]
+    },
+    {
+      "word": "steering",
+      "lemma": "steer",
+      "pos": "verb",
+      "en": "Controlling the direction in which a boat or vehicle moves.",
+      "ar": "يُوجّه المركب أو العربية.",
+      "examples": [
+        "She was steering the boat.",
+        "Steering on ice can be difficult."
+      ]
+    },
+    {
+      "word": "supplies",
+      "lemma": "supplies",
+      "pos": "noun",
+      "en": "Things you need, such as food, tools or medicines.",
+      "ar": "مؤن ومستلزمات.",
+      "examples": [
+        "We carried supplies to the camp.",
+        "The boat brought medical supplies."
+      ]
+    },
+    {
+      "word": "barley",
+      "lemma": "barley",
+      "pos": "noun",
+      "en": "A grain used for food and drink.",
+      "ar": "شعير.",
+      "examples": [
+        "They grow barley on the farm.",
+        "I put barley in the soup."
+      ]
+    },
+    {
+      "word": "footprint",
+      "lemma": "footprint",
+      "pos": "noun",
+      "en": "The mark left by a foot on a surface.",
+      "ar": "أثر قدم.",
+      "examples": [
+        "We saw a footprint in the mud.",
+        "A footprint led towards the gate."
+      ]
+    },
+    {
+      "word": "currents",
+      "lemma": "current",
+      "pos": "noun",
+      "en": "Flows of water moving in a particular direction.",
+      "ar": "تيارات مائية.",
+      "examples": [
+        "Strong currents run through the bay.",
+        "The boat followed the currents."
+      ]
+    },
+    {
+      "word": "advantage",
+      "lemma": "advantage",
+      "pos": "noun",
+      "en": "A fact or situation that helps someone succeed.",
+      "ar": "ميزة بتساعد شخص ينجح.",
+      "examples": [
+        "Knowing the road gave her an advantage.",
+        "Our main advantage was time."
+      ]
+    },
+    {
+      "word": "exactly",
+      "lemma": "exactly",
+      "pos": "adverb",
+      "en": "In a completely correct or precise way.",
+      "ar": "بالضبط.",
+      "examples": [
+        "That is exactly what I mean.",
+        "The trip took exactly three hours."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Choice I Would Not Hear",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "My father kept his papers in a wooden box beside the window of our house in York."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon he closed the box and asked me to sit down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had heard that I was looking for a place on a ship."
+        },
+        {
+          "speaker": "Father",
+          "text": "You have a safe start in life and enough freedom to choose your work."
+        },
+        {
+          "speaker": "Father",
+          "text": "Why exchange that for danger?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I tried to tell him what it felt like to watch sails moving towards the open sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked me what I imagined I would find there that I could not find at home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had no answer, and I was too proud to admit it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I promised to think about what he had said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not long afterwards I went to Hull with a friend whose father owned a ship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had scarcely reached open water when the wind rose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The deck pitched so violently that I could not stand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As waves struck the side, I promised myself that if I ever saw land again, I would go straight home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the wind died down, my friend found me sitting in a corner with my eyes shut."
+        },
+        {
+          "speaker": "Friend",
+          "text": "You call that a storm?"
+        },
+        {
+          "speaker": "Friend",
+          "text": "Come and eat something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His laughter embarrassed me more than the storm had frightened me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the day ended I was ashamed of my promise instead of ashamed of breaking it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then came a second storm, worse than the first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another vessel helped take us off before our ship sank."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I reached the shore wet and exhausted, close enough to home to turn back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead I made for London, where a captain took me on a trading voyage to Africa."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He taught me how to keep accounts and find my way by the stars."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The voyage made me money, which I mistook for proof that I had been right all along."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After my captain died, I set out again with less experience than I thought I had."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Off the North African coast our ship was captured."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was taken to a port and forced to work for a man who had the power to sell me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only then did I begin to understand what it meant to have no choice at all."
+        }
+      ]
+    },
+    {
+      "title": "The Boat with Two People",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I worked for a long time near the harbour, where the fishing boats left before dawn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On good days the boat I worked on went far enough from shore for the town to disappear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was how I began to think about escape."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was not alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A boy named Xury watched the wind better than I did, and he was brave when there was work to be done."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we finally got away together in a small boat, neither of us knew where we would find fresh water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We took turns steering by night, when the sea was cooler."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Xury heard animals calling from the shore and asked whether it would be safer to stay close enough to land to see smoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said we should watch for people but not assume that every stranger would help."
+        },
+        {
+          "speaker": "Xury",
+          "text": "Then we should remember that every stranger does not mean us harm, either."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first I heard his words only as a reply to mine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Years later I remembered them as advice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We met people on the coast who gave us food and water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We could not speak one another's languages, but they pointed to the water jars and waited for us to understand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In time a Portuguese ship took us aboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its captain was generous to me, and I sold him the boat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I also agreed to let the captain take Xury into his service under an arrangement I had no right to make."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told myself at the time that the boy would be well treated."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That was not the same thing as asking whether his future should be mine to decide."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Brazil I learned to grow crops and obtained a plantation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once it started to bring me money, some other owners asked me to sail with them to Africa to buy enslaved people for their plantations."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew what loss of freedom felt like, yet I agreed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had become good at noticing injustice when it hurt me and poor at noticing it when it helped me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We sailed before dawn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our voyage ended not at a trading port, but against a bank of sand in a sea that did not care what anyone on board intended."
+        }
+      ]
+    },
+    {
+      "title": "One Person on the Sand",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "We had tried to reach shore in a small boat when a wave turned it over."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I remember the cold first, then a great pressure in my chest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I fought up towards the light, only to be pushed under again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When my feet finally touched the sand, I crawled as far as the dry ground and lay there listening for voices."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None came."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first I could only be glad that I was alive."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later I understood that I was waiting for men who would not come out of the water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I slept in a tree that night because I did not know what animals might come down to the beach."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the tide fell next morning, I saw the ship some distance away, still caught on the sand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I swam to it and climbed aboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The deck was empty, but there were dry supplies below."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I collected tools, clothing, food, a Bible and containers that might hold fresh water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I took as much as I could carry back on a rough raft, and for several days I returned for more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When another storm broke the ship apart, I had no reason left to keep watching it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I chose a place under a steep hill, where I could see the sea without being exposed on every side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A tent served as shelter while I built a fence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each time I carried a load through it, I had to put the load down and climb over."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was an awkward arrangement, but a gate would have given me something else to worry about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At dusk I climbed the hill to see whether the land continued on the far side."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Water shone in every direction."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had hoped against hope that I was on the coast of some larger country."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now I knew I was on an island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I went back down to the tent, I found a tall piece of wood and put a mark on it for the day I had come ashore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not tell anyone else where I was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At least I could tell myself when I had arrived."
+        }
+      ]
+    },
+    {
+      "title": "Learning the Island's Seasons",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In the first months I spent more time solving small problems than thinking about great ones."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it rained, I moved my tools before I moved my bed because I could manage without sleep more easily than without tools."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I made a table which leaned to one side and a chair I was afraid to sit on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the year was over, both had improved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon I noticed several young plants growing at the side of my shelter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They looked like barley, and I remembered shaking out a sack of grain from the ship there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I saved the few seeds and planted some of them early in the dry season."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nothing came up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was painful to wait another season, but I tried the remaining seeds at a wetter time, and this time they grew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I spent long hours turning my first real crop into bread."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The loaf was heavy and uneven, yet the smell of it made the place feel more like a house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I learned to store food for the rainy months and to keep goats near my shelter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While I worked I talked to a young parrot, until it learned to call my name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The first time I heard it do so from behind me, I turned around with more hope than sense."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "All I found was the bird, waiting to be fed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some evenings I read and made notes of what I had managed that day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One winter I became very ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was no good telling myself I had water in a jar three steps from the bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For one terrible morning those steps seemed as far away as the mainland."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I was strong enough to stand, I began leaving water and food in two different places."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wanted the next sick man on the island to have a better chance, even if he was only me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I built a canoe that was too heavy to move and had to leave it where I made it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I found a valley that was calmer than the coast and put up a second small shelter there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Year by year the island became a place I knew well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I never quite stopped watching the sea, but I was no longer waiting for it to provide every answer."
+        }
+      ]
+    },
+    {
+      "title": "The Footprint",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One morning I was making my way along a stretch of wet sand when I saw a bare footprint."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was so clear that I could see where the toes had pressed in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I examined the shore in both directions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A wave flattened the little ridges of sand near my feet, but the print was still beyond its reach."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I stood there long enough for the sound of the sea to begin to frighten me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Afterwards I told myself the footprint might be mine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went back to measure it against my own foot and found it larger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Whether there had been one visitor or twenty, I had lived for years without having to think about what another person might be doing on the island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a time I saw a threat in everything, even in the harmless movement of leaves."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I withdrew behind my fence and spoke so little that when I tried to call the goats, my voice sounded strange."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In time I understood that fear was doing very little to protect me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I began to observe the shore again, without assuming that anyone who landed had come for me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I saw boats on distant days and found evidence that people from the mainland had visited that part of the island before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not, and had never been, a world whose whole history began with my arrival."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The discovery made me ashamed of the simple name I had given it in my head: my island."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day several people came ashore with prisoners."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of the captives broke away and ran towards the place where I was watching."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He saw me and hesitated."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not tell what he thought his chances were if he came closer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment I remembered Xury listening beside me in a boat neither of us knew how to bring to safety."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I motioned to the running man to go behind me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Together we escaped up the slope, where I was able to keep him out of sight until the immediate danger had passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He studied my face, then pointed to the shore and shook his head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I shook mine as well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had not yet shared a word, but we agreed that we would not go back there that afternoon."
+        }
+      ]
+    },
+    {
+      "title": "A Second Voice",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When the man and I reached my shelter, he stood near the entrance instead of coming inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I put out water and a little bread and stepped back to give him room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He drank, then looked at the goats and asked a question in a language I did not understand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I laughed, and after a moment he laughed too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was an ordinary sound that I had almost forgotten."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In my old notes I called him Friday, for the day we met."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "What I wrote does not tell a reader what name he used before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That absence says more about what I chose to record than it says about the man himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As we learned to make ourselves understood, he showed me another way to read the water."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He pointed to currents where I had seen only waves, and told me about the country across the channel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was proud of the little canoe I had finally managed to get into the sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked at it, then pointed to the sky, where a wind was coming up from the wrong direction."
+        },
+        {
+          "speaker": "Friday",
+          "text": "We can repair a boat."
+        },
+        {
+          "speaker": "Friday",
+          "text": "We cannot repair the sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We stayed ashore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the months that followed we made plans for a larger crossing and discussed where we might stop on the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke of his father, whom he wanted to see again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I spoke about England so often that he asked if the river at York was bigger than his sea."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I said no, and he told me that then I should try to remember why I missed it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "More boats came before we could leave."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Among the prisoners they carried were a Spaniard and Friday's own father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We helped them reach shelter, and when Friday recognised his father, his careful words gave way to shouts of joy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The two rested and told us that other shipwrecked Europeans were on the mainland."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had as much reason as we did to hope for a safe passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We had enough food to receive them if we planned carefully."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Spaniard set out with Friday's father to find them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before they returned, a ship appeared in our bay, flying an English flag."
+        }
+      ]
+    },
+    {
+      "title": "The Captain Without a Ship",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I thought the English ship meant that all my waiting was over."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a boat set several men ashore, some of them tied."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The others walked away laughing, as if no one on the island could interfere."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I waited until they went out of sight before I spoke to the prisoners."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of them said he was the captain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His own crew had rebelled, and the men who had taken charge had brought him ashore with two companions."
+        },
+        {
+          "speaker": "Captain",
+          "text": "If I can get back on board, I will take you with me."
+        },
+        {
+          "speaker": "Captain",
+          "text": "But I cannot ask you to trust a promise from a man who has lost his ship."
+        },
+        {
+          "speaker": "Crusoe",
+          "text": "Nobody here can afford to wait for perfect promises."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Friday looked at me and asked what the captain had said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I told him word for word, then asked if he wanted to come with me if we succeeded."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said he did, but only when we had agreed how to leave word for his father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not approve of men throwing others away for their own advantage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could also remember having done something very like it when I was afraid for myself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The captain knew which sailors had planned the rebellion and which had simply gone along out of fear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That mattered more than how many men either side had."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long several of the crew agreed to help him return to the ship, provided that the others did not find out until it was too late to stop them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We led the prisoners back to our shelter, where Friday brought water and found dry clothing for the smallest man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The matter was settled at sea early the next morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not see clearly from the hill which men were in charge of the ship when it moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I heard the agreed signal and knew the captain had recovered it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the beach he shook my hand and told me he had meant what he said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the men who had rebelled chose to remain on the island rather than return to England."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We showed them where we kept tools and grain, and left a message for the Spaniard and Friday's father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Friday and I took one last look at the hill before the captain ordered the boat to leave."
+        }
+      ]
+    },
+    {
+      "title": "What I Carried Home",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "I left the island after more than twenty-eight years."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the deck my shelter was impossible to see, although I knew exactly where to look."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I carried a few objects with me, but I left behind the things I was proudest of making."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They might be of use to people on the island long after I had forgotten how I made them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Friday stood beside me and watched until the land disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no easy word for either of us to put in the place of goodbye."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I returned to England, I found that most of the people who had known me as a young man were dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had thought I might recognise every house on the road into York."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead I found that the streets I remembered and the streets in front of me had almost nothing to say to each other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I spent some time with my surviving family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "To them I was an old man with a story, not a missing boy who had finally opened the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "News from Portugal brought me to Lisbon once more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Portuguese captain who had rescued us many years before had kept records of my property in Brazil."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told me that the plantation had prospered in my absence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Money helped me support people I cared about, but my good fortune did not change what I had done to gain it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The old captain placed the record book between us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its pages were orderly, and I thought again of the wooden box beside my father's window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One thing a record cannot tell you is whether a man has learned what his own mistakes cost others."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later Friday and I returned together to England, finding dangers on the way that made old stories sound almost ordinary."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we were safe, I asked him what he remembered best of my island."
+        },
+        {
+          "speaker": "Friday",
+          "text": "The day you thought the parrot was a person."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was hurt for half a second, then I began to laugh."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the first time I had understood how funny my face must have looked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had thought my main achievement was to survive where no one knew my name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Perhaps it was as important that, after years of hearing my name from a bird, I had once again learned to listen to the answer a person gave."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Robinson Crusoe goes to sea despite his father’s warning. After his ship breaks apart, he learns to build shelter, grow food and live alone on an island. His life changes when he helps a man he calls Friday and discovers that survival is not the only thing he needs to learn. This adaptation keeps the adventure while dealing openly with slavery and unequal power.",
+  "reflections": [
+    {
+      "titleEn": "Pride after the storm",
+      "titleAr": "الكبرياء بعد العاصفة",
+      "questionEn": "Why does Crusoe feel ashamed of his promise to go home after the first storm, rather than ashamed of breaking it?",
+      "questionAr": "ليه كروزو اتكسف من وعده بالرجوع للبيت بعد العاصفة الأولى، بدل ما يتكسف من إنه ما وفّاش بالوعد؟",
+      "answerEn": "Once his friend laughs and treats the storm as ordinary, Crusoe wants to look brave more than he wants to keep his promise. His judgment changes because he feels embarrassed, not because the danger has changed.",
+      "answerAr": "لما صاحبه ضحك واتعامل مع العاصفة كأنها عادية، بقى أهم عند كروزو إنه يبان شجاع من إنه يوفّي بوعده. حكمه اتغيّر عشان اتكسف، مش عشان الخطر نفسه اتغيّر.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Whose footprint?",
+      "titleAr": "أثر قدم مين؟",
+      "questionEn": "Why is the footprint more than a warning of danger? Compare how Crusoe reacts to it at first with how he thinks about the island later.",
+      "questionAr": "ليه أثر القدم أكتر من مجرد تحذير من خطر؟ قارن رد فعل كروزو الأول بنظرته للجزيرة بعد كده.",
+      "answerEn": "At first, he sees the footprint as a threat to the space he considers his own. Later he realises other people knew the island before he arrived. The mark makes him question the difference between living somewhere and believing it belongs to him.",
+      "answerAr": "في الأول شاف أثر القدم كتهديد لمكان بيعتبره ملكه. بعد كده فهم إن ناس تانية عرفوا الجزيرة قبل ما يوصل. الأثر خلّاه يفكّر في الفرق بين إنه يعيش في مكان وإنه يفترض إن المكان بتاعه."
+    }
+  ]
+}

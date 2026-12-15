@@ -136,6 +136,11 @@
       for(const href of hashes){
         const shelf=by(href); if(shelf && !used.has(shelf)){used.add(shelf);section.append(shelf);}
       }
+      if(id==='rbpl-read') {
+        const novelCard=link('novels/',words('روايات إنجليزية B1–B2','English novels B1–B2','ইংরেজি উপন্যাস B1–B2','अंग्रेज़ी उपन्यास B1–B2'),false,'rbpl-text-link robinho-novels-link');
+        novelCard.setAttribute('aria-label',words('٣٠ رواية إنجليزية B1–B2 مع القراءة والصوت','30 English novels B1–B2 with read-along audio','পড়া ও অডিওসহ ৩০টি ইংরেজি উপন্যাস B1–B2','पाठ और ऑडियो के साथ 30 अंग्रेज़ी उपन्यास B1–B2'));
+        section.append(novelCard);
+      }
       if(id==='rbpl-practise') section.append(link('#review',words('افتح مراجعة اليوم','Open daily review','আজকের রিভিউ খুলুন','आज की समीक्षा खोलें'),false,'rbpl-text-link'));
       if(section.children.length>1)all.append(section);
     }

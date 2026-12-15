@@ -1,0 +1,1000 @@
+{
+  "id": "eight-cousins",
+  "author": "Louisa May Alcott",
+  "title": "Eight Cousins",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/2726",
+  "summaryEn": "Orphaned Rose Campbell joins a large family, grows close to her seven cousins and Phebe, and discovers what health, education and a home can mean to her.",
+  "summaryAr": "تنتقل روز كامبل اليتيمة إلى أسرة كبيرة، فتتقرّب من أبناء عمومتها السبعة ومن فيبي، وتكتشف معنى الصحة والتعلم والانتماء.",
+  "characters": [
+    {
+      "name": "Rose",
+      "descriptionEn": "An orphan finding confidence in a lively family.",
+      "descriptionAr": "فتاة يتيمة تكتسب الثقة وسط أسرة نابضة بالحياة."
+    },
+    {
+      "name": "Uncle Alec",
+      "descriptionEn": "A doctor and guardian who teaches by example.",
+      "descriptionAr": "طبيب ووصيّ يعلّم بالقدوة والتجربة."
+    },
+    {
+      "name": "Phebe",
+      "descriptionEn": "A kitchen worker with a fine voice who becomes Rose's friend.",
+      "descriptionAr": "فتاة تعمل في المطبخ ولها صوت جميل، وتصبح صديقة روز."
+    },
+    {
+      "name": "Mac",
+      "descriptionEn": "A book-loving cousin who learns to accept help.",
+      "descriptionAr": "ابن عم يحب الكتب ويتعلم قبول المساعدة."
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A song downstairs",
+      "titleAr": "أغنية في الطابق السفلي",
+      "questionEn": "Why might Phebe's singing catch Rose's attention?",
+      "questionAr": "لماذا قد يسترعي غناء فيبي انتباه روز؟",
+      "answerEn": "Rose has been listening to adults discuss her health, so the song is a welcome change. When she goes downstairs, Phebe treats her like a person with her own wishes, not only like a child everyone needs to worry about.",
+      "answerAr": "كانت روز تسمع الكبار يناقشون صحتها، فكان الغناء تغييراً يسعدها. وحين تنزل، تعاملها فيبي وكأن لها رغباتها الخاصة، لا مجرد طفلة يجب على الجميع القلق عليها."
+    },
+    {
+      "titleEn": "Learning to choose",
+      "titleAr": "تعلّم الاختيار",
+      "questionEn": "What changes in the way Rose speaks when adults discuss her future?",
+      "questionAr": "ما الذي يتغير في طريقة كلام روز عندما يناقش الكبار مستقبلها؟",
+      "answerEn": "At first she often does not know what to say when the adults ask about her. By the end she can give an answer in her own words. She still listens to advice, but the decision need not come from someone else.",
+      "answerAr": "في البداية لا تعرف روز غالباً ماذا تقول عندما يسألها الكبار عن حالها. وفي النهاية تستطيع أن تجيب بكلماتها الخاصة. ما زالت تصغي للنصيحة، لكن القرار ليس بالضرورة أن يأتي من شخص آخر."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "orphan",
+      "lemma": "orphan",
+      "pos": "noun",
+      "en": "a child whose parents have died",
+      "ar": "يتيم",
+      "examples": [
+        "The orphan found a home.",
+        "They helped an orphan."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "clatter",
+      "lemma": "clatter",
+      "pos": "noun",
+      "en": "a loud sound of hard things hitting",
+      "ar": "قرقعة",
+      "examples": [
+        "The plates made a clatter.",
+        "We heard a clatter outside."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "parcel",
+      "lemma": "parcel",
+      "pos": "noun",
+      "en": "something wrapped to carry or send",
+      "ar": "طرد",
+      "examples": [
+        "The parcel was heavy.",
+        "She opened a parcel."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "discipline",
+      "lemma": "discipline",
+      "pos": "noun",
+      "en": "training or control of one's habits",
+      "ar": "انضباط",
+      "examples": [
+        "It takes discipline to practise.",
+        "She showed discipline."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "privileges",
+      "lemma": "privilege",
+      "pos": "noun",
+      "en": "special advantages",
+      "ar": "امتيازات",
+      "examples": [
+        "They enjoyed several privileges.",
+        "Those privileges were new."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "slippery",
+      "lemma": "slippery",
+      "pos": "adjective",
+      "en": "difficult to stand on without sliding",
+      "ar": "زَلِق",
+      "examples": [
+        "The floor was slippery.",
+        "That path is slippery."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "shelves",
+      "lemma": "shelf",
+      "pos": "noun",
+      "en": "flat surfaces used to hold things",
+      "ar": "رفوف",
+      "examples": [
+        "The shelves held books.",
+        "He cleaned the shelves."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "scarcely",
+      "lemma": "scarcely",
+      "pos": "adverb",
+      "en": "almost not",
+      "ar": "بالكاد",
+      "examples": [
+        "She could scarcely hear.",
+        "We scarcely noticed it."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "persuade",
+      "lemma": "persuade",
+      "pos": "verb",
+      "en": "convince someone to do something",
+      "ar": "يقنع",
+      "examples": [
+        "He tried to persuade me.",
+        "Can you persuade her to come?"
+      ],
+      "aliases": []
+    },
+    {
+      "word": "privacy",
+      "lemma": "privacy",
+      "pos": "noun",
+      "en": "freedom from other people's attention",
+      "ar": "خصوصية",
+      "examples": [
+        "She needed privacy.",
+        "They gave him privacy."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "voyage",
+      "lemma": "voyage",
+      "pos": "noun",
+      "en": "a long journey, especially by sea",
+      "ar": "رحلة بحرية طويلة",
+      "examples": [
+        "The voyage took a month.",
+        "They planned a voyage."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "cheerful",
+      "lemma": "cheerful",
+      "pos": "adjective",
+      "en": "happy or showing hope",
+      "ar": "بشوش أو مبتهج",
+      "examples": [
+        "She stayed cheerful.",
+        "He gave a cheerful smile."
+      ],
+      "aliases": []
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Voice Downstairs",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Rose Campbell sat at an upstairs window on a wet day and watched the trees move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her father had died, and the house where her great-aunts lived felt very large."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They meant to make her happy, but sometimes they asked how she felt so often that she did not know what to say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was thirteen and had never made a home for herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she heard singing from the kitchen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The singer was working, judging by the clatter that came between lines."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose went down to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A girl named Phebe was busy over the stove."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was astonished that anyone wanted to hear her sing, because most people only wanted to know when she would finish her work."
+        },
+        {
+          "speaker": "Rose",
+          "text": "Where did you learn that song?"
+        },
+        {
+          "speaker": "Phebe",
+          "text": "I just heard it somewhere and liked the tune."
+        },
+        {
+          "speaker": "Phebe",
+          "text": "Would you like the whole of it?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose stayed to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Afterward they talked a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phebe did not look at her as if an orphan could not be expected to know what she wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was a relief."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the other rooms, the adults were discussing which member of the family ought to bring Rose up and what ought to be done about her health."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later Rose met her seven cousins together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their voices seemed louder than they needed to be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of them thought a girl would not like running, climbing or very noisy games."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others wanted to ask so many questions that there was no time to answer one before the next began."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the end Rose was tired, but the house was no longer quite as quiet as a place in which she would always be lonely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went upstairs and opened the window a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Below, the kitchen work was nearly finished."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The girl by the stove had begun to sing again."
+        }
+      ],
+      "reflections": [
+        {
+          "en": "Why does Phebe's singing catch Rose's attention?",
+          "ar": "لماذا استرعى غناء فيبي انتباه روز؟"
+        }
+      ]
+    },
+    {
+      "title": "Uncle Alec's Plan",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec arrived without acting as if Rose were a difficult parcel that had been left on the wrong doorstep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had travelled widely and was a doctor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to know how she slept, what she ate, and when she last did something simply because it gave her pleasure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "These questions did not sound much like school questions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They made Rose stop and think."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The aunts each had advice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One wanted Rose to be especially good at looking and behaving like a young lady."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another thought she ought to have more lessons."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec asked to try his own plan for a while."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted her to have plain food, comfortable clothes, time outdoors, regular sleep and work she understood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "More than anything, he wanted her to feel strong enough to choose useful things for herself."
+        },
+        {
+          "speaker": "Rose",
+          "text": "Will it be terribly hard?"
+        },
+        {
+          "speaker": "Uncle Alec",
+          "text": "Not all at once."
+        },
+        {
+          "speaker": "Uncle Alec",
+          "text": "You might start by eating a good breakfast and taking a walk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had expected to be told what was wrong with her in a long speech."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They went out together instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first she grew tired quite soon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec did not tell her to pretend she was stronger than she was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They rested, then walked home by a shorter path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he explained things about the way her body worked and why it needed movement and rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose was glad to be told the reasons."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still complained on a cold morning, and her uncle did not always have the right answer for her, but after several weeks the walks no longer felt like extra work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phebe noticed the difference when Rose came back with red cheeks and mud on her boots."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose used to hurry upstairs to hide the mud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time she stayed in the kitchen and talked until the boots were dry enough to clean."
+        }
+      ]
+    },
+    {
+      "title": "What Cousins Can Teach",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The boys were too different to be described as a group for very long."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Archie took responsibility when something difficult happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Charlie could make a plan sound twice as exciting as it had been a minute earlier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mac liked books so much that he sometimes forgot the world around him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The younger boys often cared more about getting outside than deciding whose plan they were following."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose listened to their ideas, and in time she had ideas of her own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could think of something to do when it rained besides sitting in a corner and waiting for everyone to become quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes the boys tried to persuade her that a thing was not for girls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes she tried it and discovered that it was not for her anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The difference was that she had been allowed to discover it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of their games meant climbing where the ground was rough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose was proud at first when she managed to keep up, then lost her footing and needed a hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not like needing it until a cousin needed the same thing farther on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She saw that each of them could be quick in one place and slow in another."
+        },
+        {
+          "speaker": "Charlie",
+          "text": "You won't tell everybody I nearly fell, will you?"
+        },
+        {
+          "speaker": "Rose",
+          "text": "If you won't tell everybody I fell first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they rested, they called down to the younger children and made sure there was room for them to get through safely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home the cousin who had been the quickest to run ahead was quite willing to carry somebody else's things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose discovered that helping him had not made her weaker, nor had being helped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening, Uncle Alec asked what she had learned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose said nothing at first about lessons."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him where the ground was slippery, who had spotted it first, and how they would all go a different way next time."
+        }
+      ]
+    },
+    {
+      "title": "A Patient for a Friend",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Mac had a serious problem with his eyes after being ill, and for a while he could not read."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a boy who was happiest with a good book, that seemed a great loss."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some people told him to be cheerful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose knew that telling someone to be cheerful was not the same as giving them something cheerful to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could listen, although some days he was tired and wanted silence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he was able, she read aloud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The first thing she tried was not quite what he wanted, so he told her how to find another book."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he sounded as if he expected her to be impatient."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not mind looking through the shelves, and they found something they both liked."
+        },
+        {
+          "speaker": "Mac",
+          "text": "I would turn the pages more quickly myself."
+        },
+        {
+          "speaker": "Rose",
+          "text": "You can tell me when to turn one."
+        },
+        {
+          "speaker": "Rose",
+          "text": "I can read faster if you prefer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not really want her to read faster."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted to be able to read alone, and he could not yet have what he wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They both understood this, so it became easier to laugh when she reached the wrong page."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose also took him outside when he was able to go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could hear birds that he had rarely noticed with a book in his hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People who visited often asked whether his eyes were better."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose asked whether two characters in the story would ever make friends."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Giving him something to think about outside his illness was a kind of care too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As his eyes improved, reading for himself became possible again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The things they had learned about each other did not disappear with his illness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day he brought Rose a book and said he would read the first chapter to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She sat down and let him do it."
+        }
+      ]
+    },
+    {
+      "title": "Clothes, Choices and Work",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Some relatives wanted Rose to wear things other fashionable girls wore."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a very pretty dress she was glad to put on until she discovered how hard it was to move in it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A lovely waist, she was told, took discipline."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec said she would have to decide what she wanted her clothes to let her do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not agree about every dress."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose wanted to look pretty, and she did not think it was foolish to enjoy a fine colour or a ribbon."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the same time she did not want to stand at the edge of a game because she could scarcely breathe or lift her arms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The choice did not have to be between being admired and looking as dull as a sack."
+        },
+        {
+          "speaker": "Rose",
+          "text": "I like the blue one."
+        },
+        {
+          "speaker": "Rose",
+          "text": "Can we make it so I can move?"
+        },
+        {
+          "speaker": "Uncle Alec",
+          "text": "Then I expect you'll wear it longer and enjoy it more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home Rose started learning work she could use."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought that it was more satisfying to make part of a meal than to be told she ought to be able to do it in some distant future."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not all the results were splendid."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once she forgot something on the stove and had to begin again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phebe helped her understand what she had done without making a great show of knowing more."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose thought about how often people wanted Phebe to do things for them, and how seldom they asked what Phebe wanted to learn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phebe had a voice that Rose thought more beautiful than any blue dress."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She also had ideas and questions of her own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Whenever they had time together, they helped each other with something."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Evenings that once had seemed very long began to feel too short."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose could hear boys in the hall, people in the kitchen, and sometimes Phebe singing after work."
+        }
+      ]
+    },
+    {
+      "title": "More Than Aunties' Advice",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "There was always an aunt who knew how Rose ought to behave, and quite often there was another aunt who thought the opposite."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of the hardest things Rose had to learn was how to listen to advice without mistaking every bit of it for an order."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was sometimes pleased by attention and sometimes tempted to show off."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At a party she enjoyed having people admire her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later she watched what happened when somebody younger was left by herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose remembered standing in the upstairs room before she heard Phebe sing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went over, asked a question, and stayed to listen to the answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody had told her to do it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At another time, she and her cousins talked about what they should do with privileges they had not earned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A warm room and a school lesson seemed ordinary if you had always had them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose had known what it was to lose a father and feel unhappy even in a comfortable home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not known what it was to wonder where work or food might come from tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Phebe understood such questions differently."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose thought that liking Phebe ought to mean taking her seriously, not doing every generous thing that occurred to her without asking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes the proper thing was to offer help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes it was to give her friend time and privacy to choose."
+        },
+        {
+          "speaker": "Rose",
+          "text": "What would you like if you could ask for it yourself?"
+        },
+        {
+          "speaker": "Phebe",
+          "text": "I should like to learn more."
+        },
+        {
+          "speaker": "Phebe",
+          "text": "But I don't want anybody thinking they have to be sorry for me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose tried to remember that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Feeling sorry for someone did not give you the right to choose her future."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Respect was harder to show than pity, but it made conversations with Phebe better."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could disagree and still finish the work side by side, perhaps singing the same tune afterward."
+        }
+      ]
+    },
+    {
+      "title": "A Place to Grow",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec took Rose on outings whenever the weather and the family's plans allowed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On one visit she went where ships could be seen and watched goods being carried from places she knew only from a map."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A name on a page could be difficult to remember."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After seeing people handle the goods and hearing where they came from, she could place the name much more easily."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at home she told the boys about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some wanted only to know whether the ships were large."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others asked what it would be like to leave home for a long voyage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose could imagine leaving for a visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The idea of leaving for good felt different now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first she had thought every house in the family looked like a place she might be sent."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now there were people she wanted to come back to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her uncle did not suggest that his method had made her perfect."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still lost her temper and still sometimes took the easy answer when a question was hard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were things she wanted to do better because they mattered to her, which was a different state from being afraid of being found wrong."
+        },
+        {
+          "speaker": "Uncle Alec",
+          "text": "If I had never told you what I hoped for, what would you want for yourself?"
+        },
+        {
+          "speaker": "Rose",
+          "text": "To be well enough to help."
+        },
+        {
+          "speaker": "Rose",
+          "text": "And to know enough not to make a mess of the help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The answer pleased him, although he warned her that people often make a little mess while learning anything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought of the morning she first tried to keep up with the cousins and the day she first read to Mac."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Both had been worth doing before she could do them well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As the period Uncle Alec had first asked for came to an end, the old question returned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose could now say what she wanted to do about her own home."
+        }
+      ]
+    },
+    {
+      "title": "Rose Answers",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When the family first discussed Rose's future, she had listened from outside a room and wished they would all stop saying her name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now they were prepared to hear what she wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could think of reasons to be fond of each aunt, even of the ones whose rules she did not wish to follow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had been kind to her in different ways."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Uncle Alec wanted the choice to be hers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That mattered to Rose almost as much as the answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had seen her when she was tired and lonely, and he did not need her to promise that she would be cheerful from now on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He cared more about what she would do when she was not cheerful at all."
+        },
+        {
+          "speaker": "Rose",
+          "text": "I want to stay with you, Uncle Alec, if you will keep me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said it plainly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could hear one of her aunts take a long breath."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then people started talking at once, and the sound was rather like the first afternoon she had met all seven boys."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time, instead of being afraid of the noise, Rose knew the person to whom each voice belonged."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not leave the aunts or the boys behind by making her choice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were all still her family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mac remained a person with whom she could talk quietly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Faster cousins remained people who could make her laugh."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "And there was Phebe, who would remain important however the household changed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rose went below later to find her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The kitchen windows were open, and she could hear the sound of work from the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was no longer only Phebe's voice she wanted to hear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to tell a friend what had happened and hear what the friend would say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went in without knocking, the way people do when they know they are coming home."
+        }
+      ]
+    }
+  ],
+  "chapterReflections": {
+    "1": [
+      {
+        "en": "Why does Phebe's singing catch Rose's attention?",
+        "ar": "لماذا استرعى غناء فيبي انتباه روز؟"
+      }
+    ]
+  }
+}

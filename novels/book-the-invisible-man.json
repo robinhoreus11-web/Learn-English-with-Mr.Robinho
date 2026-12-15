@@ -1,0 +1,1087 @@
+{
+  "id": "the-invisible-man",
+  "title": "The Invisible Man",
+  "author": "H. G. Wells",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/5230",
+  "summaryEn": "A man wrapped in bandages arrives at a village inn and refuses to show his face. Griffin, a scientist who has made himself invisible, wants both freedom from other people and power over them. A former colleague soon has to decide whether helping him means keeping his secret or protecting everyone else.",
+  "summaryAr": "رجل ملفوف بالضمادات بيوصل لنُزل في قرية ويرفض يورّي وشّه. جريفين، عالم قدر يخلي نفسه غير مرئي، عايز يتحرّر من الناس وفي الوقت نفسه يسيطر عليهم. زميل قديم لازم يقرر إذا كان يساعده بحفظ سره أو يحمي الناس منه.",
+  "characters": [
+    {
+      "name": "Griffin",
+      "descriptionEn": "A brilliant but impatient scientist. His discovery removes barriers without teaching him to respect other people.",
+      "descriptionAr": "عالم ذكي قليل الصبر. اكتشافه بيشيل الحواجز من طريقه، لكنه ما بيعلّموش احترام الناس."
+    },
+    {
+      "name": "Mrs Hall",
+      "descriptionEn": "The innkeeper. She tries to be fair to a strange guest, but she will defend her home and business.",
+      "descriptionAr": "صاحبة النُزل. بتحاول تكون عادلة مع ضيف غريب، لكن بتدافع عن بيتها ورزقها."
+    },
+    {
+      "name": "Thomas Marvel",
+      "descriptionEn": "A man Griffin forces to carry his things. He looks for a chance to escape.",
+      "descriptionAr": "رجل يجبره جريفين على حمل حاجته. بيدوّر على فرصة للهرب."
+    },
+    {
+      "name": "Dr Kemp",
+      "descriptionEn": "Griffin’s old colleague. He must decide what he owes a former friend and what he owes the town.",
+      "descriptionAr": "زميل جريفين القديم. لازم يوازن بين واجبه تجاه زميله وتجاه الناس."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "bandages",
+      "lemma": "bandage",
+      "pos": "noun",
+      "en": "cloth wrapped around part of the body to protect it",
+      "ar": "ضمادات",
+      "examples": [
+        "The nurse changed the bandage.",
+        "His hand was covered in bandages."
+      ],
+      "aliases": [
+        "bandaged"
+      ]
+    },
+    {
+      "word": "lodger",
+      "lemma": "lodger",
+      "pos": "noun",
+      "en": "someone who pays to stay in another person’s home",
+      "ar": "نزيل أو مستأجر غرفة",
+      "examples": [
+        "A lodger lives upstairs.",
+        "Our lodger moved out in June."
+      ],
+      "aliases": [
+        "lodgers"
+      ]
+    },
+    {
+      "word": "scattered",
+      "lemma": "scatter",
+      "pos": "verb",
+      "en": "spread things over an area without order",
+      "ar": "بعثر",
+      "examples": [
+        "The wind scattered the papers.",
+        "She scattered seeds over the ground."
+      ],
+      "aliases": [
+        "scatters",
+        "scattering"
+      ]
+    },
+    {
+      "word": "hold his tongue",
+      "lemma": "hold your tongue",
+      "pos": "idiom",
+      "en": "choose not to speak or reveal something",
+      "ar": "يمسك لسانه وما يتكلمش",
+      "examples": [
+        "I held my tongue during the argument.",
+        "He held his tongue about the surprise."
+      ],
+      "aliases": [
+        "held his tongue",
+        "hold your tongue",
+        "held her tongue"
+      ]
+    },
+    {
+      "word": "fugitive",
+      "lemma": "fugitive",
+      "pos": "noun",
+      "en": "someone who is trying to escape capture",
+      "ar": "هارب",
+      "examples": [
+        "The fugitive hid in an empty house.",
+        "The police were looking for a fugitive."
+      ],
+      "aliases": [
+        "fugitives"
+      ]
+    },
+    {
+      "word": "drew back",
+      "lemma": "draw back",
+      "pos": "phrasal verb",
+      "en": "moved away suddenly or cautiously",
+      "ar": "اتراجع لورا",
+      "examples": [
+        "She drew back when the dog barked.",
+        "We drew back from the edge."
+      ],
+      "aliases": [
+        "draws back",
+        "drawing back"
+      ]
+    },
+    {
+      "word": "on the counter",
+      "lemma": "on the counter",
+      "pos": "phrase",
+      "en": "on the long flat surface in a shop or kitchen",
+      "ar": "على الكونتر أو سطح المطبخ",
+      "examples": [
+        "Leave the keys on the counter.",
+        "The shopkeeper put the change on the counter."
+      ]
+    },
+    {
+      "word": "clinked",
+      "lemma": "clink",
+      "pos": "verb",
+      "en": "made short ringing sounds by touching",
+      "ar": "عمل رنّة من ملامسة حاجات صلبة",
+      "examples": [
+        "The coins clinked in his pocket.",
+        "The cups clinked on the tray."
+      ],
+      "aliases": [
+        "clink",
+        "clinks",
+        "clinking"
+      ]
+    },
+    {
+      "word": "settle the bill",
+      "lemma": "settle the bill",
+      "pos": "phrase",
+      "en": "pay all that you owe for a service",
+      "ar": "يدفع الحساب",
+      "examples": [
+        "We settled the bill after dinner.",
+        "Can I settle the bill now?"
+      ],
+      "aliases": [
+        "settled the bill",
+        "settling the bill"
+      ]
+    },
+    {
+      "word": "constable",
+      "lemma": "constable",
+      "pos": "noun",
+      "en": "a police officer of a lower rank",
+      "ar": "شرطي",
+      "examples": [
+        "A constable knocked at the door.",
+        "Ask the constable for directions."
+      ],
+      "aliases": [
+        "constables"
+      ]
+    },
+    {
+      "word": "breathless",
+      "lemma": "breathless",
+      "pos": "adjective",
+      "en": "needing to take more breaths, often after running",
+      "ar": "لاهث أو نفسه مقطوع",
+      "examples": [
+        "He arrived breathless.",
+        "The long climb left us breathless."
+      ],
+      "aliases": [
+        "breathlessly"
+      ]
+    },
+    {
+      "word": "dent",
+      "lemma": "dent",
+      "pos": "noun",
+      "en": "a hollow mark where something has been pressed in",
+      "ar": "انبعاج",
+      "examples": [
+        "The car door has a dent.",
+        "There was a dent in the cushion."
+      ],
+      "aliases": [
+        "dents",
+        "dented"
+      ]
+    },
+    {
+      "word": "take credit",
+      "lemma": "take credit",
+      "pos": "phrase",
+      "en": "claim praise for doing something",
+      "ar": "ينسب الفضل لنفسه",
+      "examples": [
+        "Don't take credit for her work.",
+        "She never takes credit for the whole team's effort."
+      ],
+      "aliases": [
+        "took credit",
+        "taking credit"
+      ]
+    },
+    {
+      "word": "reverse the change",
+      "lemma": "reverse the change",
+      "pos": "phrase",
+      "en": "return something to the way it was before",
+      "ar": "يعكس التغيير ويرجّع الوضع زي ما كان",
+      "examples": [
+        "We can still reverse the change.",
+        "The new rule was hard to reverse."
+      ],
+      "aliases": [
+        "reversed the change",
+        "reversing the change"
+      ]
+    },
+    {
+      "word": "at last",
+      "lemma": "at last",
+      "pos": "phrase",
+      "en": "finally, after a delay or difficulty",
+      "ar": "أخيرًا بعد انتظار",
+      "examples": [
+        "She arrived at last.",
+        "At last we found the key."
+      ]
+    },
+    {
+      "word": "make room",
+      "lemma": "make room",
+      "pos": "phrase",
+      "en": "create enough space for someone or something",
+      "ar": "وسّع مكان",
+      "examples": [
+        "They made room for us.",
+        "Make room for another chair."
+      ],
+      "aliases": [
+        "made room",
+        "making room"
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "What does he pay for?",
+      "titleAr": "هو بيدفع مقابل إيه؟",
+      "questionEn": "Why does Mrs Hall let the stranger keep his face covered even though she is uncomfortable?",
+      "questionAr": "ليه مسز هول سابت الغريب يغطي وشّه رغم إنها مش مرتاحة؟",
+      "answerEn": "He pays in advance, and at first she thinks he may have been injured. Both her work and her sympathy give her reasons not to demand an answer.",
+      "answerAr": "هو دفع مقدم، وهي افتكرت في البداية إنه ممكن يكون مصاب. شغلها وتعاطفها معاه خلّوها ما تضغطش عليه عشان يجاوب.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Who is invisible?",
+      "titleAr": "مين اللي مش مرئي؟",
+      "questionEn": "What do Griffin’s lost experiments and Marvel’s hidden notebooks show about knowledge and control?",
+      "questionAr": "تجارب جريفين الضايعة ودفاتره اللي مخبيها مارفل بيقولوا إيه عن العلم والسيطرة؟",
+      "answerEn": "The notebooks contain a discovery, but nobody can fully control what follows from it. Griffin cannot control the town, and Marvel cannot even read the notes he now possesses.",
+      "answerAr": "الدفاتر فيها اكتشاف، لكن محدش قادر يتحكّم في كل اللي بيترتب عليه. جريفين ما قدرش يسيطر على البلدة، ومارفل مش قادر يقرا الملاحظات اللي بقت معاه."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Room by the Fire",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Snow was falling across Iping when a stranger pushed open the door of the Coach and Horses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wore a heavy coat and a broad hat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His scarves hid his neck, dark glasses hid his eyes, and white bandages covered most of his face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Hall had not expected paying guests in such weather."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took the money he laid on the counter and sent for a fire."
+        },
+        {
+          "speaker": "Mrs Hall",
+          "text": "You can take off that wet coat now."
+        },
+        {
+          "speaker": "Mrs Hall",
+          "text": "I'll have it dry by supper."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "Leave it, please."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "I prefer to keep it on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said please as if it were the last polite word he had available."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Hall left him by the fire and came back carrying a tray."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the mirror above the fireplace she caught a glimpse of something white moving near his mouth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he turned, his scarf was in place again."
+        },
+        {
+          "speaker": "Mrs Hall",
+          "text": "Were you hurt, sir?"
+        },
+        {
+          "speaker": "Mrs Hall",
+          "text": "A doctor can come if you need one."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "The only thing I need is for people to knock before they come in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wondered what sort of accident might make a man so unwilling to be seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By morning she had heard that a large number of boxes were waiting for him at the station."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought they might contain clothes, or perhaps books for a long holiday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the boxes arrived, they clinked like a shop full of empty bottles."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before going down to check the kitchen, she paused by his door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had pulled the curtains across the window even though there was scarcely any light outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A warm room and a shut door were not unusual things for a traveller to want."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was the way he asked for both, as if the whole village meant him harm, that made her remember him afterwards."
+        }
+      ]
+    },
+    {
+      "title": "The Visitor's Work",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The contents of the boxes soon filled the stranger's room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were bottles in deep drawers and instruments balanced beside the tea things."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The village clockmaker came about a broken fitting and found him working with the curtains closed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he tried to open them, Griffin caught his sleeve with a gloved hand."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "I will let you know if I need more light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The clockmaker went home convinced the lodger had been badly burned."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Hall listened to the story, then told him not to repeat it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A person could be private without owing the village an explanation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, she grew tired of washing stains from sheets and finding pieces of glass under the table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon a bottle fell behind the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stranger shouted as if the broken object had been a living thing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back in the bar, people offered new reasons for his behaviour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One thought he was hiding from the police."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another thought he was writing a book that needed a great deal of ink."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Apart from the warmth of the stove, there were few reasons for them to go home and leave the mystery alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Griffin missed a payment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Hall reminded him of their agreement, and he promised to settle the bill when his money came."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That very night a local clergyman and his wife woke to the sound of someone moving in their study."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They went downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Papers lay scattered by the desk, and money was missing from a drawer, but no one stood between them and the open door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning, the stranger put coins on Mrs Hall's counter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not accuse him of anything she could not prove."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did ask where the money had come from."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His answer was so sharp that several people turned on their stools to listen."
+        }
+      ]
+    },
+    {
+      "title": "What Was Under the Bandages",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next morning the lodger's bedroom door stood open."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His clothes lay on the floor, but he was nowhere to be seen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Hall stepped inside with her husband."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A hat lifted from a chair without a hand touching it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It came straight at her, and the chair followed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They rushed back to the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The door closed in their faces."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put down the key she had brought and went downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the stranger rang for breakfast, she ignored the bell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At lunchtime he came to ask why nobody had answered him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By then a small crowd had gathered."
+        },
+        {
+          "speaker": "Mrs Hall",
+          "text": "We can discuss breakfast when you tell me how you got into your room."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "You will wish you had not asked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He pulled away his glasses and bandages."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people nearest him expected a scar or a wound."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They saw the window through the space where his head should have been."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone gave a cry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone else laughed because they could not yet fit what they saw into what they knew."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A constable came forward."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stranger took off his coat and the garments beneath it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each piece fell to the floor while the man inside it seemed to disappear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A stool slid across the room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The crowd opened a path for what it could not see, then closed round empty air."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time anyone thought to look down, the front door was already swinging."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the road outside, two fresh marks appeared in a patch of dust and then stopped at the grass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people of Iping had been afraid to look at the stranger's face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They now found it far worse to have nowhere to look at all."
+        }
+      ]
+    },
+    {
+      "title": "A Voice Finds a Carrier",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Thomas Marvel was sitting beside the road trying on a pair of boots that did not fit him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He heard a voice comment on his choice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He turned, saw nobody and decided somebody had spoken from behind a hedge."
+        },
+        {
+          "speaker": "Marvel",
+          "text": "Come out and show yourself, then."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "If I could do that, I would not need you."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A small stone moved near Marvel's hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another rolled down the bank although there was no wind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the voice gave its orders, pleasant talk turned into a warning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin wanted clothes, money, and the books he had left in Iping."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He needed a man who could be seen carrying them."
+        },
+        {
+          "speaker": "Marvel",
+          "text": "What if I say I am not your man?"
+        },
+        {
+          "speaker": "Griffin",
+          "text": "You can say it."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "You cannot do much about the answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marvel went back to the village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the inn, a group of men had entered the stranger's room and were trying to make sense of the notebooks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The notes were full of unfamiliar signs and observations."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While they argued, invisible hands pushed a book towards the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon Marvel was hurrying away with three volumes pressed against his chest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the days that followed, he learned what it meant to obey somebody he could not watch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes Griffin was at his shoulder; sometimes he only discovered Griffin was nearby when he tried to stop."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the road to Port Stowe he talked too freely about an invisible man to a sailor, then tried to take back the story."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After that he tried to hold his tongue."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time he reached Burdock, he was breathless and ready to risk another escape."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "An inn door was open."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Behind it were lamps, voices, and people who could see that he was afraid."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He chose the crowded room over the empty road."
+        }
+      ]
+    },
+    {
+      "title": "An Acquaintance in the Dark",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Doctor Kemp was upstairs writing when he noticed a man running in the street below."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He saw several others turn after him, then lost them round a corner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later he heard a disturbance near the inn and a shot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The town soon quietened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He went back to his work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Kemp went to his bedroom, there was blood on the handle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The bedclothes moved before him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A voice told him to shut the door."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "You know me, Kemp."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "We studied together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp did remember Griffin, though not as a voice in a seemingly empty room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He remembered a talented man who worked harder than everyone else and took ordinary disagreements personally."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked at the dent in the mattress and asked if he was hurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin had been wounded during the pursuit of Marvel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He needed food, a place to sleep, and somebody who would not run directly to the police."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp brought what he could and asked what had happened to his face."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "Nothing has happened only to my face."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "I changed the way the whole body meets light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp drew back a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was not something he had ever thought possible, but he could no longer pretend he was hearing a rumour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He watched the shape of a robe move across the bedroom as Griffin put it on and saw that the room was not empty at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin ate and fell asleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp read the newspaper accounts of Iping and the disturbance outside the inn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On a clean sheet of paper he wrote a short message to Colonel Adye, the chief of police."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he sat down to wait for daylight and listened to the man upstairs turn in his sleep."
+        }
+      ]
+    },
+    {
+      "title": "A Discovery and Its Price",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "In the morning Griffin began with the story of his research."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had studied why some materials blocked light and why others let it pass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He grew convinced that a living body could be changed so that people could see through it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke of months spent in a small room and of his fear that another scientist would take credit for his work."
+        },
+        {
+          "speaker": "Kemp",
+          "text": "Did you tell anyone what you were trying to do?"
+        },
+        {
+          "speaker": "Griffin",
+          "text": "I needed somebody to leave me alone, not somebody to take it away from me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin admitted he had taken money from his father to continue the experiments."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The money did not belong to his father, and the loss brought terrible consequences."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp waited for words of regret, but Griffin returned immediately to the day he made himself disappear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had expected London to become his private playground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead he was cold, hungry, and repeatedly hurt by people who did not know he was in their way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Snow and dirt made him easier to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If he wore clothes, the clothes could be seen; if he went without them, he had nowhere to be warm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had stolen the disguise he wore to Iping and hoped to work out how to reverse the change there."
+        },
+        {
+          "speaker": "Kemp",
+          "text": "Then work out how to reverse it."
+        },
+        {
+          "speaker": "Kemp",
+          "text": "I can understand that."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "I cannot go backwards now."
+        },
+        {
+          "speaker": "Griffin",
+          "text": "Look how much easier things become if people do not know where to look."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted Kemp to help him frighten the town into obedience and punish anyone who resisted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Suddenly the cold, the hunger and the bruises sounded to Kemp less like reasons and more like excuses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin leaned forward, waiting for a partner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, feet had begun to sound on the stairs."
+        }
+      ]
+    },
+    {
+      "title": "The Town Closes In",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Colonel Adye arrived at the worst possible moment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin heard him, guessed that Kemp had called for help, and forced his way out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time the door stopped shaking, the man in the robe had become a fugitive without a visible path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp and Adye warned the town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People had to stop thinking about how they might see Griffin and start noticing what he moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A door might answer a question; a trail on a dusty road might answer another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They also asked residents to work together instead of trying to catch him on their own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day a message came for Kemp."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin said the town was under his rule now and promised that Kemp would be the first to pay for opposing him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp showed it to Adye, then looked out at the row of houses and wished he had warned people sooner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A window broke downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Adye went outside and did not return to the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Kemp realised Griffin had entered the house, he escaped into the street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The street was full of workers heading home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He called to them because he could hear Griffin pursuing him, close enough that sometimes the footfalls seemed to belong to Kemp himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin caught him at the edge of the crowd."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People could not see whom Kemp was fighting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They could see where his coat pulled tight, and which way he fell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Several rushed closer, reaching towards the invisible man."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Fear that had kept people apart brought them together at last."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a few seconds Kemp could no longer tell who held his arms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the pressure lifted, and the struggling shape in the dust stopped moving."
+        }
+      ]
+    },
+    {
+      "title": "Notebooks Behind the Bar",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Kemp asked the people around him to make room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As they stepped away, a man's hand slowly became visible against the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then they saw a face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Griffin did not rise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The town had imagined many faces for its invisible enemy; in the end there was only one, and the people near him fell quiet when they saw it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For days afterwards, Burdock discussed what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some people wanted to know how invisibility was possible."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Others wanted to know if it could happen again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kemp could tell them much about what Griffin had attempted and very little about how to repeat it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who could have explained the notebooks was gone, and the books themselves had disappeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marvel had made a far better escape than he let people believe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In time he kept an inn of his own."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People came for a drink and paid extra attention to the way he told the story of his race through town."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they asked about Griffin's money, he smiled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they asked about the notebooks, he said he had never seen them again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After closing, he sometimes took three books from a secret place and opened one on a table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The strange marks never grew clearer, though he had all the time in the world to stare at them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He liked to imagine what he would do if he could understand every line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning he always returned the books to their hiding place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The town was glad to be rid of the man who could walk through it unseen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the inn, behind a wall where nobody had reason to look, his unfinished work still waited for someone with an idea of what it might buy."
+        }
+      ]
+    }
+  ]
+}

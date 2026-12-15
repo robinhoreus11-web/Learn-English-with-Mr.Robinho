@@ -1,0 +1,202 @@
+[
+  {
+    "id": "treasure-island",
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "level": "B2"
+  },
+  {
+    "id": "baskervilles",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "level": "B2"
+  },
+  {
+    "id": "anne-of-green-gables",
+    "title": "Anne of Green Gables",
+    "author": "L. M. Montgomery",
+    "level": "B2"
+  },
+  {
+    "id": "little-women",
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "level": "B2"
+  },
+  {
+    "id": "robinson-crusoe",
+    "title": "Robinson Crusoe",
+    "author": "Daniel Defoe",
+    "level": "B2"
+  },
+  {
+    "id": "secret-garden",
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "level": "B1"
+  },
+  {
+    "id": "black-beauty",
+    "title": "Black Beauty",
+    "author": "Anna Sewell",
+    "level": "B1"
+  },
+  {
+    "id": "railway-children",
+    "title": "The Railway Children",
+    "author": "E. Nesbit",
+    "level": "B1"
+  },
+  {
+    "id": "little-princess",
+    "title": "A Little Princess",
+    "author": "Frances Hodgson Burnett",
+    "level": "B1"
+  },
+  {
+    "id": "around-the-world",
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "level": "B1"
+  },
+  {
+    "id": "wizard-of-oz",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "level": "B1",
+    "coverAsset": "covers/wizard-of-oz.webp"
+  },
+  {
+    "id": "alice-wonderland",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "level": "B1",
+    "coverAsset": "covers/alice-wonderland.webp"
+  },
+  {
+    "id": "pollyanna",
+    "title": "Pollyanna",
+    "author": "Eleanor H. Porter",
+    "level": "B1",
+    "coverAsset": "covers/pollyanna.webp"
+  },
+  {
+    "id": "wind-in-willows",
+    "title": "The Wind in the Willows",
+    "author": "Kenneth Grahame",
+    "level": "B1",
+    "coverAsset": "covers/wind-in-willows.webp"
+  },
+  {
+    "id": "five-children-and-it",
+    "title": "Five Children and It",
+    "author": "E. Nesbit",
+    "level": "B1",
+    "coverAsset": "covers/five-children-and-it.webp"
+  },
+  {
+    "id": "heidi",
+    "title": "Heidi",
+    "author": "Johanna Spyri",
+    "level": "B1",
+    "coverAsset": "covers/heidi.webp"
+  },
+  {
+    "id": "the-phoenix-and-the-carpet",
+    "title": "The Phoenix and the Carpet",
+    "author": "E. Nesbit",
+    "level": "B1",
+    "coverAsset": "covers/the-phoenix-and-the-carpet.webp"
+  },
+  {
+    "id": "the-story-of-the-treasure-seekers",
+    "title": "The Story of the Treasure Seekers",
+    "author": "E. Nesbit",
+    "level": "B1",
+    "coverAsset": "covers/the-story-of-the-treasure-seekers.webp"
+  },
+  {
+    "id": "the-enchanted-castle",
+    "title": "The Enchanted Castle",
+    "author": "E. Nesbit",
+    "level": "B1",
+    "coverAsset": "covers/the-enchanted-castle.webp"
+  },
+  {
+    "id": "eight-cousins",
+    "title": "Eight Cousins",
+    "author": "Louisa May Alcott",
+    "level": "B1",
+    "coverAsset": "covers/eight-cousins.webp"
+  },
+  {
+    "id": "the-invisible-man",
+    "title": "The Invisible Man",
+    "author": "H. G. Wells",
+    "level": "B2",
+    "coverAsset": "covers/the-invisible-man.webp"
+  },
+  {
+    "id": "the-adventures-of-tom-sawyer",
+    "title": "The Adventures of Tom Sawyer",
+    "author": "Mark Twain",
+    "level": "B2",
+    "coverAsset": "covers/the-adventures-of-tom-sawyer.webp"
+  },
+  {
+    "id": "connecticut-yankee",
+    "title": "A Connecticut Yankee in King Arthur’s Court",
+    "author": "Mark Twain",
+    "level": "B2",
+    "coverAsset": "covers/connecticut-yankee.webp"
+  },
+  {
+    "id": "the-prisoner-of-zenda",
+    "title": "The Prisoner of Zenda",
+    "author": "Anthony Hope",
+    "level": "B2",
+    "coverAsset": "covers/the-prisoner-of-zenda.webp"
+  },
+  {
+    "id": "frankenstein",
+    "title": "Frankenstein; or, The Modern Prometheus",
+    "author": "Mary Shelley",
+    "level": "B2",
+    "coverAsset": "covers/frankenstein.webp"
+  },
+  {
+    "id": "northanger-abbey",
+    "title": "Northanger Abbey",
+    "author": "Jane Austen",
+    "level": "B2",
+    "coverAsset": "covers/northanger-abbey.webp"
+  },
+  {
+    "id": "cranford",
+    "title": "Cranford",
+    "author": "Elizabeth Cleghorn Gaskell",
+    "level": "B2",
+    "coverAsset": "covers/cranford.webp"
+  },
+  {
+    "id": "silas-marner",
+    "title": "Silas Marner",
+    "author": "George Eliot",
+    "level": "B2",
+    "coverAsset": "covers/silas-marner.webp"
+  },
+  {
+    "id": "moonstone",
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "level": "B2",
+    "coverAsset": "covers/moonstone.webp"
+  },
+  {
+    "id": "scarlet-pimpernel",
+    "title": "The Scarlet Pimpernel",
+    "author": "Baroness Orczy",
+    "level": "B2",
+    "coverAsset": "covers/scarlet-pimpernel.webp"
+  }
+]

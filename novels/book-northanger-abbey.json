@@ -1,0 +1,917 @@
+{
+  "id": "northanger-abbey",
+  "title": "Northanger Abbey",
+  "author": "Jane Austen",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/121",
+  "summaryEn": "Catherine Morland leaves her village for Bath, where new friendships teach her how easily confidence can be mistaken for honesty. Invited to an abbey, she finds that the clues she has read about in Gothic novels cannot explain the people she meets.",
+  "summaryAr": "تغادر كاثرين مورلاند قريتها إلى باث، حيث تكتشف أن الثقة في الكلام لا تعني الصدق. وحين تُدعى إلى دير قديم، تجد أن قرائن الروايات القوطية لا تفسر تصرفات الناس.",
+  "chapters": [
+    {
+      "title": "An Unlikely Heroine",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Catherine Morland was better at running down a hill than at sitting still for a portrait."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At seventeen she had ten brothers and sisters to talk to, and few neighbours of her own age."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Mrs Allen invited her to Bath, Catherine stood in the kitchen with the letter in her hand and asked how many dresses a person needed to have an adventure."
+        },
+        {
+          "speaker": "Mrs Morland",
+          "text": "As many as she can look after without asking other people to carry them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Bath was crowded."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At their first assembly, Catherine saw people dancing through the gaps between hats, but nobody would introduce her to a partner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Allen, who had dressed with great care, spent much of the evening protecting the edge of her gown."
+        },
+        {
+          "speaker": "Mrs Allen",
+          "text": "What a shame we know no one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next time the master of ceremonies introduced Catherine to Henry Tilney."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead of asking his new partner to admire him, he asked whether she wrote in a journal."
+        },
+        {
+          "speaker": "Henry",
+          "text": "You must give me a fair report tomorrow. I should like to read how clever I was, though I am prepared to be disappointed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine laughed before she could decide if this was the right thing to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He turned out to know more about the price of muslin than Mrs Allen expected of any gentleman."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the evening ended, Catherine imagined a letter describing every ordinary thing he had said."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning she went out in the hope of seeing him and did not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, Mrs Allen recognised an old school friend, Mrs Thorpe, who had daughters."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One of them was already coming towards Catherine with both hands open."
+        }
+      ]
+    },
+    {
+      "title": "A Friendship at Full Speed",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Isabella Thorpe scarcely gave Catherine time to say her name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the end of the morning she had called her a dear friend and promised never to keep anything important from her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine, who did not yet have a reason to doubt her, was grateful for such certainty."
+        },
+        {
+          "speaker": "Isabella",
+          "text": "Tell me you read novels. If you don’t, I shall have to start you at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Together they talked over a Gothic story in which a young woman had to escape through deserted rooms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Isabella explained that heroines in such books could trust no one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said this while telling Catherine to trust her completely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Catherine’s brother James arrived with Isabella’s brother John."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "James was very pleased to see his sister, but he watched Isabella as he spoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John Thorpe drove a small carriage and claimed it was quicker, cheaper and better than every carriage they passed."
+        },
+        {
+          "speaker": "John",
+          "text": "I can tell at a glance when I am being cheated."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine had not asked him whether he could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She watched him praise a horse he had just complained about, and decided that perhaps people in Bath changed their opinions more quickly than country people."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry returned with his sister Eleanor, who noticed Catherine waiting near a pillar and made space for her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They arranged a walk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine was particularly pleased that Eleanor told her she did not mind if they took a shorter route."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Isabella was less interested in Eleanor than in whether James would ask her to dance again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She pretended she had not seen him arrive, but she kept her eye on the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine noticed without understanding why."
+        }
+      ]
+    },
+    {
+      "title": "The Road out of Bath",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On the morning of the walk, rain threatened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine was already dressed when John arrived to say he had seen the Tilneys driving away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "James and Isabella were going to look at an old castle, he said, and had saved a seat for her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A castle was a poor replacement for friends, but Catherine climbed in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only a few minutes later she saw Henry and Eleanor walking towards Mrs Allen’s door."
+        },
+        {
+          "speaker": "Catherine",
+          "text": "Stop, please. They haven’t gone at all."
+        },
+        {
+          "speaker": "John",
+          "text": "They’ll be quite happy without you. We’re too far along now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had barely turned the corner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John carried on talking above the sound of the wheels, and no castle came into sight that day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home he said he had always thought the distance too great."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine wanted to explain to Eleanor, not to hide."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to the Tilneys’ rooms and said exactly what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eleanor invited her out again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Walking together, Henry and Catherine disagreed about novels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He read them with pleasure; she had been told intelligent men never did."
+        },
+        {
+          "speaker": "Henry",
+          "text": "Anyone who dislikes a good novel has my sympathy, unless I have to listen to them explain it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another outing was proposed by the Thorpes before the new walk could take place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When John announced that he had already cancelled for her, Catherine took her hat and went straight to the Tilneys to put it right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry listened while she caught her breath."
+        },
+        {
+          "speaker": "Catherine",
+          "text": "If I ever mean to change a plan, I’ll come to tell you myself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time nobody else spoke for her."
+        }
+      ]
+    },
+    {
+      "title": "An Invitation and an Engagement",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Isabella drew Catherine into a corner one afternoon and announced that James had asked her to marry him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She declared that money could not possibly matter between people who loved each other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine wrote to her parents in good spirits."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While they waited for an answer, she began to imagine Isabella visiting their village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The Morlands gave their consent and promised a reasonable income once James could take up a position."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Until then the couple would have to wait."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Isabella read the letter twice and asked whether James’s father understood the cost of keeping a house."
+        },
+        {
+          "speaker": "Isabella",
+          "text": "I only think of what is best for James."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon Captain Frederick Tilney began to pay her attention at dances."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine watched Isabella refuse to dance with him, then dance with him, all in the space of an evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she asked Henry whether his brother meant to marry Isabella, he said his brother’s manners were easier to admire from a distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "General Tilney, Henry and Eleanor’s father, took a particular interest in Catherine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He praised her taste before he found out what she liked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He invited her to stay with Eleanor at Northanger Abbey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine’s delight was so plain that she did not notice the General watching for a different kind of response."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John had encouraged him to think Catherine would inherit the Allens’ money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There had never been any such promise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine thought the General merely liked her company."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was pleased that an abbey could be her destination without anyone having to hold her against her will."
+        }
+      ]
+    },
+    {
+      "title": "The Cabinet in the Storm",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On their drive to Northanger, Henry amused Catherine by inventing a scene for her arrival."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be a storm, an old cabinet, a drawer that would not open and papers nobody wanted her to read."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told the story with such a solemn face that she decided to enjoy being frightened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The General showed her a dining room fitted with all the modern conveniences he admired."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At dinner he talked about his garden, his kitchen and his dinner hour."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time Catherine went upstairs, she could scarcely believe anyone in the house could keep a secret without first announcing when it would be served."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But there was a storm, and a cabinet too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She opened one door and found a little drawer inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It took several attempts to move it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it slid forward, she took out a packet of papers and set them beside her light."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The light went out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could hear wind in a tree, and the trunk seemed to shake against the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning she read the papers beside the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were old lists of washing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Two of the figures were sums for stockings."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "Did you sleep well?"
+        },
+        {
+          "speaker": "Catherine",
+          "text": "Well enough to see how foolish I can be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For most of the day she laughed at herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Eleanor showed her a portrait of her mother and said the General would rather they did not visit her old room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine saw how Eleanor lowered her voice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time they reached the stairs, her imagination was using that silence to build another story."
+        }
+      ]
+    },
+    {
+      "title": "What the Locked Room Could Not Say",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "General Tilney had not hidden his wife’s room, though Catherine had begun to think of it as hidden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he went out, she took the opportunity to see it without him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She expected a window that could not be opened or a mark on the floor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead there was a bright bedchamber and nothing to give a stranger an opinion about what its owner had suffered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry met her in the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine stammered when he asked what she had come to see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he understood, he did not laugh."
+        },
+        {
+          "speaker": "Henry",
+          "text": "My mother was ill. My brother and I saw her before she died. What did you imagine had happened here?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine admitted enough to be ashamed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry asked her to look for reasons stronger than a resemblance to a book."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She returned to her room and put away the Gothic novel she had brought."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But she could not so easily put away her fear that Henry no longer thought well of her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day he spoke to her as he had spoken before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She began to understand that an unfair thought need not become an excuse to avoid the person she had wronged."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A letter from James brought a different disappointment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His engagement had ended after Isabella grew close to Frederick."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Frederick in turn left Isabella, she wrote to Catherine, minimised what she had done and asked her to speak to James on her behalf."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine read the letter slowly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time she did not need a hidden document to tell her something was wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Isabella had written it herself."
+        }
+      ]
+    },
+    {
+      "title": "An Unexpected Departure",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Henry had gone to his own home nearby when the General returned from a journey late one evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eleanor came to Catherine’s room not long afterwards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her father, she said, insisted that Catherine leave early next morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be no servant to travel with her."
+        },
+        {
+          "speaker": "Catherine",
+          "text": "Have I done something I can put right?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "No. If it were possible for me to go with you, I would already be packing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They did not sleep much."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine had not prepared for a long journey and would have been short of cash had Eleanor not quietly come to her aid."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They parted at the door without a chance to speak freely."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Alone in the carriage, Catherine looked for an explanation she could test."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not accused the General to his face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not insulted Eleanor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The road was a long one to travel with nothing but guesses for company."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought of how easily she had imagined a terrible story about his wife and how simply he had now done a cruel thing in plain sight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her parents greeted her with surprise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her mother found it almost unbelievable that the General had turned her out without asking whether she could afford the journey."
+        },
+        {
+          "speaker": "Mrs Morland",
+          "text": "People who can afford ten carriages might have made room for one passenger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Catherine knew it was not only the journey that had made her unhappy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She missed Eleanor and had no reason to expect to see either Tilney again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The noise of the family house was familiar and dear to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a few days, it could not quite reach her."
+        }
+      ]
+    },
+    {
+      "title": "An Ending without a Secret",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Henry appeared at the Morlands’ door and asked whether Catherine would walk with him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was too pleased to ask why until they had gone some distance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he told her he had quarrelled with his father at Northanger and come to tell her what he intended to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "General Tilney had met John Thorpe again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John, angry that Catherine had not admired him, had now described her family as poor and beneath notice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The General had believed this story as readily as he believed the earlier one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had judged Catherine by a fortune she had never had."
+        },
+        {
+          "speaker": "Henry",
+          "text": "If you will have me, I don’t intend to wait until my father learns to count differently."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her parents were pleased with Henry, but they did not want a marriage that would permanently separate him from his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The couple waited."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Eleanor eventually married a man her father considered wealthy enough, and she helped persuade the General to consent."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once he learned that Catherine’s family was neither impoverished nor dishonest, he accepted a marriage he had done his best to prevent."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Catherine thought back to the abbey, she remembered the washing lists with more humour than shame."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Henry had helped her notice how weak her evidence had been."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She in turn could tell him which things she had seen clearly: his father valued money above kindness, and Eleanor deserved better than to be ashamed of him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still read novels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had not stopped liking dark passages and secret doors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had simply become less willing to let a story about a person take the place of getting to know them."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "assembly",
+      "lemma": "assembly",
+      "pos": "noun",
+      "en": "a formal social gathering, often with dancing",
+      "ar": "اجتماع اجتماعي رسمي قد يشمل الرقص",
+      "examples": [
+        "The orchestra played at the assembly.",
+        "She met her old friend at an assembly."
+      ]
+    },
+    {
+      "word": "consent",
+      "lemma": "consent",
+      "pos": "noun",
+      "en": "permission or agreement",
+      "ar": "موافقة أو إذن",
+      "examples": [
+        "He asked for her consent before using the photo.",
+        "They needed their parents’ consent."
+      ]
+    },
+    {
+      "word": "stammered",
+      "lemma": "stammer",
+      "pos": "verb",
+      "en": "spoke with repeated sounds or sudden pauses",
+      "ar": "تلعثم أو توقف أثناء الكلام",
+      "examples": [
+        "He stammered when asked his name.",
+        "I sometimes stammer when I speak too quickly."
+      ],
+      "aliases": [
+        "stammer"
+      ]
+    },
+    {
+      "word": "portrait",
+      "lemma": "portrait",
+      "pos": "noun",
+      "en": "a picture of a person",
+      "ar": "صورة لشخص",
+      "examples": [
+        "A portrait of her father hung on the wall.",
+        "The artist started a new portrait."
+      ]
+    },
+    {
+      "word": "muslin",
+      "lemma": "muslin",
+      "pos": "noun",
+      "en": "a light cotton cloth",
+      "ar": "قماش قطني خفيف",
+      "examples": [
+        "She bought a metre of muslin.",
+        "The baker covered the bowl with muslin."
+      ]
+    },
+    {
+      "word": "deserted",
+      "lemma": "deserted",
+      "pos": "adjective",
+      "en": "empty because people have left",
+      "ar": "مهجور أو خالٍ من الناس",
+      "examples": [
+        "The street was deserted after midnight.",
+        "They entered a deserted station."
+      ]
+    },
+    {
+      "word": "at a glance",
+      "lemma": "at a glance",
+      "pos": "phrase",
+      "en": "with one very quick look",
+      "ar": "من نظرة واحدة سريعة",
+      "examples": [
+        "He knew at a glance that the door was open.",
+        "I could see the difference at a glance."
+      ]
+    },
+    {
+      "word": "carriage",
+      "lemma": "carriage",
+      "pos": "noun",
+      "en": "a vehicle pulled by horses",
+      "ar": "عربة تجرّها الخيل",
+      "examples": [
+        "The bride arrived in a carriage.",
+        "The carriage crossed the bridge slowly."
+      ]
+    },
+    {
+      "word": "engagement",
+      "lemma": "engagement",
+      "pos": "noun",
+      "en": "an agreement to get married",
+      "ar": "خطوبة أو اتفاق على الزواج",
+      "examples": [
+        "They announced their engagement.",
+        "Their engagement lasted a year."
+      ]
+    },
+    {
+      "word": "conveniences",
+      "lemma": "convenience",
+      "pos": "plural noun",
+      "en": "things that make ordinary life easier",
+      "ar": "وسائل راحة تجعل الحياة اليومية أسهل",
+      "examples": [
+        "The house has all the usual conveniences.",
+        "The hotel lists its conveniences online."
+      ],
+      "aliases": [
+        "convenience"
+      ]
+    },
+    {
+      "word": "solemn",
+      "lemma": "solemn",
+      "pos": "adjective",
+      "en": "very serious and not smiling",
+      "ar": "جاد جدًا دون ابتسام",
+      "examples": [
+        "He became solemn when he heard the news.",
+        "The teacher gave us a solemn warning."
+      ]
+    },
+    {
+      "word": "minimised",
+      "lemma": "minimise",
+      "pos": "verb",
+      "en": "made something seem less serious or important",
+      "ar": "هوّن من شأن شيء أو من خطورته",
+      "examples": [
+        "The report minimised the risk.",
+        "She never minimised his pain."
+      ],
+      "aliases": [
+        "minimise"
+      ]
+    },
+    {
+      "word": "insisted",
+      "lemma": "insist",
+      "pos": "verb",
+      "en": "stated firmly that something must happen",
+      "ar": "أصرّ على حدوث شيء",
+      "examples": [
+        "He insisted that we take an umbrella.",
+        "I insisted on paying for lunch."
+      ],
+      "aliases": [
+        "insist"
+      ]
+    },
+    {
+      "word": "short of cash",
+      "lemma": "short of cash",
+      "pos": "phrase",
+      "en": "without enough money available",
+      "ar": "لا يملك ما يكفي من النقد",
+      "examples": [
+        "She was short of cash on the trip.",
+        "I’m short of cash until Friday."
+      ]
+    },
+    {
+      "word": "impoverished",
+      "lemma": "impoverished",
+      "pos": "adjective",
+      "en": "extremely poor",
+      "ar": "شديد الفقر",
+      "examples": [
+        "The flood left some families impoverished.",
+        "She taught in an impoverished town."
+      ]
+    },
+    {
+      "word": "caught her breath",
+      "lemma": "catch one’s breath",
+      "pos": "idiom",
+      "en": "paused briefly to breathe normally again",
+      "ar": "توقفت لحظة لتلتقط أنفاسها وتتنفس طبيعيًا من جديد",
+      "examples": [
+        "She caught her breath at the top of the hill.",
+        "Let me catch my breath before I answer."
+      ],
+      "aliases": [
+        "catch her breath",
+        "catch my breath",
+        "catch your breath",
+        "caught his breath"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Catherine Morland",
+      "descriptionEn": "An enthusiastic reader who learns to test her assumptions.",
+      "descriptionAr": "قارئة متحمسة تتعلم أن تختبر افتراضاتها."
+    },
+    {
+      "name": "Henry Tilney",
+      "descriptionEn": "An observant man whose humour helps Catherine think more carefully.",
+      "descriptionAr": "شاب فطن يساعد كاثرين بفكاهته على التفكير بتأنٍّ."
+    },
+    {
+      "name": "Eleanor Tilney",
+      "descriptionEn": "Henry’s considerate sister, who offers Catherine a genuine friendship.",
+      "descriptionAr": "شقيقة هنري المتفهمة وتقدم لكاثرين صداقة صادقة."
+    },
+    {
+      "name": "Isabella Thorpe",
+      "descriptionEn": "A quick friend who gives more attention to advantage than loyalty.",
+      "descriptionAr": "صديقة سريعة التقرب، تفضّل مصلحتها على الوفاء."
+    },
+    {
+      "name": "General Tilney",
+      "descriptionEn": "A controlling father who mistakes wealth for worth.",
+      "descriptionAr": "أب متسلّط يخلط بين الثروة والقيمة الإنسانية."
+    }
+  ],
+  "reflections": [
+    {
+      "titleEn": "What does Henry ask?",
+      "titleAr": "ماذا يسأل هنري؟",
+      "questionEn": "Why is Catherine surprised by Henry’s questions?",
+      "questionAr": "لماذا تستغرب كاثرين أسئلة هنري؟",
+      "answerEn": "He jokes about how she might describe him and talks about clothing prices; he does not simply ask her to admire him.",
+      "answerAr": "يمزح بشأن وصفها له ويتحدث عن أسعار القماش بدلًا من محاولة إثارة إعجابها.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Real cruelty",
+      "titleAr": "القسوة الحقيقية",
+      "questionEn": "How does the General’s real behaviour differ from Catherine’s early suspicion?",
+      "questionAr": "كيف يختلف سلوك الجنرال الحقيقي عن ظن كاثرين الأول؟",
+      "answerEn": "He has not imprisoned his wife, but he does send a young guest away alone because he thinks she is poor. One danger is invented; the other only requires selfishness.",
+      "answerAr": "لم يسجن زوجته، لكنه يطرد ضيفة شابة وحدها حين يظن أنها فقيرة. الخطر الأول متخيّل والثاني نتيجة الأنانية."
+    }
+  ]
+}

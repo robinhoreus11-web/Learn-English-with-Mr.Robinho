@@ -1,0 +1,1062 @@
+{
+  "id": "little-princess",
+  "title": "A Little Princess",
+  "author": "Frances Hodgson Burnett",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/146",
+  "summaryAr": "تنتقل سارا كرو إلى مدرسة داخلية في لندن. حين تفقد والدها ويظن الجميع أنها فقدت ثروتها، تصبح خادمة في المدرسة، لكن خيالها وكرمها وصديقاتها يساعدونها على الصمود حتى تظهر الحقيقة.",
+  "characters": [
+    {
+      "name": "Sara",
+      "descriptionAr": "تلميذة تفقد مكانتها وتتمسك بالكرم والخيال.",
+      "descriptionEn": "A pupil who loses her place at the school but stays generous and uses her imagination."
+    },
+    {
+      "name": "Becky",
+      "descriptionAr": "تعمل في المدرسة وتصادق سارا رغم صعوبة حياتهما.",
+      "descriptionEn": "She works at the school and becomes Sara’s friend, even though life is hard for both girls."
+    },
+    {
+      "name": "Miss Minchin",
+      "descriptionAr": "مديرة المدرسة وتغيّر معاملتها لسارا بعد خبر موت أبيها.",
+      "descriptionEn": "The head of the school changes the way she treats Sara after learning that Sara’s father has died."
+    },
+    {
+      "name": "Mr Carrisford",
+      "descriptionAr": "صديق والد سارا يبحث عنها ليرد إليها حقها.",
+      "descriptionEn": "A friend of Sara’s father who searches for Sara to give her back what belongs to her."
+    },
+    {
+      "name": "Ram Dass",
+      "descriptionAr": "يرى ظروف سارا ويساعد في تقديم العون لها.",
+      "descriptionEn": "He notices how Sara is living and helps her get some support."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "attic",
+      "lemma": "attic",
+      "pos": "noun",
+      "en": "a room or space just under the roof",
+      "ar": "علّية؛ غرفة تقع تحت السقف مباشرة",
+      "examples": [
+        "She went up to the attic.",
+        "The attic was cold."
+      ]
+    },
+    {
+      "word": "errands",
+      "lemma": "errand",
+      "pos": "plural noun",
+      "en": "short trips to do necessary jobs",
+      "ar": "مشاوير قصيرة لإنجاز مهام",
+      "examples": [
+        "I did two errands.",
+        "She went out on errands."
+      ]
+    },
+    {
+      "word": "grate",
+      "lemma": "grate",
+      "pos": "noun",
+      "en": "a metal frame that holds fuel in a fireplace",
+      "ar": "شبكة معدنية تحمل الوقود في المدفأة",
+      "examples": [
+        "Coal lay in the grate.",
+        "The grate was very hot."
+      ]
+    },
+    {
+      "word": "gutter",
+      "lemma": "gutter",
+      "pos": "noun",
+      "en": "a channel at the edge of a road for rainwater",
+      "ar": "مجرى تصريف ماء المطر عند حافة الشارع",
+      "examples": [
+        "Rain filled the gutter.",
+        "My coin fell into the gutter."
+      ]
+    },
+    {
+      "word": "venture",
+      "lemma": "venture",
+      "pos": "noun",
+      "en": "a new business activity that involves risk",
+      "ar": "مشروع جديد ينطوي على مخاطرة",
+      "examples": [
+        "Their venture cost money.",
+        "She joined a small venture."
+      ]
+    },
+    {
+      "word": "shoulder",
+      "lemma": "shoulder",
+      "pos": "noun",
+      "en": "The part of the body between the neck and the upper arm.",
+      "ar": "الكتف.",
+      "examples": [
+        "The bag hung from his shoulder.",
+        "She touched my shoulder."
+      ]
+    },
+    {
+      "word": "behave",
+      "lemma": "behave",
+      "pos": "verb",
+      "en": "To act in a particular way, often in a polite way.",
+      "ar": "يتصرّف، وغالبًا بمعنى يتصرف بأدب.",
+      "examples": [
+        "Please behave on the bus.",
+        "How did the children behave today?"
+      ]
+    },
+    {
+      "word": "earned",
+      "lemma": "earn",
+      "pos": "verb",
+      "en": "Got money or something else by doing work.",
+      "ar": "كسب حاجة مقابل شغل أو مجهود.",
+      "examples": [
+        "She earned some money at the shop.",
+        "He earned their trust."
+      ]
+    },
+    {
+      "word": "pretend",
+      "lemma": "pretend",
+      "pos": "verb",
+      "en": "To act as if something were true when it is not.",
+      "ar": "يتظاهر إن حاجة حقيقية وهي مش كذلك.",
+      "examples": [
+        "The children pretend to be explorers.",
+        "He tried to pretend he was asleep."
+      ]
+    },
+    {
+      "word": "unloaded",
+      "lemma": "unload",
+      "pos": "verb",
+      "en": "Took goods off a vehicle or out of a container.",
+      "ar": "فرّغ الحمولة.",
+      "examples": [
+        "They unloaded the bags from the bus.",
+        "We unloaded the boxes after lunch."
+      ]
+    },
+    {
+      "word": "footfalls",
+      "lemma": "footfall",
+      "pos": "noun",
+      "en": "The sound of someone's steps.",
+      "ar": "صوت وقع الخطوات.",
+      "examples": [
+        "She heard soft footfalls outside.",
+        "Footfalls echoed on the stairs."
+      ]
+    },
+    {
+      "word": "obedience",
+      "lemma": "obedience",
+      "pos": "noun",
+      "en": "The act of doing what someone tells you to do.",
+      "ar": "الطاعة، يعني تنفيذ اللي حد بيطلبه منك.",
+      "examples": [
+        "The old rules demanded obedience.",
+        "The trainer did not rely on obedience alone."
+      ]
+    },
+    {
+      "word": "bakery",
+      "lemma": "bakery",
+      "pos": "noun",
+      "en": "A place where bread and cakes are made or sold.",
+      "ar": "مخبز.",
+      "examples": [
+        "This bakery sells fresh bread.",
+        "I stopped at the bakery before work."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Room Full of Goodbyes",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At the door of the London school, Sara Crewe stood so close to her father that her shoulder touched his sleeve."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, rain had made the street shine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Inside, Miss Minchin looked from Captain Crewe's fine coat to the small girl in front of him and gave them both a very large smile."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara had lived in India with her father for as long as she could remember."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now he was going back there, and she would stay in London to go to school."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He bought her warm clothes, books, and a doll, and asked Miss Minchin to give her a good room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He hoped the things would help, but he knew they could not make the room feel like home."
+        },
+        {
+          "speaker": "Sara",
+          "text": "I will tell Emily everything I tell you, until you come back."
+        },
+        {
+          "speaker": "Captain Crewe",
+          "text": "Then Emily will have a very busy time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Emily was the name Sara had given her doll."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She tried to smile at her father's joke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he went out through the door, she pressed Emily's face against her coat and waited until his steps could no longer be heard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin gave her a fire and a high bed with clean curtains."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She also liked to tell visitors that Sara was her best pupil, even before the girl had done any lessons."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara did well at French because she had spoken it since she was little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When a teacher accepted an answer from her in French, Miss Minchin smiled but did not thank her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not like being corrected in front of a room full of children."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara wrote to her father on the first evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She described the fire and the curtains, but did not write that she had cried."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put the letter beside Emily so she would remember to take it downstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she turned the doll to face the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The rain had stopped, and she could hear a man selling papers in the street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wondered if London would ever sound less strange."
+        }
+      ]
+    },
+    {
+      "title": "A Princess in the Schoolroom",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Not all the girls liked Sara."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Lavinia, who had been used to getting the best seat and the most attention, watched closely whenever Miss Minchin made a visitor turn to look at her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But Ermengarde, who struggled through lessons and hated being laughed at, found that Sara would explain a page to her without making her read the hard parts aloud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon Sara told some girls a story about a young princess travelling through a forest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were no pictures, but by the time she reached the forest gate the smallest girls had drawn their chairs close."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A girl named Lottie, who often cried for her mother, came to lean on Sara's knee."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the doorway stood Becky, the girl who carried coal, washed dishes and cleaned the rooms."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once Sara had found Becky asleep in her comfortable chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead of sending her away, Sara let her sit for a little while and brought her some cake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky now stood in the passage whenever she could stop working for a moment, hoping to hear a story."
+        },
+        {
+          "speaker": "Lavinia",
+          "text": "I suppose you think you're a princess yourself."
+        },
+        {
+          "speaker": "Sara",
+          "text": "I like to imagine it."
+        },
+        {
+          "speaker": "Sara",
+          "text": "A princess ought to be kind even when she is tired or cross."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara did not always behave as kindly as she wished to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she was upset, it helped to ask how the person in her story would act."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could not become a princess by putting on a dress, but she could choose not to make somebody else feel small."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Captain Crewe had written that a friend in India was working with him on diamond mines."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He hoped the mines would do well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin heard of the venture and counted on Sara becoming even richer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Sara turned eleven, she planned a grand birthday party."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be presents, a good dinner, and a bright room filled with girls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara thought of the next letter from her father and wished he could walk through the door."
+        }
+      ]
+    },
+    {
+      "title": "The Birthday News",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The party had not been going long when a visitor asked to speak to Miss Minchin in private."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was a lawyer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara saw Miss Minchin leave the room, but she went on giving the younger girls pieces of cake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Downstairs, the lawyer told Miss Minchin that Captain Crewe had died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had been ill, and the people dealing with his affairs believed he had lost all his money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be no payment for the school or for the party."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin asked twice whether there was anything left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither time did she ask what the child would do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Sara came downstairs, the room was cold although the fire was burning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin told her that her father was dead and that she was poor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara waited for the words to mean something other than what she had heard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she thought of the last letter she had written, and of how she would never get an answer to it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin said Sara could be kept at the school if she earned her meals."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She would teach the little girls, run errands, and help with any work she was given."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her pretty room was taken away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was sent up to a little attic with an old bed, sloping walls, and no fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was allowed to keep Emily."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara carried the doll up the stairs herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the top she met Becky, who had a room almost as poor as hers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky did not know what to say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She quietly stepped back and let Sara pass, then knocked on the new door a little later."
+        },
+        {
+          "speaker": "Becky",
+          "text": "I am sorry, Miss Sara."
+        },
+        {
+          "speaker": "Sara",
+          "text": "Please don't call me Miss if anybody might hear."
+        },
+        {
+          "speaker": "Sara",
+          "text": "I don't want you to get into trouble."
+        },
+        {
+          "speaker": "Becky",
+          "text": "I would rather say it when there is only you to hear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara let her come in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Downstairs the party room was being cleared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara could not eat any more cake, but she could still see where she had set a clean plate for her father in her imagination."
+        }
+      ]
+    },
+    {
+      "title": "A Place at the Top of the Stairs",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Winter settled over London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara went out on errands in shoes that soon let water in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Back at the school she helped younger children with their lessons, then carried messages or did jobs for the cook."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the girls who had once hurried to sit next to her did not look up when she passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ermengarde did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She came up the attic stairs one evening and found Sara sitting with a blanket on her shoulders."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Lottie came another day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each visitor wanted to know how Sara could stay there without being afraid."
+        },
+        {
+          "speaker": "Sara",
+          "text": "I pretend there is a great lamp in the corner."
+        },
+        {
+          "speaker": "Sara",
+          "text": "Sometimes I imagine the room is a prison in a story, and then I wonder what the prisoner will do next."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Under a loose part of the wall, Sara once saw a little rat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first it fled the moment she moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After she left a few crumbs on the floor, it began to wait for them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She called it Melchisedec."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were few pieces of bread to share, but sharing them gave her something to look forward to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day in the street she found a coin in the gutter and took it to a bakery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The woman there gave her six warm buns for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside sat a younger girl who looked so hungry that Sara could not walk past."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put five buns into the child's hands, one after another, and kept the sixth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The baker watched this from the doorway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She called the younger girl inside after Sara left and asked where she lived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara did not know that the girl would return there for help another day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She only knew that her own bun warmed her hands on the journey back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At night, she and Becky sat under the blanket and imagined a supper that began with soup and ended with a sweet pudding."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara put the pieces of their pretend meal in a careful order."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When it was time to sleep, the room was still cold, but Becky climbed down to her own attic smiling."
+        }
+      ]
+    },
+    {
+      "title": "The House Next Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Next door, men unloaded rich carpets and boxes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A manservant named Ram Dass sometimes came to the upper windows."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wore bright clothes and had a small monkey that liked to climb wherever it was not asked to go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon the monkey escaped across the roof and came in through Sara's window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara shut the door so it would not run into the school."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ram Dass reached her window and spoke to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara spoke to him in a language she remembered from India, and the surprise in his face gave way to a warm smile."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He thanked her for catching the monkey."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before he left he had seen the bare room, the cold fire-place, and the thin blanket on the bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His employer, Mr Carrisford, was ill and often sat beside the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had once worked with Captain Crewe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The diamond mines had turned out to be valuable after all, but by then Captain Crewe was already dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Carrisford had spent a long time trying to find the daughter of his old friend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He wanted her to have what belonged to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not know the child was on the other side of his wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Carrisford listened when Ram Dass told him about the two girls upstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man in the chair wanted to help them, whether or not they could tell him anything about the girl he was looking for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They began making quiet plans."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Across the wall, Sara noticed a warm light at the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thought of the meals and comfort she had once expected every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky asked what she would buy first if she had money again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara said she would like slippers that kept her feet dry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The answer sounded so ordinary that they both laughed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After they parted, Sara heard a slide of roof tiles outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to the window and looked out, but there was nothing that she could see except the roof and the square of light next door."
+        }
+      ]
+    },
+    {
+      "title": "The Room That Changed",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One evening Miss Minchin found Sara and Becky with Ermengarde, who had brought them some food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The girls had tried to make a little party out of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin sent Ermengarde away and ordered Sara to go to bed without supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky did not dare go near her until the footfalls on the stairs had stopped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Sara woke in the night, she thought she was still imagining their supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A fire was burning in the grate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A warm cover lay over her, and next to the bed was a chair that had not been there when she lay down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the table stood bread, meat, and a pot of hot drink."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara reached out to touch the tablecloth."
+        },
+        {
+          "speaker": "Sara",
+          "text": "Becky, come and tell me whether you can see this."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky slipped in and stared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She put a finger on the handle of the pot, snatched it back and laughed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The pot was quite real and quite hot."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The girls ate first, because they were hungry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Only after eating did they ask where it had all come from."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had no easy answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The door had been shut, but the window could be reached across the roof."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Over the next days new things appeared: clean clothes, books, and enough food for both girls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara was glad that her friend could share the surprise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It made a quiet difference to her work the next day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Warm feet could take her through several streets without stopping, and a full stomach made it easier not to answer the cook in anger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin did not immediately discover the changes upstairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara was more interested in finding the person who had helped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nothing carried a name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then the little monkey came back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rather than wait for it to escape again, Sara wrapped it carefully and decided to return it herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went downstairs and chose the front door this time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Someone next door had taken a risk to help her; she wanted to give them at least a proper thank-you."
+        }
+      ]
+    },
+    {
+      "title": "A Name at the Fire",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Next door, Ram Dass recognized Sara the moment she appeared."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He took the monkey and showed her into the room with the good fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Carrisford asked her to sit down, and the animal scrambled out of the cloth and went looking for food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara stayed close to the edge of her chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was not used to sitting there as a guest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Carrisford knew that the child from the attic had lived in India."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked about her father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara said he had been an English officer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she told him her own name and said that her father had died after going into business with a friend."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Carrisford took a breath and did not speak for several seconds."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The lawyer who had been helping in the search asked one or two careful questions, and the answers made it clear."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had found Captain Crewe's daughter in the house next door."
+        },
+        {
+          "speaker": "Mr Carrisford",
+          "text": "I was your father's friend."
+        },
+        {
+          "speaker": "Mr Carrisford",
+          "text": "I have wanted for a long time to tell you that the mines did not fail."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara had expected never to hear anyone say they had known her father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She left her chair and went to stand near his."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The news about money did not matter as much at first as hearing him tell her something about the man who had taken her to the school."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin came to fetch her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She tried to speak as though Sara still owed her obedience."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The lawyer made it clear that the girl would not be going back to the attic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Minchin could do nothing about it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara looked across at the other house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could see the roof she had watched so many nights trying to pretend she could leave whenever she wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her first question was about Becky."
+        },
+        {
+          "speaker": "Sara",
+          "text": "Could someone go and tell her I haven't forgotten her?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Carrisford sent Ram Dass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said there was room to help Becky too, and Sara believed him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had seen the real bread in her pretend room."
+        }
+      ]
+    },
+    {
+      "title": "The Bakery Window",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next time Sara had a good room, she did not count the new things in it as carefully as she had counted those in the attic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Becky came to stay and work there, with better food and a place to rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes the two of them would look at one another across the fire and remember how surprising a single warm drink had seemed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ermengarde and Lottie came to see her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They wanted a story, and Sara told them one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still put a princess in it, but this one was not brave all the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes she was too tired to behave well and had to begin again in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Lottie liked her better that way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon Sara asked to stop at a bakery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went in, looked around at the trays of buns, and recognized the woman who had stood behind the counter on the cold day when Sara found the coin."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The woman looked at Sara twice before she knew her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The thin coat and wet shoes had gone, but it was the same face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara asked if the baker would give food to hungry children who came to the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she would pay for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The woman told her that the little girl she had helped had been called Anne."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The baker had taken her in and given her work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne was there now, putting fresh buns on a shelf."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As they spoke, a small child stopped near the bakery window and looked at the food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Anne saw the look at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took a bun and went to the door without waiting for anyone to tell her what to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sara stood beside the counter and watched."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had often pictured herself doing something splendid, as in the stories she told in the schoolroom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was simply a warm bun going from one hand to another."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was glad she had asked to stop at the bakery."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted the help to reach the next child without anybody having to find a coin first."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Sara Crewe starts at a boarding school in London. When her father dies and everyone thinks she has lost her wealth, she has to work there as a servant. Her imagination, kindness and friends help her through hard times until the truth comes out.",
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "What the letter leaves out",
+      "titleAr": "ما سكتت عنه الرسالة",
+      "questionEn": "Why might Sara write to her father about the fire and curtains but leave out that she cried?",
+      "questionAr": "لماذا قد تكتب سارا لأبيها عن المدفأة والستائر ولا تخبره بأنها بكت؟",
+      "answerEn": "She may want him to know that she has a comfortable room so that he will not worry. The letter is cheerful, but the way she holds Emily after he leaves shows how much she misses him.",
+      "answerAr": "ربما تريد أن يطمئن أبوها عندما يعرف أنها في غرفة مريحة. تبدو الرسالة مطمئنة، لكن طريقة احتضانها لدمية إيميلي بعد رحيله تكشف كم تفتقده."
+    },
+    {
+      "titleEn": "What makes a princess?",
+      "titleAr": "ما الذي يصنع أميرة؟",
+      "questionEn": "Does the title describe Sara’s money or her behaviour? What happens in the story that supports your answer?",
+      "questionAr": "هل يصف العنوان ثروة سارا أم تصرفاتها؟ وما الذي يحدث في القصة ويدعم إجابتك؟",
+      "answerEn": "It describes her behaviour. When she loses her money and has very little food, she still shares with someone who is even hungrier. What she does matters more than her room, her clothes or her money.",
+      "answerAr": "العنوان يصف تصرفاتها. فعندما تفقد مالها ولا يكاد يكفيها الطعام، تظل مستعدة للمشاركة مع من هو أشد جوعاً منها. أفعالها أهم من غرفتها وملابسها ومالها."
+    }
+  ]
+}

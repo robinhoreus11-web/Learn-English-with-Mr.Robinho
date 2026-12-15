@@ -1,0 +1,869 @@
+{
+  "id": "little-women",
+  "title": "Little Women",
+  "author": "Louisa May Alcott",
+  "level": "B2",
+  "source": "https://www.gutenberg.org/ebooks/514",
+  "summaryAr": "أربع أخوات يكبروا وسط الحرب وضيق الحال. جو تحاول تبقى كاتبة، وكل أخت تكتشف إن اختيارات الكِبَر مش بالضرورة تشبه الأحلام اللي كانت عندها وهي صغيرة. التكييف بيغطي القصة من عيد ميلاد بسيط لحد الاجتماع في بلَمفيلد.",
+  "characters": [
+    {
+      "name": "Jo March",
+      "descriptionAr": "بتكتب وبتكره القيود؛ بتتعلم تفرّق بين اللي بتحسه واللي تختار تعمله.",
+      "descriptionEn": "She writes and dislikes being told what she can do. She learns to tell the difference between what she feels and what she chooses to do."
+    },
+    {
+      "name": "Meg March",
+      "descriptionAr": "الأخت الكبيرة، بتتعلم إن الحياة الزوجية تحتاج مشاركة وتفاهم.",
+      "descriptionEn": "The eldest sister. She learns that married life depends on sharing responsibilities and understanding each other."
+    },
+    {
+      "name": "Beth March",
+      "descriptionAr": "هادية وموسيقية، وحضورها ولطفها بيغيّروا البيت.",
+      "descriptionEn": "Quiet and musical. Her kindness and her presence change the atmosphere of the home."
+    },
+    {
+      "name": "Amy March",
+      "descriptionAr": "عندها طموح فني وبتكبر من طفلة تنافس أخواتها لواحدة بتقول الحقيقة بوضوح.",
+      "descriptionEn": "She has ambitions as an artist and grows from a girl who competes with her sisters into someone who speaks honestly and clearly."
+    },
+    {
+      "name": "Laurie",
+      "descriptionAr": "الجار والصديق المقرّب، وبيتغير معنى الصداقة والحب عنده مع الوقت.",
+      "descriptionEn": "A neighbour and close friend. Over time his understanding of love and friendship changes."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "repairing",
+      "lemma": "repair",
+      "pos": "verb",
+      "en": "Fixing something that is broken or damaged.",
+      "ar": "بيصلّح حاجة بايظة أو تالفة.",
+      "examples": [
+        "She is repairing her bag.",
+        "We are repairing the old chair."
+      ]
+    },
+    {
+      "word": "temper",
+      "lemma": "temper",
+      "pos": "noun",
+      "en": "The tendency to become angry, or a state of anger.",
+      "ar": "سرعة الغضب أو حالة غضب.",
+      "examples": [
+        "He lost his temper over a small mistake.",
+        "She is learning to control her temper."
+      ]
+    },
+    {
+      "word": "telegram",
+      "lemma": "telegram",
+      "pos": "noun",
+      "en": "A short written message formerly sent over wires and delivered to someone.",
+      "ar": "برقية كانت بتتبعت بسرعة عن طريق التلغراف.",
+      "examples": [
+        "A telegram arrived that morning.",
+        "Her father sent a short telegram."
+      ]
+    },
+    {
+      "word": "manuscript",
+      "lemma": "manuscript",
+      "pos": "noun",
+      "en": "The text of a book before it is published.",
+      "ar": "مسوّدة كتاب قبل النشر.",
+      "examples": [
+        "She sent the manuscript to a publisher.",
+        "He read my manuscript last week."
+      ]
+    },
+    {
+      "word": "enterprise",
+      "lemma": "enterprise",
+      "pos": "noun",
+      "en": "A challenging or ambitious project.",
+      "ar": "مشروع كبير أو طموح.",
+      "examples": [
+        "Opening the school was a new enterprise.",
+        "The enterprise took two years."
+      ]
+    },
+    {
+      "word": "ambitions",
+      "lemma": "ambition",
+      "pos": "noun",
+      "en": "Strong hopes or aims for the future.",
+      "ar": "طموحات وأهداف للمستقبل.",
+      "examples": [
+        "Her ambitions changed over time.",
+        "They talked about their ambitions."
+      ]
+    },
+    {
+      "word": "afford",
+      "lemma": "afford",
+      "pos": "verb",
+      "en": "To have enough money, time, or another resource for something.",
+      "ar": "يقدر يتحمّل التكلفة أو يقدر يستغنى عن حاجة.",
+      "examples": [
+        "We can't afford a new car.",
+        "Can you afford to take Friday off?"
+      ]
+    },
+    {
+      "word": "out of tune",
+      "lemma": "out of tune",
+      "pos": "expression",
+      "en": "Making notes that are not at the correct pitch.",
+      "ar": "صوته مش مضبوط موسيقيًا.",
+      "examples": [
+        "The piano sounds out of tune.",
+        "I sang the last note out of tune."
+      ]
+    },
+    {
+      "word": "look at",
+      "lemma": "look at",
+      "pos": "phrasal verb",
+      "en": "To direct your eyes towards something or someone.",
+      "ar": "يبصّ إلى شخص أو حاجة.",
+      "examples": [
+        "Look at the bird in the tree.",
+        "She didn't look at him."
+      ]
+    },
+    {
+      "word": "seriously ill",
+      "lemma": "seriously ill",
+      "pos": "expression",
+      "en": "Very ill, not just a little unwell.",
+      "ar": "مريض مرض شديد.",
+      "examples": [
+        "Her uncle was seriously ill.",
+        "He became seriously ill in winter."
+      ]
+    },
+    {
+      "word": "fabric",
+      "lemma": "fabric",
+      "pos": "noun",
+      "en": "Cloth used to make clothes or other objects.",
+      "ar": "قماش.",
+      "examples": [
+        "She bought blue fabric for a dress.",
+        "This fabric is soft."
+      ]
+    },
+    {
+      "word": "sheltered",
+      "lemma": "sheltered",
+      "pos": "adjective",
+      "en": "Protected from bad weather, danger, or disturbance.",
+      "ar": "محميّ من الجو أو من الخطر.",
+      "examples": [
+        "We found a sheltered spot under a tree.",
+        "The house is sheltered from the wind."
+      ]
+    },
+    {
+      "word": "fortune",
+      "lemma": "fortune",
+      "pos": "noun",
+      "en": "A large amount of money or property.",
+      "ar": "ثروة.",
+      "examples": [
+        "The painting is worth a fortune.",
+        "Her uncle built a small fortune."
+      ]
+    },
+    {
+      "word": "identical",
+      "lemma": "identical",
+      "pos": "adjective",
+      "en": "Exactly the same in appearance or nature.",
+      "ar": "متطابق تمامًا.",
+      "examples": [
+        "The two keys look identical.",
+        "They wore identical jackets."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Christmas without Presents",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "One December evening, the March sisters sat by a small fire, counting the money they had saved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their father was away helping soldiers during the Civil War."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their mother had explained that this year they could not spend much on gifts."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo wanted a book, Amy wanted drawing pencils, and Meg was tired of repairing gloves that never looked quite right."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beth listened without making a list."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning their mother, whom the girls called Marmee, came home with news of a family nearby."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children had almost nothing to eat and their room was cold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The sisters looked at the breakfast they had been waiting for all week."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo suggested they carry it across the street while it was still warm."
+        },
+        {
+          "speaker": "Amy",
+          "text": "All of it?"
+        },
+        {
+          "speaker": "Jo",
+          "text": "Most of it, at least."
+        },
+        {
+          "speaker": "Jo",
+          "text": "We can afford to be hungry until lunch."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They brought bread and a hot dish and helped clean the crowded room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, when the house felt quiet, the girls put on a play Jo had written."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy missed an entrance, and a cardboard tower fell over, but Beth laughed so hard that Meg had to stop speaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their wealthy neighbour, Mr Laurence, heard about their Christmas visit and sent over supper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That night Marmee read them a letter from Father."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked them to keep working at the parts of themselves they found hardest to change."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After the others had gone upstairs, Jo began another page of the play."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was not ready to become patient all at once, but she was ready to write about trying."
+        }
+      ]
+    },
+    {
+      "title": "The Boy Next Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At a party Meg wore her best dress."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo had burnt the back of hers, so she hid behind a curtain whenever anyone looked likely to ask her to dance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Behind the same curtain stood Laurie, the boy who lived with Mr Laurence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo told him about the dress."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead of laughing at her, he found an empty hall where they could dance without anyone seeing the back of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some days later, Jo saw Laurie looking out from his grandfather's house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was lonely, she decided, and books, jokes and company might help him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took a basket over and talked until he forgot he was meant to be bored."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before long Laurie was joining their outings and reading Jo's scenes aloud."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Laurence was harder to know."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beth was too shy to visit his fine house by herself, though she could hear his piano from the garden."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The old man told Jo that someone ought to play the instrument before it went out of tune."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was an invitation made without asking Beth to answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beth began to slip in when nobody was about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She thanked him by making him a pair of slippers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then a piano arrived at the March house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had belonged to Mr Laurence's little granddaughter, who had died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beth went straight across to thank him in person."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie watched his grandfather open the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For the first time, the house next door looked like a place the sisters could enter without knocking very hard."
+        }
+      ]
+    },
+    {
+      "title": "What Anger Costs",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Jo had finished a notebook full of stories and hidden it in a drawer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One evening she and Meg were going out and would not take Amy with them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy wanted a way to make Jo feel the same hurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took the notebook and burnt it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Afterwards, when the drawer opened, Jo stared at the empty space as if staring longer might bring the pages back."
+        },
+        {
+          "speaker": "Jo",
+          "text": "I wrote those stories for years."
+        },
+        {
+          "speaker": "Jo",
+          "text": "You can't put them back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy tried to apologise, but Jo would not look at her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the next cold afternoon Jo and Laurie went skating."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy followed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie warned Jo about thin ice farther out, but Jo did not turn to pass the warning on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon Amy slipped through the ice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie helped pull her out while Jo stumbled towards them, frightened by how quickly anger had become something much worse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At home, Amy warmed up under blankets."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo told Marmee how she had ignored her sister."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marmee said she fought her own temper every day."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo had always taken her mother's calm for something she had been born with."
+        },
+        {
+          "speaker": "Marmee",
+          "text": "The first feeling may arrive without your permission."
+        },
+        {
+          "speaker": "Marmee",
+          "text": "What you do with it is where you have a choice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo went upstairs and took Amy's hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The notebook was still gone, and neither girl pretended otherwise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But when Amy tried to apologise again, Jo let her finish."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later they began finding empty pages for the stories Jo could still remember."
+        }
+      ]
+    },
+    {
+      "title": "News from Washington",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A telegram arrived saying Father was seriously ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marmee needed to travel to Washington, but the family did not have enough money ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo came home with a bundle of notes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had sold her hair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For most of the day she joked about how easy it would be to wash her head, though Meg later heard her crying quietly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Giving something up did not mean Jo had stopped liking it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "While Marmee was away, Beth continued to visit a poor family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She came down with scarlet fever."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy, who had never had the illness, was sent to stay with Aunt March."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The house suddenly felt much too large."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo took evening and morning watches at Beth's bed, counting every time Beth opened her eyes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a little while, even writing seemed useless to her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she began making funny little observations that Beth could hear without having to answer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the worst night Laurie brought a lamp to the door and quietly said he had sent for Marmee."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo wanted to argue that she ought to have managed alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead she was glad he had known what she needed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Beth survived the fever, and the family eventually welcomed Father home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They sang together in the sitting room, and Beth joined for a few bars before going quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "During that happy winter they could already see that she tired sooner than before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo found it difficult to imagine a time when a welcome song could tell the whole truth."
+        }
+      ]
+    },
+    {
+      "title": "Different Dreams",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Meg married John Brooke, Laurie's former tutor, and they moved into a little house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On their own there was never quite enough money for everything they wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once Meg spent too much on lovely fabric."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told John what she had done, and found that he was more troubled by the fear in her voice than by the cost."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, when their children were born, they had to learn again how to share work that never seemed to end."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Laurie began to show Jo he wanted more than friendship."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She cared deeply for him, but she also knew how angry they could make each other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he asked her to marry him, she could not give him the answer he wanted."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie said he had hoped she would change her mind."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo hoped the same thing, because it would have made the moment easier."
+        },
+        {
+          "speaker": "Jo",
+          "text": "If I say yes because you're unhappy, we'll both be unhappy later."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to New York and found work with a family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the house lived a German professor named Friedrich Bhaer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He shared books, helped children with their studies and listened when Jo talked about writing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She began selling exciting stories to earn money."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Not all of them were stories she was proud to tell him about."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Being away made Jo think about the choices her sisters had made."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "None of them had taken the exact path they once described around the fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were not children guessing any longer, and the price of a good choice sometimes became clear only after they had made it."
+        }
+      ]
+    },
+    {
+      "title": "The Sea and the Letters",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Jo took Beth away to the coast for a little holiday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They watched the waves from a sheltered seat, and Beth spoke about the prospect of dying with a calm that Jo did not share."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For months Jo had answered every worrying thought with a plan."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now Beth asked her to stop planning for a moment and sit beside her."
+        },
+        {
+          "speaker": "Beth",
+          "text": "I'd rather tell you what I feel while I can tell you myself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo heard the rest without trying to change the subject."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They returned home, where the family took turns spending time with Beth until she died."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For Jo, the quiet afterwards was worst at the hours when Beth used to play the piano."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes she sat down ready to write and could put only Beth's name on the page."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Europe, Amy had gone to study pictures and learn what serious art required."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She met Laurie, who was travelling with his grandfather and spending too many days feeling sorry for himself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy told him the truth without treating him like a boy."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie noticed how hard she worked even when she doubted she would become a great painter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After news of Beth's death reached them, they spent more time together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Laurie found that talking to Amy made him want to do something useful."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy found that she could speak plainly to him and still be loved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their friendship grew into a different kind of love from the one he had once hoped to have with Jo."
+        }
+      ]
+    },
+    {
+      "title": "A Story Worth Writing",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "When Amy and Laurie came home married, Jo felt a passing sadness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was not what she had once imagined for them, nor was it what she had imagined for herself."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Laurie played one of their old jokes straight through, and she saw that there was room for their friendship in the life he and Amy had made."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marmee encouraged Jo to write about the family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The first time Jo tried, she wanted to turn the quiet parts into adventures, almost as if ordinary affection needed an excuse to appear on paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she wrote what she remembered: Beth crossing the road in winter, Meg working at a sleeve, quiet afternoons that belonged to no grand event at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "People who read the new story recognised something of their own lives."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Professor Bhaer came to visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had not crossed so many miles simply to examine a manuscript, but it took them time to say what both were thinking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They met outside in the rain, away from the family and all its hopeful questions."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was hardly room for both of them under the umbrella."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo decided that was an improvement over staying dry alone."
+        },
+        {
+          "speaker": "Friedrich",
+          "text": "I have no grand fortune to bring with me."
+        },
+        {
+          "speaker": "Jo",
+          "text": "Good."
+        },
+        {
+          "speaker": "Jo",
+          "text": "I wasn't looking for one."
+        },
+        {
+          "speaker": "Jo",
+          "text": "But I was hoping you'd stay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When they walked back, Jo carried some of his parcels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He carried the rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The rain still reached both their shoulders, and neither minded very much."
+        }
+      ]
+    },
+    {
+      "title": "An Orchard Full of Children",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Aunt March left Jo a house called Plumfield."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was larger than she needed, and some relatives thought she ought to sell it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo and Friedrich imagined a school there instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They wanted a place where children could move, read and learn useful work without being treated as identical."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was a noisy enterprise that offered little chance of an orderly desk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A few years later the family met under the trees for Marmee's birthday."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meg watched her children argue over a cake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Amy and Laurie sat with their daughter, and Amy talked about helping other young people study art."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was one sister missing, and the others did not try to hide her absence under conversation."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Still, there were more lives going on around the table than they could count on four fingers."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jo had often thought of success as a finished book and a name on the cover."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still wanted to write."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But if you asked her about the best things she had made, she thought now of a page someone else wanted to read and of a school where a child could begin again after a bad morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Marmee listened to her daughters and looked round the orchard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Their four ambitions had not all come true."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The dreams they kept had grown less lonely as the years went on, and many dreams they had never thought of were sitting there with them."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "Four sisters grow up during the war while their family is short of money. Jo tries to become a writer, and each sister learns that the choices she makes as an adult may not match her childhood dreams. This retelling follows them from a simple Christmas to their gathering at Plumfield.",
+  "reflections": [
+    {
+      "titleEn": "Giving up breakfast",
+      "titleAr": "لما شاركوا الفطار",
+      "questionEn": "Why does it matter that the sisters give away a breakfast they have looked forward to, rather than something they do not want?",
+      "questionAr": "ليه مهم إن الأخوات شاركوا فطار كانوا مستنيينه، مش حاجة هما أصلًا مش عايزينها؟",
+      "answerEn": "The breakfast is warm and special to them, so sharing it means giving up something they truly value. Their response also shows that they recognise what the other children need right now; they do not just feel sorry for them.",
+      "answerAr": "الفطار دافي ومهم بالنسبة لهم، فمشاركته معناها إنهم بيتنازلوا عن حاجة ليها قيمة عندهم فعلًا. وكمان رد فعلهم بيبيّن إنهم فهموا الأطفال التانيين محتاجين إيه في اللحظة دي، مش بس صعبوا عليهم.",
+      "chapter": 1
+    },
+    {
+      "titleEn": "Jo’s idea of success",
+      "titleAr": "فكرة جو عن النجاح",
+      "questionEn": "At Plumfield, why does Jo think about both a page someone wants to read and a school where a child can start again? What does that say about her ambition?",
+      "questionAr": "في بلمفيلد، ليه جو بتفكّر في صفحة حد عايز يقراها وفي مدرسة طفل يقدر يبدأ فيها من جديد؟ وده بيقول إيه عن طموحها؟",
+      "answerEn": "Jo still wants to write, but a book with her name on it is no longer her only measure of success. The page connects her to another reader; the school gives children a second chance. Both show how her idea of achievement has grown to include what she makes possible for others.",
+      "answerAr": "جو لسه عايزة تكتب، بس كتاب عليه اسمها ما بقاش مقياس النجاح الوحيد. الصفحة بتوصّلها بقارئ تاني، والمدرسة بتدي الأطفال فرصة تانية. الاتنين بيورّوا إزاي تعريفها للإنجاز اتوسّع عشان يشمل الفرص اللي بتفتحها لغيرها."
+    }
+  ]
+}

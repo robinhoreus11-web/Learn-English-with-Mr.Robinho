@@ -1,0 +1,1109 @@
+{
+  "id": "heidi",
+  "author": "Johanna Spyri",
+  "title": "Heidi",
+  "level": "B1",
+  "source": "https://www.gutenberg.org/ebooks/1448",
+  "summaryEn": "Heidi finds a home in the Swiss Alps, loses it when she is brought to Frankfurt, and helps her friend Clara discover what the mountains can offer.",
+  "summaryAr": "تجد هايدي بيتًا في جبال الألب، ثم تُنقل إلى فرانكفورت. وحين تعود، تشارك صديقتها كلارا حبَّ الجبل وتساعدها على اكتساب الثقة.",
+  "characters": [
+    {
+      "name": "Heidi",
+      "descriptionEn": "A girl whose love of the mountains connects two households.",
+      "descriptionAr": "طفلة تربط بين أسرتين بحبها للجبل."
+    },
+    {
+      "name": "Grandfather",
+      "descriptionEn": "A solitary man who gradually opens his home to others.",
+      "descriptionAr": "رجل منعزل يفتح بيته للآخرين تدريجيًا."
+    },
+    {
+      "name": "Clara",
+      "descriptionEn": "A Frankfurt girl who befriends Heidi and gains strength in the Alps.",
+      "descriptionAr": "صديقة هايدي في فرانكفورت، تستعيد قوتها في الجبال."
+    },
+    {
+      "name": "Peter",
+      "descriptionEn": "A young goatherd who learns to admit a serious mistake.",
+      "descriptionAr": "راعٍ صغير يتعلم مواجهة خطئه."
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A bed of her own",
+      "titleAr": "سرير تختاره بنفسها",
+      "questionEn": "Why is it important that Grandfather lets Heidi choose where she sleeps?",
+      "questionAr": "لماذا يهم أن يترك الجد لهايدي اختيار مكان نومها؟",
+      "answerEn": "Heidi has just been left in an unfamiliar home. He lets her choose a place in the hay, then helps make it comfortable. This is one of the first ways he shows that she belongs there.",
+      "answerAr": "تُركت هايدي للتو في بيت غير مألوف. يدعها الجد تختار مكاناً في التبن ثم يساعدها على جعله مريحاً. وهذه من أولى الطرق التي يُشعرها بها بأنها في بيتها."
+    },
+    {
+      "titleEn": "What friends give each other",
+      "titleAr": "ما يقدمه الأصدقاء لبعضهم",
+      "questionEn": "How do Heidi and Clara help one another in different ways?",
+      "questionAr": "كيف تساعد هايدي وكلارا إحداهما الأخرى بطرق مختلفة؟",
+      "answerEn": "Clara gives Heidi companionship in a city where she feels far from home. Later Heidi shares the mountain life she loves with Clara and encourages her without making her feel alone.",
+      "answerAr": "تؤنس كلارا هايدي في مدينة تشعر فيها بأنها بعيدة عن بيتها. وفيما بعد تشارك هايدي كلارا حياة الجبل التي تحبها وتشجعها من دون أن تتركها تشعر بالوحدة."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "loft",
+      "lemma": "loft",
+      "pos": "noun",
+      "en": "a space below a roof",
+      "ar": "علّية",
+      "examples": [
+        "The loft was full of hay.",
+        "She climbed into the loft."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "sledge",
+      "lemma": "sledge",
+      "pos": "noun",
+      "en": "a vehicle that slides over snow",
+      "ar": "زلّاجة",
+      "examples": [
+        "The sledge slid down.",
+        "We pulled the sledge uphill."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "goatherd",
+      "lemma": "goatherd",
+      "pos": "noun",
+      "en": "someone who looks after goats",
+      "ar": "راعي الماعز",
+      "examples": [
+        "The goatherd called the goats.",
+        "A goatherd crossed the hill."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "droop",
+      "lemma": "droop",
+      "pos": "verb",
+      "en": "to hang down loosely",
+      "ar": "يذبل أو يتدلّى",
+      "examples": [
+        "The wet leaves began to droop.",
+        "Flowers droop without water."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "sheltered",
+      "lemma": "shelter",
+      "pos": "adjective",
+      "en": "protected from wind or weather",
+      "ar": "محمي من الطقس",
+      "examples": [
+        "We sat in a sheltered spot.",
+        "The bench is sheltered."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "hut",
+      "lemma": "hut",
+      "pos": "noun",
+      "en": "a small, simple house",
+      "ar": "كوخ",
+      "examples": [
+        "We slept in a hut.",
+        "The hut had one door."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "slopes",
+      "lemma": "slope",
+      "pos": "noun",
+      "en": "areas of land rising or falling",
+      "ar": "منحدرات",
+      "examples": [
+        "Snow covered the slopes.",
+        "We walked along the slopes."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "companion",
+      "lemma": "companion",
+      "pos": "noun",
+      "en": "someone who spends time with another person",
+      "ar": "رفيق",
+      "examples": [
+        "She was my companion.",
+        "A dog can be a companion."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "hymns",
+      "lemma": "hymn",
+      "pos": "noun",
+      "en": "religious songs",
+      "ar": "تراتيل",
+      "examples": [
+        "We sang hymns.",
+        "He knew many hymns."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "mist",
+      "lemma": "mist",
+      "pos": "noun",
+      "en": "a thin cloud near the ground",
+      "ar": "ضباب خفيف",
+      "examples": [
+        "Mist covered the hill.",
+        "We walked through mist."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "valley",
+      "lemma": "valley",
+      "pos": "noun",
+      "en": "low land between hills or mountains",
+      "ar": "وادٍ",
+      "examples": [
+        "They live in the valley.",
+        "Mist filled the valley."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "path",
+      "lemma": "path",
+      "pos": "noun",
+      "en": "a narrow way for walking",
+      "ar": "درب",
+      "examples": [
+        "We took a path.",
+        "The path went uphill."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "rest",
+      "lemma": "rest",
+      "pos": "noun",
+      "en": "a time without activity",
+      "ar": "استراحة",
+      "examples": [
+        "She took a rest.",
+        "We needed a rest."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "ashamed",
+      "lemma": "ashamed",
+      "pos": "adjective",
+      "en": "feeling bad about a wrong action",
+      "ar": "خجلان من فعل خاطئ",
+      "examples": [
+        "He felt ashamed of the lie.",
+        "She was ashamed to admit it."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "window",
+      "lemma": "window",
+      "pos": "noun",
+      "en": "an opening with glass that lets in light",
+      "ar": "نافذة",
+      "examples": [
+        "Open the window.",
+        "She sat by the window."
+      ],
+      "aliases": []
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Up to the Hut",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Heidi walked past the last house in the village and looked up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The path ahead went straight into the sunshine."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her aunt Dete was carrying a bag and was in a hurry, but Heidi stopped whenever she saw a flower growing between the stones."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a while she took off her heavy outer clothes and left them in a pile."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was much easier to climb without them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the top they found a hut and an old man on a bench."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked at Dete, then at the child."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dete explained that she had found work in Frankfurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had cared for Heidi since the child's parents died, but now she expected the grandfather to take her place."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She spoke quickly and left before he had much to say."
+        },
+        {
+          "speaker": "Grandfather",
+          "text": "Well, what do you want to do?"
+        },
+        {
+          "speaker": "Heidi",
+          "text": "I want to see where everything is."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was not much to see inside the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A table stood by the wall, and there were shelves for bowls and food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But a ladder led to a loft full of hay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi climbed it, pressed down a place by the small round window, and told her grandfather she had found a bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He brought up a cloth and made a much better bed out of the same hay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They ate cheese and bread outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The grandfather gave Heidi milk from one of his goats."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the bench she could see far into the valley."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the sun went down, the tops of the mountains looked as if someone had lit little fires along them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She called to her grandfather so he would not miss it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had seen the mountains at sunset many times, but he came to stand beside her."
+        }
+      ],
+      "reflections": [
+        {
+          "en": "Why is it important that Grandfather lets Heidi choose where she sleeps?",
+          "ar": "لماذا يهم أن يترك الجد لهايدي اختيار مكان نومها؟"
+        }
+      ]
+    },
+    {
+      "title": "Goat Bells",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Peter the goatherd came by the hut in the morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The goats knew his voice and crowded toward the path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi wanted to go too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather wrapped bread and cheese for her lunch and told Peter to keep both the girl and the young goats away from the steepest ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Higher up, the grass felt soft, and the bells made a sound that followed Heidi even when she could not see a goat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She gathered flowers to take home, then found they had already begun to droop in her pocket."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter showed her which patches he liked best, because he could see his whole flock from one spot."
+        },
+        {
+          "speaker": "Heidi",
+          "text": "Do you come here every single day?"
+        },
+        {
+          "speaker": "Peter",
+          "text": "In summer."
+        },
+        {
+          "speaker": "Peter",
+          "text": "In winter there would be nothing for them under the snow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When winter came, the snow rose along the sides of the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi still wanted to see Peter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather took her down on a sledge, and Peter led her to a low house where his mother and blind grandmother lived."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A board rattled by the door every time the wind blew."
+        },
+        {
+          "speaker": "Grandmother",
+          "text": "I like to hear your step."
+        },
+        {
+          "speaker": "Grandmother",
+          "text": "It is a quick little sound."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi found it hard to imagine never seeing the mountains turn red in the evening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not know what to say about that, so she told the woman about the goats instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the way home she asked Grandfather if he could fix the loose boards."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first he said nothing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he went down with his tools and worked until the door stopped rattling."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later the village pastor came to ask why Heidi did not attend school."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather did not want to send her down the steep path in winter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi did not yet know that a different visitor was about to take her much farther than the village."
+        }
+      ]
+    },
+    {
+      "title": "Windows in Frankfurt",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Dete came back and said she had found a rich family who wanted a companion for their daughter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather did not agree."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dete nevertheless got Heidi to follow her by talking about the soft white rolls she could bring back for Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "By the time Heidi understood how far they were going, they were already on the train."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In Frankfurt, Clara Sesemann sat in a wheeled chair beside a long window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was glad to see another child."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The housekeeper, Miss Rottenmeier, was not so pleased."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She expected a girl who could read and follow the rules."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi could do neither."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She stood on a chair to look out and found only walls and roofs where she had expected open land."
+        },
+        {
+          "speaker": "Clara",
+          "text": "What are you looking for?"
+        },
+        {
+          "speaker": "Heidi",
+          "text": "Just one place where I can see far away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara soon looked forward to Heidi's stories."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the tutor came, Heidi had trouble remembering her letters, but she could tell him exactly how a goat had jumped out of danger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara laughed more than she used to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Miss Rottenmeier, however, thought laughter was not useful during a lesson."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One morning Heidi went out to find a high tower."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From the top she could see more of Frankfurt, but still no green slopes or snow peaks."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She returned with some kittens that a man had given her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The housekeeper was furious, and Clara did her best not to laugh while one kitten hid under a chair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi put rolls in her cupboard whenever she could save them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not notice how hard and dry they were becoming."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the housekeeper found them and threw them out, Heidi cried."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara thought she was crying over the bread."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi could not explain that she had been thinking of the person who would never eat it."
+        }
+      ]
+    },
+    {
+      "title": "Why the Door Opened",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Clara's grandmother came to visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not scold Heidi about the kittens or the city tower."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, she showed her a book with a picture of a man looking after sheep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi wanted to know what happened to him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara's grandmother explained that anyone who learned to read could go back to the story whenever they pleased."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi began trying again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The letters took time, then the words began to join."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day she read a page to Clara without asking for help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to read the same page to Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But at night, when the house was quiet, the mountains always seemed farther away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The servants started to hear the front door open after midnight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The door stood wide in the morning, and nobody knew how it happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Sesemann and a doctor waited near it with a lamp."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi came down the stairs in her nightdress, opened the door, and stood looking into the dark street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was still asleep."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor woke her gently."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told him she had dreamed she was back at the hut, but when she opened the door there was no mountain."
+        },
+        {
+          "speaker": "Doctor",
+          "text": "She must go home."
+        },
+        {
+          "speaker": "Doctor",
+          "text": "This is not a matter of giving her more lessons."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mr Sesemann agreed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara was unhappy to lose her companion, but she offered to send a whole basket of fresh rolls for Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi hugged her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had learned to care for someone in the city, even while wishing every day to leave it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the train Heidi kept the basket on her knees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Near the village, she recognized the shape of a hill before she recognized any house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She left the basket safely with Peter's family and ran up the path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather was sitting on the bench."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a moment he looked as if no time had passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he stood and held out both hands."
+        }
+      ]
+    },
+    {
+      "title": "A Home in the Village",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Heidi now had two things she badly wanted to do."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "First, she wanted to sit on the bench until sunset."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she wanted to read to Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had found a book of hymns, and the old woman knew some of them from childhood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi read slowly enough for her to join in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather noticed that Heidi no longer saw the village only as a place below his home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She brought news from it and asked questions about the people there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "As winter approached, he arranged for them to live in a house in the village, close to school and safer than the high path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He also went to church, where some people had not seen him for years."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter still did not like reading."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could count goats, mend a strap, and find a lost animal in mist, but he said the letters would never stay in his head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi sat beside him and practised small pieces with him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The day he read a whole line to his grandmother, she put her hands together in delight."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter tried to look proud of nothing."
+        },
+        {
+          "speaker": "Peter",
+          "text": "It was only one line."
+        },
+        {
+          "speaker": "Grandmother",
+          "text": "I have waited a long time for that line."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor from Frankfurt visited later."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had lost someone dear to him, and he expected to enjoy nothing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi took him slowly up the mountain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They sat and watched birds cross the open sky without feeling that they had to talk all the time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He left with a clearer idea of why she had been so unhappy in the city."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara could not come yet, but letters travelled between the two houses."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi described the milk, the goats, and where they might sit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not say the mountain could solve everything."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said she could promise a good place at the window if her friend would come."
+        }
+      ]
+    },
+    {
+      "title": "Clara's Summer",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At last Clara arrived with her grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had taken several people to carry her up to the hut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first her chair was the only place from which she could see over the grass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather found a sheltered spot for it and let her rest there while the goats came down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon Clara was drinking warm goat's milk and sleeping well."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her grandfather for the summer, as she sometimes called him, did not ask her to do too much."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He encouraged her to stand briefly with support, then to rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi stayed nearby but went on talking about ordinary things so Clara would not feel that everyone was waiting for her legs to move."
+        },
+        {
+          "speaker": "Clara",
+          "text": "Today my foot feels as if it belongs to me again."
+        },
+        {
+          "speaker": "Heidi",
+          "text": "Let's see whether tomorrow it feels the same."
+        },
+        {
+          "speaker": "Heidi",
+          "text": "We have time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter did not think they had time for him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi had once gone up every day with his goats."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now she sat with Clara, and Peter often stood apart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He looked at the empty chair one morning while the girls were resting inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He imagined how easily it could roll down the hill and how different his summer might be if Clara went home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He pushed it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The chair gathered speed, struck a rock, and fell in pieces below the path."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At first nobody knew who had done it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter said very little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather wondered what Clara would do without her chair; she was so used to it that the sight of the empty place frightened her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara wanted to see the place where the goats fed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather helped her up as far as he could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Heidi took one arm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She called Peter to take the other, and he came because he did not know how to refuse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Slowly the three children moved across the grass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Once Clara stopped and wanted to sit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she tried another step."
+        }
+      ]
+    },
+    {
+      "title": "Down the Path",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On the next day she wanted to walk again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather did not tell her she must go farther than before, but he stood where she could lean on him while she found her balance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi looked at the path instead of looking at Clara's feet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter stood near enough to help, and said almost nothing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara's father came up from Frankfurt expecting to greet her in the chair he had sent with her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was still searching for it when he saw the children walking toward him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Clara was between Heidi and Grandfather."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She let their hands go for several paces, then caught one again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her father had seen her sit by the long window at home for so long that he could only stand and watch."
+        },
+        {
+          "speaker": "Clara",
+          "text": "You may come to meet me."
+        },
+        {
+          "speaker": "Clara",
+          "text": "I am not made of glass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He came to her then."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was laughing, and he was almost crying."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandmother had been watching too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wanted to know how the first walk had happened, and why the chair was no longer there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter had worried ever since he pushed it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the end he admitted what he had done."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandmother told him that good luck did not make a bad act good."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But telling the truth, she said, gave him a place to begin again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter listened without putting his hands in his pockets, as he usually did when he was ashamed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before the visitors left, they talked about how to thank the people who had cared for Clara."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi asked for soft bread for Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She still remembered the hard rolls that had been taken away in Frankfurt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This time the rolls would arrive fresh, and the grandmother would have enough of them through the winter."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi thought there could hardly be a better use for anyone's thanks."
+        }
+      ]
+    },
+    {
+      "title": "In the Light",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Clara returned to Frankfurt, but there was no need to think they would never meet again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could write, travel and hope for another visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before she left, she stood at the edge of the path once more, with a hand on her father's arm."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi went as far as the first bend with her, then watched her go down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor also had plans to return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke with Grandfather about finding a home in the village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He had learned to care for Heidi, and he wanted her to know there would be someone to help if the old man ever could not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This did not mean taking her away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now it meant helping her stay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Heidi still went up after the goats when she could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Other days she went to school or read to Peter's grandmother."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She no longer thought of reading as something that made her sit still in a dark room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It had brought Clara close to her while the two houses were far apart, and it could bring stories into a room where the woman who loved them could not see."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One evening she carried a fresh roll down to the low house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no wind under the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Grandfather had seen to that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Peter's grandmother found the girl's hand and asked if the hills were bright again."
+        },
+        {
+          "speaker": "Heidi",
+          "text": "They have turned red at the top."
+        },
+        {
+          "speaker": "Heidi",
+          "text": "The lower part is still in shadow."
+        },
+        {
+          "speaker": "Grandmother",
+          "text": "Then tell me when the red goes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They stayed together until it did."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, Heidi put on her coat for the walk home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Lights were coming on in the village."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew which ones belonged to people she would see tomorrow."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was glad the Alps were above her and glad, too, that the next letter from Frankfurt was already on its way."
+        }
+      ]
+    }
+  ],
+  "sourceTranslator": "Marion Edwards",
+  "sourceEdition": "Project Gutenberg English edition, ebook 1448",
+  "translator": "Marion Edwards (source translation; adaptation is independently worded)",
+  "chapterReflections": {
+    "1": [
+      {
+        "en": "Why is it important that Grandfather lets Heidi choose where she sleeps?",
+        "ar": "لماذا يهم أن يترك الجد لهايدي اختيار مكان نومها؟"
+      }
+    ]
+  },
+  "sourceEbookRelease": "1998-09-01",
+  "originalPublication": "1880–1881"
+}

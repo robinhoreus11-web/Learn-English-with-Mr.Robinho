@@ -1,0 +1,951 @@
+{
+  "id": "pollyanna",
+  "title": "Pollyanna",
+  "author": "Eleanor H. Porter",
+  "source": "https://www.gutenberg.org/ebooks/1450",
+  "summaryEn": "Pollyanna comes to live with an aunt who is not ready for a noisy child. The girl's unusual game helps the people in her town notice good things, but after an accident Pollyanna needs them to help her in return.",
+  "summaryAr": "تنتقل بوليانا للعيش مع عمة لم تستعد لاستقبال طفلة كثيرة الحركة. تساعد لعبتها أهل البلدة على ملاحظة الأشياء الجميلة، لكن بعد حادث تصبح هي التي تحتاج إلى مساعدتهم.",
+  "characters": [
+    {
+      "name": "Pollyanna",
+      "descriptionEn": "A girl who looks for hope without forgetting that people can be hurt.",
+      "descriptionAr": "فتاة تبحث عن الأمل من دون أن تنسى أن الناس قد يتألمون."
+    },
+    {
+      "name": "Aunt Polly",
+      "descriptionEn": "A woman who does her duty and slowly learns to show love openly.",
+      "descriptionAr": "امرأة تؤدي واجبها وتتعلم تدريجياً إظهار المحبة بصراحة."
+    },
+    {
+      "name": "Nancy",
+      "descriptionEn": "A kind woman who works in the house and helps Pollyanna settle in.",
+      "descriptionAr": "امرأة طيبة تعمل في المنزل وتساعد بوليانا على التأقلم."
+    },
+    {
+      "name": "John Pendleton",
+      "descriptionEn": "A lonely man who learns to make room in his life for someone else.",
+      "descriptionAr": "رجل وحيد يتعلّم أن يفسح مكاناً لشخص آخر في حياته."
+    },
+    {
+      "name": "Jimmy",
+      "descriptionEn": "A boy who needs a home and wants people to take him seriously.",
+      "descriptionAr": "صبي يحتاج إلى بيت ويريد أن يأخذه الناس على محمل الجد."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "attic",
+      "lemma": "attic",
+      "pos": "noun",
+      "en": "The room or space below the roof of a house.",
+      "ar": "غرفة في العلّية",
+      "examples": [
+        "We slept in the attic.",
+        "The old box is in the attic."
+      ]
+    },
+    {
+      "word": "platform",
+      "lemma": "platform",
+      "pos": "noun",
+      "en": "The area where people wait next to a railway line.",
+      "ar": "رصيف القطار",
+      "examples": [
+        "Wait for me on the platform.",
+        "The train arrived at the platform."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "punishments",
+      "lemma": "punishment",
+      "pos": "noun",
+      "en": "Things people are made to do or suffer for breaking a rule.",
+      "ar": "عقوبات",
+      "examples": [
+        "The school explained its punishments.",
+        "Some punishments are unfair."
+      ],
+      "aliases": [
+        "punishment"
+      ]
+    },
+    {
+      "word": "donated",
+      "lemma": "donate",
+      "pos": "verb",
+      "en": "Gave something without asking for money in return.",
+      "ar": "تبرّع",
+      "examples": [
+        "They donated clothes to the shop.",
+        "She donated her old books."
+      ],
+      "aliases": [
+        "donate",
+        "donates"
+      ]
+    },
+    {
+      "word": "crutches",
+      "lemma": "crutch",
+      "pos": "noun",
+      "en": "Sticks that support someone who cannot walk easily.",
+      "ar": "عكّازات",
+      "examples": [
+        "He needed crutches after the fall.",
+        "She put her crutches by the door."
+      ],
+      "aliases": [
+        "crutch"
+      ]
+    },
+    {
+      "word": "breeze",
+      "lemma": "breeze",
+      "pos": "noun",
+      "en": "A light wind.",
+      "ar": "نسيم",
+      "examples": [
+        "A breeze came through the window.",
+        "We sat outside in the cool breeze."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "instead of",
+      "lemma": "instead of",
+      "pos": "phrase",
+      "en": "In place of one thing, person, or activity.",
+      "ar": "بدلاً من",
+      "examples": [
+        "Let's walk instead of taking the bus.",
+        "I ordered water instead of juice."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "cupboard",
+      "lemma": "cupboard",
+      "pos": "noun",
+      "en": "A piece of furniture with doors, used to store things.",
+      "ar": "خزانة",
+      "examples": [
+        "The bread is in the cupboard.",
+        "She shut the cupboard door."
+      ],
+      "aliases": [
+        "cupboards"
+      ]
+    },
+    {
+      "word": "make light of",
+      "lemma": "make light of",
+      "pos": "verb phrase",
+      "en": "To talk about something serious as if it is not very important.",
+      "ar": "يهوّن من شأن شيء جاد",
+      "examples": [
+        "He tried to make light of the delay.",
+        "Don't make light of her worries."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "treatment",
+      "lemma": "treatment",
+      "pos": "noun",
+      "en": "Care or medicine intended to help someone recover.",
+      "ar": "علاج",
+      "examples": [
+        "He began treatment last week.",
+        "The treatment helped the pain."
+      ],
+      "aliases": [
+        "treatments"
+      ]
+    },
+    {
+      "word": "specialist",
+      "lemma": "specialist",
+      "pos": "noun",
+      "en": "A person with special knowledge in one area.",
+      "ar": "اختصاصي",
+      "examples": [
+        "The doctor sent me to a specialist.",
+        "A knee specialist examined her."
+      ],
+      "aliases": [
+        "specialists"
+      ]
+    },
+    {
+      "word": "responsible",
+      "lemma": "responsible",
+      "pos": "adjective",
+      "en": "Having a duty to take care of someone or something.",
+      "ar": "مسؤول عن",
+      "examples": [
+        "I'm responsible for the keys.",
+        "He is responsible for the shop."
+      ],
+      "aliases": []
+    },
+    {
+      "word": "panes",
+      "lemma": "pane",
+      "pos": "noun",
+      "en": "Separate pieces of glass in a window.",
+      "ar": "ألواح زجاج النافذة",
+      "examples": [
+        "Rain hit the window panes.",
+        "We washed all the panes."
+      ],
+      "aliases": [
+        "pane"
+      ]
+    },
+    {
+      "word": "blanket",
+      "lemma": "blanket",
+      "pos": "noun",
+      "en": "A warm cover used especially on a bed.",
+      "ar": "بطّانية",
+      "examples": [
+        "Put a blanket on the bed.",
+        "She wrapped a blanket around him."
+      ],
+      "aliases": [
+        "blankets"
+      ]
+    }
+  ],
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "A room or a welcome?",
+      "titleAr": "غرفة أم ترحيب؟",
+      "questionEn": "What does the room Aunt Polly chooses tell us about the way she first sees her new duty?",
+      "questionAr": "ماذا تخبرنا الغرفة التي تختارها العمة بولي عن نظرتها الأولى إلى واجبها الجديد؟",
+      "answerEn": "She makes sure Pollyanna has clean sheets and a place to sleep, but she does not think about helping a lonely child feel at home. She is taking responsibility without yet offering warmth.",
+      "answerAr": "تحرص على أن تجد بوليانا فراشاً نظيفاً ومكاناً للنوم، لكنها لا تفكّر في مساعدتها على الشعور بأنها في بيتها. إنها تتحمّل المسؤولية من دون أن تقدّم الدفء بعد."
+    },
+    {
+      "titleEn": "When the game is hard",
+      "titleAr": "عندما تصبح اللعبة صعبة",
+      "questionEn": "Why is it important that Pollyanna cannot play the game by herself after the accident?",
+      "questionAr": "لماذا من المهم أن بوليانا لا تستطيع ممارسة اللعبة وحدها بعد الحادث؟",
+      "answerEn": "It shows that hope is not a rule you must follow on your own. The neighbours remember what Pollyanna gave them and bring their kindness back to her when she cannot see the good herself.",
+      "answerAr": "يبيّن ذلك أن الأمل ليس قاعدة عليك تطبيقها وحدك. يتذكّر الجيران ما قدّمته لهم بوليانا ويردّون إليها اللطف عندما تعجز هي عن رؤية الخير بنفسها."
+    }
+  ],
+  "level": "B1",
+  "chapters": [
+    {
+      "title": "The Attic Room",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly received a letter just as Nancy was clearing away breakfast."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Polly's sister had died years earlier."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now the girl's father had died too, and someone needed to give the child a home."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Polly folded the letter once and set it beside her plate."
+        },
+        {
+          "speaker": "Aunt Polly",
+          "text": "Her name is Pollyanna."
+        },
+        {
+          "speaker": "Aunt Polly",
+          "text": "Put clean sheets on the small bed in the attic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy liked the house, but she knew the attic."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the afternoon it felt as hot as a kitchen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was a little window, no rug and no mirror."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Downstairs there were empty bedrooms with pictures of places Nancy would have liked to visit."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took the sheets upstairs without saying what she thought."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When the train arrived, Nancy expected to see a tired child sitting on a case."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna ran along the platform as soon as she heard her name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She hugged Nancy before discovering she was not Aunt Polly."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Nancy saw her press her lips together, just for a second."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I'm glad that someone came to meet me."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I didn't know who I was supposed to look for."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At the house her aunt took her up the attic stairs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna looked around and went straight to the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "From there she could see a tree, a field and a piece of blue sky."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "We never had a picture of anything that big."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Aunt Polly left, the girl took a photograph of her father from her case."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She set it on the bedside table."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she held it very close for a while, in a room where nobody could see her."
+        }
+      ]
+    },
+    {
+      "title": "A Game at the Back Door",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly liked dinner at a certain time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Pollyanna first went outside she lost track of time altogether."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She saw a tree with branches she could nearly reach from the hill, and then a field with cows, and then a path she was sure would take her back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last she entered the kitchen, where Nancy was putting away two cold bowls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly had given orders that the girl should have bread and milk instead of dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy set them by the back door because the kitchen was too hot."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I'm fond of bread and milk."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "It's nice to know that some punishments are things I like."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy wanted to know how she did that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna told her about the game her father had started."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One Christmas she had wanted a doll, but the box of donated things held a pair of crutches instead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her father asked her what she might be glad about in such a case."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They were glad that she did not need the crutches."
+        },
+        {
+          "speaker": "Nancy",
+          "text": "I can see that."
+        },
+        {
+          "speaker": "Nancy",
+          "text": "But it wouldn't help if your leg were broken."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "No."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "You would need someone to help you first."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "The game doesn't fix a leg."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next morning Aunt Polly wrote a daily schedule on a piece of paper."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There would be sewing, cooking and reading at the proper times."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna was happy to learn things but asked when she could go out and live."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly had not included a line for that."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She studied the paper a long moment and let the girl have some time after lunch."
+        }
+      ]
+    },
+    {
+      "title": "The Open Window",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Snow spent most days in bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When people brought her soup, she wanted bread; when they brought bread, she thought she might have managed some soup."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna came with dinner one afternoon and asked whether the window could be open."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Snow disliked the breeze."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna sat quietly until she noticed that the woman was still studying the bright dress she'd worn."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "Would you like me to put your hair up before we decide about the window?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She found a comb and moved the mirror so Mrs Snow could see more than the wall."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Snow did not say she looked good, but she touched her hair twice and asked Pollyanna to leave the mirror where it was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A few days later she let Pollyanna open the window a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were people walking home outside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had forgotten how much she enjoyed watching them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the lane, Pollyanna often met a man who never greeted her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His name was John Pendleton."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day she found him lying in the grass, his leg injured."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He spoke sharply, but Pollyanna noticed his hands were shaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She went to call the doctor and came back to wait with him."
+        },
+        {
+          "speaker": "John Pendleton",
+          "text": "Most people would have been glad of a good reason to keep walking."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I was glad I knew which house the doctor lived in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton looked at her to see whether she meant it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, when she visited him, he told her how the sunshine moved through the coloured glass in his window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The next day she came early enough to see it for herself."
+        }
+      ]
+    },
+    {
+      "title": "Where Jimmy Might Live",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A boy named Jimmy Bean started talking to Pollyanna one day because she had stopped to look at a broken wheel."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He showed her what was wrong with it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He was good with his hands and wanted a home as well as a job."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She expected Aunt Polly to invite him to stay, but Aunt Polly said she was responsible for one child, not two."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A group of women in the town could not find a place for him either."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy tried to make light of it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna could tell he was glad when she did not ask him to cheer up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked if he knew how to fix the door of a cupboard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He showed her how, and for a while they talked only about wood and screws."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Pendleton asked whether Pollyanna would come to live at his house."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He told her it was possible to have a house full of fine things and no one to call for at dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna liked him very much, but realised that she did not want to leave Aunt Polly and Nancy."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I know another person who would make your house feel less empty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton was not sure."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He imagined a boy breaking the coloured glass."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna told him that the boy could mend a wheel, fix a cupboard and listen when a grown person explained a real job."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton agreed to meet him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy arrived with his best shirt and no speech ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the end he and Pendleton spent most of the visit studying a drawer that would not shut."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Jimmy left, Pendleton asked him to come again."
+        }
+      ]
+    },
+    {
+      "title": "News Nobody Wanted",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The town grew more familiar to Pollyanna as summer passed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She knew which house gave her a good view of the river, and which front step was never dry after rain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In winter she began to wave to friends before she could even see their faces behind the windows."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day a car struck her in the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When she woke in her room, she could see that the grown-ups had carried her upstairs, but she did not know how long she had been there."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her legs did not move when she tried to get out of bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy brought her water and stayed after the glass was empty."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly kept going downstairs to speak to different doctors."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna heard the news by accident."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A doctor thought she might never walk again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She lay still and tried to find one good thing in that sentence."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had played the game when she had lost a doll, and even when her father died she had remembered how glad she was to have known him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "This was different."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had always used her own feet to go towards the next good thing."
+        },
+        {
+          "speaker": "Pollyanna",
+          "text": "I really can't be glad about this."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy did not tell her she ought to try harder."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She helped her sit up and put a warm blanket around her shoulders."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna could see the road from her bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before, people had watched from their windows as Pollyanna walked past."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now she found that several people were looking up at her window when they passed on the road."
+        }
+      ]
+    },
+    {
+      "title": "The Visitors Come Back",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Snow sent word that she had found things she could do in bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was making little items for a sale and had asked for more work after she finished the first piece."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The news did not make Pollyanna able to walk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It did make her want to hear what Mrs Snow would make next."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "More visitors came."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman said she had begun opening her curtains after Pollyanna had admired the light in her front room."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The minister said he had changed the way he spoke to people who were having a hard time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy led them in as quietly as possible."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody was required to smile before sitting beside Pollyanna's bed."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly listened from the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She did not know about the game: early on, she had forbidden talk about the girl's father, so Pollyanna had kept the story from her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When Nancy explained where the game came from, Aunt Polly finally understood how much of the child's life she had not dared to hear."
+        },
+        {
+          "speaker": "Aunt Polly",
+          "text": "You can tell me about him, if you want to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna told her about the crutches, and about an afternoon when Father had laughed so hard at one of her jokes that he had to put his cup down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly took her hand and did not tell her that it was time for a rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Outside, Jimmy had news about a doctor who might be able to help."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He needed an adult's help getting the family to listen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton heard him out, and a message eventually reached Dr Chilton."
+        }
+      ]
+    },
+    {
+      "title": "The Doctor at the Gate",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "Dr Chilton knew a specialist who had helped patients in a similar condition."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no promise, but it was a real chance."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The difficulty was that the doctor and Aunt Polly had once been close and had not spoken freely for years."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Both had let an old argument become more important than what they wanted to say."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That evening Polly went to the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him to see Pollyanna, and immediately felt less afraid of asking him to stay long enough to explain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If he thought the treatment had a chance, she would not allow their old disagreement to stand in the way."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor said he had waited a long time to hear her call him by his first name."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked him inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Upstairs, he told Pollyanna the truth: it might take months, it might hurt, and he could not tell her exactly what the result would be."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked if she could write letters while she was away for treatment."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He said there was no reason why she could not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She began to think about her first letter before the adults had even finished speaking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before she left, Jimmy came to the house with Pendleton."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton said Jimmy would be living with him now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy asked whether the drawer he had fixed was still supposed to be his main job."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pendleton said the drawer could manage on its own for a while."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna saw how comfortably they stood beside each other and felt a quiet pleasure she did not have to search for."
+        }
+      ]
+    },
+    {
+      "title": "Ten Steps",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At first, Pollyanna's letters said mostly what she could see outside the hospital window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nancy answered with small pieces of town news."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The school had a new bell."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mrs Snow had finished another piece of work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jimmy and Pendleton had disagreed about a shelf and had managed to build it anyway."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Meanwhile Polly and Dr Chilton decided to marry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna was especially pleased to hear that she could now call him Uncle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The people at home kept writing on days when there was no news about her legs."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Aunt Polly understood now that a letter did not need to bring good news to be worth opening."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One morning a nurse stood by Pollyanna and asked what she would like to try."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pollyanna said she would like to reach the window without anyone carrying her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "With help she stood up."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then she moved one foot, and then the other."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She took ten steps."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could count them as clearly as she could count the panes of glass in the window."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her next letter was untidy because she wrote it as soon as she sat down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told Aunt Polly and Dr Chilton that she had walked."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She was still far from running down the lane, but ten steps were more than she had expected that morning."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She wrote that she was glad to have a reason to look forward to the next ten."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Aunt Polly's house a whole room was ready for her return."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The bed was downstairs where the light came in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Her letters were beside the window, in order, so that she could read the whole journey back to herself whenever she wanted."
+        }
+      ]
+    }
+  ]
+}

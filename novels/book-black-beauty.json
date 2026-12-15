@@ -1,0 +1,1182 @@
+{
+  "id": "black-beauty",
+  "title": "Black Beauty",
+  "level": "B1",
+  "author": "Anna Sewell",
+  "source": "https://www.gutenberg.org/ebooks/271",
+  "summaryAr": "يروي الحصان بلاك بيوتي حياته مع أشخاص يعاملونه بلطف وآخرين يقسون عليه. يعمل في الريف ولندن، ويتعلم أن الرعاية لا ترتبط بغنى صاحبه، ثم يجد أخيرًا بيتًا آمنًا.",
+  "characters": [
+    {
+      "name": "Black Beauty",
+      "descriptionAr": "حصان أسود يروي رحلته بين المزارع والبيوت وعربات لندن.",
+      "descriptionEn": "A black horse who tells us about his life on farms, in family homes and pulling carriages in London."
+    },
+    {
+      "name": "Ginger",
+      "descriptionAr": "فرس تعلّمت الحذر بعد تجارب قاسية، وتصادق بيوتي.",
+      "descriptionEn": "A mare who learns to be careful after people treat her badly. She becomes Beauty’s friend."
+    },
+    {
+      "name": "John",
+      "descriptionAr": "سائس ماهر يصغي إلى الحصان ويحميه.",
+      "descriptionEn": "A skilled horse keeper who notices what Beauty needs and protects him."
+    },
+    {
+      "name": "Jerry",
+      "descriptionAr": "سائق عربة أجرة في لندن يعتني ببيوتي بلطف.",
+      "descriptionEn": "A London cab driver who treats Beauty kindly."
+    },
+    {
+      "name": "Joe",
+      "descriptionAr": "يتعلم العناية بالخيول صبيًا، ويلتقي بيوتي مرة أخرى بعد سنوات.",
+      "descriptionEn": "He learns to look after horses as a boy and meets Beauty again years later."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "groom",
+      "lemma": "groom",
+      "pos": "noun",
+      "en": "a person who takes care of horses",
+      "ar": "سائس يعتني بالخيول",
+      "examples": [
+        "The groom brushed the horse.",
+        "The groom opened the stable."
+      ]
+    },
+    {
+      "word": "reins",
+      "lemma": "rein",
+      "pos": "plural noun",
+      "en": "straps used to guide a horse",
+      "ar": "عنان أو سيور قيادة الحصان",
+      "examples": [
+        "She held the reins.",
+        "Keep the reins loose."
+      ]
+    },
+    {
+      "word": "harness",
+      "lemma": "harness",
+      "pos": "noun",
+      "en": "straps that let an animal pull a load",
+      "ar": "أحزمة تُستخدم لوصل حيوان بحمولة يجرّها",
+      "examples": [
+        "The horse wore a harness.",
+        "He took off the harness."
+      ]
+    },
+    {
+      "word": "mare",
+      "lemma": "mare",
+      "pos": "noun",
+      "en": "an adult female horse",
+      "ar": "فرس بالغة",
+      "examples": [
+        "A mare stood near the gate.",
+        "The mare drank some water."
+      ]
+    },
+    {
+      "word": "cab",
+      "lemma": "cab",
+      "pos": "noun",
+      "en": "here, a horse-drawn vehicle hired for a journey",
+      "ar": "هنا: عربة أجرة يجرّها حصان",
+      "examples": [
+        "The cab stopped at the door.",
+        "We took a cab to the station."
+      ]
+    },
+    {
+      "word": "gentle",
+      "lemma": "gentle",
+      "pos": "adjective",
+      "en": "Kind, calm, or not using much force.",
+      "ar": "لطيف أو هادي ومش عنيف.",
+      "examples": [
+        "She is gentle with small children.",
+        "He gave the horse a gentle touch."
+      ]
+    },
+    {
+      "word": "stable",
+      "lemma": "stable",
+      "pos": "noun",
+      "en": "A building where horses are kept.",
+      "ar": "إسطبل للخيول.",
+      "examples": [
+        "They kept two horses in the stable.",
+        "The groom walked into the stable."
+      ]
+    },
+    {
+      "word": "passage",
+      "lemma": "passage",
+      "pos": "noun",
+      "en": "A narrow way between rooms or buildings.",
+      "ar": "ممر ضيّق بين الغرف أو المباني.",
+      "examples": [
+        "A passage led to the kitchen.",
+        "We walked down the dark passage."
+      ]
+    },
+    {
+      "word": "stumble",
+      "lemma": "stumble",
+      "pos": "verb",
+      "en": "To almost fall because your foot hits something or you lose balance.",
+      "ar": "يتعثّر ويكاد يقع.",
+      "examples": [
+        "The stones can make you stumble.",
+        "Try not to stumble on the steps."
+      ]
+    },
+    {
+      "word": "respected",
+      "lemma": "respect",
+      "pos": "verb",
+      "en": "Treated a person or their needs as important.",
+      "ar": "احترم شخص أو راعى احتياجاته.",
+      "examples": [
+        "The teacher respected his worries.",
+        "She respected the horse's need to rest."
+      ]
+    },
+    {
+      "word": "weight",
+      "lemma": "weight",
+      "pos": "noun",
+      "en": "How heavy someone or something is.",
+      "ar": "الوزن أو مدى الثِقَل.",
+      "examples": [
+        "Put the weight on both feet.",
+        "The bag's weight surprised me."
+      ]
+    },
+    {
+      "word": "grandson",
+      "lemma": "grandson",
+      "pos": "noun",
+      "en": "The son of your son or daughter.",
+      "ar": "حفيد، ابن ابنك أو بنتك.",
+      "examples": [
+        "Her grandson is five.",
+        "Mr Lee took his grandson to the park."
+      ]
+    },
+    {
+      "word": "carefully",
+      "lemma": "carefully",
+      "pos": "adverb",
+      "en": "In a way that avoids mistakes or harm.",
+      "ar": "بحرص وبانتباه.",
+      "examples": [
+        "Carry the bowl carefully.",
+        "She read the note carefully."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "The Field Beside the Pond",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "My first home was a field with a pond in one corner."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the morning, the water was so still that the trees seemed to be growing upside down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother, Duchess, let me run almost anywhere, but she called me back when the men came through the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She said that a horse should watch a man's hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A calm voice was pleasant, but steady hands mattered more."
+        },
+        {
+          "speaker": "Duchess",
+          "text": "Whatever work they ask of you, don't start trouble."
+        },
+        {
+          "speaker": "Duchess",
+          "text": "But remember that a gentle horse can feel pain just as much as any other horse."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I understood those words better after I saw a hunt."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Men on horses rushed through the field after a hare."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One horse jumped badly at a fence, and his rider did not move when the others came back."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men gathered around both of them."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother watched very still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Later, I learned that the fallen horse was her son."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The men spoke about the young rider and his family."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No one spoke to Duchess."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My own training began when I was older and strong enough to wear a saddle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I did not like the bit at first."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It felt cold, and I wanted to push it out with my tongue."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The farmer gave me time to get used to it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When he asked me to pull a small cart, he started with an empty one."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After a while, I could stop when I heard his voice even before I felt the reins."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On the morning I left, the farmer rubbed my forehead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mother stood at the other side of the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was no long goodbye."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man who had bought me was waiting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I followed the farmer down a road I had never travelled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Each time I stepped over a stone, the shoes on my feet made a little sound I was still learning to recognize."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wondered what the next man's hands would be like."
+        }
+      ]
+    },
+    {
+      "title": "The House at Birtwick",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "At Birtwick Park, the groom, John Manly, brought me into a wide, clean stable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He waited until I had smelled his sleeve before he tried to touch my face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The family called me Black Beauty, because my coat was black except for a little white mark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John simply called me Beauty when no one else was near."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "In the next stall stood a tall mare named Ginger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I offered her a friendly breath over the wooden board that divided us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She pulled her head away sharply."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A little pony named Merrylegs told me to keep out of her way until she knew me better."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He enjoyed carrying children but had once shaken off a boy who kept striking him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ginger told me her story one night when the yard was quiet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Men had forced a bit into her mouth and treated her anger as proof that she needed more force."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She had learned to bite first because sometimes that was the only way she could keep rough hands away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Birtwick she was slowly learning that not every hand meant danger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The work there was mostly pleasant."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On fine days Ginger and I took the carriage out together."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "On wet days John dried us before giving us food."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our master did not allow visitors to whip a horse for amusement."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I began to think that every home might simply have a different set of rules."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One evening we were returning from a journey in hard rain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew where the bridge should be, but when we reached the entrance, something was wrong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could hear water falling where the boards usually lay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I planted my feet."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John tried once to bring me forward, then got down to look."
+        },
+        {
+          "speaker": "John",
+          "text": "Good horse."
+        },
+        {
+          "speaker": "John",
+          "text": "The middle of the bridge has gone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Our master climbed out and stood in the rain beside him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Neither man blamed me for stopping."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When we turned the carriage round, John ran his hand down my neck."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The road back was long, but the reins felt as light as they had on the happiest morning."
+        }
+      ]
+    },
+    {
+      "title": "A Light in the Stable",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "On a journey away from home, we stopped at an inn."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The stable smelled of hay and old wood."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man led me into a narrow stall and left a candle near the passage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I ate a little, drank, and stood to rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For most of the night I heard only horses turning in their stalls."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then smoke crept in past the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I raised my head and pulled at the rope."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man came in, shouted at us, and tried to drag a horse out by the head."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The horse backed away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew there was space beyond him, but I could not see the door through the smoke."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I stayed where I was."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then John entered."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He covered my eyes with a cloth and spoke close to my ear."
+        },
+        {
+          "speaker": "John",
+          "text": "Easy, Beauty."
+        },
+        {
+          "speaker": "John",
+          "text": "One step at a time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "With the cloth over my eyes, I could not see the bright fire."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could feel John's hand, and I knew his voice."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We moved past the other stalls and out into the yard."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The cold air stung my nose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John went back for Ginger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Men brought water, but the building was soon beyond saving."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Some of the horses did not come out."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After that night, even a little smoke could make my legs stiffen."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John never laughed at me for it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When a fire was lit in the yard in winter, he let me stand a long way off before bringing me closer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At Birtwick, the mistress grew ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John rode me hard one night to fetch a doctor."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When I came home sweating, young Joe Green was left in charge."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe was good at heart, but he did not know how to care for a horse after such a ride."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I became badly ill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "John taught him where he had gone wrong instead of sending him away."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe listened and never forgot it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The doctor helped the mistress, but she still needed to live somewhere warmer."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Soon the family prepared to leave."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ginger and I stood side by side as men came to see what price we might bring."
+        }
+      ]
+    },
+    {
+      "title": "The High Reins",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "The next house was grander than Birtwick."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The windows shone, and the carriage wheels were brushed until no mud remained."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ginger and I were fed well there, but the lady of the house wanted her horses to hold their heads high."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She asked the groom to shorten the bearing reins, which ran from our harness to our heads."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "With my head held up, I could not stretch my neck when the carriage grew heavy on a hill."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My mouth began to hurt before we had travelled far."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ginger tossed her head and stamped."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The groom loosened us when he could, but the lady sometimes came out to look before we left, and he had to pull the reins tight again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day Ginger fought so hard that she nearly hurt herself and the man beside her."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They decided she would no longer pull the carriage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I missed her at once."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A pair of horses learn one another's steps."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When my new partner slowed down, I still seemed to be waiting for the answer Ginger would have given."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A servant named Reuben Smith usually handled horses well, but one night he was drunk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before we left town, a man told him that one of my shoes was loose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reuben rode on."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The shoe came off on the rough road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A stone cut my foot, I fell, and both knees struck the ground."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reuben fell too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When people found him, he was dead."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wished I could tell the men what had happened."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They saw my damaged knees and called me unsafe."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My legs improved, but the smooth black coat over my knees never grew back as neatly as before."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A fashionable house did not want those marks in front of its carriage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was sold again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At one place several different men hired me in the same week."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One held me too tightly, another let me stumble over anything in the road."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had once expected each new house to have one set of rules."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Now the rules changed every time a stranger picked up the reins."
+        }
+      ]
+    },
+    {
+      "title": "Jerry's London Cab",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "A man named Jerry Barker bought me in London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He earned his living with a cab, but he led me home at a walk."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His children came out to meet me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had neither a big garden nor a carriage with shiny wheels."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had clean straw, a pail of water, and room enough for me to lie down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There were many things to learn about a city street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A clatter behind me might be another cab or a load of metal pans."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes a man stepped in front of us without looking."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jerry did not jerk the reins when I was surprised."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A little word from him would bring me back to my work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A passenger once offered extra money if Jerry could take him across town at a dangerous speed."
+        },
+        {
+          "speaker": "Jerry",
+          "text": "I can take you as fast as the street allows."
+        },
+        {
+          "speaker": "Jerry",
+          "text": "I won't promise to run my horse down."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man found another cab."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought Jerry might be angry when he came back to the seat, but he whistled."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He knew what it meant to need money, and he knew what it meant to go without."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I respected him more because I saw how often he had to choose."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One afternoon we stopped close to a thin mare whose back had once been as straight as Ginger's."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then I looked at her face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was Ginger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She could not stand beside me long."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "She told me there had been no home like Birtwick since we left it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Farther down the street on another day, I saw a dead mare pass on a cart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could not be sure it was Ginger."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Part of me hoped it was not."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Another part hoped she was no longer being made to work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I remembered her place beside me on the road and the step I always expected her to take."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "That night, Jerry's daughter held my nose gently between her hands."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was warm water in the stable."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Other horses were still going past outside in the dark."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I stood listening until the street was quiet."
+        }
+      ]
+    },
+    {
+      "title": "The Long Wait",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "New Year's Eve was very cold."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jerry carried two men to a house and agreed to wait while they went inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They promised not to be long."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "We stood in the street as frost settled on the cab."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Light shone through the windows, and now and then we heard somebody laughing."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jerry wrapped his coat more tightly around his chest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could keep warmer by moving a little, but there was nowhere to go."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last the men came out as if they had not thought about us at all."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jerry took them home without making a scene."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then he drove to his own door, where his wife Polly was waiting."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For several days I did not see him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His cough grew worse, and the doctor said he should not return to the cab stand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The children fed me, but I knew from the quiet way they spoke that the family was worried."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman Jerry had helped before offered him work away from London."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The work would be easier on him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It meant he could not keep me."
+        },
+        {
+          "speaker": "Polly",
+          "text": "We can't take both horses, Jerry."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jerry came to my stall before I left."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran his fingers over the places where the harness usually lay."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wanted him to put it on me once more and take me into the street."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "But he let his hand fall, stepped back, and left the space clear for the man who had come to buy me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "My new work was pulling a cart."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Its owner meant well, but the driver often put on too much weight and expected me to climb without a rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A woman on one hill stopped him and said what she could see."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Take the tight rein off and let him use his neck."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "With my head free I could lean into the load, and the cart moved."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wished she could have come to every hill with us."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Before many weeks, I was sold again and went back to cab work under a man who could not afford to rest either of the horses he drove."
+        }
+      ]
+    },
+    {
+      "title": "On the Ground",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "My new driver, Nicholas Skinner, took in as many fares as he could."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had poor food and little time to stand still."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "If I shortened my step, the whip made it longer for a few moments."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then it shortened again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The man could not seem to understand that a tired horse cannot be made strong by pain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "One day the cab was full of passengers and luggage."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The hill in front of me was not unusually steep, but I could already feel my legs shaking at the bottom."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A wheel struck a stone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went down on the road and could not rise."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A child got out of the cab and stared at me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I heard someone say that the luggage should have been divided before we began."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A man took off my harness."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Without its weight I could breathe more easily, but I could not get up until I had lain there for a while."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A doctor who treated animals said I might recover if I were given a proper rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nobody could promise I would be worth much after it."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I was taken away and later offered for sale at a fair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The horses there were mostly young."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Men pressed an arm against my chest and looked into my mouth."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I wished someone would move me out of the hot sun."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "When a gray-haired man stopped, I thought he would go past like the rest."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His grandson, Willie, came nearer and noticed my face."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He asked his grandfather to look at me again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I could hear them talking about a rest in a field and some light work later, if I became strong enough."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "No one had spoken that way about my future for a long time."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The old man touched the rough places on my knees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He could see the marks, but he did not decide from those marks alone."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He bought me at the fair."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had not the strength to show them much as we left, but I kept my eyes on Willie and followed him."
+        }
+      ]
+    },
+    {
+      "title": "A Field Again",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "After weeks of rest, I was able to cross the field without feeling my legs shake."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Willie brought me apples and sometimes stayed to watch me eat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "His grandfather did not hurry to put a saddle on me."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The work would come when I was ready."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "For a little while, I had almost nothing to do but grow strong."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "At last the farmer took me to meet some ladies who needed a horse for gentle work."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They had a groom who looked at me carefully."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I thought he was about to point out my rough knees."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Instead, he bent to look at an old mark on my side, then stood up and looked straight into my face."
+        },
+        {
+          "speaker": "Joe",
+          "text": "Is it you, Beauty?"
+        },
+        {
+          "speaker": "Joe",
+          "text": "After all this time?"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I knew the voice at once, though it was deeper now."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "It was Joe Green, who had been a boy at Birtwick."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I put my nose against his coat."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He did not ask whether I remembered him."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "He ran his hand softly down my neck, just as John had once done in the rain."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Joe told the ladies who I was and what he knew about my younger days."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "They bought me and promised that I should not be sold again."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The first time he took me into the new stable, I stopped by the door."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I had been led through so many doors that I always liked to see where one would lead before going inside."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "There was clean straw, and behind the stable was a meadow with space to move."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I went in."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "After my first light journey, Joe brought me to the field and unfastened the gate."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nothing hit my knees there; no one pulled my head up to make me look grand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sometimes at dusk I stand where the grass is long and remember the pond in my mother's field."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "I think of Ginger and Merrylegs, of John in the smoke, and of Jerry's quiet whistle."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Then Joe calls me from the gate, and wherever my thoughts have been, I come home."
+        }
+      ]
+    }
+  ],
+  "summaryEn": "A horse called Black Beauty tells the story of his life with people who treat him well and people who treat him badly. He works in the country and in London, learns that a rich owner is not always a kind one, and finally finds a safe home.",
+  "reflections": [
+    {
+      "chapter": 1,
+      "titleEn": "Watching hands",
+      "titleAr": "مراقبة الأيدي",
+      "questionEn": "Why does Duchess tell Beauty to pay more attention to people’s hands than to their voices? How does the farmer show what she means?",
+      "questionAr": "لماذا تنصح داتشِس بيوتي بأن ينتبه إلى أيدي الناس أكثر من أصواتهم؟ وكيف يوضح المزارع قصدها؟",
+      "answerEn": "A calm voice can sound kind, but hands show how a person actually treats a horse. The farmer gives Beauty time to get used to the bit and starts him with a light, empty cart. His actions show that he is patient.",
+      "answerAr": "قد يبدو الصوت الهادئ لطيفاً، لكن طريقة استخدام الأيدي تكشف كيف يعامل الشخص الحصان فعلاً. يمهل المزارع بيوتي ليعتاد لجامه، ثم يدربه بعربة فارغة خفيفة. وتُظهر تصرفاته أنه صبور."
+    },
+    {
+      "titleEn": "Who tells the story?",
+      "titleAr": "مَن يروي الحكاية؟",
+      "questionEn": "What do we notice about kindness because the horse tells his own story?",
+      "questionAr": "ما الذي نلاحظه عن الرفق بالحيوان لأن الحصان نفسه هو مَن يروي قصته؟",
+      "answerEn": "Beauty can tell us how a tight rein or a long day feels. A person might only see a horse that works well or badly. His point of view lets us notice pain and rest, not just how much work was done.",
+      "answerAr": "يستطيع بيوتي أن يصف لنا إحساسه بلجام مشدود أو يوم عمل طويل. قد يلاحظ الإنسان فقط مدى جودة عمل الحصان. أما وجهة نظر بيوتي فتجعلنا ننتبه إلى الألم والراحة، لا إلى مقدار العمل وحده."
+    }
+  ]
+}
