@@ -20,3 +20,7 @@ crons = ["17 3 * * *"]
 
 [observability]
 enabled = true
+
+# Branch previews use their own Workers AI binding.
+[previews.ai]
+binding = "AI"
