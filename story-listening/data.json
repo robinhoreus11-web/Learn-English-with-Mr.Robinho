@@ -1,0 +1,1479 @@
+[
+  {
+    "id": "two-left-shoes",
+    "title": "Two Left Shoes",
+    "ar": "جزمتين شمال",
+    "goal": "احكي عن يومك في البيت",
+    "goalEn": "Talk about a morning at home.",
+    "beats": [
+      [
+        "On Monday, Ali got up late. He had ten minutes before work.",
+        "يوم الاتنين، علي صحي متأخر. كان فاضل عشر دقايق على الشغل.",
+        [
+          [
+            "Did Ali get up early?",
+            "No, he got up late."
+          ],
+          [
+            "How much time did he have?",
+            "Ten minutes."
+          ]
+        ]
+      ],
+      [
+        "He put on his shoes. Then he looked down. Both shoes were for his left foot.",
+        "لبس جزمته وبص لتحت. الجزمتين كانوا للرجل الشمال.",
+        [
+          [
+            "Did Ali look up or down?",
+            "He looked down."
+          ],
+          [
+            "Were both shoes for his left foot?",
+            "Yes, both were for his left foot."
+          ]
+        ]
+      ],
+      [
+        "Ali looked under the bed. His puppy was there with one shoe.",
+        "علي بص تحت السرير. لقى كلبه الصغير هناك ومعاه جزمة.",
+        [
+          [
+            "Where did Ali look?",
+            "Under the bed."
+          ],
+          [
+            "Who had the shoe?",
+            "His puppy had it."
+          ]
+        ]
+      ],
+      [
+        "He gave the puppy a toy and took his shoe. Then he left for work.",
+        "إدّى الكلب لعبة وأخد جزمته. وبعدين خرج للشغل.",
+        [
+          [
+            "Did Ali give the puppy a toy?",
+            "Yes, he gave it a toy."
+          ],
+          [
+            "Where did Ali go?",
+            "He went to work."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "get up",
+        "To get out of bed.",
+        "يقوم من السرير",
+        "I get up at seven.",
+        "She gets up early."
+      ],
+      [
+        "put on your shoes",
+        "To put your shoes on your feet.",
+        "يلبس جزمته",
+        "Put on your shoes, please.",
+        "I put on my shoes by the door."
+      ],
+      [
+        "look under",
+        "To look below something.",
+        "يبص تحت حاجة",
+        "Look under the chair.",
+        "I look under the table."
+      ],
+      [
+        "leave for work",
+        "To go from home to your job.",
+        "يخرج رايح الشغل",
+        "I leave for work at eight.",
+        "We leave for work together."
+      ]
+    ],
+    "present": [
+      "Ali gets up late. He puts on two left shoes. He looks under the bed and sees his puppy with one shoe. He gives it a toy, takes his shoe, and leaves for work.",
+      "علي بيصحى متأخر ويلبس جزمتين شمال. بيبص تحت السرير فيلاقي كلبه معاه جزمة. بيدّيه لعبة وياخد جزمته ويخرج للشغل."
+    ],
+    "future": [
+      "On Monday, Ali will get up late. He'll put on two left shoes. Under the bed, he'll find his puppy with one shoe. He'll give it a toy, take his shoe, and leave for work.",
+      "يوم الاتنين علي هيصحى متأخر ويلبس جزمتين شمال. هيلاقي كلبه تحت السرير ومعاه جزمة. هيدّيه لعبة وياخد جزمته ويخرج للشغل."
+    ],
+    "first": [
+      "I got up late. I put on two left shoes. I looked under the bed and found my puppy with one shoe. I gave it a toy, took my shoe, and left for work.",
+      "صحيت متأخر ولبست جزمتين شمال. بصيت تحت السرير ولقيت كلبي معاه جزمة. ادّيته لعبة وأخدت جزمتي وخرجت للشغل."
+    ],
+    "level": "A2",
+    "icon": "01"
+  },
+  {
+    "id": "coffee-for-teddy",
+    "title": "Coffee for Teddy",
+    "ar": "قهوة لتيدي",
+    "goal": "اطلب مشروب واتأكد من الطلب",
+    "goalEn": "Order a drink and check the order.",
+    "beats": [
+      [
+        "Maya went into a cafe with her little brother, Ben. Ben had a toy bear named Teddy.",
+        "مايا دخلت كافيه مع أخوها الصغير بن. كان معاه دب لعبة اسمه تيدي.",
+        [
+          [
+            "Who went with Maya?",
+            "Her little brother, Ben."
+          ],
+          [
+            "What was the bear's name?",
+            "The bear's name was Teddy."
+          ]
+        ]
+      ],
+      [
+        "Maya asked for a coffee. Ben said, 'And one for Teddy!'",
+        "مايا طلبت قهوة. بن قال: «وواحدة لتيدي!»",
+        [
+          [
+            "What did Maya ask for?",
+            "A coffee."
+          ],
+          [
+            "Did Ben ask for a drink for Teddy?",
+            "Yes, he did."
+          ]
+        ]
+      ],
+      [
+        "The man gave Maya her coffee. Then he put an empty cup in front of Teddy.",
+        "الراجل ادّى مايا قهوتها. وبعدين حط كوب فاضي قدام تيدي.",
+        [
+          [
+            "Was Teddy's cup full?",
+            "No, it was empty."
+          ],
+          [
+            "Where did the man put the cup?",
+            "In front of Teddy."
+          ]
+        ]
+      ],
+      [
+        "Ben looked at Teddy and said, 'Be careful. It's hot!' Maya laughed.",
+        "بن بص لتيدي وقال: «خلي بالك. سخنة!» ومايا ضحكت.",
+        [
+          [
+            "Did Ben say it was cold?",
+            "No, he said it was hot."
+          ],
+          [
+            "Who laughed?",
+            "Maya laughed."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "go into",
+        "To go from outside to inside.",
+        "يدخل مكان",
+        "We go into the shop.",
+        "I go into the kitchen."
+      ],
+      [
+        "ask for",
+        "To say what you want.",
+        "يطلب حاجة",
+        "I ask for water.",
+        "He asks for milk."
+      ],
+      [
+        "in front of",
+        "At the front of something.",
+        "قدّام",
+        "Sit in front of me.",
+        "The bus is in front of the school."
+      ],
+      [
+        "be careful",
+        "Pay attention so nothing bad happens.",
+        "خلي بالك",
+        "Be careful with that glass.",
+        "Be careful on the stairs."
+      ]
+    ],
+    "present": [
+      "Maya goes into a cafe with Ben and Teddy. She asks for coffee. Ben asks for one for Teddy. The man gives Teddy an empty cup. Ben says it's hot, and Maya laughs.",
+      "مايا بتدخل كافيه مع بن وتيدي وتطلب قهوة. بن بيطلب واحدة لتيدي. الراجل بيدي تيدي كوب فاضي. بن بيقول إنها سخنة، ومايا بتضحك."
+    ],
+    "future": [
+      "Maya will go into a cafe with Ben and Teddy. She'll ask for coffee, and Ben will ask for one for Teddy. The man will give Teddy an empty cup. Ben will say it's hot, and Maya will laugh.",
+      "مايا هتدخل كافيه مع بن وتيدي وتطلب قهوة. بن هيطلب واحدة لتيدي. الراجل هيدي تيدي كوب فاضي. بن هيقول إنها سخنة، ومايا هتضحك."
+    ],
+    "first": [
+      "I went into a cafe with my brother Ben and his bear, Teddy. I asked for coffee. Ben asked for one for Teddy. The man gave Teddy an empty cup. Ben said it was hot, and I laughed.",
+      "دخلت كافيه مع أخويا بن والدب بتاعه تيدي. طلبت قهوة، وبن طلب واحدة لتيدي. الراجل ادّى تيدي كوب فاضي. بن قال إنها سخنة، وأنا ضحكت."
+    ],
+    "level": "A2",
+    "icon": "02"
+  },
+  {
+    "id": "blue-bus",
+    "title": "The Blue Bus",
+    "ar": "الأتوبيس الأزرق",
+    "goal": "افهم الألوان والأماكن في مشوار قصير",
+    "goalEn": "Follow colors and places on a short trip.",
+    "beats": [
+      [
+        "Nora waited for a blue bus to the park. A red bus came first.",
+        "نورا استنت أتوبيس أزرق يوديها الحديقة. جه أتوبيس أحمر الأول.",
+        [
+          [
+            "Where did Nora want to go?",
+            "To the park."
+          ],
+          [
+            "Which bus came first?",
+            "The red bus."
+          ]
+        ]
+      ],
+      [
+        "She didn't get on. She sat down and ate an apple.",
+        "ما ركبتش. قعدت وأكلت تفاحة.",
+        [
+          [
+            "Did Nora get on the red bus?",
+            "No, she didn't."
+          ],
+          [
+            "What did she eat?",
+            "An apple."
+          ]
+        ]
+      ],
+      [
+        "A blue bus stopped. The driver opened the door and said, 'Next stop: the park.'",
+        "أتوبيس أزرق وقف. السواق فتح الباب وقال: «المحطة الجاية الحديقة».",
+        [
+          [
+            "What color was the bus?",
+            "It was blue."
+          ],
+          [
+            "What was the next stop?",
+            "The park."
+          ]
+        ]
+      ],
+      [
+        "Nora got on and saw her dad. He was eating an apple too.",
+        "نورا ركبت وشافت أبوها. كان بياكل تفاحة هو كمان.",
+        [
+          [
+            "Who did Nora see?",
+            "Her dad."
+          ],
+          [
+            "Was her dad eating an apple?",
+            "Yes, he was."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "wait for",
+        "To stay until someone or something comes.",
+        "يستنى",
+        "I wait for my friend.",
+        "We wait for the bus."
+      ],
+      [
+        "get on",
+        "To go onto a bus, train, or plane.",
+        "يركب",
+        "Get on the bus here.",
+        "She gets on the train."
+      ],
+      [
+        "sit down",
+        "To move into a seat.",
+        "يقعد",
+        "Please sit down.",
+        "I sit down next to my dad."
+      ],
+      [
+        "next stop",
+        "The place where the bus or train will stop next.",
+        "المحطة الجاية",
+        "Next stop: Main Street.",
+        "Is this the next stop?"
+      ]
+    ],
+    "present": [
+      "Nora waits for the blue bus. She lets the red bus go and eats an apple. The blue bus comes. She gets on and sees her dad. He's eating an apple too.",
+      "نورا بتستنى الأتوبيس الأزرق. بتسيب الأحمر يمشي وتاكل تفاحة. الأزرق بييجي. بتركب وتشوف أبوها، وهو كمان بياكل تفاحة."
+    ],
+    "future": [
+      "Nora will wait for the blue bus. She'll let the red bus go and eat an apple. The blue bus will come. She'll get on and see her dad, who will be eating an apple too.",
+      "نورا هتستنى الأتوبيس الأزرق. هتسيب الأحمر يمشي وتاكل تفاحة. الأزرق هييجي. هتركب وتشوف أبوها وهو كمان بياكل تفاحة."
+    ],
+    "first": [
+      "I waited for the blue bus. I let the red bus go and ate an apple. When the blue bus came, I got on and saw my dad. He was eating an apple too.",
+      "استنيت الأتوبيس الأزرق. سيبت الأحمر يمشي وأكلت تفاحة. لما الأزرق جه ركبت وشفت أبويا. كان بياكل تفاحة هو كمان."
+    ],
+    "level": "A2",
+    "icon": "03"
+  },
+  {
+    "id": "one-more-chair",
+    "title": "One More Chair",
+    "ar": "كرسي كمان",
+    "goal": "اسمع طلبات بسيطة في البيت",
+    "goalEn": "Understand simple requests at home.",
+    "beats": [
+      [
+        "Sam and Rita made pizza. They put two plates on the table.",
+        "سام وريتا عملوا بيتزا وحطوا طبقين على الترابيزة.",
+        [
+          [
+            "What did they make?",
+            "Pizza."
+          ],
+          [
+            "How many plates did they put out?",
+            "Two plates."
+          ]
+        ]
+      ],
+      [
+        "Rita heard a knock at the door. Her friend Leo was there.",
+        "ريتا سمعت خبطة على الباب. لقت صاحبها ليو هناك.",
+        [
+          [
+            "Did Rita hear a knock?",
+            "Yes, she did."
+          ],
+          [
+            "Who was at the door?",
+            "Her friend Leo."
+          ]
+        ]
+      ],
+      [
+        "'We need one more chair,' said Rita. Sam brought a chair from the kitchen.",
+        "ريتا قالت: «محتاجين كرسي كمان». سام جاب كرسي من المطبخ.",
+        [
+          [
+            "Did they need one or two more chairs?",
+            "One more chair."
+          ],
+          [
+            "Where did Sam get it?",
+            "From the kitchen."
+          ]
+        ]
+      ],
+      [
+        "Then Leo's big dog came in and sat on the chair. Leo laughed and sat on the floor.",
+        "وبعدين كلب ليو الكبير دخل وقعد على الكرسي. ليو ضحك وقعد على الأرض.",
+        [
+          [
+            "Who sat on the chair?",
+            "Leo's dog."
+          ],
+          [
+            "Where did Leo sit?",
+            "On the floor."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "set the table",
+        "To put plates and other things on a table for a meal.",
+        "يجهز ترابيزة الأكل",
+        "I set the table for lunch.",
+        "Can you set the table?"
+      ],
+      [
+        "a knock at the door",
+        "The sound of someone hitting the door to get your attention.",
+        "خبطة على الباب",
+        "I heard a knock at the door.",
+        "There was a knock at the door."
+      ],
+      [
+        "one more",
+        "One in addition to what you already have.",
+        "واحد كمان",
+        "Can I have one more chair?",
+        "I need one more plate."
+      ],
+      [
+        "come in",
+        "To enter a room or place.",
+        "يدخل",
+        "Please come in.",
+        "The dog comes in."
+      ]
+    ],
+    "present": [
+      "Sam and Rita make pizza. Leo knocks at the door. Rita asks for one more chair, and Sam brings it. Leo's dog sits on the chair, so Leo sits on the floor.",
+      "سام وريتا بيعملوا بيتزا. ليو بيخبط على الباب. ريتا بتطلب كرسي كمان وسام بيجيبه. كلب ليو بيقعد على الكرسي، فليو بيقعد على الأرض."
+    ],
+    "future": [
+      "Sam and Rita will make pizza. Leo will knock at the door. Rita will ask for one more chair, and Sam will bring it. Leo's dog will sit on the chair, so Leo will sit on the floor.",
+      "سام وريتا هيعملوا بيتزا. ليو هيخبط على الباب. ريتا هتطلب كرسي كمان وسام هيجيبه. كلب ليو هيقعد على الكرسي، فليو هيقعد على الأرض."
+    ],
+    "first": [
+      "I made pizza with Sam. My friend Leo knocked at the door. I asked for one more chair, and Sam brought it. Leo's dog sat on the chair, so Leo sat on the floor.",
+      "عملت بيتزا مع سام. صاحبي ليو خبط على الباب. طلبت كرسي كمان وسام جابه. كلب ليو قعد على الكرسي، فليو قعد على الأرض."
+    ],
+    "level": "A2",
+    "icon": "04"
+  },
+  {
+    "id": "birthday-card-cat",
+    "title": "A Birthday Card for a Cat",
+    "ar": "كارت عيد ميلاد للقطة",
+    "goal": "اسمع عبارات الهدايا وأعياد الميلاد",
+    "goalEn": "Understand simple phrases about birthdays and gifts.",
+    "beats": [
+      [
+        "Lina bought a birthday card for her friend Kate. There was a big cat on the card.",
+        "لينا اشترت كارت عيد ميلاد لصاحبتها كيت. على الكارت كان فيه قطة كبيرة.",
+        [
+          [
+            "Who was the card for?",
+            "Her friend Kate."
+          ],
+          [
+            "Was there a dog on the card?",
+            "No, there was a cat."
+          ]
+        ]
+      ],
+      [
+        "At Kate's house, Lina put the card on the sofa. She went to get a glass of water.",
+        "في بيت كيت، لينا حطت الكارت على الكنبة وراحت تجيب كوب مية.",
+        [
+          [
+            "Where did Lina put the card?",
+            "On the sofa."
+          ],
+          [
+            "What did she go to get?",
+            "A glass of water."
+          ]
+        ]
+      ],
+      [
+        "When Lina came back, Kate's cat was sitting on the card. Lina called Kate.",
+        "لما لينا رجعت، قطة كيت كانت قاعدة على الكارت. لينا نادت على كيت.",
+        [
+          [
+            "Who was sitting on the card?",
+            "Kate's cat."
+          ],
+          [
+            "Who did Lina call?",
+            "She called Kate."
+          ]
+        ]
+      ],
+      [
+        "Kate smiled. 'It's my birthday,' she said, 'but I think the cat wants the card.'",
+        "كيت ابتسمت وقالت: «ده عيد ميلادي، بس أظن القطة عايزة الكارت».",
+        [
+          [
+            "Whose birthday was it?",
+            "It was Kate's birthday."
+          ],
+          [
+            "Who wanted the card, Kate or the cat?",
+            "The cat wanted it."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "a birthday card",
+        "A card you give someone on their birthday.",
+        "كارت عيد ميلاد",
+        "I got a birthday card.",
+        "This birthday card is for you."
+      ],
+      [
+        "put something on",
+        "To leave something on top of a place or thing.",
+        "يحط حاجة على حاجة",
+        "Put the book on the table.",
+        "I put my bag on the chair."
+      ],
+      [
+        "come back",
+        "To return to the place you left.",
+        "يرجع",
+        "Come back soon.",
+        "They come back at five."
+      ],
+      [
+        "I think",
+        "Use this when you believe something but are not sure.",
+        "أظن",
+        "I think it's her birthday.",
+        "I think the bus is late."
+      ]
+    ],
+    "present": [
+      "Lina buys a birthday card for Kate. She puts it on the sofa and goes to get water. When she comes back, Kate's cat is on the card. Kate thinks the cat wants it.",
+      "لينا بتشتري كارت عيد ميلاد لكيت وتحطه على الكنبة وتروح تجيب مية. لما ترجع بتلاقي قطة كيت على الكارت. كيت فاكرة إن القطة عايزاه."
+    ],
+    "future": [
+      "Lina will buy a birthday card for Kate. She'll put it on the sofa and go to get water. When she comes back, Kate's cat will be on the card. Kate will think the cat wants it.",
+      "لينا هتشتري كارت عيد ميلاد لكيت وتحطه على الكنبة وتروح تجيب مية. لما ترجع هتلاقي قطة كيت على الكارت. كيت هتفتكر إن القطة عايزاه."
+    ],
+    "first": [
+      "I bought a birthday card for Kate. I put it on the sofa and went to get water. When I came back, Kate's cat was on the card. Kate thought the cat wanted it.",
+      "اشتريت كارت عيد ميلاد لكيت وحطيته على الكنبة وروحت أجيب مية. لما رجعت لقيت قطة كيت على الكارت. كيت افتكرت إن القطة عايزاه."
+    ],
+    "level": "A2",
+    "icon": "05"
+  },
+  {
+    "id": "duck-ticket",
+    "level": "B1",
+    "icon": "01",
+    "title": "A Ticket for a Duck",
+    "ar": "تذكرة للبطة",
+    "goal": "احكي إزاي ناس في محطة ساعدوا بطة ترجع لصاحبها.",
+    "goalEn": "Tell a simple story about finding and returning something unexpected.",
+    "beats": [
+      [
+        "On Monday, Lina found a yellow toy duck on the station bench.",
+        "يوم الاتنين، لينا لقت بطة لعبة صفرا على دكّة المحطة.",
+        [
+          [
+            "Did Lina find a real duck?",
+            "No, she didn't. She found a toy duck."
+          ],
+          [
+            "Was the duck yellow or blue?",
+            "Yellow. It was yellow."
+          ],
+          [
+            "Where did she find it?",
+            "On the station bench. She found it on the station bench."
+          ]
+        ]
+      ],
+      [
+        "She picked it up and handed it in at the station office.",
+        "أخدتها وسلّمتها في مكتب المحطة.",
+        [
+          [
+            "Did she leave it on the bench?",
+            "No. She picked it up."
+          ],
+          [
+            "Did she hand it in at the station office or at a café?",
+            "At the station office."
+          ],
+          [
+            "What did she hand in?",
+            "The toy duck. She handed in the toy duck."
+          ]
+        ]
+      ],
+      [
+        "Later, a boy showed up with a tiny paper train ticket he had made for his duck.",
+        "بعد شوية، جه ولد ومعاه تذكرة قطر ورق صغيرة كان عاملها لبطته.",
+        [
+          [
+            "Who showed up later?",
+            "A boy. A boy showed up."
+          ],
+          [
+            "Did he have a paper ticket or a paper hat?",
+            "A paper ticket. He had a tiny paper train ticket."
+          ],
+          [
+            "Who was the ticket for?",
+            "His duck. He had made it for his duck."
+          ]
+        ]
+      ],
+      [
+        "The clerk gave him back the duck, and the boy put the ticket under its wing.",
+        "الموظف رجّع للولد البطة، والولد حط التذكرة تحت جناحها.",
+        [
+          [
+            "Did the clerk give him back the duck?",
+            "Yes, the clerk gave him back the duck."
+          ],
+          [
+            "Where did the boy put the ticket?",
+            "Under its wing. He put the ticket under its wing."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "pick it up",
+        "To pick it up is to lift it and take it from where it is.",
+        "يشيلها من مكانها",
+        "Lina picks up the duck from the bench.",
+        "Can you pick up that pen?"
+      ],
+      [
+        "hand it in",
+        "When you hand in something you found, you give it to the person or office that looks after lost things.",
+        "يسلّمها للمكتب أو الشخص المسؤول",
+        "Please hand it in at the station office.",
+        "He handed in the wallet he found."
+      ],
+      [
+        "show up",
+        "To show up is to arrive or appear.",
+        "يظهر أو يوصل",
+        "A boy shows up later that day.",
+        "Nora showed up at ten."
+      ],
+      [
+        "give it back",
+        "To give it back is to return it to the person it belongs to.",
+        "يرجّعها لصاحبها",
+        "The clerk gives the duck back to the boy.",
+        "Please give my book back."
+      ]
+    ],
+    "present": [
+      "It's Monday. Lina finds a yellow toy duck on the station bench. She picks it up and hands it in at the station office. Later, a boy shows up with a tiny paper train ticket he made for his duck. The clerk gives him back the duck, and the boy puts the ticket under its wing.",
+      "يوم الاتنين، لينا بتلاقي بطة لعبة صفرا على دكّة المحطة. بتشيلها وتسلّمها في المكتب. بعد شوية، بييجي ولد ومعاه تذكرة ورق صغيرة عاملها لبطته. الموظف بيرجّع له البطة، والولد بيحط التذكرة تحت جناحها."
+    ],
+    "future": [
+      "Tomorrow, in our story, Lina will find a yellow toy duck on the station bench. She'll pick it up and hand it in at the station office. Later, a boy will show up with a tiny paper train ticket he made for his duck. The clerk will give him back the duck, and he'll put the ticket under its wing.",
+      "بكرة، في حكايتنا، لينا هتلاقي بطة لعبة صفرا على دكّة المحطة. هتشيلها وتسلّمها في المكتب. بعد شوية، هييجي ولد ومعاه تذكرة ورق صغيرة عاملها لبطته. الموظف هيرجّع له البطة، والولد هيحط التذكرة تحت جناحها."
+    ],
+    "first": [
+      "I'm Lina. On Monday, I found a yellow toy duck on the station bench. I picked it up and handed it in at the station office. Later, I saw a boy show up with a tiny paper train ticket he'd made for his duck. The clerk gave him back the duck, and I watched him put the ticket under its wing.",
+      "أنا لينا. يوم الاتنين لقيت بطة لعبة صفرا على دكّة المحطة. أخدتها وسلّمتها للمكتب. بعد شوية شفت ولد جه ومعاه تذكرة ورق صغيرة عاملها لبطته. الموظف رجّع له البطة، وأنا شوفته وهو بيحط التذكرة تحت جناحها."
+    ]
+  },
+  {
+    "id": "cake-word",
+    "level": "B1",
+    "icon": "02",
+    "title": "One Word on the Cake",
+    "ar": "كلمة على التورتة",
+    "goal": "احكي موقف مضحك عن طلب اتفهم غلط.",
+    "goalEn": "Retell a small mistake and how people deal with it.",
+    "beats": [
+      [
+        "Salma ordered a cake for her brother and asked the baker to write 'Make a wish' on it.",
+        "سلمى طلبت تورتة لأخوها وطلبت من الخبّاز يكتب عليها «اتمنّى أمنية».",
+        [
+          [
+            "Did Salma order a cake or a pie?",
+            "A cake. She ordered a cake."
+          ],
+          [
+            "Who was the cake for?",
+            "Her brother. It was for her brother."
+          ],
+          [
+            "What did she want the baker to write?",
+            "Make a wish. She wanted him to write 'Make a wish.'"
+          ]
+        ]
+      ],
+      [
+        "The baker misheard her and wrote 'Make a fish' instead.",
+        "الخبّاز سمعها غلط وكتب «اعمل سمكة» بدلها.",
+        [
+          [
+            "Did the baker hear her correctly?",
+            "No, he misheard her."
+          ],
+          [
+            "Did he write 'Make a wish' or 'Make a fish'?",
+            "Make a fish. That's what he wrote."
+          ]
+        ]
+      ],
+      [
+        "When Salma opened the box, she burst out laughing and decided to leave the words as they were.",
+        "لما سلمى فتحت العلبة، انفجرت من الضحك وقررت تسيب الكلام زي ما هو.",
+        [
+          [
+            "What did Salma open?",
+            "The box. She opened the cake box."
+          ],
+          [
+            "Did she get angry?",
+            "No, she burst out laughing."
+          ],
+          [
+            "Did she ask him to change the words?",
+            "No. She decided to leave them as they were."
+          ]
+        ]
+      ],
+      [
+        "At the party, her brother made a paper fish and put it next to the cake.",
+        "في الحفلة، أخوها عمل سمكة من الورق وحطها جنب التورتة.",
+        [
+          [
+            "What did her brother make?",
+            "A paper fish. He made a fish out of paper."
+          ],
+          [
+            "Where did he put it?",
+            "Next to the cake."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "make a wish",
+        "To make a wish is to think of or say something you hope will happen.",
+        "يتمنّى أمنية",
+        "Make a wish before you blow out the candles.",
+        "She closed her eyes and made a wish."
+      ],
+      [
+        "mishear someone",
+        "If you mishear someone, the words you hear are different from the words they actually said.",
+        "يسمع كلام حد غلط",
+        "He misheard Salma and wrote the wrong word.",
+        "Sorry, I think I misheard you."
+      ],
+      [
+        "burst out laughing",
+        "To burst out laughing is to suddenly start laughing.",
+        "ينفجر من الضحك",
+        "Salma burst out laughing when she saw the cake.",
+        "We burst out laughing at the photo."
+      ],
+      [
+        "leave it as it is",
+        "If you leave it as it is, you don't change it.",
+        "يسيبه زي ما هو",
+        "Let's leave the message as it is.",
+        "It's fine. Leave it as it is."
+      ]
+    ],
+    "present": [
+      "Salma orders a cake for her brother and asks the baker to write 'Make a wish' on it. The baker mishears her and writes 'Make a fish' instead. Salma opens the box, bursts out laughing, and decides to leave the words as they are. At the party, her brother makes a paper fish and puts it next to the cake.",
+      "سلمى بتطلب تورتة لأخوها وبتطلب من الخبّاز يكتب «اتمنّى أمنية». الخبّاز بيسمعها غلط وبيكتب «اعمل سمكة». سلمى بتفتح العلبة وبتضحك وبتقرر تسيب الكلام زي ما هو. في الحفلة أخوها بيعمل سمكة من الورق وبيحطها جنب التورتة."
+    ],
+    "future": [
+      "Tomorrow, in our story, Salma will order a cake for her brother and ask the baker to write 'Make a wish' on it. The baker will mishear her and write 'Make a fish' instead. When Salma opens the box, she'll burst out laughing and leave the words as they are. At the party, her brother will make a paper fish and put it next to the cake.",
+      "بكرة، في حكايتنا، سلمى هتطلب تورتة لأخوها وهتطلب من الخبّاز يكتب «اتمنّى أمنية». هيسمعها غلط ويكتب «اعمل سمكة». لما تفتح العلبة هتضحك وهتسيب الكلام زي ما هو. في الحفلة أخوها هيعمل سمكة من الورق ويحطها جنب التورتة."
+    ],
+    "first": [
+      "I'm Salma. I ordered a cake for my brother and asked the baker to write 'Make a wish' on it. He misheard me and wrote 'Make a fish' instead. When I opened the box, I burst out laughing and left the words as they were. At the party, my brother made a paper fish and put it next to the cake.",
+      "أنا سلمى. طلبت تورتة لأخويا وقلت للخبّاز يكتب «اتمنّى أمنية». سمعني غلط وكتب «اعمل سمكة». لما فتحت العلبة ضحكت وسيبت الكلام زي ما هو. في الحفلة أخويا عمل سمكة من الورق وحطها جنب التورتة."
+    ]
+  },
+  {
+    "id": "meeting-cactus",
+    "level": "B2",
+    "icon": "03",
+    "title": "The Acting Manager",
+    "ar": "المدير بالنيابة",
+    "goal": "احكي إزاي سوء تفاهم في اجتماع خلّى أصغر اقتراح يتنفّذ.",
+    "goalEn": "Retell a misunderstanding, then explain why the final decision made sense.",
+    "beats": [
+      [
+        "When the manager called in sick, Theo broke the ice by setting a cactus at the head of the table and calling it the acting manager.",
+        "لما المدير بلّغ إنه تعبان ومش جاي، ثيو كسر التوتر وحط صبّارة في صدر الترابيزة وسمّاها المدير بالنيابة.",
+        [
+          [
+            "Did the manager call in sick or ask for a promotion?",
+            "He called in sick. He didn't ask for a promotion."
+          ],
+          [
+            "What did Theo do to break the ice?",
+            "He put a cactus at the head of the table."
+          ],
+          [
+            "What did he call the cactus?",
+            "The acting manager. He called it the acting manager."
+          ]
+        ]
+      ],
+      [
+        "A late colleague took the joke literally and started reading the agenda to the plant.",
+        "زميل وصل متأخر فهم الهزار حرفيًا وبدأ يقرا جدول الاجتماع للنبته.",
+        [
+          [
+            "Who came in late?",
+            "A colleague. A colleague came in late."
+          ],
+          [
+            "Did she take the joke literally?",
+            "Yes. She took the joke literally."
+          ],
+          [
+            "What did she read to the plant?",
+            "The agenda. She read it the agenda."
+          ]
+        ]
+      ],
+      [
+        "Instead of going through the entire agenda, the team narrowed it down to one decision: where to put a new bike rack.",
+        "بدل ما الفريق يناقش جدول الاجتماع كله، اختصره في قرار واحد: هيركّبوا حامل العجل الجديد فين.",
+        [
+          [
+            "Did they go through the whole agenda?",
+            "No. They narrowed it down to one decision."
+          ],
+          [
+            "Was the decision about parking cars or finding a place for a bike rack?",
+            "Finding a place for a bike rack."
+          ],
+          [
+            "How many decisions did they focus on?",
+            "One. They focused on one decision."
+          ]
+        ]
+      ],
+      [
+        "They settled on the courtyard because it had lights, and Theo left a note thanking the cactus for keeping the meeting short.",
+        "اختاروا الفناء عشان منوّر، وثيو ساب ورقة بيشكر فيها الصبّارة على إنها خلّت الاجتماع يخلص بسرعة.",
+        [
+          [
+            "Where did they decide to put the rack?",
+            "In the courtyard. They settled on the courtyard."
+          ],
+          [
+            "Why did they choose the courtyard?",
+            "Because it had lights."
+          ],
+          [
+            "Who did Theo thank in his note?",
+            "The cactus. He thanked the cactus."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "call in sick",
+        "If you call in sick, you tell your workplace you won't come in because you're ill.",
+        "يبلّغ الشغل إنه مش جاي عشان عيان",
+        "The manager called in sick on Monday.",
+        "If you're unwell, call in sick."
+      ],
+      [
+        "break the ice",
+        "To break the ice is to make it easier for people to relax and start talking.",
+        "يكسر التوتر ويخلّي الناس تبدأ تتكلم",
+        "Theo broke the ice with a joke.",
+        "A simple question can break the ice."
+      ],
+      [
+        "take it literally",
+        "If you take something literally, you understand the exact words and miss the joke or indirect meaning.",
+        "يفهم الكلام حرفيًا",
+        "She took the joke literally.",
+        "Don't take that comment literally."
+      ],
+      [
+        "narrow it down",
+        "To narrow something down is to reduce a list of options or topics to a smaller number.",
+        "يقلّل الاختيارات أو يحصرها",
+        "They narrowed the list down to two places.",
+        "Can we narrow it down to one question?"
+      ]
+    ],
+    "present": [
+      "The manager calls in sick, so Theo breaks the ice by putting a cactus at the head of the table. He calls it the acting manager. A late colleague takes the joke literally and reads the agenda to the plant. The team narrows the agenda down to one decision. They settle on the courtyard for the bike rack because it has lights. Theo leaves a note thanking the cactus for keeping the meeting short.",
+      "المدير بيبلّغ إنه عيان، فثيو بيحط صبّارة في صدر الترابيزة عشان يكسر التوتر وبيسمّيها المدير بالنيابة. زميلة بتوصل متأخر وبتفهم الهزار حرفيًا وبتقرا الجدول للنبته. الفريق بيختصر الجدول في قرار واحد، وبيختار الفناء لحامل العجل عشان منوّر. ثيو بيسيب ورقة بيشكر فيها الصبّارة."
+    ],
+    "future": [
+      "Tomorrow, in our story, the manager will call in sick. Theo will break the ice by putting a cactus at the head of the table and calling it the acting manager. A late colleague will take the joke literally and read the agenda to the plant. The team will narrow it down to one decision, settle on the courtyard for the bike rack because it has lights, and Theo will leave a note thanking the cactus.",
+      "بكرة، في حكايتنا، المدير هيبلّغ إنه عيان. ثيو هيحط صبّارة في صدر الترابيزة عشان يكسر التوتر وهيسمّيها المدير بالنيابة. زميلة هتوصل متأخر وهتفهم الهزار حرفيًا وتقرا جدول الاجتماع للنبته. الفريق هيختصر الاجتماع في قرار واحد وهيختار الفناء لحامل العجل عشان منوّر. وثيو هيسيب ورقة بيشكر فيها الصبّارة."
+    ],
+    "first": [
+      "I'm Theo. When the manager called in sick, I broke the ice by putting a cactus at the head of the table. I called it the acting manager. A late colleague took my joke literally and read the agenda to the plant. We narrowed it down to one decision and chose the courtyard for the bike rack because it had lights. I left a note thanking the cactus for keeping the meeting short.",
+      "أنا ثيو. لما المدير بلّغ إنه عيان، حطّيت صبّارة في صدر الترابيزة عشان أكسر التوتر وسمّيتها المدير بالنيابة. زميلة وصلت متأخر وفهمت الهزار حرفيًا وقرت الجدول للنبته. ركّزنا على قرار واحد واخترنا الفناء لحامل العجل عشان كان منوّر. وسيبت ورقة بشكر فيها الصبّارة."
+    ]
+  },
+  {
+    "id": "award-squeak",
+    "level": "B2",
+    "icon": "04",
+    "title": "The Squeakiest Award",
+    "ar": "جايزة أعلى صرير",
+    "goal": "احكي إزاي قرار سريع اتحول لحل أغرب، من غير ما يضيع هدف المسابقة.",
+    "goalEn": "Retell a comic decision and describe the compromise behind it.",
+    "beats": [
+      [
+        "The repair club meant to hand out a prize for the quietest bicycle, but the judge mixed up the scorecards.",
+        "نادي إصلاح العجل كان ناوي يدي جايزة لأهدى عجلة، لكن الحكم لخبط بين كروت الدرجات.",
+        [
+          [
+            "What was the original prize for?",
+            "For the quietest bicycle."
+          ],
+          [
+            "Did the judge lose the scorecards or mix them up?",
+            "He mixed them up. He didn't lose them."
+          ],
+          [
+            "Who meant to hand out the prize?",
+            "The repair club."
+          ]
+        ]
+      ],
+      [
+        "As a result, a bicycle that squeaked at every turn ended up winning first place.",
+        "نتيجة لكده، العجلة اللي كانت بتعمل صرير مع كل لفة طلعت في المركز الأول.",
+        [
+          [
+            "Did a quiet bicycle win?",
+            "No. The bicycle that squeaked won."
+          ],
+          [
+            "When did it squeak?",
+            "At every turn. It squeaked at every turn."
+          ],
+          [
+            "Did it end up in first place or last place?",
+            "First place. It ended up winning."
+          ]
+        ]
+      ],
+      [
+        "Rather than take the prize away, the club came up with a second award for the loudest bicycle.",
+        "بدل ما النادي يسحب الجايزة، اخترع جايزة تانية لأعلى عجلة في الصوت.",
+        [
+          [
+            "Did the club take the prize away?",
+            "No. They didn't take it away."
+          ],
+          [
+            "What did they come up with?",
+            "A second award. They came up with a second award."
+          ],
+          [
+            "Was the new award for the loudest bicycle?",
+            "Yes. It was for the loudest bicycle."
+          ]
+        ]
+      ],
+      [
+        "The judge gave the original prize to the correct winner and used the noisy bicycle to demonstrate how to fix a loose brake.",
+        "الحكم سلّم الجايزة الأصلية للفايز الصح واستخدم العجلة المزعجة عشان يورّي الناس إزاي يصلّحوا فرامل مفكوكة.",
+        [
+          [
+            "Who got the original prize in the end?",
+            "The correct winner. The judge gave it to the correct winner."
+          ],
+          [
+            "Did the judge demonstrate how to fix a loose chain?",
+            "No. He demonstrated how to fix a loose brake."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "mean to do something",
+        "If you mean to do something, you intend or plan to do it.",
+        "ينوي يعمل حاجة",
+        "They meant to give the prize to the quietest bicycle.",
+        "I meant to call you yesterday."
+      ],
+      [
+        "end up doing something",
+        "This describes the final result, often when it wasn't what you expected.",
+        "في الآخر يلاقي نفسه بيعمل حاجة ما كانتش متوقعة",
+        "The noisy bicycle ended up winning.",
+        "We ended up taking the bus."
+      ],
+      [
+        "take it away",
+        "To take something away is to remove it or stop someone having it.",
+        "ياخدها أو يسحبها",
+        "They didn't want to take the prize away.",
+        "Please don't take my chair away."
+      ],
+      [
+        "come up with",
+        "To come up with something is to think of a new idea or plan.",
+        "يطلع بفكرة",
+        "The club came up with a new award.",
+        "Can you come up with a better plan?"
+      ]
+    ],
+    "present": [
+      "The repair club means to give a prize to the quietest bicycle, but the judge mixes up the scorecards. A bicycle that squeaks at every turn ends up winning. The club comes up with a second award for the loudest bicycle instead of taking that prize away. The judge gives the original prize to the correct winner and shows everyone how to fix a loose brake on the noisy bike.",
+      "النادي ناوي يدي جايزة لأهدى عجلة، بس الحكم بيلخبط بين كروت الدرجات. العجلة اللي بتصرّ مع كل لفة هي اللي بتفوز. النادي بيعمل جايزة تانية لأعلى عجلة في الصوت بدل ما يسحب الجايزة. الحكم بيدي الجايزة الأصلية للفايز الصح وبيشرح إزاي يصلّحوا فرامل العجلة المزعجة."
+    ],
+    "future": [
+      "Tomorrow, in our story, the repair club will plan to award the quietest bicycle. But the judge will mix up the scorecards, and a bicycle that squeaks at every turn will end up winning. The club will come up with a second award for the loudest bicycle. The judge will give the original prize to the correct winner and use the noisy bicycle to demonstrate how to fix a loose brake.",
+      "بكرة، في حكايتنا، النادي هيخطط يكافئ أهدى عجلة. بس الحكم هيلخبط بين كروت الدرجات وعجلة بتصرّ مع كل لفة هتكسب. النادي هيعمل جايزة تانية لأعلى عجلة في الصوت. الحكم هيدي الجايزة الأصلية للفايز الصح وهيشرح إزاي يصلّح الفرامل المفكوكة."
+    ],
+    "first": [
+      "I was the judge. We meant to award the quietest bicycle, but I mixed up the scorecards. The bicycle that squeaked at every turn ended up winning. Our club came up with a second award for the loudest bicycle. I gave the original prize to the correct winner and used the noisy bicycle to show everyone how to fix a loose brake.",
+      "أنا كنت الحكم. كنا ناويين نكافئ أهدى عجلة، بس أنا لخبطت بين الكروت. العجلة اللي بتصرّ مع كل لفة هي اللي كسبت. النادي عمل جايزة تانية لأعلى عجلة في الصوت. وأنا ادّيت الجايزة الأصلية للفايز الصح وورّيت الناس إزاي يصلّحوا الفرامل المفكوكة."
+    ]
+  },
+  {
+    "id": "hat-on-hook",
+    "level": "B1",
+    "icon": "05",
+    "title": "The Hat on Hook Three",
+    "ar": "القبعة على العلّاقة رقم تلاتة",
+    "goal": "احكي إزاي سؤال صغير حلّ لخبطة في حاجتين شبه بعض.",
+    "goalEn": "Retell a mix-up and ask a simple question to clear it up.",
+    "beats": [
+      [
+        "At the community pool, Omar hung his green hat on hook three before he went for a swim.",
+        "عمر علّق قبعته الخضرا على العلّاقة رقم تلاتة في حمّام السباحة قبل ما ينزل يعوم.",
+        [
+          [
+            "Did Omar hang up a hat or a towel?",
+            "A hat. He hung up his green hat."
+          ],
+          [
+            "Which hook did he use?",
+            "Hook three. He hung it on hook three."
+          ],
+          [
+            "Did he hang it up before or after his swim?",
+            "Before his swim. He hung it up before he went swimming."
+          ]
+        ]
+      ],
+      [
+        "After his swim, he reached for the hat and found a toy frog tucked inside it.",
+        "بعد السباحة مد إيده للقبعة، ولقى جواها ضفدع لعبة.",
+        [
+          [
+            "Was the frog real?",
+            "No, it was a toy frog."
+          ],
+          [
+            "Where was the frog?",
+            "Inside the hat. It was tucked inside the hat."
+          ]
+        ]
+      ],
+      [
+        "A girl pointed to hook five and asked if he'd picked up her hat by mistake.",
+        "بنت شاورت على العلّاقة رقم خمسة وسألته لو أخد قبعتها بالغلط.",
+        [
+          [
+            "What hook did the girl point to?",
+            "Hook five. She pointed to hook five."
+          ],
+          [
+            "Did she think he'd picked up her hat on purpose?",
+            "No. She thought he'd picked it up by mistake."
+          ]
+        ]
+      ],
+      [
+        "They swapped hats, and Omar drew a tiny frog on the label of his own hat so he could spot it next time.",
+        "بدّلوا القبعات، وعمر رسم ضفدع صغير على ليبل قبعته عشان يعرفها المرة الجاية.",
+        [
+          [
+            "Did they keep the wrong hats?",
+            "No, they swapped hats."
+          ],
+          [
+            "Why did Omar draw a frog on his label?",
+            "So he could spot his hat next time."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "hang it up",
+        "To hang it up is to put it on a hook or a hanger.",
+        "يعلّقها",
+        "Omar hung up his hat.",
+        "Please hang up your jacket."
+      ],
+      [
+        "reach for it",
+        "To reach for something is to move your hand toward it so you can take it.",
+        "يمد إيده عشان ياخدها",
+        "He reached for his hat.",
+        "I reached for my keys."
+      ],
+      [
+        "by mistake",
+        "If you do something by mistake, you don't intend to do it.",
+        "بالغلط",
+        "He took her hat by mistake.",
+        "I opened the wrong door by mistake."
+      ],
+      [
+        "spot it",
+        "To spot something is to see it, often among other things.",
+        "يلمحها أو يميّزها",
+        "The frog helps him spot his hat.",
+        "Can you spot my bag?"
+      ]
+    ],
+    "present": [
+      "At the community pool, Omar hangs his green hat on hook three before he goes for a swim. After his swim, he reaches for the hat and finds a toy frog tucked inside it. A girl points to hook five and asks if he picked up her hat by mistake. They swap hats, and Omar draws a tiny frog on the label of his own hat so he can spot it next time.",
+      "عمر بيعلّق قبعته الخضرا على العلّاقة تلاتة قبل ما يعوم. بعدها بيمد إيده للقبعة وبيلاقي جواها ضفدع لعبة. بنت بتشاور على العلّاقة خمسة وبتسأله لو أخد قبعتها بالغلط. بيبدّلوا القبعات، وعمر بيرسم ضفدع صغير على ليبل قبعته عشان يميّزها المرة الجاية."
+    ],
+    "future": [
+      "Tomorrow, in our story, Omar will hang his green hat on hook three at the community pool. After his swim, he'll reach for it and find a toy frog tucked inside. A girl will point to hook five and ask if he picked up her hat by mistake. They'll swap hats, and Omar will draw a tiny frog on his own label so he can spot his hat next time.",
+      "بكرة في حكايتنا عمر هيعلّق قبعته الخضرا على العلّاقة تلاتة في حمّام السباحة. بعد ما يعوم هيمد إيده للقبعة ويلاقي ضفدع لعبة جواها. بنت هتشاور على العلّاقة خمسة وتسأله لو أخد قبعتها بالغلط. هيبدّلوا القبعات، وعمر هيرسم ضفدع صغير على الليبل عشان يميّز قبعته بعد كده."
+    ],
+    "first": [
+      "I'm Omar. I hung my green hat on hook three before I went for a swim. When I reached for the hat after my swim, I found a toy frog inside it. A girl pointed to hook five and asked if I'd picked up her hat by mistake. We swapped hats, and I drew a tiny frog on my label so I could spot my hat next time.",
+      "أنا عمر. علّقت قبعتي الخضرا على العلّاقة تلاتة قبل ما أعوم. بعد السباحة مدّيت إيدي للقبعة ولقيت ضفدع لعبة جواها. بنت شاورت على العلّاقة خمسة وسألتني لو أخدت قبعتها بالغلط. بدّلنا القبعات، ورسمت ضفدع صغير على الليبل عشان أعرف قبعتي المرة الجاية."
+    ]
+  },
+  {
+    "id": "toast-alarm",
+    "level": "B1",
+    "icon": "06",
+    "title": "The Alarm in the Bread Box",
+    "ar": "المنبّه في علبة العيش",
+    "goal": "اتدرّب على وصف صوت ومكانه واكتشاف سببه.",
+    "goalEn": "Describe a strange sound and explain where it came from.",
+    "beats": [
+      [
+        "Nora heard a loud beep in the kitchen, but her phone was on the sofa.",
+        "نورا سمعت صفّارة عالية في المطبخ، بس تليفونها كان على الكنبة.",
+        [
+          [
+            "Where did Nora hear the beep?",
+            "In the kitchen. She heard it in the kitchen."
+          ],
+          [
+            "Was her phone in the kitchen?",
+            "No. Her phone was on the sofa."
+          ]
+        ]
+      ],
+      [
+        "She turned off the toaster, but the beep went off again a minute later.",
+        "طفت التوستر، بس الصفّارة اشتغلت تاني بعد دقيقة.",
+        [
+          [
+            "Did she turn off the toaster or the radio?",
+            "The toaster. She turned off the toaster."
+          ],
+          [
+            "Did the beep stop for good?",
+            "No. It went off again a minute later."
+          ]
+        ]
+      ],
+      [
+        "Her dad opened the bread box and took out a timer that he'd set before he made breakfast.",
+        "أبوها فتح علبة العيش وطلّع منها تايمر كان ظبطه قبل ما يعمل الفطار.",
+        [
+          [
+            "Who opened the bread box?",
+            "Her dad. Nora's dad opened it."
+          ],
+          [
+            "What did he take out of the box?",
+            "A timer. He took out a timer."
+          ],
+          [
+            "When had he set it?",
+            "Before he made breakfast."
+          ]
+        ]
+      ],
+      [
+        "He put the timer on the shelf and wrote himself a note: 'Time the toast, not the bread box!'",
+        "حط التايمر على الرف وكتب لنفسه ورقة: «احسب وقت التوست، مش وقت علبة العيش!»",
+        [
+          [
+            "Where did he put the timer?",
+            "On the shelf. He put it on the shelf."
+          ],
+          [
+            "What did he write himself?",
+            "A note. He wrote himself a note."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "hear a beep",
+        "A beep is a short sound made by a device, like an alarm or a timer.",
+        "يسمع صفّارة قصيرة",
+        "I heard a beep in the kitchen.",
+        "Did you hear that beep?"
+      ],
+      [
+        "turn it off",
+        "To turn a machine off is to make it stop working.",
+        "يطفيه",
+        "She turned the toaster off.",
+        "Turn off the light, please."
+      ],
+      [
+        "go off",
+        "When an alarm goes off, it starts making a sound.",
+        "المنبّه يرن أو الصفّارة تشتغل",
+        "The timer went off again.",
+        "My alarm goes off at six."
+      ],
+      [
+        "take it out",
+        "To take it out is to remove it from inside something.",
+        "يطلّعه",
+        "He took the timer out of the box.",
+        "Can you take the cake out of the oven?"
+      ]
+    ],
+    "present": [
+      "Nora hears a loud beep in the kitchen, but her phone is on the sofa. She turns off the toaster. A minute later, the beep goes off again. Her dad opens the bread box and takes out a timer he set before breakfast. He puts it on the shelf and writes himself a note: 'Time the toast, not the bread box!'",
+      "نورا بتسمع صفّارة عالية في المطبخ، بس تليفونها على الكنبة. بتطفي التوستر. بعد دقيقة الصفّارة بتشتغل تاني. أبوها بيفتح علبة العيش وبيطلّع تايمر ظبطه قبل الفطار. بيحطه على الرف وبيكتب لنفسه ورقة: «احسب وقت التوست، مش وقت علبة العيش!»"
+    ],
+    "future": [
+      "Tomorrow, in our story, Nora will hear a loud beep in the kitchen, but her phone will be on the sofa. She'll turn off the toaster, but the beep will go off again a minute later. Her dad will open the bread box and take out a timer he set before breakfast. He'll put it on the shelf and write himself a note: 'Time the toast, not the bread box!'",
+      "بكرة في حكايتنا نورا هتسمع صفّارة عالية في المطبخ، بس تليفونها هيبقى على الكنبة. هتطفي التوستر، لكن الصفّارة هتشتغل تاني بعد دقيقة. أبوها هيفتح علبة العيش ويطلّع التايمر اللي ظبطه قبل الفطار. هيحطه على الرف ويكتب لنفسه ورقة: «احسب وقت التوست، مش وقت علبة العيش!»"
+    ],
+    "first": [
+      "I'm Nora. I heard a loud beep in the kitchen, but my phone was on the sofa. I turned off the toaster, but the beep went off again a minute later. My dad opened the bread box and took out a timer he'd set before breakfast. He put it on the shelf and wrote himself a note: 'Time the toast, not the bread box!'",
+      "أنا نورا. سمعت صفّارة عالية في المطبخ بس تليفوني كان على الكنبة. طفيت التوستر، لكن الصفّارة اشتغلت تاني بعد دقيقة. أبويا فتح علبة العيش وطلّع تايمر كان ظبطه قبل الفطار. حطّه على الرف وكتب لنفسه ورقة: «احسب وقت التوست، مش وقت علبة العيش!»"
+    ]
+  },
+  {
+    "id": "museum-button",
+    "level": "B2",
+    "icon": "07",
+    "title": "The Museum's Cheapest Exhibit",
+    "ar": "أرخص قطعة في المتحف",
+    "goal": "احكي إزاي قطعة عادية أثارت اهتمام الناس، وإزاي اتغيّر القرار.",
+    "goalEn": "Explain a surprising reaction and how it changed a decision.",
+    "beats": [
+      [
+        "A small museum ran out of display stands, so Dana put a spare coat button under a glass cover to keep a loose label from curling up.",
+        "متحف صغير خلصت منه حوامل العرض، فدانا حطّت زرار معطف زيادة تحت غطا إزاز عشان تثبّت بطاقة عرض كانت بتتني.",
+        [
+          [
+            "What had the museum run out of?",
+            "Display stands. It had run out of display stands."
+          ],
+          [
+            "Was the button there to keep the label flat or to replace a stolen exhibit?",
+            "To keep the label flat. It wasn't there to replace an exhibit."
+          ]
+        ]
+      ],
+      [
+        "Visitors mistook the button for an exhibit and started wondering who had worn the coat it came from.",
+        "الزوار افتكروا الزرار قطعة من المعروضات وبدأوا يتساءلوا مين كان لابس المعطف اللي الزرار منه.",
+        [
+          [
+            "What did visitors mistake the button for?",
+            "An exhibit. They mistook it for an exhibit."
+          ],
+          [
+            "Were they mainly curious about its price?",
+            "No. They were curious about who had worn the coat."
+          ]
+        ]
+      ],
+      [
+        "Rather than invent a famous owner, Dana put up a card explaining the mix-up and invited people to share stories about old clothes.",
+        "بدل ما تخترع إن الزرار بتاع شخص مشهور، دانا حطّت بطاقة تشرح اللخبطة ودعت الناس يحكوا قصص عن هدوم قديمة.",
+        [
+          [
+            "Did Dana invent a famous owner?",
+            "No. She explained the mix-up instead."
+          ],
+          [
+            "What did she invite visitors to do?",
+            "To share stories about old clothes."
+          ]
+        ]
+      ],
+      [
+        "By the end of the week, so many visitors had left notes that the museum decided to keep the button on display.",
+        "قبل نهاية الأسبوع، زوار كتير سابوا ملاحظات لدرجة إن المتحف قرر يسيب الزرار معروض.",
+        [
+          [
+            "Had many visitors left notes by the end of the week?",
+            "Yes. So many visitors had left notes that the museum kept the display."
+          ],
+          [
+            "Did the museum keep the button or put it in storage?",
+            "It kept the button on display."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "run out of",
+        "To run out of something is to use all of it, so none is left.",
+        "يخلص منه",
+        "The museum ran out of display stands.",
+        "We ran out of paper."
+      ],
+      [
+        "mistake it for something else",
+        "If you mistake one thing for another, you believe it's something it isn't.",
+        "يفتكرها حاجة تانية بالغلط",
+        "They mistook the button for an exhibit.",
+        "I mistook his coat for mine."
+      ],
+      [
+        "put up a notice",
+        "To put up a notice is to display it so people can read it.",
+        "يعلّق إعلان أو لافتة",
+        "Dana put up a card explaining the mistake.",
+        "They put up a notice by the door."
+      ],
+      [
+        "keep it on display",
+        "To keep something on display is to leave it where people can see it.",
+        "يسيبها معروضة",
+        "They kept the button on display.",
+        "The library kept the photos on display."
+      ]
+    ],
+    "present": [
+      "The museum runs out of display stands, so Dana puts a spare coat button under a glass cover to keep a label flat. Visitors mistake the button for an exhibit and start wondering who wore the coat. Rather than invent a famous owner, Dana puts up a card explaining the mix-up and asks visitors for their stories about old clothes. By the end of the week, so many people have left notes that the museum decides to keep the button on display.",
+      "المتحف بيخلّص حوامل العرض، فدانا بتحط زرار معطف زيادة تحت غطا إزاز عشان تثبّت البطاقة. الزوار بيفتكروا الزرار قطعة للعرض وبيتساءلوا عن صاحب المعطف. دانا بتحط بطاقة تشرح اللخبطة بدل ما تخترع صاحب مشهور، وبتطلب منهم يحكوا قصص عن هدوم قديمة. آخر الأسبوع، ناس كتير بيسيبوا ملاحظات فيقرر المتحف يسيب الزرار معروض."
+    ],
+    "future": [
+      "Next week, in our story, the museum will run out of display stands. Dana will use a coat button to keep a label flat under glass. Visitors will mistake the button for an exhibit and wonder who wore the coat. Dana will explain the mix-up on a card and ask them to share stories. So many people will leave notes that the museum will keep the button on display.",
+      "الأسبوع الجاي في حكايتنا، حوامل العرض هتخلص. دانا هتستخدم زرار معطف عشان تخلي بطاقة العرض مفرودة تحت الإزاز. الزوار هيفتكروه قطعة معروضة وهيتساءلوا مين لبس المعطف. دانا هتشرح اللخبطة في بطاقة وتطلب منهم يحكوا قصص. ناس كتير هتسيب ملاحظات، فالمتحف هيسيبه معروض."
+    ],
+    "first": [
+      "I'm Dana. We ran out of display stands, so I used a spare coat button to keep a loose label flat. Visitors mistook it for an exhibit and wondered who had worn the coat. I didn't invent a famous owner. I put up a card explaining the mix-up and invited people to share their stories. We got so many notes that we kept the button on display.",
+      "أنا دانا. خلصت مننا حوامل العرض، فاستخدمت زرار معطف زيادة عشان أثبّت بطاقة العرض. الزوار افتكروه قطعة معروضة وسألوا مين كان لابس المعطف. ما اخترعتش صاحب مشهور. حطّيت بطاقة تشرح اللخبطة وطلبت من الناس يحكوا قصصهم. وصلتنا ملاحظات كتير فسبنا الزرار معروض."
+    ]
+  },
+  {
+    "id": "half-map",
+    "level": "B2",
+    "icon": "08",
+    "title": "The Map With Half a Shortcut",
+    "ar": "الخريطة بنص طريق مختصر",
+    "goal": "رتّب أحداث سوء تفاهم، ووضّح ليه الفريق غيّر قراره.",
+    "goalEn": "Retell a misunderstanding and explain what made the group change its plan.",
+    "beats": [
+      [
+        "Before the neighborhood walk, Eli handed out a map that seemed to show a shortcut through the park.",
+        "قبل جولة الحي، إيلاي وزّع خريطة باين فيها طريق مختصر من جوّه الحديقة.",
+        [
+          [
+            "Did Eli hand out a map or a timetable?",
+            "A map. He handed out a map."
+          ],
+          [
+            "What did the map seem to show?",
+            "A shortcut through the park."
+          ]
+        ]
+      ],
+      [
+        "The group set off down the shortcut, only to find that the dotted line marked a fence, not a path.",
+        "المجموعة اتحرّكت في الطريق المختصر، وبعدها اكتشفوا إن الخط المنقّط كان بيمثّل سور، مش ممشى.",
+        [
+          [
+            "Did the group really find a path along the dotted line?",
+            "No. The line marked a fence, not a path."
+          ],
+          [
+            "What had the group thought the line was?",
+            "They'd thought it was a shortcut."
+          ]
+        ]
+      ],
+      [
+        "Rather than turn back in the heat, Rosa checked the park sign and found a shaded route that added only five minutes.",
+        "بدل ما يرجعوا في الحر، روزا بصّت على لافتة الحديقة ولقت طريق فيه ظل بيزيد خمس دقايق بس.",
+        [
+          [
+            "Why didn't Rosa want to turn back?",
+            "Because it was hot."
+          ],
+          [
+            "How much time did the shaded route add?",
+            "Only five minutes."
+          ],
+          [
+            "Did she find the route on the original map or on a park sign?",
+            "On a park sign. She checked the park sign."
+          ]
+        ]
+      ],
+      [
+        "Eli crossed out the supposed shortcut on every map and wrote down the shaded route for next time.",
+        "إيلاي شطب الطريق اللي كانوا فاكرينه مختصر من كل الخرائط وكتب الطريق المظلّل للمرة الجاية.",
+        [
+          [
+            "Did Eli leave the maps as they were?",
+            "No. He crossed out the supposed shortcut."
+          ],
+          [
+            "Why did he write down the shaded route?",
+            "So they could use it next time."
+          ]
+        ]
+      ]
+    ],
+    "vocab": [
+      [
+        "hand out",
+        "To hand things out is to give one to each person in a group.",
+        "يوزّع",
+        "Eli handed out maps.",
+        "Please hand out the tickets."
+      ],
+      [
+        "set off",
+        "To set off is to start going somewhere.",
+        "ينطلق أو يبدأ مشواره",
+        "The group set off down the path.",
+        "We set off just after breakfast."
+      ],
+      [
+        "only to find",
+        "This expression introduces a surprise you discover after doing something.",
+        "ليكتشف بعد كده إن…",
+        "They set off, only to find a fence.",
+        "I called, only to find the office was closed."
+      ],
+      [
+        "cross it out",
+        "To cross something out is to draw a line through it so people won't use it or read it as correct.",
+        "يشطبه",
+        "Eli crossed out the shortcut.",
+        "I crossed out the old number."
+      ]
+    ],
+    "present": [
+      "Eli hands out a map that seems to show a shortcut through the park. The group sets off down the shortcut, only to find that the dotted line marks a fence. Rosa checks the park sign instead of turning back in the heat. She finds a shaded route that adds five minutes. Eli crosses out the supposed shortcut and writes down the shaded route for next time.",
+      "إيلاي بيوزّع خريطة باين فيها طريق مختصر جوّه الحديقة. المجموعة بتتحرّك فيه وبتكتشف إن الخط المنقّط بيمثّل سور. روزا بتراجع لافتة الحديقة بدل ما ترجع في الحر. بتلاقي طريق مظلّل بيزيد خمس دقايق. إيلاي بيشطب الطريق المختصر وبيكتب الطريق المظلّل للمرة الجاية."
+    ],
+    "future": [
+      "Tomorrow, in our story, Eli will hand out a map that appears to show a shortcut through the park. The group will set off, only to find a fence instead of a path. Rosa won't turn back in the heat. She'll check the park sign and find a shaded route that adds only five minutes. Eli will cross out the supposed shortcut and write down the shaded route for next time.",
+      "بكرة في حكايتنا إيلاي هيوزّع خريطة باين فيها طريق مختصر جوّه الحديقة. المجموعة هتمشي وهتكتشف سور بدل الممشى. روزا مش هترجع في الحر؛ هتشوف لافتة الحديقة وتلاقي طريق مظلّل بيزيد خمس دقايق بس. إيلاي هيشطب الطريق القديم ويكتب الجديد للمرة الجاية."
+    ],
+    "first": [
+      "I'm Rosa. Eli handed out a map that seemed to show a shortcut. We set off down it, only to find that the dotted line marked a fence. I didn't want to turn back in the heat, so I checked the park sign and found a shaded route that added only five minutes. Eli crossed out the supposed shortcut and wrote down the route I found.",
+      "أنا روزا. إيلاي وزّع خريطة باين فيها طريق مختصر. اتحرّكنا فيه واكتشفنا إن الخط المنقّط بيمثّل سور. ما كنتش عايزة أرجع في الحر، فبصّيت على لافتة الحديقة ولقيت طريق مظلّل يزيد خمس دقايق بس. إيلاي شطب الطريق اللي كان فاكره مختصر وكتب الطريق اللي لقيته."
+    ]
+  }
+]

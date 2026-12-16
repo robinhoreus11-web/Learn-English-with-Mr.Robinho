@@ -129,6 +129,11 @@
       card.style.setProperty('flex-basis','min(100%, 22rem)');
       launch.append(rail);
     }
+    const storyCourse = () => link('story-listening/#stories',words('كورس الاستماع بالقصة A2–B2','Story Listening Course A2–B2','গল্প শুনে ইংরেজি A2–B2','कहानी सुनकर अंग्रेज़ी A2–B2'),false,'rbpl-text-link');
+    const courseLink=storyCourse();
+    courseLink.className='btn';
+    const courseBlurb=node('p','rbpl-note',words('١٣ قصة بالصوت الأمريكي. ابدأ بخمس قصص A2 سهلة.','13 stories with American narration. Start with five easy A2 stories.','আমেরিকান উচ্চারণে ১৩টি গল্প। পাঁচটি সহজ A2 গল্প দিয়ে শুরু করুন।','अमेरिकी उच्चारण में 13 कहानियाँ। पाँच आसान A2 कहानियों से शुरू करें।'));
+    launch.append(courseLink,courseBlurb);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
@@ -156,6 +161,7 @@
       for(const href of hashes){
         const shelf=by(href); if(shelf && !used.has(shelf)){used.add(shelf);section.append(shelf);}
       }
+      if(id==='rbpl-listen') section.append(storyCourse());
       if(id==='rbpl-read') {
         const novelCard=link('novels/',words('روايات إنجليزية B1–B2','English novels B1–B2','ইংরেজি উপন্যাস B1–B2','अंग्रेज़ी उपन्यास B1–B2'),false,'rbpl-text-link robinho-novels-link');
         novelCard.setAttribute('aria-label',words('٣٠ رواية إنجليزية B1–B2 مع القراءة والصوت','30 English novels B1–B2 with read-along audio','পড়া ও অডিওসহ ৩০টি ইংরেজি উপন্যাস B1–B2','पाठ और ऑडियो के साथ 30 अंग्रेज़ी उपन्यास B1–B2'));
