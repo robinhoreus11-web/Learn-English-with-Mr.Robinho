@@ -148,6 +148,16 @@
       node('p','rbpl-course-byline',words('كورس مستقل من Mr. Robinho','An independent course by Mr. Robinho','Mr. Robinho-এর স্বতন্ত্র কোর্স','Mr. Robinho का स्वतंत्र कोर्स')));
     courseCard.append(art,details);
     launch.append(courseCard);
+    const shadowCard=link('rb-shadowing.html#practice','',false,'rbpl-course-feature');
+    const shadowArt=node('div','rbpl-course-art'), shadowCover=node('img','');
+    shadowCover.src='rb-shadowing-cover.webp'; shadowCover.alt=words('متعلّم بيقلّد الكلام قدّام المايك','Learner practising with headphones and microphone','হেডফোন ও মাইক্রোফোন নিয়ে অনুশীলনরত শিক্ষার্থী','हेडफ़ोन और माइक्रोफ़ोन के साथ अभ्यास करता विद्यार्थी');
+    shadowCover.width=1200; shadowCover.height=675; shadowCover.loading='lazy'; shadowCover.decoding='async';
+    shadowArt.append(shadowCover);
+    const shadowDetails=node('div','rbpl-course-details');
+    const shadowTitle=node('strong','rbpl-course-title','Shadowing'); shadowTitle.lang='en'; shadowTitle.dir='ltr';
+    shadowDetails.append(shadowTitle,node('p','rbpl-course-summary',words('٣٠ مقطع. اسمع، قلّد، وسجّل مع الفيديو.','30 clips. Listen, shadow and record with the video.','৩০টি ক্লিপ। ভিডিও শুনুন, অনুকরণ করুন ও রেকর্ড করুন।','30 क्लिप। वीडियो सुनें, दोहराएँ और रिकॉर्ड करें।')));
+    shadowCard.append(shadowArt,shadowDetails);
+    launch.append(shadowCard);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
