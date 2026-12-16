@@ -680,7 +680,11 @@ html[data-theme="dark"] .free-hero a.btn:not(.ghost):is(:visited,:hover,:active,
 .rb-home-start .rb-home-door small{font-size:clamp(.75rem,2.7vw,.94rem)}
 
 @media(prefers-reduced-motion:reduce){.rb-home-door{transition:none}}
-</style></head><body>
+</style><style id="rb-home-music-style">
+#rb-home-music{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem;margin-block:1rem}
+#rb-home-music button{min-height:44px}#rb-home-music [data-rbhm-status]{flex-basis:100%}#rb-home-music [data-rbhm-status]:empty{display:none}#rb-home-music a{text-decoration:underline}
+</style>
+</head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><svg class="bmark" aria-hidden="true" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M26 98V30h28c14 0 23 8 23 20s-9 20-23 20H26M52 70l24 28" fill="none" stroke="#1e3433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <g fill="none" stroke="#e2743c" stroke-width="6" stroke-linecap="round"><path d="M86 38a14 14 0 0 1 0 22"/><path d="M96 28a28 28 0 0 1 0 42"/></g></svg><span class="bt"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></span></div>
@@ -3698,6 +3702,11 @@ V.home=()=>set(`<section class="free-hero"><div class="free-intro"><span class="
  <a class="rb-home-door" href="#library"><img src="rb-home-library-real.webp" width="960" height="540" alt="" decoding="async"><span><strong>${pick('المكتبة الحرة','Free Library','ফ্রি লাইব্রেরি','मुफ़्त लाइब्रेरी')}</strong><small>${pick('قصص، روايات وبودكاست','Stories, novels and podcasts','গল্প, উপন্যাস ও পডকাস্ট','कहानियाँ, उपन्यास और पॉडकास्ट')}</small></span></a>
  <a class="rb-home-door" href="#path"><img src="rb-home-path-real.webp" width="960" height="540" alt="" decoding="async"><span><strong>${pick('مساري','My Path','আমার পথ','मेरा मार्ग')}</strong><small>${pick('دروس من A1 إلى C2','Lessons from A1 to C2','A1 থেকে C2 পাঠ','A1 से C2 तक के पाठ')}</small></span></a>
 </div>
+<section id="rb-home-music" aria-label="${pick('موسيقى الخلفية','Background music','পটভূমির সঙ্গীত','पृष्ठभूमि संगीत')}">
+ <button class="btn ghost" type="button" data-rbhm-toggle data-on="${pick('شغّل الموسيقى','Play music','সঙ্গীত চালু করুন','संगीत चलाएँ')}" data-off="${pick('اطفي الموسيقى','Turn off music','সঙ্গীত বন্ধ করুন','संगीत बंद करें')}" data-tap="${pick('أول لمسة على الرئيسية هتشغّل الموسيقى.','Music starts with your first tap on Home.','হোমে প্রথম ট্যাপেই সঙ্গীত চালু হবে।','होम पर पहली बार टैप करने से संगीत शुरू होगा।')}" data-error="${pick('الموسيقى ما اشتغلتش. جرّب تاني.','Music couldn’t play. Try again.','সঙ্গীত বাজেনি। আবার চেষ্টা করুন।','संगीत नहीं चला। फिर से कोशिश करें।')}">♫ ${pick('شغّل الموسيقى','Play music','সঙ্গীত চালু করুন','संगीत चलाएँ')}</button>
+ <small class="muted" dir="ltr"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree · Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${pick('خُفّض الصوت','Volume reduced','ভলিউম কমানো হয়েছে','आवाज़ कम की गई')}</small>
+ <small class="muted" role="status" data-rbhm-status></small>
+</section>
 <div class="row mt rb-home-extra"><a class="btn ghost" href="#read/s-room404">${pick('جرّب قصة','Try a story')}</a><a class="btn ghost" href="#placement">${pick('اعرف مستواك','Find your level')}</a><a class="btn ghost" href="robinho-guide.html">${pick('شاهد شرح المنصة','Watch the quick guide')}</a></div></div><img src="img/hero-900.webp" alt="" fetchpriority="high"></section>
 <h2 class="mt">${pick('اختار طريقة التعلّم','Choose how to learn')}</h2>${freeTiles(true)}`);
 const sourceLibrary=V.library;
@@ -4016,4 +4025,5 @@ V.path=async(...args)=>{
 
 </script><p style="text-align:center;margin:16px 0 96px">
 <a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.js?v=everyday-home-1"></script></body></html>
+<script defer src="rb-learning-library.js?v=everyday-home-1"></script><script defer src="rb-home-music.js?v=1"></script>
+</body></html>
