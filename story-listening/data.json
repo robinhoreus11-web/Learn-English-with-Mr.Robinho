@@ -106,7 +106,11 @@
       "صحيت متأخر ولبست جزمتين شمال. بصيت تحت السرير ولقيت كلبي معاه جزمة. ادّيته لعبة وأخدت جزمتي وخرجت للشغل."
     ],
     "level": "A2",
-    "icon": "01"
+    "icon": "01",
+    "perfect": [
+      "Ali has put on two left shoes. He has found the other shoe under the bed with his puppy. He has given the puppy a toy, and now he's ready to leave for work.",
+      "علي لبس جزمتين شمال. لقى الجزمة التانية تحت السرير مع كلبه الصغير. ادّاه لعبة، ودلوقتي هو جاهز يخرج للشغل."
+    ]
   },
   {
     "id": "coffee-for-teddy",
@@ -215,7 +219,11 @@
       "دخلت كافيه مع أخويا بن والدب بتاعه تيدي. طلبت قهوة، وبن طلب واحدة لتيدي. الراجل ادّى تيدي كوب فاضي. بن قال إنها سخنة، وأنا ضحكت."
     ],
     "level": "A2",
-    "icon": "02"
+    "icon": "02",
+    "perfect": [
+      "Maya has ordered coffee for herself. Ben has asked for a cup for Teddy, and the man has given him an empty one. Ben has told Teddy to be careful, and Maya can't stop laughing.",
+      "مايا طلبت قهوة لنفسها. بن طلب كوباية لتيدي، والراجل ادّاه كوباية فاضية. بن قال لتيدي يخلي باله، ومايا مش قادرة تبطل ضحك."
+    ]
   },
   {
     "id": "blue-bus",
@@ -324,7 +332,11 @@
       "استنيت الأتوبيس الأزرق. سيبت الأحمر يمشي وأكلت تفاحة. لما الأزرق جه ركبت وشفت أبويا. كان بياكل تفاحة هو كمان."
     ],
     "level": "A2",
-    "icon": "03"
+    "icon": "03",
+    "perfect": [
+      "Nora has let the red bus go. She has eaten an apple while waiting for the blue bus. She has just gotten on and seen her dad with an apple too.",
+      "نورا سيبت الأتوبيس الأحمر يمشي. كلت تفاحة وهي مستنية الأزرق. لسه راكبة وشافت أبوها معاه تفاحة هو كمان."
+    ]
   },
   {
     "id": "one-more-chair",
@@ -433,7 +445,11 @@
       "عملت بيتزا مع سام. صاحبي ليو خبط على الباب. طلبت كرسي كمان وسام جابه. كلب ليو قعد على الكرسي، فليو قعد على الأرض."
     ],
     "level": "A2",
-    "icon": "04"
+    "icon": "04",
+    "perfect": [
+      "Sam and Rita have made a pizza. Sam has brought one more chair for Leo. Leo's dog has already taken the chair, so Leo is sitting on the floor.",
+      "سام وريتا عملوا بيتزا. سام جاب كرسي كمان لليو. كلب ليو أخد الكرسي خلاص، فليو قاعد على الأرض."
+    ]
   },
   {
     "id": "birthday-card-cat",
@@ -542,7 +558,11 @@
       "اشتريت كارت عيد ميلاد لكيت وحطيته على الكنبة وروحت أجيب مية. لما رجعت لقيت قطة كيت على الكارت. كيت افتكرت إن القطة عايزاه."
     ],
     "level": "A2",
-    "icon": "05"
+    "icon": "05",
+    "perfect": [
+      "Lina has bought a birthday card for Kate. She has left it on the sofa. Kate's cat has found the card, and now it's sitting on it.",
+      "لينا اشترت كارت عيد ميلاد لكيت. سابته على الكنبة. قطة كيت لقت الكارت، ودلوقتي قاعدة عليه."
+    ]
   },
   {
     "id": "duck-ticket",
@@ -663,6 +683,10 @@
     "first": [
       "I'm Lina. On Monday, I found a yellow toy duck on the station bench. I picked it up and handed it in at the station office. Later, I saw a boy show up with a tiny paper train ticket he'd made for his duck. The clerk gave him back the duck, and I watched him put the ticket under its wing.",
       "أنا لينا. يوم الاتنين لقيت بطة لعبة صفرا على دكّة المحطة. أخدتها وسلّمتها للمكتب. بعد شوية شفت ولد جه ومعاه تذكرة ورق صغيرة عاملها لبطته. الموظف رجّع له البطة، وأنا شوفته وهو بيحط التذكرة تحت جناحها."
+    ],
+    "perfect": [
+      "Lina has found a yellow toy duck and handed it in at the station office. A boy has brought in a little ticket he made for the duck. The clerk has given him the duck back, and now the ticket is under its wing.",
+      "لينا لقت بطة لعبة صفرا وسلّمتها لمكتب المحطة. ولد جاب تذكرة صغيرة كان عاملها للبطة. الموظف رجّع له البطة، ودلوقتي التذكرة تحت جناحها."
     ]
   },
   {
@@ -780,6 +804,10 @@
     "first": [
       "I'm Salma. I ordered a cake for my brother and asked the baker to write 'Make a wish' on it. He misheard me and wrote 'Make a fish' instead. When I opened the box, I burst out laughing and left the words as they were. At the party, my brother made a paper fish and put it next to the cake.",
       "أنا سلمى. طلبت تورتة لأخويا وقلت للخبّاز يكتب «اتمنّى أمنية». سمعني غلط وكتب «اعمل سمكة». لما فتحت العلبة ضحكت وسيبت الكلام زي ما هو. في الحفلة أخويا عمل سمكة من الورق وحطها جنب التورتة."
+    ],
+    "perfect": [
+      "Salma has ordered a cake for her brother. The baker has written 'Make a fish' instead of 'Make a wish.' Salma has decided to keep the words, and her brother has made a paper fish to put next to the cake.",
+      "سلمى طلبت تورتة لأخوها. الحلواني كتب «اعمل سمكة» بدل «اتمنّى أمنية». سلمى قررت تسيب الكلام زي ما هو، وأخوها عمل سمكة من ورق عشان يحطها جنب التورتة."
     ]
   },
   {
@@ -905,6 +933,10 @@
     "first": [
       "I'm Theo. When the manager called in sick, I broke the ice by putting a cactus at the head of the table. I called it the acting manager. A late colleague took my joke literally and read the agenda to the plant. We narrowed it down to one decision and chose the courtyard for the bike rack because it had lights. I left a note thanking the cactus for keeping the meeting short.",
       "أنا ثيو. لما المدير بلّغ إنه عيان، حطّيت صبّارة في صدر الترابيزة عشان أكسر التوتر وسمّيتها المدير بالنيابة. زميلة وصلت متأخر وفهمت الهزار حرفيًا وقرت الجدول للنبته. ركّزنا على قرار واحد واخترنا الفناء لحامل العجل عشان كان منوّر. وسيبت ورقة بشكر فيها الصبّارة."
+    ],
+    "perfect": [
+      "The manager has called in sick, so Theo has put a cactus at the head of the table. A colleague has even read the agenda to it. The team has picked the courtyard for the bike rack, and Theo has left a thank-you note for the cactus.",
+      "المدير بلّغ إنه تعبان، فثيو حط صبّارة على رأس الترابيزة. واحد من الزملاء قرأ لها جدول الاجتماع فعلًا. الفريق اختار الفناء لركنة العجل، وثيو ساب ورقة شكر للصبّارة."
     ]
   },
   {
@@ -1026,6 +1058,10 @@
     "first": [
       "I was the judge. We meant to award the quietest bicycle, but I mixed up the scorecards. The bicycle that squeaked at every turn ended up winning. Our club came up with a second award for the loudest bicycle. I gave the original prize to the correct winner and used the noisy bicycle to show everyone how to fix a loose brake.",
       "أنا كنت الحكم. كنا ناويين نكافئ أهدى عجلة، بس أنا لخبطت بين الكروت. العجلة اللي بتصرّ مع كل لفة هي اللي كسبت. النادي عمل جايزة تانية لأعلى عجلة في الصوت. وأنا ادّيت الجايزة الأصلية للفايز الصح وورّيت الناس إزاي يصلّحوا الفرامل المفكوكة."
+    ],
+    "perfect": [
+      "The judge has mixed up the scorecards, so the noisiest bicycle has ended up winning. The club has made a second prize for the loudest bike. The judge has given the first prize to the right rider and shown everyone how to tighten the loose brake.",
+      "الحَكَم لخبط في كروت الدرجات، فالعجلة الأعلى صوتًا كسبت. النادي عمل جايزة تانية لأعلى عجلة صوتًا. الحَكَم سلّم الجايزة الأولى لصاحبها الصح، وورّى الكل إزاي يشدّ الفرامل المخلخلة."
     ]
   },
   {
@@ -1139,6 +1175,10 @@
     "first": [
       "I'm Omar. I hung my green hat on hook three before I went for a swim. When I reached for the hat after my swim, I found a toy frog inside it. A girl pointed to hook five and asked if I'd picked up her hat by mistake. We swapped hats, and I drew a tiny frog on my label so I could spot my hat next time.",
       "أنا عمر. علّقت قبعتي الخضرا على العلّاقة تلاتة قبل ما أعوم. بعد السباحة مدّيت إيدي للقبعة ولقيت ضفدع لعبة جواها. بنت شاورت على العلّاقة خمسة وسألتني لو أخدت قبعتها بالغلط. بدّلنا القبعات، ورسمت ضفدع صغير على الليبل عشان أعرف قبعتي المرة الجاية."
+    ],
+    "perfect": [
+      "Omar has hung his hat on hook three. He has found a toy frog in the hat he picked up, and a girl has asked him to check hook five. They have swapped hats, and now there is a tiny frog drawn on Omar's label.",
+      "عمر علّق قبعته على العلّاقة رقم تلاتة. لقى ضفدع لعبة في القبعة اللي أخدها، وبنت طلبت منه يبصّ على العلّاقة رقم خمسة. بدّلوا القبعات، ودلوقتي على بطاقة قبعة عمر رسمة ضفدع صغيرة."
     ]
   },
   {
@@ -1252,6 +1292,10 @@
     "first": [
       "I'm Nora. I heard a loud beep in the kitchen, but my phone was on the sofa. I turned off the toaster, but the beep went off again a minute later. My dad opened the bread box and took out a timer he'd set before breakfast. He put it on the shelf and wrote himself a note: 'Time the toast, not the bread box!'",
       "أنا نورا. سمعت صفّارة عالية في المطبخ بس تليفوني كان على الكنبة. طفيت التوستر، لكن الصفّارة اشتغلت تاني بعد دقيقة. أبويا فتح علبة العيش وطلّع تايمر كان ظبطه قبل الفطار. حطّه على الرف وكتب لنفسه ورقة: «احسب وقت التوست، مش وقت علبة العيش!»"
+    ],
+    "perfect": [
+      "Nora has heard a beep and turned off the toaster, but the beep hasn't stopped. Her dad has found his timer in the bread box. He has moved it to the shelf and written himself a note.",
+      "نورا سمعت صفّارة وقفلت التوستر، بس الصفّارة ما وقفتش. أبوها لقى المؤقّت في علبة العيش. نقله للرفّ وكتب لنفسه ملحوظة."
     ]
   },
   {
@@ -1361,6 +1405,10 @@
     "first": [
       "I'm Dana. We ran out of display stands, so I used a spare coat button to keep a loose label flat. Visitors mistook it for an exhibit and wondered who had worn the coat. I didn't invent a famous owner. I put up a card explaining the mix-up and invited people to share their stories. We got so many notes that we kept the button on display.",
       "أنا دانا. خلصت مننا حوامل العرض، فاستخدمت زرار معطف زيادة عشان أثبّت بطاقة العرض. الزوار افتكروه قطعة معروضة وسألوا مين كان لابس المعطف. ما اخترعتش صاحب مشهور. حطّيت بطاقة تشرح اللخبطة وطلبت من الناس يحكوا قصصهم. وصلتنا ملاحظات كتير فسبنا الزرار معروض."
+    ],
+    "perfect": [
+      "Dana has used a coat button to hold a label flat, and visitors have mistaken it for an exhibit. She has explained the mix-up and asked visitors for their own stories. So many people have left notes that the museum has decided to keep the button on display.",
+      "دانا استخدمت زرار بالطو عشان تثبّت بطاقة، والزوار افتكروه قطعة معروضة. شرحت اللخبطة وطلبت منهم يحكوا قصصهم. ناس كتير سابوا ملاحظات، لدرجة إن المتحف قرر يخلّي الزرار معروض."
     ]
   },
   {
@@ -1474,6 +1522,10 @@
     "first": [
       "I'm Rosa. Eli handed out a map that seemed to show a shortcut. We set off down it, only to find that the dotted line marked a fence. I didn't want to turn back in the heat, so I checked the park sign and found a shaded route that added only five minutes. Eli crossed out the supposed shortcut and wrote down the route I found.",
       "أنا روزا. إيلاي وزّع خريطة باين فيها طريق مختصر. اتحرّكنا فيه واكتشفنا إن الخط المنقّط بيمثّل سور. ما كنتش عايزة أرجع في الحر، فبصّيت على لافتة الحديقة ولقيت طريق مظلّل يزيد خمس دقايق بس. إيلاي شطب الطريق اللي كان فاكره مختصر وكتب الطريق اللي لقيته."
+    ],
+    "perfect": [
+      "Eli has handed out a map with what looks like a shortcut. The group has discovered that the dotted line marks a fence, but Rosa has found a shaded route that adds only five minutes. Eli has crossed out the wrong route and marked the better one.",
+      "إيلاي وزّع خريطة باين فيها طريق مختصر. المجموعة اكتشفت إن الخط المنقّط بيدل على سور، بس روزا لقت طريق فيه ظل بيزوّد خمس دقايق بس. إيلاي شطب الطريق الغلط وحدّد الطريق الأحسن."
     ]
   }
 ]

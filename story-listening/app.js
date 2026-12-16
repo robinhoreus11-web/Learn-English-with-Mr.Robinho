@@ -8,8 +8,8 @@ const stageLabels=[
  ['القصة والأسئلة','الأسئلة','Mini-Story'],
  ['وجهات النظر','الزوايا','Point of View']
 ];
-const vLabels={story:'الماضي · Past',present:'الحاضر · Present',future:'المستقبل · Future',first:'أنا · First person'};
-const resp=await fetch(new URL('data.json',import.meta.url));
+const vLabels={story:'الماضي · Past',present:'الحاضر · Present',perfect:'المضارع التام · Present Perfect',future:'المستقبل · Future',first:'أنا · First person'};
+const resp=await fetch(new URL('data.json?v=2',import.meta.url));
 if(!resp.ok){q('#audio-status').textContent='مش قادر أفتح ملفات القصص. جرّب تحديث الصفحة.';q('#lesson').hidden=false;throw new Error('lesson data missing');}
 const all=await resp.json(), audio=q('#audio'), status=q('#audio-status'), phase=q('#phase'), btn=q('#start-audio');
 let story=all[0], stage=0, variant='story', pause=story.level==='A2'?'roomy':'rapid', track=null, cues=[], token=0, fullMode=false;
@@ -65,7 +65,7 @@ function route(focus=false){
  if(selected!==story){memo();audio.pause();track=null;story=selected;stage=0;variant='story';pause=story.level==='A2'?'roomy':'rapid';}
  q('#catalog').hidden=true;q('#lesson').hidden=false;
  q('#lessonbar').innerHTML='<div><p class="label" lang="en" dir="ltr">'+story.level+' · '+ordinal(story)+' / '+String(all.length).padStart(2,'0')+'</p><h2>'+e(story.ar)+'</h2>'+en(story.title)+'</div><button type="button" data-action="catalog">كل القصص · '+all.length+'</button>';
- q('#week-body').innerHTML='<ol><li><b>١ و٢:</b> اسمع القصة والعبارات وعدّل فهمك من النص لو احتجت.</li><li><b>٣ و٤:</b> اسمع الأسئلة وإجابات الراوي. لو حبيت جاوب في سرّك قبل ما تسمع إجابته.</li><li><b>٥ و٦:</b> بدّل بين الماضي والحاضر والمستقبل؛ جرّب تحكيها بضمير «أنا».</li><li><b>٧:</b> احكي الأحداث من ذاكرتك، بعدين اسمع النسخة الأصلية وقارن.</li></ol><div class="week-links">'+stageLabels.map(([n],i)=>'<button type="button" data-stage="'+i+'">'+n+'</button>').join('')+'</div><p class="week-note">خطة مرنة. كرّر المقطع لو محتاج أو استخدم زر إعادة التشغيل؛ مفيش عدد إجباري ولا وقت موحّد للجميع.</p>';
+ q('#week-body').innerHTML='<ol><li><b>١ و٢:</b> اسمع القصة والعبارات وعدّل فهمك من النص لو احتجت.</li><li><b>٣ و٤:</b> اسمع الأسئلة وإجابات الراوي. لو حبيت جاوب في سرّك قبل ما تسمع إجابته.</li><li><b>٥ و٦:</b> بدّل بين الماضي والحاضر والمضارع التام والمستقبل؛ جرّب تحكيها بضمير «أنا».</li><li><b>٧:</b> احكي الأحداث من ذاكرتك، بعدين اسمع النسخة الأصلية وقارن.</li></ol><div class="week-links">'+stageLabels.map(([n],i)=>'<button type="button" data-stage="'+i+'">'+n+'</button>').join('')+'</div><p class="week-note">خطة مرنة. كرّر المقطع لو محتاج أو استخدم زر إعادة التشغيل؛ مفيش عدد إجباري ولا وقت موحّد للجميع.</p>';
  showStage(stage,focus);
 }
 function go(h){if(location.hash!=='#'+h)history.pushState(null,'','#'+h);route(true);}
