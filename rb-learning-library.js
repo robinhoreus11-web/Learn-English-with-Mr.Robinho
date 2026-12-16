@@ -44,6 +44,13 @@
     const box = node('section','rbpl-bridge');
     const labels = steps();
     const heading = groupHeading(words('جرّب رحلة الفندق','Try the hotel journey','হোটেল যাত্রা শুরু করুন','होटल यात्रा आज़माएँ'),'rbpl-hotel');
+    const resume=routes.indexOf(read());
+    if(resume>=0) {
+      const last = node('div','rbpl-resume');
+      last.append(node('strong','',words('كمّل من آخر خطوة فتحتها','Continue the last step you opened','সর্বশেষ খোলা ধাপটি চালিয়ে যান','पिछला खोला गया कदम जारी रखें')),
+        link(routes[resume],steps()[resume],true,'rbpl-next'));
+      box.append(last);
+    }
     box.append(heading,node('p','rbpl-note',words(
       'موقف واحد في ٤ خطوات: اسمع، افهم، ردّ، وبعدين راجع.',
       'One situation in four steps: listen, understand, respond, then review.',
@@ -88,18 +95,12 @@
     const shortcuts = starts.length ? starts[0] : null;
     starts.slice(1).forEach(row => row.remove());
     const launch = node('section','rbpl');
-    const resume=routes.indexOf(read());
-    if(resume>=0) {
-      const last = node('div','rbpl-resume');
-      last.append(node('strong','',words('كمّل من آخر خطوة فتحتها','Continue the last step you opened','সর্বশেষ খোলা ধাপটি চালিয়ে যান','पिछला खोला गया कदम जारी रखें')),
-        link(routes[resume],steps()[resume],true,'rbpl-next'));
-      launch.append(last);
-    }
     launch.append(node('h2','',words('ابدأ من هنا','Start here','এখান থেকে শুরু করুন','यहाँ से शुरू करें')),
       node('p','rbpl-note',words('اختار هدفك، وهتلاقي المواد اللي تخدمه جنب بعض.','Choose a goal to find related materials together.','একটি লক্ষ্য বেছে নিলে সম্পর্কিত উপকরণ একসাথে পাবেন।','अपना लक्ष्य चुनें और उससे जुड़ी सामग्री एक साथ पाएँ।')));
+    launch.append(link('rb-first-visit.html',words('ابدأ أول تمرين','Try your first exercise','প্রথম অনুশীলন','पहला अभ्यास'),false,'btn pri rbpl-start-cta'));
     const cardGrid=node('div','rbpl-goals');
     for(const [dst,emoji,label,info] of [
-      ['rbpl-hotel','🧳',words('مواقف حقيقية','Real situations','বাস্তব পরিস্থিতি','असली परिस्थितियाँ'),words('من سماع الحوار لحد ما ترد بنفسك','From hearing the dialogue to answering yourself','সংলাপ শোনা থেকে নিজের উত্তর','संवाद सुनने से अपना जवाब देने तक')],
+      ['rbpl-situations','🧳',words('مواقف حقيقية','Real situations','বাস্তব পরিস্থিতি','असली परिस्थितियाँ'),words('من سماع الحوار لحد ما ترد بنفسك','From hearing the dialogue to answering yourself','সংলাপ শোনা থেকে নিজের উত্তর','संवाद सुनने से अपना जवाब देने तक')],
       ['rbpl-listen','🎧',words('استماع وفيديو','Listening & video','শোনা ও ভিডিও','सुनना और वीडियो'),words('بودكاست، أخبار وفيديوهات','Podcasts, news and videos','পডকাস্ট, খবর ও ভিডিও','पॉडकास्ट, ख़बरें और वीडियो')],
       ['rbpl-read','📚',words('قراءة وقصص','Reading & stories','পড়া ও গল্প','पढ़ना और कहानियाँ'),words('قصص مصوّرة وقصص بأسئلة','Illustrated and question stories','ছবির গল্প ও প্রশ্নের গল্প','चित्रित कहानियाँ और सवाल वाली कहानियाँ')],
       ['rbpl-practise','✍️',words('تدريب ومراجعة','Practice & review','অনুশীলন ও রিভিউ','अभ्यास और समीक्षा'),words('كتابة، نطق ومراجعة كلمات','Writing, pronunciation and word review','লেখা, উচ্চারণ ও শব্দ রিভিউ','लेखन, उच्चारण और शब्द समीक्षा')]
@@ -161,7 +162,7 @@
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
-    launch.append(actions,journey());
+    launch.append(actions);
     title.after(launch);
     intros.forEach(p=>p.remove());
     const by = href => shelves.find(s=>s.isConnected && !starts.includes(s) && !!s.querySelector(`a[href="${href}"]`));
@@ -186,6 +187,7 @@
         const shelf=by(href); if(shelf && !used.has(shelf)){used.add(shelf);section.append(shelf);}
       }
       if(id==='rbpl-listen') section.append(storyCourse());
+      if(id==='rbpl-situations'){const optional=node('details','card rbpl-hotel-optional');optional.append(node('summary','',words('الفنادق والضيافة · تدريب اختياري','Hotels & hospitality · optional practice','হোটেল ও আতিথেয়তা · ঐচ্ছিক','होटल और आतिथ्य · वैकल्पिक')),journey());section.append(optional);}
       if(id==='rbpl-read') {
         const novelCard=link('novels/',words('روايات إنجليزية B1–B2','English novels B1–B2','ইংরেজি উপন্যাস B1–B2','अंग्रेज़ी उपन्यास B1–B2'),false,'rbpl-text-link robinho-novels-link');
         novelCard.setAttribute('aria-label',words('٣٠ رواية إنجليزية B1–B2 مع القراءة والصوت','30 English novels B1–B2 with read-along audio','পড়া ও অডিওসহ ৩০টি ইংরেজি উপন্যাস B1–B2','पाठ और ऑडियो के साथ 30 अंग्रेज़ी उपन्यास B1–B2'));
