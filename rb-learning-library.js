@@ -129,11 +129,25 @@
       card.style.setProperty('flex-basis','min(100%, 22rem)');
       launch.append(rail);
     }
-    const storyCourse = () => link('story-listening/#stories',words('كورس الاستماع بالقصة A2–B2','Story Listening Course A2–B2','গল্প শুনে ইংরেজি A2–B2','कहानी सुनकर अंग्रेज़ी A2–B2'),false,'rbpl-text-link');
-    const courseLink=storyCourse();
-    courseLink.className='btn';
-    const courseBlurb=node('p','rbpl-note',words('١٣ قصة بالصوت الأمريكي. ابدأ بخمس قصص A2 سهلة.','13 stories with American narration. Start with five easy A2 stories.','আমেরিকান উচ্চারণে ১৩টি গল্প। পাঁচটি সহজ A2 গল্প দিয়ে শুরু করুন।','अमेरिकी उच्चारण में 13 कहानियाँ। पाँच आसान A2 कहानियों से शुरू करें।'));
-    launch.append(courseLink,courseBlurb);
+    const courseSubtitle=words('التعلّم الممنهج','Structured learning','পরিকল্পিত শিক্ষা','व्यवस्थित सीखना');
+    const courseName='Effortless English · '+courseSubtitle;
+    const storyCourse = () => link('story-listening/#stories',courseName+' · A2–B2',false,'rbpl-text-link');
+    const courseCard=link('story-listening/#stories','',false,'rbpl-course-feature');
+    const art=node('div','rbpl-course-art');
+    const cover=node('img','');
+    cover.src='story-listening/student-listening.webp'; cover.alt='';
+    cover.width=1200; cover.height=675; cover.loading='lazy'; cover.decoding='async';
+    const level=node('span','rbpl-course-level','A2–B2'); level.dir='ltr';
+    art.append(cover,level);
+    const details=node('div','rbpl-course-details');
+    const courseTitle=node('strong','rbpl-course-title');
+    const english=node('bdi','','Effortless English');english.lang='en';english.dir='ltr';
+    const separator=node('span','rbpl-course-dot','·');separator.setAttribute('aria-hidden','true');
+    courseTitle.append(english,separator,node('span','',courseSubtitle));
+    details.append(courseTitle,node('p','rbpl-course-summary',words('١٣ قصة بالصوت الأمريكي. ابدأ بخمس قصص A2 سهلة.','13 stories with American narration. Start with five easy A2 stories.','আমেরিকান উচ্চারণে ১৩টি গল্প। পাঁচটি সহজ A2 গল্প দিয়ে শুরু করুন।','अमेरिकी उच्चारण में 13 कहानियाँ। पाँच आसान A2 कहानियों से शुरू करें।')),
+      node('p','rbpl-course-byline',words('كورس مستقل من Mr. Robinho','An independent course by Mr. Robinho','Mr. Robinho-এর স্বতন্ত্র কোর্স','Mr. Robinho का स्वतंत्र कोर्स')));
+    courseCard.append(art,details);
+    launch.append(courseCard);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));

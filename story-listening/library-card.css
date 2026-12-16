@@ -1,0 +1,13 @@
+.rbpl a.rbpl-course-feature{display:block;box-sizing:border-box;width:min(100%,22rem);margin-block:.75rem 1rem;border:1px solid #456061;border-radius:18px;overflow:hidden;background:#172729;color:#edf5f2;text-decoration:none}
+.rbpl a.rbpl-course-feature:hover,.rbpl a.rbpl-course-feature:focus-visible{border-color:#82d9cf}
+.rbpl a.rbpl-course-feature:focus-visible{outline:2px solid #82d9cf;outline-offset:3px}
+.rbpl-course-art{aspect-ratio:16/9;position:relative;background:#1d3433}
+.rbpl-course-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 46%}
+.rbpl-course-level{position:absolute;bottom:9px;left:9px;border-radius:8px;background:#0b1114e8;padding:3px 9px;font-size:.87rem;color:white;font-weight:600}
+.rbpl-course-details{padding:10px 12px 12px}
+.rbpl-course-title{display:flex;flex-wrap:wrap;gap:.15rem .45rem;align-items:baseline;color:#ded1ff;font-weight:760;line-height:1.4;font-size:1.06rem}
+.rbpl-course-title span:not(.rbpl-course-dot){color:#edf5f2;font-size:.96rem}
+.rbpl-course-dot,.rbpl-course-byline{color:#82d9cf}
+.rbpl .rbpl-course-summary,.rbpl .rbpl-course-byline{margin:4px 0 0;font-size:.88rem;line-height:1.45;text-align:start}
+.rbpl .rbpl-course-summary{color:#b4c8c2}
+.rbpl .rbpl-course-byline{font-size:.78rem}
