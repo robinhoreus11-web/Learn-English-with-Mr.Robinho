@@ -30,7 +30,13 @@ function showTip(el,w,pi){
  const lookup=usage?[usage[0],entry?.[1]??'toʊld']:entry;selected=lookup?w:'';anchor=el;const [meaning,ipa]=lookup??['المعنى غير متاح للكلمة دي.',''];
  $('word-usage').hidden=!usage;$('word-usage').textContent=usage?.[1]??'';$('save').hidden=!lookup;$('ipa').hidden=!ipa;
  $('word').textContent=w;$('ipa').textContent='/'+ipa+'/';
- $('meaning').textContent=!edition&&w==='it'&&pi===1?'هي؛ هنا: المنارة':meaning;
+ let shown=!edition&&w==='it'&&pi===1?'هي؛ هنا: المنارة':meaning;
+ // Season-two contextual notes can end in punctuation carried over by the interface translator.
+ if(edition&&pi>=6&&window.RBI18N&&window.RBI18N.lang!=='ar'){
+  const localized=window.RBI18N.t(shown);
+  if(localized!==shown){let depth=0;shown=localized.replace(/[()]/g,mark=>{if(mark==='('){depth++;return mark}if(depth){depth--;return mark}return ''})}
+ }
+ $('meaning').textContent=shown;
  $('popover').hidden=false;positionTip();updateSaved();$('announce').textContent=w+'، '+$('meaning').textContent;
 }
 function makePages(){
