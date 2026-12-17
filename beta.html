@@ -684,7 +684,7 @@ html[data-theme="dark"] .free-hero a.btn:not(.ghost):is(:visited,:hover,:active,
 #rb-home-music{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem;margin-block:1rem}
 #rb-home-music button{min-height:44px}#rb-home-music [data-rbhm-status]{flex-basis:100%}#rb-home-music [data-rbhm-status]:empty{display:none}#rb-home-music a{text-decoration:underline}
 </style>
-</head><body>
+<script>window.RB_I18N_OPTS={switcher:false,wait:false,fonts:false}</script><script src="rb-i18n.v32.js?v=1"></script></head><body>
 <header class="top"><div class="in"><div class="brand" role="link" tabindex="0"><svg class="bmark" aria-hidden="true" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <path d="M26 98V30h28c14 0 23 8 23 20s-9 20-23 20H26M52 70l24 28" fill="none" stroke="#1e3433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <g fill="none" stroke="#e2743c" stroke-width="6" stroke-linecap="round"><path d="M86 38a14 14 0 0 1 0 22"/><path d="M96 28a28 28 0 0 1 0 42"/></g></svg><span class="bt"><span class="l1">LEARN ENGLISH WITH</span><span class="l2">Mr. <b>ROBINHO</b></span><span class="l3">by Moataz Fathy El-Kady</span></span></div>
@@ -829,7 +829,7 @@ const TX={
   certs:'My certificates',verify:'Verify a certificate',plan:'Plan',free:'Free',pro:'Pro',lang:'العربية',loginNeeded:'Sign in to save your progress and join the community.',
   checkEmail:'We sent a confirmation email. Open it, tap the link, then come back to sign in.',resetSent:'We sent a password reset link to your email.',newPass:'New password',
   welcome:'Welcome',skip:'Skip',by:'by Moataz Fathy El-Kady'}};
-TX.bn=BN_TX;TX.hi=HI_TX;let LANG=ls.get('rb_lang',/^bn/i.test(navigator.language||'')?'bn':/^hi/i.test(navigator.language||'')?'hi':'ar');if(!['ar','en','bn','hi'].includes(LANG))LANG='ar';
+TX.bn=BN_TX;TX.hi=HI_TX;let LANG=(()=>{const ok=['ar','en','bn','hi'];let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(ok.includes(q)){ls.set('rb_lang',q);return q}const v=ls.get('rb_lang',null);if(ok.includes(v))return v;const n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(/^ar/.test(n))return 'ar';if(/^bn/.test(n)||tz==='Asia/Dhaka')return 'bn';if(/^hi/.test(n)||/^Asia\/(Kolkata|Calcutta)$/.test(tz))return 'hi';return 'ar'})();if(!['ar','en','bn','hi'].includes(LANG))LANG='ar';
 const t=k=>(TX[LANG]&&TX[LANG][k])||((LANG==='bn'||LANG==='hi')&&TX.en[k])||TX.ar[k]||k;
 /* pick(arabic, english, bengali?): Bengali comes from the third argument, else from the Bengali table by the English text, else English */
 const pick=(ar,en,bn)=>LANG==='bn'?(bn||(en!=null&&BN_UI[en])||en||ar):LANG==='hi'?((en!=null&&HI_UI[en])||en||ar):(LANG==='en'&&en?en:ar);
@@ -3698,7 +3698,7 @@ function freeDecorate(r,a){
 }
 function freeTiles(home=false){return `<div class="free-tiles">${freeLearning.filter(([route])=>!home||route!=='topic/hotel').map(([route,art,ar,en,desc,other])=>`<a class="card free-tile" href="#${route}"><span class="free-tile-art"><img src="${freeAsset(art)}" alt="" loading="lazy" onerror="this.remove()"></span><span class="free-tile-copy"><strong>${pick(ar,en)}</strong><span>${pick(desc,other)}</span></span></a>`).join('')}</div>`}
 V.home=()=>set(`<section class="free-hero"><div class="free-intro"><span class="free-tag">${pick('مجانًا · من غير حساب','Free · no account needed')}</span><h1>${pick('اتعلّم الإنجليزي بخطوة صغيرة كل يوم','Learn English one small step at a time')}</h1><p>${pick('قصص مصوّرة، دروس من A1 إلى C2، وفيديوهات وتمارين. اختار حاجة تبدأ بيها دلوقتي، وتقدّمك بيتحفظ على نفس المتصفح.','Illustrated stories, A1–C2 lessons, videos and exercises. Start now; your progress is saved in this browser.')}</p>
-<div class="rb-home-start"><a class="rb-home-door" href="rb-first-visit.html"><span><strong>${pick('ابدأ من هنا','Start here','এখান থেকে শুরু করুন','यहाँ से शुरू करें')}</strong><small>${pick('تمرين قصير من غير حساب','A short exercise, no account needed','অ্যাকাউন্ট ছাড়া ছোট অনুশীলন','बिना खाते का छोटा अभ्यास')}</small></span><img src="rb-home-start-real.webp" width="960" height="540" alt="" decoding="async"></a></div>
+<div class="rb-home-start"><a class="rb-home-door" href="rb-first-visit.beta.html"><span><strong>${pick('ابدأ من هنا','Start here','এখান থেকে শুরু করুন','यहाँ से शुरू करें')}</strong><small>${pick('تمرين قصير من غير حساب','A short exercise, no account needed','অ্যাকাউন্ট ছাড়া ছোট অনুশীলন','बिना खाते का छोटा अभ्यास')}</small></span><img src="rb-home-start-real.webp" width="960" height="540" alt="" decoding="async"></a></div>
 <div class="rb-home-doors" aria-label="${pick('طرق تانية للتعلّم','Other ways to learn','শেখার অন্য উপায়','सीखने के अन्य तरीके')}">
  <a class="rb-home-door" href="#library"><img src="rb-home-library-real.webp" width="960" height="540" alt="" decoding="async"><span><strong>${pick('المكتبة الحرة','Free Library','ফ্রি লাইব্রেরি','मुफ़्त लाइब्रेरी')}</strong><small>${pick('قصص، روايات وبودكاست','Stories, novels and podcasts','গল্প, উপন্যাস ও পডকাস্ট','कहानियाँ, उपन्यास और पॉडकास्ट')}</small></span></a>
  <a class="rb-home-door" href="#path"><img src="rb-home-path-real.webp" width="960" height="540" alt="" decoding="async"><span><strong>${pick('مساري','My Path','আমার পথ','मेरा मार्ग')}</strong><small>${pick('دروس من A1 إلى C2','Lessons from A1 to C2','A1 থেকে C2 পাঠ','A1 से C2 तक के पाठ')}</small></span></a>
@@ -3708,7 +3708,7 @@ V.home=()=>set(`<section class="free-hero"><div class="free-intro"><span class="
  <small class="muted" dir="ltr"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree · Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${pick('خُفّض الصوت','Volume reduced','ভলিউম কমানো হয়েছে','आवाज़ कम की गई')}</small>
  <small class="muted" role="status" data-rbhm-status></small>
 </section>
-<div class="row mt rb-home-extra"><a class="btn ghost" href="#read/s-room404">${pick('جرّب قصة','Try a story')}</a><a class="btn ghost" href="#placement">${pick('اعرف مستواك','Find your level')}</a><a class="btn ghost" href="robinho-guide.html">${pick('شاهد شرح المنصة','Watch the quick guide')}</a></div></div><img src="img/hero-900.webp" alt="" fetchpriority="high"></section>
+<div class="row mt rb-home-extra"><a class="btn ghost" href="#read/s-room404">${pick('جرّب قصة','Try a story')}</a><a class="btn ghost" href="#placement">${pick('اعرف مستواك','Find your level')}</a><a class="btn ghost" href="robinho-guide.beta.html">${pick('شاهد شرح المنصة','Watch the quick guide')}</a></div></div><img src="img/hero-900.webp" alt="" fetchpriority="high"></section>
 <h2 class="mt">${pick('اختار طريقة التعلّم','Choose how to learn')}</h2>${freeTiles(true)}`);
 const sourceLibrary=V.library;
 /* Dedicated card artwork for the library's two learning collections. */
@@ -4025,7 +4025,7 @@ V.path=async(...args)=>{
 };
 
 </script><p style="text-align:center;margin:16px 0 96px"></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.v31.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=1"></script>
+<script defer src="rb-learning-library.v32.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=1"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
 V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=1';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
@@ -4033,4 +4033,41 @@ if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
 if(location.hash.startsWith('#admin')&&S.ready)render();
 </script>
-</body></html>
+<style>
+.rb-langpick{position:fixed;inset:0;z-index:9999;background:rgba(10,20,20,.55);display:flex;align-items:flex-end;justify-content:center}
+.rb-langpick-card{width:min(520px,100%);background:var(--card,#fffaf2);color:var(--ink,#1e3433);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.rb-langpick-t{margin:0 0 14px;font-weight:800;font-size:19px;text-align:center;direction:ltr}
+.rb-langpick-t span{display:block;font-weight:500;font-size:15px;opacity:.75;margin-top:4px}
+.rb-langpick-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rb-langpick-b button{font:inherit;font-size:19px;font-weight:700;min-height:58px;border-radius:16px;border:2px solid var(--line,#e5dccb);background:transparent;color:inherit;cursor:pointer}
+.rb-langpick-b button.on{border-color:var(--pri,#0f6e6a);background:var(--pri,#0f6e6a);color:#fff}
+</style>
+<script>
+/* First visit with a phone that is not in Arabic: ask once which language to use. */
+(function(){
+  try{
+    if(localStorage.getItem('rb_lang')!=null)return;
+    if(/[?&]lang=/.test(location.search))return;
+    var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+    if(/^ar/.test(nav))return;
+  }catch(e){return}
+  function save(l){try{localStorage.setItem('rb_lang',JSON.stringify(l))}catch(e){}}
+  function show(){
+    var cur=(typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'ar';
+    var box=document.createElement('div');
+    box.className='rb-langpick';box.setAttribute('data-no-i18n','');
+    box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Choose your language');
+    box.innerHTML='<div class="rb-langpick-card"><p class="rb-langpick-t">Choose your language<span>اختار لغتك · ভাষা বেছে নিন · भाषा चुनें</span></p><div class="rb-langpick-b"></div></div>';
+    [['ar','العربية'],['en','English'],['bn','বাংলা'],['hi','हिन्दी']].forEach(function(l){
+      var b=document.createElement('button');b.type='button';b.lang=l[0];b.textContent=l[1];
+      if(l[0]===cur)b.className='on';
+      b.onclick=function(){save(l[0]);box.remove();if(l[0]!==cur)location.reload()};
+      box.querySelector('.rb-langpick-b').appendChild(b);
+    });
+    box.addEventListener('click',function(e){if(e.target===box){save(cur);box.remove()}});
+    document.body.appendChild(box);
+    var on=box.querySelector('button.on');if(on)on.focus();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(show,400)});else setTimeout(show,400);
+})();
+</script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html data-assets="flat" lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132c2a"><title>روايات متدرّجة | Mr. Robinho</title><link rel="stylesheet" href="room.css"><link rel="stylesheet" href="graded.css?v=0a7cb84311aa"><script src="graded.v32.js?v=0a3f604964fc" defer></script><script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="../rb-stats.js?v=1"></script><script src="../rb-i18n.v32.js?v=1"></script></head>
+<body><a class="skip" href="#main">انتقل للمحتوى</a>
+<header class="mast"><div class="frame mast-inner"><a class="brand" href="../beta.html#library" aria-label="مكتبة روبينيو الحرة"><span class="seal" aria-hidden="true">R</span><span lang="en" dir="ltr">ROBINHO<span class="room-brand">NOVEL ROOM</span></span></a><nav aria-label="التنقل"><a href="index.beta.html">الرفّ المتدرّج</a><a href="../beta.html#library">المكتبة الحرة</a><a href="sources.beta.html">المصادر والحقوق</a></nav></div></header>
+<main class="frame graded-main" id="main" tabindex="-1">
+<section id="shelf" aria-labelledby="shelf-title" hidden>
+  <p class="eyebrow">مكتبة مجانية · <bdi>B1–B2</bdi></p><h1 id="shelf-title">روايات إنجليزي متدرّجة</h1><p class="graded-lede">اقرأ رواية مبسّطة بالعناوين والفصول، واسمع واشر بإصبعك للكلمات اللي محتاج تفهمها. دي إعادة سرد إنجليزية حسب المستوى، مش النص الأدبي الكامل غير المختصر.</p>
+  <div class="shelf-feature" id="shelf-feature" hidden></div>
+  <p id="shelf-status" role="status">بنحمّل رفّ الروايات…</p>
+  <div id="shelf-groups"></div>
+</section>
+<section id="book" hidden aria-labelledby="book-title">
+  <a class="text-back" href="./">↶ ارجع لرفّ الروايات</a>
+  <header class="book-header"><figure class="book-hero-art"><span id="book-cover" class="graded-cover" aria-hidden="true"></span></figure><div class="book-hero-copy"><p class="eyebrow" id="book-level"></p><h1 id="book-title" lang="en" dir="ltr"></h1><p id="book-by" class="grade-muted"></p></div></header>
+  <p id="book-state" role="status">بنحمّل الرواية…</p>
+  <div id="book-layout" hidden>
+    <article class="reader graded-reader" aria-labelledby="chapter-title">
+      <div class="chapter-toolbar"><label for="chapter-choice">الفصل</label><select id="chapter-choice"></select></div>
+      <h2 id="chapter-title" lang="en" dir="ltr" tabindex="-1"></h2>
+      <div class="reader-options">
+        <button type="button" id="read-only" class="toggle" aria-pressed="false">قراءة فقط</button>
+        <button type="button" id="highlight" class="toggle" aria-pressed="true">إبراز الكلمات</button>
+      </div>
+      <div id="chapter-player" aria-label="الاستماع إلى الفصل">
+        <button id="listen-with-music" class="button gold chapter-listen" type="button" disabled>▶ اسمع الفصل مع الموسيقى</button>
+        <audio id="chapter-voice" preload="metadata" controls aria-label="مشغّل صوت الفصل"></audio>
+        <div class="chapter-controls">
+          <button id="previous-line" class="toggle" type="button" disabled>الجملة السابقة</button>
+          <button id="repeat-line" class="toggle" type="button" disabled>كرّر الجملة</button>
+          <button id="next-line" class="toggle" type="button" disabled>الجملة التالية</button>
+          <label id="speed-box">السرعة <select id="speed" dir="ltr" aria-label="سرعة تشغيل الرواية"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label>
+          <button id="music" class="toggle" type="button" aria-pressed="false" hidden>الخلفية الموسيقية</button>
+        </div>
+        <p class="hint" id="listen-hint">الصوت لا يعمل تلقائيًا. استخدم شريط المشغّل أو اختار «اسمع الجملة» من النص.</p>
+      </div>
+      <p id="chapter-status" role="status" class="hint"></p>
+      <p class="hint dict-tip">اضغط على أي كلمة عشان تشوف معناها. <bdi lang="en">Tap a word for its meaning.</bdi></p>
+      <div id="chapter-text" class="chapter-text" lang="en" dir="ltr"></div>
+      <nav class="chapter-nav" aria-label="التنقل بين الفصول"><button id="previous-chapter" class="toggle" type="button">← الفصل السابق</button><button id="next-chapter" class="toggle" type="button">الفصل التالي →</button></nav>
+    </article>
+    <section class="practice graded-practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">اقرأ بين السطور</h2>
+      <div class="study-grid">
+        <div class="reflection-group" id="chapter-reflection" hidden><div id="chapter-pairs"></div></div>
+        <details class="metadata"><summary>الشخصيات · Characters <small>قد يكشف أحداثًا · May contain spoilers</small></summary><ul id="book-cast"></ul></details>
+        <details class="metadata"><summary>ملخّص الرواية <small>· فيه حرق للأحداث · Spoilers</small></summary><div id="book-summary"></div></details>
+        <details class="metadata" id="book-chunks" hidden>
+          <summary>أهم تعبيرات الرواية · <bdi lang="en">Key chunks &amp; expressions</bdi></summary>
+          <div class="chunks-intro"><p>تعبيرات من فصول الرواية، بمثالين بسيطين تقدر تستخدمهم في كلامك. اقرأ المثالين بصوتك، وبعدها جرّب جملة من عندك.</p><p lang="en" dir="ltr">Useful phrases from across the book, with two simple examples each. Say the examples aloud, then try a sentence of your own.</p></div>
+          <ol id="chunks-list" class="chunks-list"></ol>
+        </details>
+        <details class="metadata" id="dict-list"><summary>كلماتي من الروايات · <bdi lang="en">Saved novel words</bdi></summary><p id="dict-empty">لسه ما حفظتش كلمات على الجهاز ده.</p><ul id="dict-saved-items"></ul></details>
+        <details class="metadata" id="book-gloss"><summary>قاموس الرواية · Vocabulary</summary><div id="glossary"></div></details>
+        <details class="metadata"><summary>عن الرواية والحقوق · Credits</summary><div id="book-credits"></div><p id="book-source"></p></details>
+      </div>
+    </section>
+  </div>
+</section>
+<noscript><p>فعّل جافاسكريبت لاختيار الرواية وتحميل فصولها. ممكن ترجع <a href="../beta.html#library">للمكتبة الحرة</a> بدلًا من ذلك.</p></noscript>
+</main>
+<dialog id="gloss-pop" aria-labelledby="gloss-title" dir="rtl"><article class="gloss-pop">
+ <div class="gloss-top"><div class="dict-heading" dir="ltr"><button type="button" id="dict-say" class="dict-soft" aria-label="اسمع نطق الكلمة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg></button><h2 id="gloss-title" lang="en" dir="ltr"></h2><span id="dict-ipa" dir="ltr"></span></div><button type="button" id="gloss-close" class="dict-soft" aria-label="اقفل القاموس">×</button></div>
+ <div id="gloss-body" aria-live="polite"></div>
+ <div class="dict-actions"><button type="button" id="dict-save" class="dict-soft">+ أضف لكلماتي</button><small id="dict-status" role="status"></small></div>
+ </article></dialog>
+<footer><div class="frame footer-inner"><span lang="en" dir="ltr">ROBINHO NOVEL ROOM</span><p>إعادة سرد متدرّجة ورسوم توضيحية. الملفات الصوتية المرفقة بأصوات بريطانية اصطناعية؛ الموسيقى منفصلة واختيارية. النص والصوت منفصلين؛ تقدر تختار القراءة فقط في أي وقت.</p><a href="../beta.html#library">ارجع للمكتبة الحرة</a></div></footer>
+</body></html>
