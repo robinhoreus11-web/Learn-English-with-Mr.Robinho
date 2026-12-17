@@ -39,14 +39,23 @@ if(isExpr){
  const search=e('input');search.type='search';search.placeholder=l.example;search.id='study-search';
  const label=e('label',l.search,'s-search');label.htmlFor=search.id;label.append(search);c.append(label);
  const results=e('p',undefined,'s-results');results.setAttribute('role','status');c.append(results);
- const list=e('ol',undefined,'s-chunks');const cards=b.chunks.map(([phrase,definition,meaning,x,y,note],i)=>{
-  const li=e('li',undefined,'s-panel');const local=translate?.chunks[i];li.append(lang(e('h3',phrase)),pair(definition,local?.[0]??meaning));
-  const ex=lang(e('ul',undefined,'s-examples'));ex.append(e('li',x),e('li',y));li.append(ex);
-  const localNote=local?.[1]??note;if(localNote&&!(locale==='en'&&/[\u0600-\u06FF]/.test(localNote)))li.append(e('p',localNote,'s-note'));list.append(li);return li;
- });c.append(list);
+ function expressionCard([phrase,definition,meaning,x,y,note],local, target){
+  const li=e('li',undefined,'s-panel');li.append(lang(e('h3',phrase)),pair(definition,local?.[0]??meaning));
+  const ex=lang(e('ul',undefined,target==='extra'?'s-extra-examples':'s-examples'));ex.append(e('li',x),e('li',y));li.append(ex);
+  const localNote=local?.[1]??note;if(localNote&&!(locale==='en'&&/[\u0600-\u06FF]/.test(localNote)))li.append(e('p',localNote,'s-note'));return li;
+ }
+ const list=e('ol',undefined,'s-chunks');const cards=b.chunks.map((chunk,i)=>expressionCard(chunk,translate?.chunks[i]));
+ list.append(...cards);c.append(list);
  const norm=x=>x.toLocaleLowerCase(locale).normalize('NFC').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').trim();
  function filter(){const q=norm(search.value);let n=0;for(const card of cards){card.hidden=!norm(card.textContent).includes(q);if(!card.hidden)n++}results.textContent=n?l.count(n).replace(/(من |\/ |of )(?:١٦|১৬|१६|16)/,(_,prefix)=>prefix+count.toLocaleString(numbers)):l.empty}
- search.oninput=filter;filter();c.append(a(l.summary,url()));
+ search.oninput=filter;filter();
+ if(b.earlierExpressions?.length){
+  const backup=e('details',undefined,'s-panel');backup.id='earlier-expressions';
+  backup.append(e('summary',{ar:'٨ تعبيرات إضافية من الصفحات الأولى',en:'8 extra expressions from the earlier pages',bn:'প্রথম দিকের পাতা থেকে আরও ৮টি অভিব্যক্তি',hi:'शुरुआती पन्नों की ८ अतिरिक्त अभिव्यक्तियाँ'}[locale]));
+  const earlier=e('ol',undefined,'s-extra-chunks');earlier.append(...b.earlierExpressions.map((chunk,i)=>expressionCard(chunk,translate?.earlierExpressions?.[i],'extra')));
+  backup.append(earlier);c.append(backup);
+ }
+ c.append(a(l.summary,url()));
 }else{
  c.append(e('h2',l.summary),e('p',l.spoiler,'s-note'));
  const chapters=e('ol',undefined,'s-timeline');

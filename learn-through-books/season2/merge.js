@@ -20,6 +20,12 @@ if (!book) fail('no book ' + id);
 const voices = Object.keys(book.narrators);
 const before = book.pages.length;
 if (before !== 6) fail(`book ${id} has ${before} pages, expected 6 (already merged?)`);
+const core = s2.keepExistingExpressions;
+if (core !== undefined && (!Array.isArray(core) || core.length !== 8 || new Set(core).size !== 8 || core.some(i => !Number.isInteger(i) || i < 0 || i >= book.study.chunks.length) || book.study.chunks.length !== 16 || s2.chunks.length !== 8)) fail('invalid selection of earlier featured expressions');
+const splitEarlier = entries => ({
+  featured: core.map(i => entries[i]),
+  extra: entries.filter((_, i) => !core.includes(i))
+});
 const words = (t) => t.replace(/[“”"]/g, '').split(/\s+/).filter(Boolean).map((w) => w.toLowerCase().replace(/[^a-z0-9']/g, ''));
 for (const v of voices) {
   const pages = nar[v];
@@ -41,12 +47,22 @@ book.pages.push(...s2.pages.map((p) => ({ en: p.en, ar: p.ar })));
 for (const v of voices) book.narrators[v].push(...nar[v]);
 for (const [w, e] of Object.entries(s2.dictionary)) if (!book.dictionary[w]) book.dictionary[w] = e;
 for (const w of s2.vocabulary) if (!book.vocabulary.includes(w)) book.vocabulary.push(w);
+if (core) {
+  const { featured, extra } = splitEarlier(book.study.chunks);
+  book.study.chunks = featured;
+  book.study.earlierExpressions = extra;
+}
 book.study.chunks.push(...s2.chunks);
 book.study.summary.push(s2.summary);
 book.study.chars.push(s2.chars);
 for (const [loc, tail] of [['bn', 'bn'], ['hi', 'hi']]) {
   const L = book.locales[loc];
   if (!L) continue;
+  if (core) {
+    const { featured, extra } = splitEarlier(L.chunks);
+    L.chunks = featured;
+    L.earlierExpressions = extra;
+  }
   L.chunks.push(...s2['chunks_' + tail]);
   L.summary.push(s2['summary_' + tail]);
   L.chars.push(s2['chars_' + tail]);
