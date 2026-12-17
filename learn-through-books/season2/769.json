@@ -1,0 +1,793 @@
+{
+ "id": "769",
+ "note": "Season 2 for 'The Book of Tea' (Kakuzo Okakura, 1906, Project Gutenberg #769). Pages 7-9: 'The Taming of the Harp' from the chapter on art appreciation. Pages 10-12: Rikiu's single morning glory for Hideyoshi and Rikiu shaking the tree over the swept path. B2 like pages 1-6.",
+ "pages": [
+  {
+   "en": "The Harp That Would Not Sing",
+   "ar": "القيثارة التي رفضت أن تغني",
+   "text": "Okakura tells an old Chinese story about a harp made from a great tree. Many famous musicians tried to play it, but the harp gave only harsh, ugly sounds. They wanted it to sing their own songs, and it refused. Then a master named Peiwoh came and touched the strings gently."
+  },
+  {
+   "en": "Letting the Harp Choose",
+   "ar": "أن تترك القيثارة تختار",
+   "text": "Peiwoh did not force the harp. He sang of the seasons, the mountains and the water, and the harp answered with its own memories. When the emperor asked for his secret, Peiwoh said that the others had sung only of themselves. He had let the harp choose its song."
+  },
+  {
+   "en": "Meeting a Work of Art",
+   "ar": "لقاء مع عمل فني",
+   "text": "For Okakura, this is how we should meet a work of art. A painting or a poem speaks to us only if we come to it with an open mind. The artist and the viewer meet halfway, and part of the meaning comes from what we bring to the work."
+  },
+  {
+   "en": "One Morning Glory",
+   "ar": "زهرة صباح واحدة",
+   "text": "Rikiu once grew a famous garden of morning glories. The powerful ruler Hideyoshi heard about it and asked to visit. When he arrived, every flower in the garden had been cut down. Angry, he entered the tea room, and there, in a simple vase, he found a single perfect morning glory."
+  },
+  {
+   "en": "A Path Not Too Clean",
+   "ar": "ممر ليس نظيفًا أكثر من اللازم",
+   "text": "Another day, Rikiu watched his son sweep and water the garden path. \"Not clean enough,\" he said, again and again. At last the son had nothing more to do. Rikiu walked to a tree and shook it gently, and a few red and gold leaves fell on the clean path."
+  },
+  {
+   "en": "Beauty That Feels Natural",
+   "ar": "جمال يبدو طبيعيًا",
+   "text": "Rikiu did not want a garden that looked perfect, but one that felt natural and alive. The same idea runs through the whole book. A single flower, a plain bowl and a few fallen leaves can teach us to notice beauty in ordinary moments, if we slow down enough to see it."
+  }
+ ],
+ "vocabulary": [
+  "harp",
+  "musicians",
+  "harsh",
+  "refused",
+  "strings",
+  "gently",
+  "force",
+  "seasons",
+  "memories",
+  "emperor",
+  "secret",
+  "poem",
+  "halfway",
+  "viewer",
+  "glories",
+  "powerful",
+  "ruler",
+  "vase",
+  "single",
+  "sweep",
+  "shook",
+  "natural",
+  "alive",
+  "fallen"
+ ],
+ "chunks": [
+  [
+   "refuse to do something",
+   "say or show that you will not do something",
+   "يرفض أن يفعل شيئًا",
+   "The door refused to open.",
+   "He refused to sign the paper."
+  ],
+  [
+   "ask for something",
+   "say that you want something",
+   "يطلب شيئًا",
+   "The guest asked for more towels.",
+   "She asked for his secret."
+  ],
+  [
+   "with an open mind",
+   "ready to accept new ideas",
+   "بعقل منفتح",
+   "Read the article with an open mind.",
+   "Try the new food with an open mind."
+  ],
+  [
+   "meet halfway",
+   "each side gives a little to agree",
+   "يلتقيان في منتصف الطريق",
+   "Let's meet halfway on the price.",
+   "The two teams met halfway."
+  ],
+  [
+   "cut something down",
+   "cut a plant or tree so it falls",
+   "يقطع شيئًا (نباتًا أو شجرة)",
+   "They cut down the old tree.",
+   "Please don't cut down the flowers."
+  ],
+  [
+   "again and again",
+   "many times",
+   "مرارًا وتكرارًا",
+   "He read the letter again and again.",
+   "I told him again and again."
+  ],
+  [
+   "run through something",
+   "be present in every part of something",
+   "يسري في كل أجزاء الشيء",
+   "One idea runs through the whole book.",
+   "Kindness runs through her stories."
+  ],
+  [
+   "slow down",
+   "go more slowly; live less quickly",
+   "يبطئ؛ يهدّئ إيقاعه",
+   "Slow down, you are driving too fast.",
+   "On holiday, try to slow down."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কিছু করতে অস্বীকার করা"
+  ],
+  [
+   "কিছু চাওয়া"
+  ],
+  [
+   "খোলা মন নিয়ে"
+  ],
+  [
+   "দুই পক্ষ মাঝামাঝি একমত হওয়া"
+  ],
+  [
+   "কিছু কেটে ফেলা (গাছপালা)"
+  ],
+  [
+   "বারবার"
+  ],
+  [
+   "কোনো কিছুর সবখানে ছড়িয়ে থাকা"
+  ],
+  [
+   "ধীর হওয়া"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "कुछ करने से मना करना"
+  ],
+  [
+   "कुछ माँगना"
+  ],
+  [
+   "खुले मन से"
+  ],
+  [
+   "बीच का रास्ता निकालना"
+  ],
+  [
+   "कुछ काट देना (पेड़-पौधे)"
+  ],
+  [
+   "बार-बार"
+  ],
+  [
+   "किसी चीज़ में हर जगह मौजूद होना"
+  ],
+  [
+   "धीमा होना"
+  ]
+ ],
+ "summary": [
+  "The Harp, the Flower and the Leaves",
+  "In an old Chinese story, a harp refuses to play for musicians who only want their own songs, but it sings for Peiwoh, who lets it choose. For Okakura, art needs an open mind. Rikiu shows Hideyoshi one perfect morning glory instead of a whole garden, and shakes a tree over a swept path to make it feel natural.",
+  "في قصة صينية قديمة ترفض قيثارة أن تعزف للموسيقيين الذين يريدون أغانيهم فقط، لكنها تغني لبيوه الذي يتركها تختار. فالفن عند أوكاكورا يحتاج إلى عقل منفتح. ويُري ريكيو الحاكم هيديوشي زهرة صباح واحدة كاملة بدل حديقة كاملة، ويهزّ شجرة فوق ممر مكنوس ليبدو طبيعيًا."
+ ],
+ "summary_bn": "এক পুরোনো চীনা গল্পে একটি বীণা সেই বাদকদের জন্য বাজতে চায় না, যারা শুধু নিজেদের গান চায়; কিন্তু পেইওর জন্য বাজে, যিনি তাকে বেছে নিতে দেন। ওকাকুরার কাছে শিল্পের জন্য দরকার খোলা মন। রিকিউ পুরো বাগানের বদলে হিদেয়োশিকে একটি নিখুঁত মর্নিং গ্লোরি দেখান, আর ঝাড়ু দেওয়া পথের ওপর গাছ ঝাঁকিয়ে তাকে স্বাভাবিক করে তোলেন।",
+ "summary_hi": "एक पुरानी चीनी कहानी में एक वीणा उन संगीतकारों के लिए नहीं बजती जो सिर्फ़ अपने गीत चाहते हैं, पर पेइवो के लिए गाती है, जो उसे ख़ुद चुनने देता है। ओकाकुरा के लिए कला को खुले मन की ज़रूरत है। रिक्यू पूरे बगीचे के बजाय हिदेयोशी को एक संपूर्ण मॉर्निंग ग्लोरी दिखाते हैं, और साफ़ किए रास्ते पर पेड़ हिलाकर उसे स्वाभाविक बना देते हैं।",
+ "chars": [
+  "Peiwoh and Rikiu",
+  "Two masters who listen to their materials: the harp, the flower and the garden lead, and they follow.",
+  "معلّمان يُصغيان إلى ما بين أيديهما: القيثارة والزهرة والحديقة تقود، وهما يتبعان."
+ ],
+ "chars_bn": "দুজন গুরু, যাঁরা নিজেদের উপকরণের কথা শোনেন: বীণা, ফুল আর বাগান পথ দেখায়, তাঁরা অনুসরণ করেন।",
+ "chars_hi": "दो उस्ताद जो अपनी सामग्री की बात सुनते हैं: वीणा, फूल और बगीचा राह दिखाते हैं, और वे पीछे चलते हैं।",
+ "dictionary": {
+  "tells": [
+   "يحكي",
+   "tˈɛlz"
+  ],
+  "chinese": [
+   "صيني",
+   "tʃaɪnˈiːz"
+  ],
+  "harp": [
+   "قيثارة",
+   "hˈɑːɹp"
+  ],
+  "great": [
+   "عظيم؛ ضخم",
+   "ɡɹˈeɪt"
+  ],
+  "famous": [
+   "مشهور",
+   "fˈeɪməs"
+  ],
+  "musicians": [
+   "موسيقيون",
+   "mjuːzˈɪʃənz"
+  ],
+  "play": [
+   "يعزف",
+   "plˈeɪ"
+  ],
+  "harsh": [
+   "خشن؛ قاسٍ",
+   "hˈɑːɹʃ"
+  ],
+  "ugly": [
+   "قبيح",
+   "ˈʌɡli"
+  ],
+  "sing": [
+   "تغنّي",
+   "sˈɪŋ"
+  ],
+  "songs": [
+   "أغانٍ",
+   "sˈɔŋz"
+  ],
+  "refused": [
+   "رفضت",
+   "ɹᵻfjˈuːzd"
+  ],
+  "peiwoh": [
+   "بيوه، موسيقار في القصة",
+   "pˈeɪwoʊ"
+  ],
+  "touched": [
+   "لمس",
+   "tˈʌtʃt"
+  ],
+  "strings": [
+   "الأوتار",
+   "stɹˈɪŋz"
+  ],
+  "gently": [
+   "برفق",
+   "dʒˈɛntli"
+  ],
+  "force": [
+   "يُجبر",
+   "fˈɔːɹs"
+  ],
+  "sang": [
+   "غنّى",
+   "sˈæŋ"
+  ],
+  "seasons": [
+   "فصول السنة",
+   "sˈiːzənz"
+  ],
+  "mountains": [
+   "الجبال",
+   "mˈaʊntɪnz"
+  ],
+  "answered": [
+   "ردّت",
+   "ˈænsɚd"
+  ],
+  "memories": [
+   "ذكريات",
+   "mˈɛmɚɹiz"
+  ],
+  "emperor": [
+   "الإمبراطور",
+   "ˈɛmpɚɹɚ"
+  ],
+  "secret": [
+   "سرّ",
+   "sˈiːkɹᵻt"
+  ],
+  "said": [
+   "قال",
+   "sˈɛd"
+  ],
+  "sung": [
+   "غنّوا (التصريف الثالث من sing)",
+   "sˈʌŋ"
+  ],
+  "themselves": [
+   "أنفسهم",
+   "ðɛmsˈɛlvz"
+  ],
+  "song": [
+   "أغنية",
+   "sˈɔŋ"
+  ],
+  "meet": [
+   "يقابل؛ يلتقي",
+   "mˈiːt"
+  ],
+  "art": [
+   "الفن",
+   "ˈɑːɹt"
+  ],
+  "painting": [
+   "لوحة",
+   "pˈeɪntɪŋ"
+  ],
+  "poem": [
+   "قصيدة",
+   "pˈoʊᵻm"
+  ],
+  "speaks": [
+   "يخاطب",
+   "spˈiːks"
+  ],
+  "us": [
+   "لنا؛ إيانا",
+   "ˌʌs"
+  ],
+  "artist": [
+   "الفنان",
+   "ˈɑːɹɾɪst"
+  ],
+  "viewer": [
+   "المشاهد",
+   "vjˈuːɚ"
+  ],
+  "halfway": [
+   "في منتصف الطريق",
+   "hˈæfweɪ"
+  ],
+  "meaning": [
+   "المعنى",
+   "mˈiːnɪŋ"
+  ],
+  "comes": [
+   "يأتي",
+   "kˈʌmz"
+  ],
+  "glories": [
+   "زهور مجد الصباح (morning glories)",
+   "ɡlˈɔːɹiz"
+  ],
+  "powerful": [
+   "قوي؛ ذو سلطة",
+   "pˈaʊɚfəl"
+  ],
+  "ruler": [
+   "حاكم",
+   "ɹˈuːlɚ"
+  ],
+  "hideyoshi": [
+   "هيديوشي، حاكم ياباني",
+   "haɪdjˈoʊʃi"
+  ],
+  "arrived": [
+   "وصل",
+   "ɚɹˈaɪvd"
+  ],
+  "cut": [
+   "قُطعت",
+   "kˈʌt"
+  ],
+  "entered": [
+   "دخل",
+   "ˈɛntɚd"
+  ],
+  "vase": [
+   "مزهرية",
+   "vˈeɪs"
+  ],
+  "single": [
+   "واحدة؛ مفردة",
+   "sˈɪŋɡəl"
+  ],
+  "perfect": [
+   "كاملة؛ مثالية",
+   "pˈɜːfɛkt"
+  ],
+  "glory": [
+   "زهرة مجد الصباح (morning glory)",
+   "ɡlˈɔːɹi"
+  ],
+  "watched": [
+   "راقب",
+   "wˈɑːtʃt"
+  ],
+  "sweep": [
+   "يكنس",
+   "swˈiːp"
+  ],
+  "clean": [
+   "نظيف",
+   "klˈiːn"
+  ],
+  "walked": [
+   "مشى",
+   "wˈɔːkt"
+  ],
+  "shook": [
+   "هزّ",
+   "ʃˈʊk"
+  ],
+  "red": [
+   "أحمر",
+   "ɹˈɛd"
+  ],
+  "gold": [
+   "ذهبي",
+   "ɡˈoʊld"
+  ],
+  "fell": [
+   "سقطت",
+   "fˈɛl"
+  ],
+  "want": [
+   "يريد",
+   "wˈɔnt"
+  ],
+  "felt": [
+   "بدا؛ كان يُشعر بـ",
+   "fˈɛlt"
+  ],
+  "alive": [
+   "حيّ؛ نابض بالحياة",
+   "ɐlˈaɪv"
+  ],
+  "runs": [
+   "يسري",
+   "ɹˈʌnz"
+  ],
+  "fallen": [
+   "متساقطة",
+   "fˈɔːlən"
+  ],
+  "teach": [
+   "يعلّم",
+   "tˈiːtʃ"
+  ],
+  "moments": [
+   "لحظات",
+   "mˈoʊmənts"
+  ],
+  "slow": [
+   "يبطئ",
+   "slˈoʊ"
+  ],
+  "natural": [
+   "طبيعي",
+   "nˈætʃɚɹəl"
+  ]
+ },
+ "meanings_i18n": {
+  "يحكي": [
+   "tells",
+   "বলেন",
+   "सुनाते हैं"
+  ],
+  "صيني": [
+   "Chinese",
+   "চীনা",
+   "चीनी"
+  ],
+  "قيثارة": [
+   "harp",
+   "বীণা",
+   "वीणा"
+  ],
+  "عظيم؛ ضخم": [
+   "great; very big",
+   "বিশাল",
+   "विशाल"
+  ],
+  "مشهور": [
+   "famous",
+   "বিখ্যাত",
+   "मशहूर"
+  ],
+  "موسيقيون": [
+   "musicians",
+   "বাদকেরা",
+   "संगीतकार"
+  ],
+  "يعزف": [
+   "to play (music)",
+   "বাজানো",
+   "बजाना"
+  ],
+  "خشن؛ قاسٍ": [
+   "harsh",
+   "কর্কশ",
+   "कर्कश"
+  ],
+  "قبيح": [
+   "ugly",
+   "বিশ্রী",
+   "भद्दा"
+  ],
+  "تغنّي": [
+   "to sing",
+   "গাওয়া",
+   "गाना"
+  ],
+  "أغانٍ": [
+   "songs",
+   "গান",
+   "गीत"
+  ],
+  "رفضت": [
+   "refused",
+   "অস্বীকার করল",
+   "मना कर दिया"
+  ],
+  "بيوه، موسيقار في القصة": [
+   "Peiwoh, the musician in the story",
+   "পেইও, গল্পের বাদক",
+   "पेइवो, कहानी का संगीतकार"
+  ],
+  "لمس": [
+   "touched",
+   "ছুঁয়ে দিলেন",
+   "छुआ"
+  ],
+  "الأوتار": [
+   "strings",
+   "তার",
+   "तार"
+  ],
+  "برفق": [
+   "gently",
+   "আলতো করে",
+   "धीरे से"
+  ],
+  "يُجبر": [
+   "force",
+   "জোর করা",
+   "ज़बरदस्ती करना"
+  ],
+  "غنّى": [
+   "sang",
+   "গাইলেন",
+   "गाया"
+  ],
+  "فصول السنة": [
+   "seasons",
+   "ঋতু",
+   "मौसम"
+  ],
+  "الجبال": [
+   "mountains",
+   "পাহাড়",
+   "पहाड़"
+  ],
+  "ردّت": [
+   "answered",
+   "সাড়া দিল",
+   "जवाब दिया"
+  ],
+  "ذكريات": [
+   "memories",
+   "স্মৃতি",
+   "यादें"
+  ],
+  "الإمبراطور": [
+   "emperor",
+   "সম্রাট",
+   "सम्राट"
+  ],
+  "سرّ": [
+   "secret",
+   "রহস্য",
+   "राज़"
+  ],
+  "قال": [
+   "said",
+   "বললেন",
+   "कहा"
+  ],
+  "غنّوا (التصريف الثالث من sing)": [
+   "sung (past participle of sing)",
+   "গেয়েছিল",
+   "गाया था"
+  ],
+  "أنفسهم": [
+   "themselves",
+   "নিজেদের",
+   "ख़ुद"
+  ],
+  "أغنية": [
+   "song",
+   "গান",
+   "गीत"
+  ],
+  "يقابل؛ يلتقي": [
+   "meet",
+   "মিলিত হওয়া",
+   "मिलना"
+  ],
+  "الفن": [
+   "art",
+   "শিল্প",
+   "कला"
+  ],
+  "لوحة": [
+   "painting",
+   "ছবি",
+   "चित्र"
+  ],
+  "قصيدة": [
+   "poem",
+   "কবিতা",
+   "कविता"
+  ],
+  "يخاطب": [
+   "speaks",
+   "কথা বলে",
+   "बोलती है"
+  ],
+  "لنا؛ إيانا": [
+   "us",
+   "আমাদের",
+   "हमें"
+  ],
+  "الفنان": [
+   "artist",
+   "শিল্পী",
+   "कलाकार"
+  ],
+  "المشاهد": [
+   "viewer",
+   "দর্শক",
+   "देखने वाला"
+  ],
+  "في منتصف الطريق": [
+   "halfway",
+   "মাঝপথে",
+   "आधे रास्ते"
+  ],
+  "المعنى": [
+   "meaning",
+   "অর্থ",
+   "अर्थ"
+  ],
+  "يأتي": [
+   "comes",
+   "আসে",
+   "आता है"
+  ],
+  "زهور مجد الصباح (morning glories)": [
+   "morning glories (flowers)",
+   "মর্নিং গ্লোরি ফুল",
+   "मॉर्निंग ग्लोरी के फूल"
+  ],
+  "قوي؛ ذو سلطة": [
+   "powerful",
+   "ক্ষমতাশালী",
+   "ताक़तवर"
+  ],
+  "حاكم": [
+   "ruler",
+   "শাসক",
+   "शासक"
+  ],
+  "هيديوشي، حاكم ياباني": [
+   "Hideyoshi, a Japanese ruler",
+   "হিদেয়োশি, জাপানের এক শাসক",
+   "हिदेयोशी, एक जापानी शासक"
+  ],
+  "وصل": [
+   "arrived",
+   "পৌঁছালেন",
+   "पहुँचे"
+  ],
+  "قُطعت": [
+   "cut",
+   "কাটা হয়েছিল",
+   "काटे गए थे"
+  ],
+  "دخل": [
+   "entered",
+   "ঢুকলেন",
+   "अंदर गए"
+  ],
+  "مزهرية": [
+   "vase",
+   "ফুলদানি",
+   "फूलदान"
+  ],
+  "واحدة؛ مفردة": [
+   "single; only one",
+   "একটিমাত্র",
+   "अकेला; एक"
+  ],
+  "كاملة؛ مثالية": [
+   "perfect",
+   "নিখুঁত",
+   "संपूर्ण"
+  ],
+  "زهرة مجد الصباح (morning glory)": [
+   "morning glory (a flower)",
+   "মর্নিং গ্লোরি ফুল",
+   "मॉर्निंग ग्लोरी का फूल"
+  ],
+  "راقب": [
+   "watched",
+   "দেখছিলেন",
+   "देखा"
+  ],
+  "يكنس": [
+   "sweep",
+   "ঝাড়ু দেওয়া",
+   "झाड़ू लगाना"
+  ],
+  "نظيف": [
+   "clean",
+   "পরিষ্কার",
+   "साफ़"
+  ],
+  "مشى": [
+   "walked",
+   "হেঁটে গেলেন",
+   "चले"
+  ],
+  "هزّ": [
+   "shook",
+   "ঝাঁকালেন",
+   "हिलाया"
+  ],
+  "أحمر": [
+   "red",
+   "লাল",
+   "लाल"
+  ],
+  "ذهبي": [
+   "gold",
+   "সোনালি",
+   "सुनहरा"
+  ],
+  "سقطت": [
+   "fell",
+   "পড়ল",
+   "गिरे"
+  ],
+  "يريد": [
+   "want",
+   "চাওয়া",
+   "चाहना"
+  ],
+  "بدا؛ كان يُشعر بـ": [
+   "felt; seemed",
+   "মনে হতো",
+   "लगता था"
+  ],
+  "حيّ؛ نابض بالحياة": [
+   "alive",
+   "প্রাণবন্ত",
+   "जीवंत"
+  ],
+  "يسري": [
+   "runs (through)",
+   "ছড়িয়ে আছে",
+   "फैला है"
+  ],
+  "متساقطة": [
+   "fallen",
+   "ঝরে পড়া",
+   "गिरे हुए"
+  ],
+  "يعلّم": [
+   "teach",
+   "শেখানো",
+   "सिखाना"
+  ],
+  "لحظات": [
+   "moments",
+   "মুহূর্ত",
+   "पल"
+  ],
+  "يبطئ": [
+   "slow (down)",
+   "ধীর হওয়া",
+   "धीमा होना"
+  ],
+  "طبيعي": [
+   "natural",
+   "স্বাভাবিক",
+   "स्वाभाविक"
+  ]
+ }
+}
