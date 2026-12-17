@@ -1,0 +1,675 @@
+{
+ "id": "38066",
+ "note": "Season 2 for 'The Journey of a Grain of Dust' (Project Gutenberg #38066). Pages 7-12 continue the grain's journey in the same first-person voice, following the rock cycle: a farmer's field, erosion back to the river, the sea, sandstone, uplift, and the cycle starting again. B1 like pages 1-6.",
+ "pages": [
+  {
+   "en": "In a Farmer's Field",
+   "ar": "في حقل فلاح",
+   "text": "Years later, people cleared the land and planted wheat. Every spring, a farmer's plow turned the soil, and I moved up and down with it. The wheat roots grew around me. When the crop was gone, the field lay bare for a while, and the rain could reach me again."
+  },
+  {
+   "en": "Back to the Water",
+   "ar": "العودة إلى الماء",
+   "text": "One stormy night, heavy rain ran across the bare field and carried me away with a lot of other soil. I rushed down a ditch into a stream, and then into the big river again. This time the water was fast and brown, and it did not let me rest."
+  },
+  {
+   "en": "Where the River Meets the Sea",
+   "ar": "حيث يلتقي النهر بالبحر",
+   "text": "After many days, the river reached the sea and slowed down. I dropped to the sea floor near the coast, together with millions of other grains. Waves moved us back and forth. Some of my neighbors were thrown onto the beach, where children built castles with them."
+  },
+  {
+   "en": "Pressed into Stone",
+   "ar": "مضغوطًا داخل الحجر",
+   "text": "More and more layers of sand and mud covered me. Their weight pressed down on us, and minerals in the water slowly glued the grains together. It took millions of years, but in the end I was part of a rock again: a layer of sandstone deep under the ground."
+  },
+  {
+   "en": "The Rock Rises",
+   "ar": "الصخر يرتفع",
+   "text": "The ground does not stay still forever. Very slowly, great forces inside the earth pushed our layer of sandstone up, until it became part of a new hill. Once again, the rain, the ice and the sun began to work on the rock around me."
+  },
+  {
+   "en": "A Journey Without an End",
+   "ar": "رحلة بلا نهاية",
+   "text": "So my journey began again. Every grain of sand on a beach and every bit of dust on a road may have traveled like me. Rocks become soil, soil becomes stone, and stone becomes soil again. The land around us is always changing, even when we cannot see it."
+  }
+ ],
+ "vocabulary": [
+  "cleared",
+  "wheat",
+  "plow",
+  "crop",
+  "stormy",
+  "ditch",
+  "rushed",
+  "coast",
+  "millions",
+  "waves",
+  "neighbors",
+  "beach",
+  "castles",
+  "weight",
+  "pressed",
+  "glued",
+  "sandstone",
+  "forever",
+  "forces",
+  "pushed",
+  "ice",
+  "dust",
+  "stone"
+ ],
+ "chunks": [
+  [
+   "carry something away",
+   "move something to another place, often with force",
+   "يجرف شيئًا بعيدًا",
+   "The flood carried the bridge away.",
+   "The wind carried my hat away."
+  ],
+  [
+   "back and forth",
+   "in one direction and then the other, many times",
+   "ذهابًا وإيابًا",
+   "The waves moved back and forth.",
+   "He walked back and forth in the lobby."
+  ],
+  [
+   "more and more",
+   "a bigger amount each time",
+   "أكثر فأكثر",
+   "More and more tourists come here.",
+   "The sky got more and more dark."
+  ],
+  [
+   "press down on something",
+   "push something with weight or force",
+   "يضغط على شيء",
+   "Press down on the lid.",
+   "The snow pressed down on the roof."
+  ],
+  [
+   "in the end",
+   "finally, after a long time",
+   "في النهاية",
+   "In the end, we found the hotel.",
+   "In the end, she agreed."
+  ],
+  [
+   "stay still",
+   "not move",
+   "يبقى ساكنًا",
+   "Please stay still for the photo.",
+   "The rabbit stayed still in the grass."
+  ],
+  [
+   "once again",
+   "one more time",
+   "مرة أخرى",
+   "Once again, the bus was late.",
+   "Thank you once again."
+  ],
+  [
+   "millions of",
+   "a very large number of",
+   "ملايين من",
+   "Millions of people visit Egypt.",
+   "There are millions of stars."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কিছু ভাসিয়ে বা উড়িয়ে নিয়ে যাওয়া"
+  ],
+  [
+   "এদিক-ওদিক"
+  ],
+  [
+   "আরও বেশি করে"
+  ],
+  [
+   "কিছুর ওপর চাপ দেওয়া"
+  ],
+  [
+   "শেষ পর্যন্ত"
+  ],
+  [
+   "স্থির থাকা"
+  ],
+  [
+   "আবার"
+  ],
+  [
+   "লাখ লাখ"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "कुछ बहा या उड़ा ले जाना"
+  ],
+  [
+   "आगे-पीछे"
+  ],
+  [
+   "और ज़्यादा"
+  ],
+  [
+   "किसी चीज़ पर दबाना"
+  ],
+  [
+   "आख़िरकार"
+  ],
+  [
+   "स्थिर रहना"
+  ],
+  [
+   "एक बार फिर"
+  ],
+  [
+   "लाखों"
+  ]
+ ],
+ "summary": [
+  "From Field to Stone and Back",
+  "The grain spends years in a farmer's field until a storm washes it back to the river and the sea. There, more and more sand covers it, and over millions of years it becomes part of a sandstone rock. Forces inside the earth push the rock up into a hill, and the journey begins again.",
+  "تقضي الحبة سنوات في حقل فلاح حتى تجرفها عاصفة إلى النهر ثم إلى البحر. وهناك تغطيها طبقات متزايدة من الرمل، وعلى مدى ملايين السنين تصبح جزءًا من صخر رملي. ثم ترفع قوى باطن الأرض الصخر ليصبح تلًّا، فتبدأ الرحلة من جديد."
+ ],
+ "summary_bn": "কণাটি বহু বছর এক কৃষকের খেতে কাটায়, তারপর এক ঝড় তাকে নদী হয়ে সমুদ্রে ভাসিয়ে নেয়। সেখানে আরও আরও বালি তাকে ঢেকে দেয়, আর লাখ লাখ বছরে সে বেলেপাথরের অংশ হয়ে যায়। পৃথিবীর ভেতরের শক্তি পাথরটিকে ঠেলে পাহাড় বানায়, আর যাত্রা আবার শুরু হয়।",
+ "summary_hi": "कण कई साल एक किसान के खेत में बिताता है, फिर एक तूफ़ान उसे नदी से होकर समुद्र तक बहा ले जाता है। वहाँ उस पर रेत की परतें चढ़ती जाती हैं, और लाखों सालों में वह बलुआ पत्थर का हिस्सा बन जाता है। धरती के अंदर की ताक़तें पत्थर को उठाकर पहाड़ी बना देती हैं, और यात्रा फिर शुरू होती है।",
+ "chars": [
+  "The grain and the earth",
+  "A tiny narrator shows that wind, water, living things and the earth itself never stop changing the land.",
+  "راوٍ صغير جدًا يُظهر أن الريح والماء والكائنات الحية والأرض نفسها لا تتوقف عن تغيير اليابسة."
+ ],
+ "chars_bn": "এক ক্ষুদ্র কথক দেখায় যে বাতাস, পানি, জীবজগৎ আর পৃথিবী নিজেই ভূমিকে বদলানো কখনো থামায় না।",
+ "chars_hi": "एक नन्हा कथावाचक दिखाता है कि हवा, पानी, जीव-जंतु और ख़ुद धरती ज़मीन को बदलना कभी नहीं रोकते।",
+ "dictionary": {
+  "cleared": [
+   "أزالوا الأشجار من الأرض",
+   "klˈɪɹd"
+  ],
+  "planted": [
+   "زرعوا",
+   "plˈæntᵻd"
+  ],
+  "wheat": [
+   "قمح",
+   "wˈiːt"
+  ],
+  "spring": [
+   "الربيع",
+   "spɹˈɪŋ"
+  ],
+  "farmer": [
+   "فلّاح",
+   "fˈɑːɹmɚ"
+  ],
+  "plow": [
+   "محراث",
+   "plˈaʊ"
+  ],
+  "crop": [
+   "المحصول",
+   "kɹˈɑːp"
+  ],
+  "gone": [
+   "انتهى؛ لم يعد موجودًا",
+   "ɡˈɔn"
+  ],
+  "lay": [
+   "ظلّ (ماضي lie)؛ lay bare: بقي عاريًا",
+   "lˈeɪ"
+  ],
+  "while": [
+   "فترة؛ for a while: لبعض الوقت",
+   "wˈaɪl"
+  ],
+  "reach": [
+   "يصل إلى",
+   "ɹˈiːtʃ"
+  ],
+  "stormy": [
+   "عاصف",
+   "stˈɔːɹmi"
+  ],
+  "lot": [
+   "كمية؛ a lot of: الكثير من",
+   "lˈɑːt"
+  ],
+  "rushed": [
+   "اندفعت",
+   "ɹˈʌʃt"
+  ],
+  "ditch": [
+   "قناة صغيرة",
+   "dˈɪtʃ"
+  ],
+  "big": [
+   "كبير",
+   "bˈɪɡ"
+  ],
+  "fast": [
+   "سريع",
+   "fˈæst"
+  ],
+  "brown": [
+   "بنّي",
+   "bɹˈaʊn"
+  ],
+  "days": [
+   "أيام",
+   "dˈeɪz"
+  ],
+  "sea": [
+   "البحر",
+   "sˈiː"
+  ],
+  "dropped": [
+   "هبطت؛ سقطت",
+   "dɹˈɑːpt"
+  ],
+  "floor": [
+   "القاع؛ الأرضية",
+   "flˈɔːɹ"
+  ],
+  "coast": [
+   "الساحل",
+   "kˈoʊst"
+  ],
+  "millions": [
+   "ملايين",
+   "mˈɪliənz"
+  ],
+  "waves": [
+   "الأمواج",
+   "wˈeɪvz"
+  ],
+  "us": [
+   "نحن (مفعول به)؛ إيانا",
+   "ˌʌs"
+  ],
+  "forth": [
+   "back and forth: ذهابًا وإيابًا",
+   "fˈɔːɹθ"
+  ],
+  "neighbors": [
+   "الجيران",
+   "nˈeɪbɚz"
+  ],
+  "thrown": [
+   "قُذفت",
+   "θɹˈoʊn"
+  ],
+  "onto": [
+   "على؛ إلى سطح",
+   "ˈɑːntʊ"
+  ],
+  "beach": [
+   "الشاطئ",
+   "bˈiːtʃ"
+  ],
+  "children": [
+   "الأطفال",
+   "tʃˈɪldɹən"
+  ],
+  "built": [
+   "بنوا",
+   "bˈɪlt"
+  ],
+  "castles": [
+   "قلاع",
+   "kˈæsəlz"
+  ],
+  "layers": [
+   "طبقات",
+   "lˈeɪɚz"
+  ],
+  "weight": [
+   "الوزن",
+   "wˈeɪt"
+  ],
+  "pressed": [
+   "ضغطت",
+   "pɹˈɛst"
+  ],
+  "glued": [
+   "لصقت",
+   "ɡlˈuːd"
+  ],
+  "sandstone": [
+   "الحجر الرملي",
+   "sˈændstoʊn"
+  ],
+  "stay": [
+   "يبقى",
+   "stˈeɪ"
+  ],
+  "forever": [
+   "إلى الأبد",
+   "fɚɹˈɛvɚ"
+  ],
+  "great": [
+   "عظيمة",
+   "ɡɹˈeɪt"
+  ],
+  "forces": [
+   "قوى",
+   "fˈɔːɹsᵻz"
+  ],
+  "earth": [
+   "الأرض",
+   "ˈɜːθ"
+  ],
+  "pushed": [
+   "دفعت",
+   "pˈʊʃt"
+  ],
+  "our": [
+   "ـنا (ملكية)",
+   "ˌaʊɚ"
+  ],
+  "hill": [
+   "تلّ",
+   "hˈɪl"
+  ],
+  "ice": [
+   "الجليد",
+   "ˈaɪs"
+  ],
+  "sun": [
+   "الشمس",
+   "sˈʌn"
+  ],
+  "dust": [
+   "غبار",
+   "dˈʌst"
+  ],
+  "traveled": [
+   "سافر؛ تنقّل",
+   "tɹˈævəld"
+  ],
+  "rocks": [
+   "صخور",
+   "ɹˈɑːks"
+  ],
+  "becomes": [
+   "يصبح",
+   "bɪkˈʌmz"
+  ],
+  "stone": [
+   "حجر",
+   "stˈoʊn"
+  ]
+ },
+ "meanings_i18n": {
+  "أزالوا الأشجار من الأرض": [
+   "cleared (the land of trees)",
+   "জমি পরিষ্কার করল",
+   "ज़मीन साफ़ की"
+  ],
+  "زرعوا": [
+   "planted",
+   "রোপণ করল",
+   "बोया"
+  ],
+  "قمح": [
+   "wheat",
+   "গম",
+   "गेहूँ"
+  ],
+  "الربيع": [
+   "spring",
+   "বসন্ত",
+   "वसंत"
+  ],
+  "فلّاح": [
+   "farmer",
+   "কৃষক",
+   "किसान"
+  ],
+  "محراث": [
+   "plow",
+   "লাঙল",
+   "हल"
+  ],
+  "المحصول": [
+   "crop",
+   "ফসল",
+   "फ़सल"
+  ],
+  "انتهى؛ لم يعد موجودًا": [
+   "gone",
+   "শেষ হয়ে গেছে",
+   "ख़त्म हो चुकी"
+  ],
+  "ظلّ (ماضي lie)؛ lay bare: بقي عاريًا": [
+   "lay (past of lie); lay bare = stayed empty",
+   "পড়ে রইল",
+   "पड़ा रहा"
+  ],
+  "فترة؛ for a while: لبعض الوقت": [
+   "while; for a while = for some time",
+   "সময়; for a while = কিছু সময়",
+   "समय; for a while = कुछ समय तक"
+  ],
+  "يصل إلى": [
+   "reach",
+   "পৌঁছানো",
+   "पहुँचना"
+  ],
+  "عاصف": [
+   "stormy",
+   "ঝোড়ো",
+   "तूफ़ानी"
+  ],
+  "كمية؛ a lot of: الكثير من": [
+   "lot; a lot of = much, many",
+   "অনেক",
+   "बहुत"
+  ],
+  "اندفعت": [
+   "rushed",
+   "ছুটে গেলাম",
+   "तेज़ी से बहा"
+  ],
+  "قناة صغيرة": [
+   "ditch",
+   "নালা",
+   "नाली"
+  ],
+  "كبير": [
+   "big",
+   "বড়",
+   "बड़ा"
+  ],
+  "سريع": [
+   "fast",
+   "দ্রুত",
+   "तेज़"
+  ],
+  "بنّي": [
+   "brown",
+   "বাদামি",
+   "भूरा"
+  ],
+  "أيام": [
+   "days",
+   "দিন",
+   "दिन"
+  ],
+  "البحر": [
+   "sea",
+   "সমুদ্র",
+   "समुद्र"
+  ],
+  "هبطت؛ سقطت": [
+   "dropped",
+   "নিচে পড়লাম",
+   "नीचे गिरा"
+  ],
+  "القاع؛ الأرضية": [
+   "floor; sea floor = the bottom of the sea",
+   "তলদেশ",
+   "तल"
+  ],
+  "الساحل": [
+   "coast",
+   "উপকূল",
+   "तट"
+  ],
+  "ملايين": [
+   "millions",
+   "লাখ লাখ",
+   "लाखों"
+  ],
+  "الأمواج": [
+   "waves",
+   "ঢেউ",
+   "लहरें"
+  ],
+  "نحن (مفعول به)؛ إيانا": [
+   "us",
+   "আমাদের",
+   "हमें"
+  ],
+  "back and forth: ذهابًا وإيابًا": [
+   "forth; back and forth = one way, then the other",
+   "back and forth = এদিক-ওদিক",
+   "back and forth = आगे-पीछे"
+  ],
+  "الجيران": [
+   "neighbors",
+   "প্রতিবেশীরা",
+   "पड़ोसी"
+  ],
+  "قُذفت": [
+   "thrown",
+   "ছুড়ে দেওয়া হল",
+   "फेंके गए"
+  ],
+  "على؛ إلى سطح": [
+   "onto",
+   "ওপরে",
+   "पर"
+  ],
+  "الشاطئ": [
+   "beach",
+   "সমুদ্রসৈকত",
+   "समुद्र तट"
+  ],
+  "الأطفال": [
+   "children",
+   "শিশুরা",
+   "बच्चे"
+  ],
+  "بنوا": [
+   "built",
+   "বানাল",
+   "बनाए"
+  ],
+  "قلاع": [
+   "castles",
+   "দুর্গ",
+   "क़िले"
+  ],
+  "طبقات": [
+   "layers",
+   "স্তর",
+   "परतें"
+  ],
+  "الوزن": [
+   "weight",
+   "ওজন",
+   "वज़न"
+  ],
+  "ضغطت": [
+   "pressed",
+   "চাপ দিল",
+   "दबाया"
+  ],
+  "لصقت": [
+   "glued",
+   "জুড়ে দিল",
+   "जोड़ दिया"
+  ],
+  "الحجر الرملي": [
+   "sandstone",
+   "বেলেপাথর",
+   "बलुआ पत्थर"
+  ],
+  "يبقى": [
+   "stay",
+   "থাকা",
+   "रहना"
+  ],
+  "إلى الأبد": [
+   "forever",
+   "চিরকাল",
+   "हमेशा के लिए"
+  ],
+  "عظيمة": [
+   "great",
+   "বিশাল",
+   "विशाल"
+  ],
+  "قوى": [
+   "forces",
+   "শক্তি",
+   "ताक़तें"
+  ],
+  "الأرض": [
+   "earth",
+   "পৃথিবী",
+   "धरती"
+  ],
+  "دفعت": [
+   "pushed",
+   "ঠেলে দিল",
+   "धकेला"
+  ],
+  "ـنا (ملكية)": [
+   "our",
+   "আমাদের",
+   "हमारा"
+  ],
+  "تلّ": [
+   "hill",
+   "টিলা",
+   "पहाड़ी"
+  ],
+  "الجليد": [
+   "ice",
+   "বরফ",
+   "बर्फ़"
+  ],
+  "الشمس": [
+   "sun",
+   "সূর্য",
+   "सूरज"
+  ],
+  "غبار": [
+   "dust",
+   "ধুলো",
+   "धूल"
+  ],
+  "سافر؛ تنقّل": [
+   "traveled",
+   "ভ্রমণ করেছে",
+   "सफ़र किया"
+  ],
+  "صخور": [
+   "rocks",
+   "পাথর",
+   "चट्टानें"
+  ],
+  "يصبح": [
+   "becomes",
+   "হয়ে যায়",
+   "बन जाता है"
+  ],
+  "حجر": [
+   "stone",
+   "পাথর",
+   "पत्थर"
+  ]
+ }
+}
