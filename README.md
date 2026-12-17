@@ -1,5 +1,20 @@
 # LEARN ENGLISH WITH Mr. ROBINHO — developer handover
 
+## 0. How the site is changed now (read this first — December 2026)
+
+> **بالعربي:** الصفحة المنشورة `index.html` هي الأصل دلوقتي. أي تعديل يتعمل الأول في `beta.html` (النسخة التجريبية جنبها في نفس الفولدر)، يتجرّب، وبعد موافقة صاحب المنصة يتنقل للأساسي بأمر واحد: `python3 tools/promote.py`. البناء القديم في `src/build` اتقفل عشان ما يمسحش الشغل الجديد.
+
+- **Live page:** `index.html` is now the real source. Other tools edited it directly from 13 December 2026, so `src/build` (and `assemble.py`) is **older than the live site**. `src/build.sh` refuses to run unless you set `RB_OLD_BUILD=yes`, and its output must never be copied over `index.html`.
+- **Test version:** `beta.html`, in the same folder as `index.html`, so every relative path works exactly as on the live page. It shows a small «🧪 نسخة تجريبية» label (only when the address ends in `beta.html`). The old `beta/` folder now just forwards to `beta.html`.
+- **Workflow:**
+  1. Save the current live state as a backup branch, like the older `reference-v*` ones: `git push origin HEAD:refs/heads/reference-<name>` (the state before the admin page is `reference-v31-before-admin`).
+  2. Edit `beta.html`. When a shared script must change, make a new versioned copy (`name.v31.js`) and point only `beta.html` at it, so the live page is untouched.
+  3. Test locally (`python3 -m http.server` in the repository root, then open `/beta.html`), on a phone-sized screen, in all four languages, with sound.
+  4. Push. Only new files and `beta.html` change, so the live site stays the same.
+  5. After the owner approves: `python3 tools/promote.py --dry-run`, then `python3 tools/promote.py`, test, commit and push.
+- **Visit numbers (free):** `rb-stats.js` (on every page) sends anonymous visits, «online now» signals and listens (8 seconds or more) to Supabase through `site_track` and `site_ping` (`src/db/migration-10-site-stats.sql` and `migration-11-site-stats-zones.sql`, both applied on 17 December 2026). It stores a random device number, the page, the item, the language, the device type, the source of the visit and the device time zone. No names, e-mails or IP addresses. GoatCounter (`moatazrobinho`) stays as a backup counter.
+- **Admin page:** the last tab of the bottom bar, «الإدارة» (`#admin`, code in `rb-admin.js`, loaded only when opened). The owner signs in with his Supabase e-mail and password; `admin_site_stats` and `admin_site_zones` check `profiles.role = 'admin'` on the server. Once signed in, the device is marked (`rb_admin`, `skipgc` in localStorage) so the owner's own visits are not counted.
+
 Live site: https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/
 Test copy (beta): https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/beta/
 Repository: https://github.com/robinhoreus11-web/Learn-English-with-Mr.Robinho
@@ -23,7 +38,8 @@ Owner: Moataz Fathy El-Kady (robinhoreus11@gmail.com). Handover prepared on 5 De
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The live site: one page with all HTML, CSS and app JavaScript inlined. **Generated** by `src/build/assemble.py`; do not edit by hand. |
+| `index.html` | The live site: one page with all HTML, CSS and app JavaScript inlined. Since 13 December 2026 it is edited directly (see section 0); `src/build/assemble.py` is older than it. |
+| `beta.html` | The test version of `index.html` (section 0). Promoted with `tools/promote.py`. |
 | `data.js` | Core curriculum (`window.RB_DATA`): 35 units, 175 path lessons, 10 courses with lesson content and quizzes. **Generated** by `src/build/make_data.py`. |
 | `lib.js` | Free library (`window.RB_LIB`): readings, listening, speaking scenarios, writing word sets. Loaded on demand. Updated by `src/build/make_lib.py`. |
 | `supabase.js` | supabase-js v2.120.0 browser bundle (MIT licence), served locally. |
@@ -31,7 +47,7 @@ Owner: Moataz Fathy El-Kady (robinhoreus11@gmail.com). Handover prepared on 5 De
 | `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` | Installable web app (PWA). `sw.js` deliberately caches nothing. |
 | `version.json` | Build stamp. Open pages check it and reload when a newer build is published. |
 | `og.jpg`, `cover.jpg` | Share images (`og.jpg` is the current WhatsApp/Facebook preview; `cover.jpg` is the older one, kept). |
-| `beta/` | Same app with a BETA badge and `noindex`, used to test changes before the live site. |
+| `beta/` | Old test copy; its page now forwards to `beta.html`. |
 | `src/build/` | **Source of the site** (see section 4). |
 | `src/db/` | Supabase SQL: schema and updates 02–04, plus local tests. |
 | `worker/` | Cloudflare Worker `robinho-ai` (AI proxy, voice, keep-alive) and its `wrangler.toml`. |
