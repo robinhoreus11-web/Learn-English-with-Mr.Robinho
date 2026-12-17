@@ -1,0 +1,729 @@
+{
+ "id": "23",
+ "note": "Season 2 for 'Frederick Douglass: Learning to Read' (Narrative of the Life of Frederick Douglass, Project Gutenberg #23). Pages 7-9 follow chapter VII: how he learned to write at the shipyard, with a challenge to other boys and with old copy-books. Pages 10-12: escape in 1838, the Narrative in 1845, The North Star in 1847. B2 like pages 1-6.",
+ "pages": [
+  {
+   "en": "Letters on the Wood",
+   "ar": "حروف على الخشب",
+   "text": "Later, Douglass spent time in a shipyard. He noticed that the carpenters wrote letters on pieces of wood to show where each piece belonged: L for larboard, S for starboard, and so on. He watched them carefully and copied the letters until he could make them himself."
+  },
+  {
+   "en": "A Clever Challenge",
+   "ar": "تحدٍّ ذكي",
+   "text": "To learn more letters, Douglass used a clever trick. When he met a boy who could write, he would say, \"I can write as well as you.\" The boy would write a few letters to prove him wrong, and Douglass would study them. In this way, he learned from teachers who never knew it."
+  },
+  {
+   "en": "Writing in Secret",
+   "ar": "الكتابة سرًّا",
+   "text": "At home, he copied words from a spelling book and practiced in the empty spaces of old school notebooks. He often wrote late at night, when the family was asleep. It took years of patient work, but finally he could write as well as he could read."
+  },
+  {
+   "en": "The Road to Freedom",
+   "ar": "الطريق إلى الحرية",
+   "text": "In 1838, Douglass escaped from slavery and reached the North. He started a new life as a free man, but he never forgot the people who were still enslaved. Soon he began to speak at meetings, and listeners were amazed by his strong, clear words."
+  },
+  {
+   "en": "His Own Story",
+   "ar": "قصته بقلمه",
+   "text": "Some people did not believe that a man who had grown up enslaved could speak so well. To answer them, Douglass wrote his life story. Published in 1845, his Narrative named real people and places, and it became one of the most important books against slavery."
+  },
+  {
+   "en": "A Voice for Freedom",
+   "ar": "صوت من أجل الحرية",
+   "text": "Two years later, he started his own newspaper, The North Star. For the rest of his life, he wrote and spoke for freedom and equal rights. The boy who once learned letters in secret had become one of the strongest voices in America."
+  }
+ ],
+ "vocabulary": [
+  "shipyard",
+  "carpenters",
+  "pieces",
+  "belonged",
+  "copied",
+  "challenge",
+  "trick",
+  "prove",
+  "secret",
+  "spelling",
+  "notebooks",
+  "patient",
+  "escaped",
+  "freedom",
+  "meetings",
+  "listeners",
+  "amazed",
+  "published",
+  "narrative",
+  "newspaper",
+  "equal",
+  "rights",
+  "voices"
+ ],
+ "chunks": [
+  [
+   "as well as someone",
+   "just as well as another person",
+   "بنفس مستوى شخص آخر",
+   "I can swim as well as you.",
+   "She speaks English as well as her teacher."
+  ],
+  [
+   "prove someone wrong",
+   "show that what someone believed was not true",
+   "يثبت أن شخصًا كان مخطئًا",
+   "She proved everyone wrong and passed the exam.",
+   "I'll prove you wrong."
+  ],
+  [
+   "in secret",
+   "without other people knowing",
+   "سرًّا",
+   "He practiced the song in secret.",
+   "They planned the party in secret."
+  ],
+  [
+   "late at night",
+   "near the end of the night, when most people sleep",
+   "في وقت متأخر من الليل",
+   "I often study late at night.",
+   "The phone rang late at night."
+  ],
+  [
+   "start a new life",
+   "begin to live in a new place or a new way",
+   "يبدأ حياة جديدة",
+   "They moved to Muscat to start a new life.",
+   "After the war, he started a new life abroad."
+  ],
+  [
+   "speak at a meeting",
+   "give a talk to a group of people",
+   "يتحدث في اجتماع",
+   "The manager spoke at the meeting.",
+   "Will you speak at the meeting tomorrow?"
+  ],
+  [
+   "grow up",
+   "change from a child into an adult",
+   "يكبر؛ ينشأ",
+   "I grew up in a small town.",
+   "Where did you grow up?"
+  ],
+  [
+   "for the rest of your life",
+   "from now until the end of your life",
+   "لبقية حياتك",
+   "She remembered that day for the rest of her life.",
+   "Good habits stay with you for the rest of your life."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "অন্য কারো মতোই ভালোভাবে"
+  ],
+  [
+   "কারো ধারণা ভুল প্রমাণ করা"
+  ],
+  [
+   "গোপনে"
+  ],
+  [
+   "গভীর রাতে"
+  ],
+  [
+   "নতুন জীবন শুরু করা"
+  ],
+  [
+   "সভায় বক্তৃতা দেওয়া"
+  ],
+  [
+   "বড় হওয়া"
+  ],
+  [
+   "সারা জীবন"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "किसी और जितना ही अच्छा"
+  ],
+  [
+   "किसी को ग़लत साबित करना"
+  ],
+  [
+   "छिपकर"
+  ],
+  [
+   "देर रात"
+  ],
+  [
+   "नई ज़िंदगी शुरू करना"
+  ],
+  [
+   "सभा में बोलना"
+  ],
+  [
+   "बड़ा होना"
+  ],
+  [
+   "बाक़ी पूरी ज़िंदगी"
+  ]
+ ],
+ "summary": [
+  "Learning to Write, Then Speaking Out",
+  "Douglass learned to write by copying letters on wood in a shipyard, by challenging boys who could write, and by practicing in old notebooks at night. In 1838 he escaped to the North, began to speak against slavery, published his Narrative in 1845 and started the newspaper The North Star.",
+  "تعلّم دوغلاس الكتابة بنسخ الحروف المكتوبة على الخشب في حوض السفن، وبتحدّي الأولاد الذين يعرفون الكتابة، وبالتدرّب في دفاتر قديمة ليلًا. وفي عام ١٨٣٨ هرب إلى الشمال، وبدأ يتحدث ضد العبودية، ونشر سيرته عام ١٨٤٥، وأسّس صحيفة «نجم الشمال»."
+ ],
+ "summary_bn": "ডগলাস লিখতে শেখেন জাহাজঘাটায় কাঠের গায়ে লেখা অক্ষর নকল করে, লিখতে জানা ছেলেদের চ্যালেঞ্জ করে, আর রাতে পুরোনো খাতায় অনুশীলন করে। ১৮৩৮ সালে তিনি পালিয়ে উত্তরে যান, দাসপ্রথার বিরুদ্ধে বক্তৃতা দিতে শুরু করেন, ১৮৪৫ সালে নিজের জীবনকাহিনি প্রকাশ করেন এবং «দ্য নর্থ স্টার» পত্রিকা শুরু করেন।",
+ "summary_hi": "डगलस ने जहाज़ घाट पर लकड़ी पर लिखे अक्षरों की नक़ल करके, लिखना जानने वाले लड़कों को चुनौती देकर और रात में पुरानी कॉपियों में अभ्यास करके लिखना सीखा। 1838 में वे भागकर उत्तर पहुँचे, ग़ुलामी के ख़िलाफ़ बोलने लगे, 1845 में अपनी जीवन-कथा प्रकाशित की और «द नॉर्थ स्टार» अख़बार शुरू किया।",
+ "chars": [
+  "Douglass after his escape",
+  "The boy who learned in secret becomes a speaker, a writer and a newspaper editor who fights for freedom.",
+  "الصبي الذي تعلّم سرًّا يصبح خطيبًا وكاتبًا ورئيس تحرير صحيفة يناضل من أجل الحرية."
+ ],
+ "chars_bn": "গোপনে শেখা ছেলেটি হয়ে ওঠেন বক্তা, লেখক আর পত্রিকার সম্পাদক, যিনি স্বাধীনতার জন্য লড়েন।",
+ "chars_hi": "छिपकर सीखने वाला लड़का एक वक्ता, लेखक और अख़बार का संपादक बनता है, जो आज़ादी के लिए लड़ता है।",
+ "dictionary": {
+  "spent": [
+   "قضى (الوقت)",
+   "spˈɛnt"
+  ],
+  "shipyard": [
+   "حوض بناء السفن",
+   "ʃˈɪpjɑːɹd"
+  ],
+  "carpenters": [
+   "نجّارون",
+   "kˈɑːɹpəntɚz"
+  ],
+  "letters": [
+   "حروف",
+   "lˈɛɾɚz"
+  ],
+  "wood": [
+   "خشب",
+   "wˈʊd"
+  ],
+  "belonged": [
+   "كان مكانها (belonged)",
+   "bᵻlˈɔŋd"
+  ],
+  "l": [
+   "حرف L (اختصار larboard)",
+   "ˈɛl"
+  ],
+  "larboard": [
+   "الجانب الأيسر للسفينة",
+   "lˈɑːɹbɔːɹd"
+  ],
+  "s": [
+   "حرف S (اختصار starboard)",
+   "ˈɛs"
+  ],
+  "starboard": [
+   "الجانب الأيمن للسفينة",
+   "stˈɑːɹbɚd"
+  ],
+  "watched": [
+   "راقب",
+   "wˈɑːtʃt"
+  ],
+  "copied": [
+   "نسخ",
+   "kˈɑːpɪd"
+  ],
+  "himself": [
+   "بنفسه",
+   "hɪmsˈɛlf"
+  ],
+  "learn": [
+   "يتعلّم",
+   "lˈɜːn"
+  ],
+  "used": [
+   "استخدم",
+   "jˈuːzd"
+  ],
+  "clever": [
+   "ذكي",
+   "klˈɛvɚ"
+  ],
+  "trick": [
+   "حيلة",
+   "tɹˈɪk"
+  ],
+  "met": [
+   "قابل",
+   "mˈɛt"
+  ],
+  "write": [
+   "يكتب",
+   "ɹˈaɪt"
+  ],
+  "prove": [
+   "يثبت",
+   "pɹˈuːv"
+  ],
+  "wrong": [
+   "مخطئ؛ خطأ",
+   "ɹˈɔŋ"
+  ],
+  "study": [
+   "يدرس؛ يتأمّل بعناية",
+   "stˈʌdi"
+  ],
+  "teachers": [
+   "معلّمون",
+   "tˈiːtʃɚz"
+  ],
+  "spelling": [
+   "التهجئة",
+   "spˈɛlɪŋ"
+  ],
+  "practiced": [
+   "تدرّب",
+   "pɹˈæktɪst"
+  ],
+  "empty": [
+   "فارغ",
+   "ˈɛmpti"
+  ],
+  "school": [
+   "المدرسة",
+   "skˈuːl"
+  ],
+  "notebooks": [
+   "دفاتر",
+   "nˈoʊtbʊks"
+  ],
+  "late": [
+   "متأخر",
+   "lˈeɪt"
+  ],
+  "family": [
+   "الأسرة",
+   "fˈæmɪli"
+  ],
+  "asleep": [
+   "نائم",
+   "ɐslˈiːp"
+  ],
+  "patient": [
+   "صبور",
+   "pˈeɪʃənt"
+  ],
+  "escaped": [
+   "هرب",
+   "ɛskˈeɪpt"
+  ],
+  "north": [
+   "الشمال",
+   "nˈɔːɹθ"
+  ],
+  "started": [
+   "بدأ",
+   "stˈɑːɹɾᵻd"
+  ],
+  "forgot": [
+   "نسي",
+   "fɚɡˈɑːt"
+  ],
+  "speak": [
+   "يتحدّث",
+   "spˈiːk"
+  ],
+  "meetings": [
+   "اجتماعات",
+   "mˈiːɾɪŋz"
+  ],
+  "listeners": [
+   "المستمعون",
+   "lˈɪsənɚz"
+  ],
+  "amazed": [
+   "مندهشون",
+   "ɐmˈeɪzd"
+  ],
+  "strong": [
+   "قوي",
+   "stɹˈɔŋ"
+  ],
+  "clear": [
+   "واضح",
+   "klˈɪɹ"
+  ],
+  "believe": [
+   "يصدّق",
+   "bᵻlˈiːv"
+  ],
+  "grown": [
+   "نشأ (grown up)",
+   "ɡɹˈoʊn"
+  ],
+  "published": [
+   "نُشر",
+   "pˈʌblɪʃt"
+  ],
+  "narrative": [
+   "سيرة؛ رواية للأحداث",
+   "nˈæɹətˌɪv"
+  ],
+  "real": [
+   "حقيقي",
+   "ɹˈiːəl"
+  ],
+  "most": [
+   "الأكثر",
+   "mˈoʊst"
+  ],
+  "newspaper": [
+   "صحيفة",
+   "nˈuːzpeɪpɚ"
+  ],
+  "star": [
+   "نجم",
+   "stˈɑːɹ"
+  ],
+  "spoke": [
+   "تحدّث",
+   "spˈoʊk"
+  ],
+  "freedom": [
+   "الحرية",
+   "fɹˈiːdəm"
+  ],
+  "equal": [
+   "متساوية",
+   "ˈiːkwəl"
+  ],
+  "rights": [
+   "حقوق",
+   "ɹˈaɪts"
+  ],
+  "secret": [
+   "سرّ؛ سرًّا",
+   "sˈiːkɹᵻt"
+  ],
+  "strongest": [
+   "الأقوى",
+   "stɹˈɔŋɡɪst"
+  ],
+  "voices": [
+   "أصوات",
+   "vˈɔɪsᵻz"
+  ],
+  "america": [
+   "أمريكا",
+   "ɐmˈɛɹɪkə"
+  ],
+  "pieces": [
+   "قطع",
+   "pˈiːsᵻz"
+  ],
+  "challenge": [
+   "تحدٍّ",
+   "tʃˈælɪndʒ"
+  ]
+ },
+ "meanings_i18n": {
+  "قضى (الوقت)": [
+   "spent (time)",
+   "কাটালেন",
+   "बिताया"
+  ],
+  "حوض بناء السفن": [
+   "shipyard",
+   "জাহাজ তৈরির কারখানা",
+   "जहाज़ बनाने का घाट"
+  ],
+  "نجّارون": [
+   "carpenters",
+   "কাঠমিস্ত্রিরা",
+   "बढ़ई"
+  ],
+  "حروف": [
+   "letters (of the alphabet)",
+   "অক্ষর",
+   "अक्षर"
+  ],
+  "خشب": [
+   "wood",
+   "কাঠ",
+   "लकड़ी"
+  ],
+  "كان مكانها (belonged)": [
+   "belonged; had its place",
+   "নির্দিষ্ট জায়গার ছিল",
+   "की जगह थी"
+  ],
+  "حرف L (اختصار larboard)": [
+   "the letter L (for larboard)",
+   "L অক্ষর (larboard)",
+   "अक्षर L (larboard के लिए)"
+  ],
+  "الجانب الأيسر للسفينة": [
+   "larboard; the left side of a ship",
+   "জাহাজের বাঁ দিক",
+   "जहाज़ का बायाँ हिस्सा"
+  ],
+  "حرف S (اختصار starboard)": [
+   "the letter S (for starboard)",
+   "S অক্ষর (starboard)",
+   "अक्षर S (starboard के लिए)"
+  ],
+  "الجانب الأيمن للسفينة": [
+   "starboard; the right side of a ship",
+   "জাহাজের ডান দিক",
+   "जहाज़ का दायाँ हिस्सा"
+  ],
+  "راقب": [
+   "watched",
+   "দেখল",
+   "देखा"
+  ],
+  "نسخ": [
+   "copied",
+   "নকল করল",
+   "नक़ल की"
+  ],
+  "بنفسه": [
+   "himself",
+   "নিজে নিজেই",
+   "ख़ुद"
+  ],
+  "يتعلّم": [
+   "to learn",
+   "শেখা",
+   "सीखना"
+  ],
+  "استخدم": [
+   "used",
+   "ব্যবহার করল",
+   "इस्तेमाल किया"
+  ],
+  "ذكي": [
+   "clever",
+   "চালাক",
+   "चतुर"
+  ],
+  "حيلة": [
+   "trick",
+   "কৌশল",
+   "तरकीब"
+  ],
+  "قابل": [
+   "met",
+   "দেখা হলো",
+   "मिला"
+  ],
+  "يكتب": [
+   "to write",
+   "লেখা",
+   "लिखना"
+  ],
+  "يثبت": [
+   "to prove",
+   "প্রমাণ করা",
+   "साबित करना"
+  ],
+  "مخطئ؛ خطأ": [
+   "wrong",
+   "ভুল",
+   "ग़लत"
+  ],
+  "يدرس؛ يتأمّل بعناية": [
+   "to study; look at carefully",
+   "মন দিয়ে দেখা",
+   "ध्यान से पढ़ना"
+  ],
+  "معلّمون": [
+   "teachers",
+   "শিক্ষকেরা",
+   "शिक्षक"
+  ],
+  "التهجئة": [
+   "spelling",
+   "বানান",
+   "वर्तनी"
+  ],
+  "تدرّب": [
+   "practiced",
+   "অনুশীলন করল",
+   "अभ्यास किया"
+  ],
+  "فارغ": [
+   "empty",
+   "ফাঁকা",
+   "ख़ाली"
+  ],
+  "المدرسة": [
+   "school",
+   "স্কুল",
+   "स्कूल"
+  ],
+  "دفاتر": [
+   "notebooks",
+   "খাতা",
+   "कॉपियाँ"
+  ],
+  "متأخر": [
+   "late",
+   "দেরি",
+   "देर"
+  ],
+  "الأسرة": [
+   "family",
+   "পরিবার",
+   "परिवार"
+  ],
+  "نائم": [
+   "asleep",
+   "ঘুমন্ত",
+   "सोया हुआ"
+  ],
+  "صبور": [
+   "patient",
+   "ধৈর্যশীল",
+   "धैर्य भरा"
+  ],
+  "هرب": [
+   "escaped",
+   "পালিয়ে গেলেন",
+   "भाग निकले"
+  ],
+  "الشمال": [
+   "the North",
+   "উত্তর",
+   "उत्तर"
+  ],
+  "بدأ": [
+   "started",
+   "শুরু করলেন",
+   "शुरू किया"
+  ],
+  "نسي": [
+   "forgot",
+   "ভুলে গেলেন",
+   "भूल गए"
+  ],
+  "يتحدّث": [
+   "to speak",
+   "কথা বলা",
+   "बोलना"
+  ],
+  "اجتماعات": [
+   "meetings",
+   "সভা",
+   "सभाएँ"
+  ],
+  "المستمعون": [
+   "listeners",
+   "শ্রোতারা",
+   "श्रोता"
+  ],
+  "مندهشون": [
+   "amazed",
+   "অবাক",
+   "हैरान"
+  ],
+  "قوي": [
+   "strong",
+   "শক্তিশালী",
+   "मज़बूत"
+  ],
+  "واضح": [
+   "clear",
+   "স্পষ্ট",
+   "साफ़"
+  ],
+  "يصدّق": [
+   "believe",
+   "বিশ্বাস করা",
+   "यक़ीन करना"
+  ],
+  "نشأ (grown up)": [
+   "grown up = became an adult",
+   "বড় হয়েছে",
+   "बड़ा हुआ"
+  ],
+  "نُشر": [
+   "published",
+   "প্রকাশিত",
+   "प्रकाशित"
+  ],
+  "سيرة؛ رواية للأحداث": [
+   "narrative; a true story of events",
+   "জীবনকাহিনি",
+   "वृत्तांत"
+  ],
+  "حقيقي": [
+   "real",
+   "সত্যিকারের",
+   "असली"
+  ],
+  "الأكثر": [
+   "most",
+   "সবচেয়ে",
+   "सबसे"
+  ],
+  "صحيفة": [
+   "newspaper",
+   "সংবাদপত্র",
+   "अख़बार"
+  ],
+  "نجم": [
+   "star",
+   "তারা",
+   "तारा"
+  ],
+  "تحدّث": [
+   "spoke",
+   "বললেন",
+   "बोले"
+  ],
+  "الحرية": [
+   "freedom",
+   "স্বাধীনতা",
+   "आज़ादी"
+  ],
+  "متساوية": [
+   "equal",
+   "সমান",
+   "बराबर"
+  ],
+  "حقوق": [
+   "rights",
+   "অধিকার",
+   "अधिकार"
+  ],
+  "سرّ؛ سرًّا": [
+   "secret",
+   "গোপন",
+   "राज़"
+  ],
+  "الأقوى": [
+   "strongest",
+   "সবচেয়ে শক্তিশালী",
+   "सबसे मज़बूत"
+  ],
+  "أصوات": [
+   "voices",
+   "কণ্ঠস্বর",
+   "आवाज़ें"
+  ],
+  "أمريكا": [
+   "America",
+   "আমেরিকা",
+   "अमेरिका"
+  ],
+  "قطع": [
+   "pieces",
+   "টুকরো",
+   "टुकड़े"
+  ],
+  "تحدٍّ": [
+   "challenge",
+   "চ্যালেঞ্জ",
+   "चुनौती"
+  ]
+ }
+}
