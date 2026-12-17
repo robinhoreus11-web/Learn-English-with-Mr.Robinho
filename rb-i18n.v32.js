@@ -83,7 +83,7 @@
     return r;
   }
 
-  var DICT = null, PATS = [];
+  var DICT = null, PATS = [], EN = null;
   function look(core) {
     var row = DICT[core];
     if (row) return row[COL[lang]] || row[0] || null;
@@ -118,20 +118,28 @@
     if (el.getAttribute('dir') === 'rtl') el.setAttribute('dir', 'auto');
     if (el.getAttribute('lang') === 'ar') el.setAttribute('lang', lang);
   }
+  // the app's own English words (shown to Bengali / Hindi visitors when a translation was missing)
+  function english(v, el) {
+    if (!EN || !/[A-Za-z]/.test(v) || (el.closest && el.closest('[lang="en"]'))) return v;
+    var parts = split(v), row = EN[norm(parts[1])];
+    if (!row) return v;
+    return parts[0] + row[lang === 'bn' ? 0 : 1] + edgeOut(parts[2], true);
+  }
   function doText(n) {
     var v = n.nodeValue;
-    if (!v || !(AR.test(v) || ADIG.test(v))) return;
-    ADIG.lastIndex = 0;
+    if (!v) return;
     var p = n.parentNode;
     if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[data-no-i18n]'))) return;
-    var out = inline(v);
+    var out = AR.test(v) ? inline(v) : english(v, p);
     if (out !== v) { n.nodeValue = out; fixParent(p); }
   }
   function doAttrs(el) {
     if (el.closest && el.closest('[data-no-i18n]')) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var v = el.getAttribute(ATTRS[i]);
-      if (v && AR.test(v)) { var out = inline(v); if (out !== v) el.setAttribute(ATTRS[i], out); }
+      if (!v) continue;
+      var out = AR.test(v) ? inline(v) : english(v, el);
+      if (out !== v) el.setAttribute(ATTRS[i], out);
     }
   }
   function walk(rootNode) {
@@ -170,11 +178,17 @@
   function whenBody(fn) {
     if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn, { once: true });
   }
+  function ready() {
+    DICT = window.RB_I18N_DICT || {};
+    PATS = (window.RB_I18N_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; });
+    if ((lang === 'bn' || lang === 'hi') && window.RB_I18N_EN) EN = window.RB_I18N_EN;
+    whenBody(start);
+  }
   function load() {
-    if (window.RB_I18N_DICT) { DICT = window.RB_I18N_DICT; PATS = (window.RB_I18N_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; }); whenBody(start); return; }
+    if (window.RB_I18N_DICT) { ready(); return; }
     var s = document.createElement('script');
-    s.src = base + 'rb-i18n-dict.v32.js';
-    s.onload = function () { DICT = window.RB_I18N_DICT || {}; PATS = (window.RB_I18N_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; }); whenBody(start); };
+    s.src = base + 'rb-i18n-dict.v32.js?v=2';
+    s.onload = ready;
     s.onerror = function () { whenBody(markReady); };
     (document.head || document.documentElement).appendChild(s);
   }
