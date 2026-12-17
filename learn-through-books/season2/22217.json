@@ -1,0 +1,1002 @@
+{
+ "id": "22217",
+ "note": "Season 2 for 'How Tagore Became a Writer' (My Reminiscences, Project Gutenberg #22217). Pages 1-6 follow the memoir; pages 7-12 are his later life: the school at Santiniketan (1901) and Visva-Bharati, Gitanjali (1912) and the Nobel Prize (1913), more than two thousand songs and the national anthems of India and Bangladesh, painting from about age 67, giving back his knighthood after Amritsar (1919), his death in Calcutta (1941). About 65 words a page; B2.",
+ "pages": [
+  {
+   "en": "A School Under the Trees",
+   "ar": "مدرسة تحت الأشجار",
+   "text": "Tagore never forgot how much he had disliked ordinary classrooms. In 1901, he started a small school at Santiniketan, where lessons were often held outdoors, under the trees. He wanted children to learn through nature, music and art as well as books. Years later, the school grew into Visva-Bharati, a university that welcomed students and teachers from many countries."
+  },
+  {
+   "en": "Song Offerings",
+   "ar": "قرابين الأغاني",
+   "text": "Tagore translated some of his Bengali poems into English himself, and a small book called Gitanjali, or Song Offerings, was published in London in 1912. Readers in Europe were moved by its simple, deep poems. In 1913, Tagore received the Nobel Prize in Literature. He was the first writer from outside Europe to win it."
+  },
+  {
+   "en": "Two Thousand Songs",
+   "ar": "ألفا أغنية",
+   "text": "Music stayed at the center of Tagore's life. He wrote more than two thousand songs, and he often composed the melody as well as the words. Today these songs, known as Rabindra Sangeet, are still sung at weddings, festivals and family gatherings across Bengal. Two of them became the national anthems of India and Bangladesh."
+  },
+  {
+   "en": "A Painter Late in Life",
+   "ar": "رسّام في آخر العمر",
+   "text": "Late in life, Tagore surprised everyone by becoming a painter. It began with the crossed-out words in his manuscripts, which he turned into strange faces and shapes. At around sixty-seven, he started painting seriously and produced thousands of pictures. They were shown in Paris, London and other cities, and they looked like nothing he had ever written."
+  },
+  {
+   "en": "Speaking Up",
+   "ar": "رفع الصوت",
+   "text": "Tagore also used his voice for justice. In 1919, British soldiers fired on a peaceful crowd in Amritsar and killed hundreds of people. In protest, Tagore gave back the knighthood that the British king had given him. He wrote that he wanted to stand beside his own people, who were being treated so cruelly."
+  },
+  {
+   "en": "The Boy at the Window",
+   "ar": "الصبي عند النافذة",
+   "text": "Tagore died in Calcutta in 1941, in the same city where he had grown up. He had written poems, songs, stories, plays and letters, and he had painted, taught and traveled the world. Yet much of his work kept something of the boy at the window: a patient eye for small things that others passed by."
+  }
+ ],
+ "vocabulary": [
+  "disliked",
+  "classrooms",
+  "outdoors",
+  "university",
+  "welcomed",
+  "translated",
+  "published",
+  "moved",
+  "prize",
+  "literature",
+  "composed",
+  "melody",
+  "weddings",
+  "festivals",
+  "anthems",
+  "surprised",
+  "painter",
+  "manuscripts",
+  "seriously",
+  "produced",
+  "justice",
+  "peaceful",
+  "protest",
+  "knighthood",
+  "cruelly",
+  "patient"
+ ],
+ "chunks": [
+  [
+   "never forget something",
+   "always remember something",
+   "لا ينسى شيئًا أبدًا",
+   "I'll never forget my first day at work.",
+   "She never forgot his kindness."
+  ],
+  [
+   "grow into something",
+   "slowly become something bigger",
+   "يتحوّل تدريجيًا إلى",
+   "The small café grew into a famous hotel.",
+   "The idea grew into a big project."
+  ],
+  [
+   "be moved by something",
+   "feel strong emotion because of something",
+   "يتأثّر بشيء",
+   "We were moved by her story.",
+   "The guests were moved by the music."
+  ],
+  [
+   "as well as",
+   "and also",
+   "وكذلك؛ بالإضافة إلى",
+   "He wrote the melody as well as the words.",
+   "She speaks Hindi as well as Bengali."
+  ],
+  [
+   "late in life",
+   "when someone is old",
+   "في آخر العمر",
+   "He learned to swim late in life.",
+   "She started painting late in life."
+  ],
+  [
+   "turn something into something",
+   "change something so it becomes something else",
+   "يحوّل شيئًا إلى شيء آخر",
+   "They turned the old house into a museum.",
+   "He turned his mistakes into lessons."
+  ],
+  [
+   "in protest",
+   "to show strong disagreement",
+   "احتجاجًا",
+   "The workers stopped work in protest.",
+   "She left the meeting in protest."
+  ],
+  [
+   "stand beside someone",
+   "support someone, especially in a hard time",
+   "يقف إلى جانب شخص",
+   "Good friends stand beside you.",
+   "He stood beside his team after the loss."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কিছু কখনো না ভোলা"
+  ],
+  [
+   "ধীরে ধীরে বড় কিছুতে পরিণত হওয়া"
+  ],
+  [
+   "কোনো কিছুতে অভিভূত হওয়া"
+  ],
+  [
+   "এবং সেই সঙ্গে"
+  ],
+  [
+   "শেষ বয়সে"
+  ],
+  [
+   "কিছুকে অন্য কিছুতে বদলে দেওয়া"
+  ],
+  [
+   "প্রতিবাদে"
+  ],
+  [
+   "কারো পাশে দাঁড়ানো"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "कुछ कभी न भूलना"
+  ],
+  [
+   "धीरे-धीरे कुछ बड़ा बन जाना"
+  ],
+  [
+   "किसी बात से भावुक हो जाना"
+  ],
+  [
+   "और साथ ही"
+  ],
+  [
+   "उम्र के आख़िरी दौर में"
+  ],
+  [
+   "किसी चीज़ को कुछ और बना देना"
+  ],
+  [
+   "विरोध में"
+  ],
+  [
+   "किसी के साथ खड़े होना"
+  ]
+ ],
+ "summary": [
+  "The Writer the World Came to Know",
+  "Tagore opened a school under the trees at Santiniketan, which grew into a university. His English Gitanjali led to the Nobel Prize in 1913. He wrote more than two thousand songs, including the national anthems of India and Bangladesh, began painting late in life, and gave back his knighthood after the killings in Amritsar in 1919.",
+  "افتتح طاغور مدرسة تحت الأشجار في سانتينيكيتان تحوّلت لاحقًا إلى جامعة. وقادته ترجمته الإنجليزية لـ«جيتانجالي» إلى جائزة نوبل عام ١٩١٣. وكتب أكثر من ألفي أغنية، منها النشيدان الوطنيان للهند وبنغلاديش، وبدأ الرسم في آخر عمره، وردّ لقب الفارس احتجاجًا على مذبحة أمريتسار عام ١٩١٩."
+ ],
+ "summary_bn": "ঠাকুর শান্তিনিকেতনে গাছের নিচে একটি বিদ্যালয় শুরু করেন, যা পরে বিশ্ববিদ্যালয়ে পরিণত হয়। তাঁর ইংরেজি «গীতাঞ্জলি» ১৯১৩ সালে তাঁকে নোবেল পুরস্কার এনে দেয়। তিনি দুই হাজারেরও বেশি গান লেখেন, যার মধ্যে ভারত ও বাংলাদেশের জাতীয় সংগীতও আছে; শেষ বয়সে ছবি আঁকা শুরু করেন; আর ১৯১৯ সালে অমৃতসরের হত্যাকাণ্ডের প্রতিবাদে নাইট উপাধি ফিরিয়ে দেন।",
+ "summary_hi": "टैगोर ने शांतिनिकेतन में पेड़ों के नीचे एक स्कूल शुरू किया, जो बाद में एक विश्वविद्यालय बना। उनकी अंग्रेज़ी «गीतांजलि» ने उन्हें 1913 में नोबेल पुरस्कार दिलाया। उन्होंने दो हज़ार से ज़्यादा गीत लिखे, जिनमें भारत और बांग्लादेश के राष्ट्रगान भी हैं; उम्र के आख़िरी दौर में चित्र बनाना शुरू किया; और 1919 में अमृतसर के हत्याकांड के विरोध में नाइट की उपाधि लौटा दी।",
+ "chars": [
+  "Tagore the teacher, poet and painter",
+  "The quiet boy at the window becomes a teacher, a Nobel poet, a songwriter for two nations and a painter who speaks up for justice.",
+  "الصبي الهادئ عند النافذة يصبح معلّمًا وشاعرًا حائزًا على نوبل وكاتب أغانٍ لشعبين ورسّامًا يرفع صوته من أجل العدالة."
+ ],
+ "chars_bn": "জানালার পাশের শান্ত ছেলেটি হয়ে ওঠেন শিক্ষক, নোবেলজয়ী কবি, দুই জাতির গানের রচয়িতা আর ন্যায়ের পক্ষে কথা বলা এক চিত্রশিল্পী।",
+ "chars_hi": "खिड़की के पास बैठा शांत लड़का एक शिक्षक, नोबेल विजेता कवि, दो देशों के गीतकार और न्याय के लिए आवाज़ उठाने वाला चित्रकार बन जाता है।",
+ "dictionary": {
+  "forgot": [
+   "نسي",
+   "fɚɡˈɑːt"
+  ],
+  "disliked": [
+   "كره؛ لم يحب",
+   "dɪslˈaɪkt"
+  ],
+  "classrooms": [
+   "الفصول الدراسية",
+   "klˈæsɹuːmz"
+  ],
+  "started": [
+   "بدأ",
+   "stˈɑːɹɾᵻd"
+  ],
+  "outdoors": [
+   "في الهواء الطلق",
+   "aʊtdˈɔːɹz"
+  ],
+  "children": [
+   "الأطفال",
+   "tʃˈɪldɹən"
+  ],
+  "learn": [
+   "يتعلّمون",
+   "lˈɜːn"
+  ],
+  "nature": [
+   "الطبيعة",
+   "nˈeɪtʃɚ"
+  ],
+  "art": [
+   "الفن",
+   "ˈɑːɹt"
+  ],
+  "visva-bharati": [
+   "فيشفا بهاراتي، جامعة أسّسها طاغور",
+   "vˈɪsvəbæɹˈɑːɾi"
+  ],
+  "university": [
+   "جامعة",
+   "jˌuːnɪvˈɜːsᵻɾi"
+  ],
+  "welcomed": [
+   "رحّبت بـ",
+   "wˈɛlkʌmd"
+  ],
+  "teachers": [
+   "معلّمون",
+   "tˈiːtʃɚz"
+  ],
+  "countries": [
+   "دول",
+   "kˈʌntɹiz"
+  ],
+  "translated": [
+   "ترجم",
+   "tɹænslˈeɪɾᵻd"
+  ],
+  "english": [
+   "الإنجليزية",
+   "ˈɪŋɡlɪʃ"
+  ],
+  "gitanjali": [
+   "جيتانجالي، ديوان لطاغور",
+   "ɡˌɪtɐndʒˈɑːli"
+  ],
+  "song": [
+   "أغنية",
+   "sˈɔŋ"
+  ],
+  "offerings": [
+   "قرابين؛ تقدمات",
+   "ˈɔfɚɹɪŋz"
+  ],
+  "published": [
+   "نُشر",
+   "pˈʌblɪʃt"
+  ],
+  "london": [
+   "لندن",
+   "lˈʌndən"
+  ],
+  "europe": [
+   "أوروبا",
+   "jˈʊɹɹəp"
+  ],
+  "received": [
+   "حصل على",
+   "ɹᵻsˈiːvd"
+  ],
+  "nobel": [
+   "نوبل",
+   "noʊbˈɛl"
+  ],
+  "prize": [
+   "جائزة",
+   "pɹˈaɪz"
+  ],
+  "literature": [
+   "الأدب",
+   "lˈɪɾɚɹᵻtʃɚ"
+  ],
+  "win": [
+   "يفوز",
+   "wˈɪn"
+  ],
+  "center": [
+   "مركز؛ قلب الشيء",
+   "sˈɛntɚ"
+  ],
+  "thousand": [
+   "ألف",
+   "θˈaʊzənd"
+  ],
+  "composed": [
+   "لحّن",
+   "kəmpˈoʊzd"
+  ],
+  "melody": [
+   "لحن",
+   "mˈɛlədi"
+  ],
+  "today": [
+   "اليوم",
+   "tədˈeɪ"
+  ],
+  "known": [
+   "معروفة",
+   "nˈoʊn"
+  ],
+  "rabindra": [
+   "رابيندرا (من اسم طاغور)",
+   "ɹˈæbaɪndɹə"
+  ],
+  "sangeet": [
+   "سانغيت: موسيقى؛ أغانٍ",
+   "sˈændʒiːt"
+  ],
+  "sung": [
+   "تُغنّى",
+   "sˈʌŋ"
+  ],
+  "weddings": [
+   "حفلات زفاف",
+   "wˈɛdɪŋz"
+  ],
+  "festivals": [
+   "مهرجانات",
+   "fˈɛstɪvəlz"
+  ],
+  "gatherings": [
+   "تجمّعات",
+   "ɡˈæðɚɹɪŋz"
+  ],
+  "bengal": [
+   "البنغال",
+   "bˌɛŋɡˈɔːl"
+  ],
+  "national": [
+   "وطني",
+   "nˈæʃənəl"
+  ],
+  "anthems": [
+   "أناشيد",
+   "ˈænθəmz"
+  ],
+  "bangladesh": [
+   "بنغلاديش",
+   "bˌæŋɡlɐdˈɛʃ"
+  ],
+  "late": [
+   "متأخر؛ late in life: في آخر العمر",
+   "lˈeɪt"
+  ],
+  "surprised": [
+   "فاجأ",
+   "sɚpɹˈaɪzd"
+  ],
+  "painter": [
+   "رسّام",
+   "pˈeɪntɚ"
+  ],
+  "crossed-out": [
+   "مشطوبة",
+   "kɹˈɔstˈaʊt"
+  ],
+  "manuscripts": [
+   "مخطوطات",
+   "mˈænjuːskɹˌɪpts"
+  ],
+  "which": [
+   "التي",
+   "wˈɪtʃ"
+  ],
+  "strange": [
+   "غريبة",
+   "stɹˈeɪndʒ"
+  ],
+  "faces": [
+   "وجوه",
+   "fˈeɪsᵻz"
+  ],
+  "sixty-seven": [
+   "سبعة وستون",
+   "sˈɪkstisˈɛvən"
+  ],
+  "painting": [
+   "الرسم",
+   "pˈeɪntɪŋ"
+  ],
+  "seriously": [
+   "بجدية",
+   "sˈɪɹiəsli"
+  ],
+  "produced": [
+   "أنتج",
+   "pɹədˈuːst"
+  ],
+  "thousands": [
+   "آلاف",
+   "θˈaʊzəndz"
+  ],
+  "pictures": [
+   "لوحات",
+   "pˈɪktʃɚz"
+  ],
+  "shown": [
+   "عُرضت",
+   "ʃˈoʊn"
+  ],
+  "paris": [
+   "باريس",
+   "pˈæɹɪs"
+  ],
+  "cities": [
+   "مدن",
+   "sˈɪɾiz"
+  ],
+  "ever": [
+   "في أي وقت",
+   "ˈɛvɚ"
+  ],
+  "written": [
+   "كتب (التصريف الثالث)",
+   "ɹˈɪʔn"
+  ],
+  "voice": [
+   "صوت",
+   "vˈɔɪs"
+  ],
+  "justice": [
+   "العدالة",
+   "dʒˈʌstɪs"
+  ],
+  "british": [
+   "بريطاني",
+   "bɹˈɪɾɪʃ"
+  ],
+  "soldiers": [
+   "جنود",
+   "sˈoʊldʒɚz"
+  ],
+  "fired": [
+   "أطلقوا النار",
+   "fˈaɪɚd"
+  ],
+  "peaceful": [
+   "سلمي",
+   "pˈiːsfəl"
+  ],
+  "crowd": [
+   "حشد",
+   "kɹˈaʊd"
+  ],
+  "killed": [
+   "قتلوا",
+   "kˈɪld"
+  ],
+  "hundreds": [
+   "مئات",
+   "hˈʌndɹɪdz"
+  ],
+  "protest": [
+   "احتجاج",
+   "pɹˈoʊtɛst"
+  ],
+  "knighthood": [
+   "لقب فارس (شرف بريطاني)",
+   "nˈaɪthʊd"
+  ],
+  "king": [
+   "الملك",
+   "kˈɪŋ"
+  ],
+  "given": [
+   "منح",
+   "ɡˈɪvən"
+  ],
+  "stand": [
+   "يقف",
+   "stˈænd"
+  ],
+  "being": [
+   "يجري (مع المبني للمجهول)",
+   "bˈiːɪŋ"
+  ],
+  "treated": [
+   "عومل",
+   "tɹˈiːɾᵻd"
+  ],
+  "cruelly": [
+   "بقسوة",
+   "kɹˈuːəli"
+  ],
+  "city": [
+   "مدينة",
+   "sˈɪɾi"
+  ],
+  "grown": [
+   "نشأ (grown up)",
+   "ɡɹˈoʊn"
+  ],
+  "stories": [
+   "قصص",
+   "stˈɔːɹiz"
+  ],
+  "plays": [
+   "مسرحيات",
+   "plˈeɪz"
+  ],
+  "letters": [
+   "رسائل",
+   "lˈɛɾɚz"
+  ],
+  "painted": [
+   "رسم",
+   "pˈeɪntᵻd"
+  ],
+  "taught": [
+   "علّم",
+   "tˈɔːt"
+  ],
+  "traveled": [
+   "سافر",
+   "tɹˈævəld"
+  ],
+  "patient": [
+   "صبور",
+   "pˈeɪʃənt"
+  ],
+  "eye": [
+   "عين؛ نظرة",
+   "ˈaɪ"
+  ],
+  "moved": [
+   "متأثرون",
+   "mˈuːvd"
+  ]
+ },
+ "meanings_i18n": {
+  "نسي": [
+   "forgot",
+   "ভুলে গেলেন",
+   "भूल गए"
+  ],
+  "كره؛ لم يحب": [
+   "disliked",
+   "অপছন্দ করতেন",
+   "नापसंद करते थे"
+  ],
+  "الفصول الدراسية": [
+   "classrooms",
+   "শ্রেণিকক্ষ",
+   "कक्षाएँ"
+  ],
+  "بدأ": [
+   "started",
+   "শুরু করলেন",
+   "शुरू किया"
+  ],
+  "في الهواء الطلق": [
+   "outdoors",
+   "খোলা আকাশের নিচে",
+   "खुले में"
+  ],
+  "الأطفال": [
+   "children",
+   "শিশুরা",
+   "बच्चे"
+  ],
+  "يتعلّمون": [
+   "learn",
+   "শেখা",
+   "सीखना"
+  ],
+  "الطبيعة": [
+   "nature",
+   "প্রকৃতি",
+   "प्रकृति"
+  ],
+  "الفن": [
+   "art",
+   "শিল্প",
+   "कला"
+  ],
+  "فيشفا بهاراتي، جامعة أسّسها طاغور": [
+   "Visva-Bharati, the university Tagore founded",
+   "বিশ্বভারতী, ঠাকুরের প্রতিষ্ঠিত বিশ্ববিদ্যালয়",
+   "विश्व-भारती, टैगोर का स्थापित विश्वविद्यालय"
+  ],
+  "جامعة": [
+   "university",
+   "বিশ্ববিদ্যালয়",
+   "विश्वविद्यालय"
+  ],
+  "رحّبت بـ": [
+   "welcomed",
+   "স্বাগত জানাল",
+   "स्वागत किया"
+  ],
+  "معلّمون": [
+   "teachers",
+   "শিক্ষকেরা",
+   "शिक्षक"
+  ],
+  "دول": [
+   "countries",
+   "দেশ",
+   "देश"
+  ],
+  "ترجم": [
+   "translated",
+   "অনুবাদ করলেন",
+   "अनुवाद किया"
+  ],
+  "الإنجليزية": [
+   "English",
+   "ইংরেজি",
+   "अंग्रेज़ी"
+  ],
+  "جيتانجالي، ديوان لطاغور": [
+   "Gitanjali, a book of poems by Tagore",
+   "গীতাঞ্জলি, ঠাকুরের কাব্যগ্রন্থ",
+   "गीतांजलि, टैगोर का कविता-संग्रह"
+  ],
+  "أغنية": [
+   "song",
+   "গান",
+   "गीत"
+  ],
+  "قرابين؛ تقدمات": [
+   "offerings",
+   "নিবেদন",
+   "भेंट"
+  ],
+  "نُشر": [
+   "published",
+   "প্রকাশিত হলো",
+   "प्रकाशित हुई"
+  ],
+  "لندن": [
+   "London",
+   "লন্ডন",
+   "लंदन"
+  ],
+  "أوروبا": [
+   "Europe",
+   "ইউরোপ",
+   "यूरोप"
+  ],
+  "حصل على": [
+   "received",
+   "পেলেন",
+   "प्राप्त किया"
+  ],
+  "نوبل": [
+   "Nobel",
+   "নোবেল",
+   "नोबेल"
+  ],
+  "جائزة": [
+   "prize",
+   "পুরস্কার",
+   "पुरस्कार"
+  ],
+  "الأدب": [
+   "literature",
+   "সাহিত্য",
+   "साहित्य"
+  ],
+  "يفوز": [
+   "win",
+   "জেতা",
+   "जीतना"
+  ],
+  "مركز؛ قلب الشيء": [
+   "center",
+   "কেন্দ্র",
+   "केंद्र"
+  ],
+  "ألف": [
+   "thousand",
+   "হাজার",
+   "हज़ार"
+  ],
+  "لحّن": [
+   "composed (music)",
+   "সুর দিলেন",
+   "धुन बनाई"
+  ],
+  "لحن": [
+   "melody",
+   "সুর",
+   "धुन"
+  ],
+  "اليوم": [
+   "today",
+   "আজ",
+   "आज"
+  ],
+  "معروفة": [
+   "known",
+   "পরিচিত",
+   "जाने जाते हैं"
+  ],
+  "رابيندرا (من اسم طاغور)": [
+   "Rabindra (from Tagore's name)",
+   "রবীন্দ্র",
+   "रवींद्र"
+  ],
+  "سانغيت: موسيقى؛ أغانٍ": [
+   "Sangeet: music; songs",
+   "সংগীত",
+   "संगीत"
+  ],
+  "تُغنّى": [
+   "sung",
+   "গাওয়া হয়",
+   "गाए जाते हैं"
+  ],
+  "حفلات زفاف": [
+   "weddings",
+   "বিয়ে",
+   "शादियाँ"
+  ],
+  "مهرجانات": [
+   "festivals",
+   "উৎসব",
+   "त्योहार"
+  ],
+  "تجمّعات": [
+   "gatherings",
+   "জমায়েত",
+   "जमावड़े"
+  ],
+  "البنغال": [
+   "Bengal",
+   "বাংলা",
+   "बंगाल"
+  ],
+  "وطني": [
+   "national",
+   "জাতীয়",
+   "राष्ट्रीय"
+  ],
+  "أناشيد": [
+   "anthems",
+   "সংগীত (জাতীয়)",
+   "गान"
+  ],
+  "بنغلاديش": [
+   "Bangladesh",
+   "বাংলাদেশ",
+   "बांग्लादेश"
+  ],
+  "متأخر؛ late in life: في آخر العمر": [
+   "late; late in life = when old",
+   "শেষে; late in life = শেষ বয়সে",
+   "देर; late in life = आख़िरी उम्र में"
+  ],
+  "فاجأ": [
+   "surprised",
+   "অবাক করলেন",
+   "हैरान किया"
+  ],
+  "رسّام": [
+   "painter",
+   "চিত্রশিল্পী",
+   "चित्रकार"
+  ],
+  "مشطوبة": [
+   "crossed-out",
+   "কেটে দেওয়া",
+   "काटे हुए"
+  ],
+  "مخطوطات": [
+   "manuscripts",
+   "পাণ্ডুলিপি",
+   "पांडुलिपियाँ"
+  ],
+  "التي": [
+   "which",
+   "যা",
+   "जिन्हें"
+  ],
+  "غريبة": [
+   "strange",
+   "অদ্ভুত",
+   "अजीब"
+  ],
+  "وجوه": [
+   "faces",
+   "মুখ",
+   "चेहरे"
+  ],
+  "سبعة وستون": [
+   "sixty-seven",
+   "সাতষট্টি",
+   "सड़सठ"
+  ],
+  "الرسم": [
+   "painting",
+   "ছবি আঁকা",
+   "चित्रकारी"
+  ],
+  "بجدية": [
+   "seriously",
+   "গুরুত্ব দিয়ে",
+   "गंभीरता से"
+  ],
+  "أنتج": [
+   "produced",
+   "তৈরি করলেন",
+   "बनाए"
+  ],
+  "آلاف": [
+   "thousands",
+   "হাজার হাজার",
+   "हज़ारों"
+  ],
+  "لوحات": [
+   "pictures",
+   "ছবি",
+   "चित्र"
+  ],
+  "عُرضت": [
+   "shown",
+   "প্রদর্শিত হলো",
+   "दिखाए गए"
+  ],
+  "باريس": [
+   "Paris",
+   "প্যারিস",
+   "पेरिस"
+  ],
+  "مدن": [
+   "cities",
+   "শহর",
+   "शहर"
+  ],
+  "في أي وقت": [
+   "ever",
+   "কখনো",
+   "कभी"
+  ],
+  "كتب (التصريف الثالث)": [
+   "written",
+   "লিখেছিলেন",
+   "लिखा था"
+  ],
+  "صوت": [
+   "voice",
+   "কণ্ঠ",
+   "आवाज़"
+  ],
+  "العدالة": [
+   "justice",
+   "ন্যায়বিচার",
+   "न्याय"
+  ],
+  "بريطاني": [
+   "British",
+   "ব্রিটিশ",
+   "ब्रिटिश"
+  ],
+  "جنود": [
+   "soldiers",
+   "সৈন্যরা",
+   "सैनिक"
+  ],
+  "أطلقوا النار": [
+   "fired (guns)",
+   "গুলি চালাল",
+   "गोली चलाई"
+  ],
+  "سلمي": [
+   "peaceful",
+   "শান্তিপূর্ণ",
+   "शांतिपूर्ण"
+  ],
+  "حشد": [
+   "crowd",
+   "ভিড়",
+   "भीड़"
+  ],
+  "قتلوا": [
+   "killed",
+   "হত্যা করল",
+   "मार डाला"
+  ],
+  "مئات": [
+   "hundreds",
+   "শত শত",
+   "सैकड़ों"
+  ],
+  "احتجاج": [
+   "protest",
+   "প্রতিবাদ",
+   "विरोध"
+  ],
+  "لقب فارس (شرف بريطاني)": [
+   "knighthood (a British honor)",
+   "নাইট উপাধি",
+   "नाइट की उपाधि"
+  ],
+  "الملك": [
+   "king",
+   "রাজা",
+   "राजा"
+  ],
+  "منح": [
+   "given",
+   "দিয়েছিলেন",
+   "दी थी"
+  ],
+  "يقف": [
+   "stand",
+   "দাঁড়ানো",
+   "खड़ा होना"
+  ],
+  "يجري (مع المبني للمجهول)": [
+   "being (treated)",
+   "হচ্ছিল",
+   "किया जा रहा था"
+  ],
+  "عومل": [
+   "treated",
+   "আচরণ পাচ্ছিল",
+   "बर्ताव किया जा रहा था"
+  ],
+  "بقسوة": [
+   "cruelly",
+   "নিষ্ঠুরভাবে",
+   "क्रूरता से"
+  ],
+  "مدينة": [
+   "city",
+   "শহর",
+   "शहर"
+  ],
+  "نشأ (grown up)": [
+   "grown up = became an adult",
+   "বড় হয়েছিলেন",
+   "बड़े हुए"
+  ],
+  "قصص": [
+   "stories",
+   "গল্প",
+   "कहानियाँ"
+  ],
+  "مسرحيات": [
+   "plays",
+   "নাটক",
+   "नाटक"
+  ],
+  "رسائل": [
+   "letters",
+   "চিঠি",
+   "पत्र"
+  ],
+  "رسم": [
+   "painted",
+   "ছবি এঁকেছিলেন",
+   "चित्र बनाए"
+  ],
+  "علّم": [
+   "taught",
+   "শিখিয়েছিলেন",
+   "पढ़ाया"
+  ],
+  "سافر": [
+   "traveled",
+   "ভ্রমণ করেছিলেন",
+   "यात्रा की"
+  ],
+  "صبور": [
+   "patient",
+   "ধৈর্যশীল",
+   "धैर्यवान"
+  ],
+  "عين؛ نظرة": [
+   "eye",
+   "চোখ",
+   "नज़र"
+  ],
+  "متأثرون": [
+   "moved (with feeling)",
+   "অভিভূত",
+   "भावुक"
+  ]
+ }
+}
