@@ -1,0 +1,13 @@
+/* The original reading room is unchanged for Harbor. New editions reuse it. */
+.ready-edition .book img,.ready-edition .front-board img{aspect-ratio:420/526;object-fit:cover}
+.ready-edition #openCover::before,.ready-edition .front-board::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0d111bed,#1118276b 40%,transparent 57%,#111827c2 100%);border:1px solid #c9a77675;z-index:0}
+.ready-edition .book-type{z-index:1}
+.ready-edition .book-type strong{font-size:clamp(1.45rem,5vw,2.2rem);line-height:.98}
+.ready-edition .paper::before{background-image:none}
+.ready-edition .paper .folio{background:#f2e3cc;padding:2px 9px;border-radius:4px}
+.ready-edition .paper{padding-bottom:42px}
+.ready-edition .paper.leaf-left{border-radius:3px 7px 5px 3px;background:radial-gradient(ellipse at 44% 38%,#fff6e5b5,transparent 73%),linear-gradient(90deg,#d3b493,#f8ecda 7% 86%,#e9d2b3 97%,#bc9a78)}
+.ready-edition .paper p{font-size:clamp(1.07rem,2.0vw,1.32rem);text-align:start;line-height:1.65}
+.ready-edition .paper h2{margin-bottom:14px}
+#edition-source{display:inline-block;margin:10px 0 0;color:#6e4839}
+@media(max-width:650px){.ready-edition .paper.leaf-left{background:radial-gradient(ellipse at 63% 41%,#fff5e1a8,transparent 69%),linear-gradient(93deg,#bd9879 0,#e4caaa 2%,#f5e6ce 7%,#f8eddb 18% 87%,#e9d3b6 99%)}.ready-edition .paper{padding-top:19px}.ready-edition .paper p{font-size:clamp(1.03rem,4.9vw,1.22rem)}}

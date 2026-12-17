@@ -1,0 +1,7 @@
+.ambient-tools{display:flex;justify-content:center;margin:8px 0 2px}
+.ambient-tools fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.ambient-tools legend{float:inline-start;padding:8px 3px;color:#735741;font:600 .89rem system-ui,sans-serif}
+.ambient-tools button{font:600 .82rem system-ui,sans-serif;min-height:40px;padding:4px 10px;border-radius:999px;border:1px solid #c8aa89;color:#633346;background:#fbf0dd}
+.ambient-tools button[aria-pressed="true"]{border-color:#7b4458;background:#7b4458;color:white}
+.ambient-tools button:focus-visible{outline:2px solid #7b4458;outline-offset:2px}
+.ambient-message:not(:empty){margin:4px 0;text-align:center;color:#735741;font-size:.85rem}

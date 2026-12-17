@@ -1,0 +1,37 @@
+.study-guide h2{margin:3px 0 9px;color:#35241b;line-height:1.25}
+.study-kicker{font:750 .75rem/1.45 system-ui;letter-spacing:.14em;margin:0;color:#865a40}
+.s-characters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.study-tabs a,.study-guide #study-content>a{display:inline-block;padding:8px 11px;border-radius:9px;color:#571d1b;background:#fffaf3;border:1px solid #d9bfae;text-decoration:none;margin:0 0 3px 4px;font-weight:650}
+.study-tabs a:hover,.study-guide #study-content>a:hover{text-decoration:underline;text-underline-offset:3px}
+.study-guide{max-width:800px;margin:auto;padding:18px 16px 26px}.s-back{color:#641e1b;font-weight:700}
+.study-hero{margin:13px 0;padding:16px 20px;border-radius:14px;border:1px solid #cbd3b1;background:#edf1df}
+.study-hero h1{font:700 clamp(1.95rem,6vw,3.2rem)/1.08 Georgia;text-align:right;margin:6px 0}
+.study-hero p{margin:4px 0}.study-hero #study-ar{font-size:1.3rem;font-weight:750}.study-hero #study-author{text-align:right;color:#4a5850}
+.study-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 21px}
+.study-tabs a[aria-current=page]{background:#561917;color:#fff7e8;border-color:#561917}
+.s-panel{background:#fffbf4;border:1px solid #e2d3be;border-radius:11px;padding:13px}
+.s-panel h3{margin:0 0 7px;font:700 1.24rem/1.25 Georgia;color:#463121}
+.s-pair p{margin:0 0 6px}.s-pair p:last-child{margin:0}.s-pair p[lang=en]{font:1.08rem/1.54 Georgia,serif}
+.s-ar{color:#52443a;border-top:1px solid #e9dfd1;padding-top:6px}
+.s-timeline,.s-chunks,.s-lessons{list-style:none;padding:0;margin:10px 0 20px;display:grid;gap:10px}
+.s-theme{margin:17px 0;background:#f3e6cb;border:1px solid #e0ccaa;border-radius:11px;padding:15px}.s-theme h2{margin-top:0}
+.s-num{display:inline-block;padding-right:8px;color:#804b2d;font:700 .82rem system-ui}
+.s-note{color:#64483b;background:#f4ebe2;border-radius:8px;padding:8px 11px}
+.s-search{display:grid;gap:5px;margin:14px 0 4px;font-weight:700}
+.s-search input{padding:10px;border:1px solid #bda896;border-radius:9px;background:#fff;color:#282117;font:inherit}
+.s-results{color:#5e5146;margin:6px 0}
+.s-examples{margin:8px 0;padding-left:19px;color:#4b3328}
+.s-lessons li{border-inline-start:3px solid #a97952;padding-inline-start:11px}
+.study-source{margin-top:17px;color:#5e5046;font-size:.92rem}
+@media(max-width:480px){.s-characters{grid-template-columns:1fr}.study-tabs a{font-size:.92rem}}
+.book-study-links{display:flex;justify-content:center;gap:8px;margin:17px auto 20px}
+.book-study-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:108px;min-height:46px;padding:5px 12px;border:1px solid #d8bfb0;border-radius:6px;color:#59221b;background:#fffaf3;text-decoration:none}
+.book-study-links a span:first-child{font:700 .95rem/1.16 Georgia,serif}
+.book-study-links a span:last-child{font-size:.78rem;line-height:1.2}
+.book-study-links a:hover,.book-study-links a:focus-visible{background:#f2e4d6;text-decoration:underline;text-underline-offset:3px}
+.s-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+.s-languages{display:flex;gap:4px;flex-wrap:wrap}
+.s-languages a{display:inline-block;padding:5px 10px;color:#5e241b;background:#fffbf5;border:1px solid #dcc4ae;border-radius:999px;min-height:35px;text-decoration:none}
+.s-languages a[aria-current]{color:#fff5e4;background:#561917;border-color:#561917;font-weight:700}
+html[dir=ltr] .study-hero h1,html[dir=ltr] .study-hero #study-author{text-align:left}
+.s-ar{line-height:1.65}

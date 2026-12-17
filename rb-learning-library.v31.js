@@ -130,6 +130,16 @@
       card.style.setProperty('flex-basis','min(100%, 22rem)');
       launch.append(rail);
     }
+    const booksCard=link('learn-through-books/','',false,'rbpl-course-feature rbpl-books-feature');
+    const booksArt=node('div','rbpl-course-art'), booksCover=node('img','');
+    booksCover.src='learn-through-books/book-art/20975.webp'; booksCover.alt='';
+    booksCover.width=600; booksCover.height=600; booksCover.loading='lazy'; booksCover.decoding='async';
+    const booksLevel=node('span','rbpl-course-level','B1–B2'); booksLevel.dir='ltr';
+    booksArt.append(booksCover,booksLevel);
+    const booksInfo=node('div','rbpl-course-details');
+    booksInfo.append(node('strong','rbpl-course-title',words('تعلّم عن طريق الكتب','Learn Through Books','বই পড়ে ইংরেজি শিখুন','किताबों के ज़रिए सीखें')),
+      node('p','rbpl-course-summary',words('١٠ كتب قصيرة مع أربعة رواة وقاموس للقراءة.','10 short books, four narrators and a reading glossary.','১০টি ছোট বই, চারজন বর্ণনাকারী ও শব্দার্থ।','10 छोटी किताबें, चार कथावाचक और शब्दार्थ।')));
+    booksCard.append(booksArt,booksInfo);launch.append(booksCard);
     const courseSubtitle=words('التعلّم الممنهج','Structured learning','পরিকল্পিত শিক্ষা','व्यवस्थित सीखना');
     const courseName='Robinho Story Method · '+courseSubtitle;
     const storyCourse = () => link('story-listening/#stories',courseName+' · A2–B2',false,'rbpl-text-link');
