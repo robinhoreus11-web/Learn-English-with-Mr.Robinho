@@ -4030,7 +4030,7 @@ V.path=async(...args)=>{
 <script defer src="rb-learning-library.v32.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=2"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
-V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=2';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
+V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=3';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
 if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');b.href='./';b.className='rb-beta-tag';b.textContent='🧪 نسخة تجريبية';b.title='اضغط للرجوع للموقع الأساسي';document.body.appendChild(b)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
 if(location.hash.startsWith('#admin')&&S.ready)render();

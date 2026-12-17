@@ -312,7 +312,7 @@
   /* ---------- insights (admin_site_insights): journey, each story, first page, time, latest visitors ---------- */
   const dur = (sec) => {
     const x = Math.max(0, Math.round(Number(sec) || 0));
-    if (x < 60) return `${x} ${T('ثانية', 'sec')}`;
+    if (x < 60) return T('أقل من دقيقة', 'under a minute');
     const m = Math.round(x / 60);
     return m < 60 ? `${m} ${T('دقيقة', 'min')}` : `${Math.floor(m / 60)}${T(' س ', 'h ')}${m % 60}${T(' د', 'm')}`;
   };
@@ -333,7 +333,8 @@
       ['🏁', T('كمّلوا قصة أو كتاب للآخر', 'Finished a story or a book'), F.finished],
       ['🔁', T('رجعوا يوم تاني', 'Came back another day'), F.returned]];
     const st = S.ins.stay || {};
-    const stay = Number(st.n || 0) ? `<div class="rba-stay"><span>⏱️ ${T('نص الزوار قعدوا أقل من', 'Half the visitors stayed under')} ${dur(st.median)}</span><span>${T('قعدوا أكتر من دقيقة:', 'Stayed over a minute:')} ${num(st.over1m)} ${T('من', 'of')} ${num(st.n)}</span><span>${T('أكتر من ٥ دقايق:', 'Over 5 minutes:')} ${num(st.over5m)}</span></div>` : '';
+    const stayN = Number(st.n || 0), long = Number(st.over1m || 0);
+    const stay = stayN ? `<div class="rba-stay"><span>⏱️ ${T('مشيوا في أقل من دقيقة:', 'Left within a minute:')} ${num(stayN - long)} ${T('من', 'of')} ${num(stayN)}</span><span>${T('قعدوا دقيقة أو أكتر:', 'Stayed a minute or more:')} ${num(long)}</span></div>` : '';
     return card(`🧭 ${T('رحلة الزوار', 'The visitor journey')} <small class="mut" style="font-weight:400;font-size:14px">${esc(period || '')}</small>`,
       `<ol class="rba-funnel">${rows.map(([i, l, v]) => { const n = Number(v || 0), p = all ? Math.round((n * 100) / all) : 0;
         return `<li><span class="rba-fi" aria-hidden="true">${i}</span><span class="rba-fl">${l}</span><span class="rba-fv"><b>${num(n)}</b><small>${p}%</small></span><span class="rba-fb" aria-hidden="true"><i style="width:${Math.max(n ? 2 : 0, p)}%"></i></span></li>`; }).join('')}</ol>${stay}`);
