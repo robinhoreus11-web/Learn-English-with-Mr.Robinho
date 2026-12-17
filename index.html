@@ -65,7 +65,7 @@
   }
  },{once:true});
 })();
-</script><script>(()=>{const h=location.hash,r=h.slice(1).split('/')[0].split('?')[0];const legacy=new Set(['auth','account','onboard','verify','ccert','cert','admin','community','member','events','call','ch','teams','join','newpass']);if(legacy.has(r)||/^#(?:access_token|refresh_token|type|error|error_code|error_description)=/.test(h)||new URLSearchParams(location.search).has('code')){const dest=new URL('account.html',location.href);if(r==='auth'&&h.startsWith('#auth/up'))dest.hash='#auth/in';else if(r==='account')dest.hash='#auth';else dest.hash=h;dest.search=location.search;location.replace(dest.href);}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</script><script>(()=>{const h=location.hash,r=h.slice(1).split('/')[0].split('?')[0];const legacy=new Set(['auth','account','onboard','verify','ccert','cert','community','member','events','call','ch','teams','join','newpass']);if(/^#(?:access_token|refresh_token|type|error|error_code|error_description)=/.test(h)){try{sessionStorage.setItem('rb_admin_link',h)}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#admin')}else if(legacy.has(r))history.replaceState(null,'',location.pathname+location.search+'#home');})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>@media (max-width:389px){#bnav a{font-size:10px;letter-spacing:-.2px;white-space:nowrap}}@media (max-width:340px){#bnav a{font-size:9px}}.rb-beta-tag{position:fixed;left:8px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#e2743c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}@media (min-width:821px){.rb-beta-tag{bottom:14px}}</style>
 <title>LEARN ENGLISH WITH Mr. ROBINHO — by Moataz Fathy El-Kady</title>
 <meta name="description" content="تعلّم الإنجليزية مجانًا مع Mr. Robinho. قصص مصوّرة، دروس A1–C2، فيديوهات وتمارين بدون تسجيل.">
 <meta name="theme-color" content="#f8f1e4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;600&family=Lalezar&family=Hind+Siliguri:wght@400;600&display=swap"><meta property="og:title" content="LEARN ENGLISH WITH Mr. ROBINHO"><meta property="og:description" content="Speak English with confidence, A1 to C2 · اتعلّم إنجليزي خطوة بخطوة · ধাপে ধাপে ইংরেজি শিখুন — free lessons, natural voices, speaking practice."><meta property="og:type" content="website"><meta property="og:url" content="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/"><meta property="og:image" content="og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn English with Mr. Robinho — English, Arabic and Bengali"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mr. Robinho">
@@ -868,7 +868,7 @@ function lessonExs(L,code){if(!L)return[];const base=[...(L.ex||[]),...(L.lis&&L
  const toks=a.trim().split(/\s+/);const ord=toks.map((w,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(strH(code+':'+i))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}if(ord.every((v,i)=>v===i))ord.reverse();
  const out=[...base,{t:'ord',text:a.trim(),w:ord.map(i=>toks[i])}];if(b)out.push({t:'dict',text:b.trim()});return out}
 function titleFor(code){if(code.startsWith('lib:')){const l=contentFor(code);return l?pick(l.title,l.title_en):code}const l=BYCODE.get(code);return l?l.en:code}
-const goalOf=l=>!XL()?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
+const goalOf=l=>LANG==='en'?'':!XL()?l.goal:String(l.code||'').startsWith('lib:')?(BN_C.L[l.code]?.title||''):(BN_C.goal[l.code]||'');
 function startLevel(){const lv=S.me?.level||ls.get('rb_guest_level','A1');return LEVELS.includes(lv)?lv:'A1'}
 function nextLesson(lv=startLevel(),exact=false){const from=LEVELS.indexOf(lv);const list=PATH.filter(l=>isReady(l.code)&&!S.done.has(l.code));return exact?(list.find(l=>l.level===lv)||null):(list.find(l=>LEVELS.indexOf(l.level)>=from)||list[0]||null)}
 
@@ -1145,16 +1145,17 @@ const ICO={path:'<path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="
  community:'<path d="M4 5h16v11H9l-5 4z"/>',events:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
  admin:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',auth:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2"/>'};
 const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
-const NAV=[['home'],['path'],['library'],['review'],['me']];
+const NAV=[['home'],['path'],['library'],['review'],['me'],['admin']];
+function rbOwner(){try{return localStorage.getItem('rb_admin')==='1'}catch{return false}}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 addEventListener('hashchange',render);
 function shell(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';bnFont();
- const r=S.route.split('/')[0]||'home';const nav=S.user?[...NAV,...(isStaff()?[['admin']]:[])]:[['home'],['library'],['auth']];
+ const r=S.route.split('/')[0]||'home';const nav=S.user?NAV:[['home'],['library'],['admin']];
  const current=k=>on(k)?' aria-current="'+(r===k?'page':'location')+'"':'';
  const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','episode','myday','diary','events','action','tone'].includes(r));
  $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}>${t(k)}</a>`).join('');
  $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}><i>${ico(k)}</i>${t(k)}</a>`).join('');
- $('#topR').innerHTML=`<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
+ $('#topR').innerHTML=`${rbOwner()?`<button class="tbtn ic" data-rb-crown title="${pick('لوحة الإدارة','Admin dashboard')}" aria-label="${pick('لوحة الإدارة','Admin dashboard')}">👑</button>`:''}<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 let rendering=false, renderAgain=false;
 async function render(){
  renderAgain=true;if(rendering)return;
@@ -1165,7 +1166,7 @@ async function render(){
    const sourceHash=location.hash;S.route=h;const [r,...a]=h.split('/');const main=$('#main');
    stopSpeech();saveUserCache();shell();scrollTo(0,0);
    main.setAttribute('aria-busy','true');
-   const unsupported=new Set(['admin','auth','community','events','call','ch','member','verify','cert','teams','join','newpass','tutor','talk']);
+   const unsupported=new Set(['auth','community','events','call','ch','member','verify','cert','teams','join','newpass','tutor','talk']);
    try{const fn=unsupported.has(r)?(['auth','newpass'].includes(r)?V.home:V.openUnavailable):(V[r||'home']||V.home);await fn(...a);if(location.hash===sourceHash){freeDecorate(r,a);if(r==='read'||r==='episode')window.rbStorySound?.view()}}
    catch(e){if(location.hash===sourceHash){console.error(e);set('<div class="card err" role="alert">'+esc(pick('الصفحة ما حمّلتش. ارجع للمكتبة وحاول تاني.','This page could not load. Return to the library and try again.'))+'</div>')}}
    finally{main.removeAttribute('aria-busy')}
@@ -3682,7 +3683,7 @@ const freeLearning=[
  ['write','writing','ورشة الكتابة','Writing studio','اقرأ نماذج واتدرّب تكتب قصتك.','Read examples and practise writing your own story.'],
  ['listen20','podcast','سماع يومي','Daily listening','تمرين تسمعه على مستواك.','A listening routine at your level.'],
  ['pairs','games','تدريب النطق','Pronunciation drills','قارن بين الأصوات القريبة.','Practise sounds that are easy to mix up.'],
- ['lib','courses','مهارات إضافية','More skills','تمارين ومسارات للتعلّم.','Explore more practice and learning paths.']
+ ['extra','courses','مهارات إضافية','More skills','تمارين ومسارات للتعلّم.','Explore more practice and learning paths.']
 ];
 function freeDecorate(r,a){
  const m=$('#main');
@@ -3769,7 +3770,7 @@ V.library=async()=>{
 };
 V.openUnavailable=()=>set(`<section class="card"><h1>${pick('النسخة المفتوحة للتعلّم','Open learning edition')}</h1><p>${pick('المجتمع والمكالمات والميزات اللي تحتاج حساب مش مربوطة بالنسخة دي. الدروس والقصص والفيديوهات والتمارين تقدر تستخدمها مباشرة.','Account-based community, calls and similar features are not connected to this edition. Lessons, stories, videos and exercises are open.')}</p><a class="btn pri" href="#library">${pick('افتح المكتبة الحرة','Open the library')}</a></section>`);
 V.me=()=>set(`<section class="card"><h1>${pick('تقدّمي على الجهاز ده','My progress on this device')}</h1><p>${pick('مش محتاج حساب. اختار المستوى المناسب ليك. لو مسحت بيانات المتصفح، تقدّمك المحلي هيتشال.','No account is needed. Choose your level. Clearing browser data removes local progress.')}</p><p>${pick('دروس مكتملة','Completed lessons')}: <b>${doneCount()}</b></p><div class="seg">${LEVELS.map(l=>`<button class="${l===startLevel()?'on':''}" data-free-level="${l}">${l}</button>`).join('')}</div><div class="row mt"><a class="btn pri" href="#path">${pick('افتح مساري','Open my path')}</a><a class="btn" href="#words">${pick('كلماتي المحفوظة','My saved words')}</a></div></section>`);
-V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند طلب التصحيح في «يومي بالإنجليزي» أو تشغيل التصحيح التلقائي، يُرسل النص الحالي لخدمة التصحيح عبر Cloudflare. تسجيل التدريب من الصفحة بيبقى على جهازك. لو اخترت تسجّل باختصار الآيفون المربوط بالموقع، بيتنقل التسجيل مؤقتًا عن طريق Cloudflare عشان تسمعه على الصفحة. عند تشغيل فيديو خارجي، يطبّق مزوّد الفيديو سياسته.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. If you request or enable automatic My Day feedback, the current text is sent to the feedback service through Cloudflare. Practice recorded on the page stays on your device. If you choose the linked iPhone shortcut, Cloudflare briefly relays its audio to the page for playback. External videos follow the provider’s policies.')}</p></section>`);
+V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند طلب التصحيح في «يومي بالإنجليزي» أو تشغيل التصحيح التلقائي، يُرسل النص الحالي لخدمة التصحيح عبر Cloudflare. تسجيل التدريب من الصفحة بيبقى على جهازك. لو اخترت تسجّل باختصار الآيفون المربوط بالموقع، بيتنقل التسجيل مؤقتًا عن طريق Cloudflare عشان تسمعه على الصفحة. عند تشغيل فيديو خارجي، يطبّق مزوّد الفيديو سياسته. بنعدّ الزيارات وأكتر حاجة بتتسمع برقم عشوائي للجهاز، من غير أسماء ولا إيميلات ولا عناوين IP.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. If you request or enable automatic My Day feedback, the current text is sent to the feedback service through Cloudflare. Practice recorded on the page stays on your device. If you choose the linked iPhone shortcut, Cloudflare briefly relays its audio to the page for playback. External videos follow the provider’s policies. We count visits and what is listened to with a random number for this device, without names, e-mails or IP addresses.')}</p></section>`);
 const oldSpeak=V.speak;
 V.speak=async(kind,id)=>{if(!kind){await oldSpeak();$('#main h1')?.nextElementSibling?.replaceChildren(pick('اختار موقفًا واتدرّب على الجمل بصوتك أو بالكتابة. ده تدريب ذاتي، مش محادثة ذكاء اصطناعي.','Choose a situation and practise the phrases aloud or in writing. This is self-guided, not a live AI conversation.'));return}if(kind==='m')return oldSpeak(kind,id);
 const D=await needLib(),sp=rpSpec(D,kind,id);if(!sp)return go('speak');
@@ -3816,7 +3817,7 @@ function unlockStoryAudio(){
 }
 function quietMusic(){
  const ctx=storyMusic.ctx,gain=storyMusic.gain;if(!ctx||!gain)return;
- const t=ctx.currentTime,level=speaking()?(storyMusic.voice ? .052 : 0):.22;
+ const t=ctx.currentTime,level=speaking()?(storyMusic.voice ? .034 : 0):.145;
  gain.gain.cancelScheduledValues(t);
  gain.gain.setTargetAtTime(level,t,.045);
 }
@@ -4023,7 +4024,13 @@ V.path=async(...args)=>{
  main.append(panel);
 };
 
-</script><p style="text-align:center;margin:16px 0 96px">
-<a href="account.html#auth" lang="ar">دخول أصحاب الحسابات الحالية والإدارة</a></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.js?v=everyday-home-1"></script><script defer src="rb-home-music.js?v=1"></script>
+</script><p style="text-align:center;margin:16px 0 96px"></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
+<script defer src="rb-learning-library.v31.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=1"></script>
+<script>/* «الإدارة»: the admin page loads only when it is opened */
+if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
+V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=1';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
+if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');b.href='./';b.className='rb-beta-tag';b.textContent='🧪 نسخة تجريبية';b.title='اضغط للرجوع للموقع الأساسي';document.body.appendChild(b)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
+if(location.hash.startsWith('#admin')&&S.ready)render();
+</script>
 </body></html>
