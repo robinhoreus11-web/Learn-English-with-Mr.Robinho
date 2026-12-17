@@ -187,7 +187,7 @@ async function arabicMeaning(english,signal){
  if(translatedMeanings.has(english))return translatedMeanings.get(english);
  const u=new URL('https://api.mymemory.translated.net/get');
  u.searchParams.set('q',english);
- u.searchParams.set('langpair','en|ar');
+ u.searchParams.set('langpair','en|'+((window.RBI18N&&['bn','hi'].indexOf(window.RBI18N.lang)>=0)?window.RBI18N.lang:'ar'));
  const res=await fetch(u.href,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
  if(!res.ok)throw Error('translation unavailable');
  const obj=await res.json();

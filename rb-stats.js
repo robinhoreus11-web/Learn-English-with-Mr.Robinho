@@ -171,5 +171,5 @@
     }
   }, 1000);
 
-  window.rbStats = { off, vid: () => vid };
+  window.rbStats = { off, vid: () => vid, view };
 })();

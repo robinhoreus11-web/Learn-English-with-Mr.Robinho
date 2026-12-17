@@ -184,11 +184,20 @@
     if ((lang === 'bn' || lang === 'hi') && window.RB_I18N_EN) EN = window.RB_I18N_EN;
     whenBody(start);
   }
+  // RB_I18N_OPTS.extra: more dictionary files for one section (they add to RB_I18N_DICT / RB_I18N_PATTERNS)
   function load() {
-    if (window.RB_I18N_DICT) { ready(); return; }
+    var extra = [].concat(opts.extra || []);
+    function next() {
+      if (!extra.length) { ready(); return; }
+      var x = document.createElement('script');
+      x.src = extra.shift();
+      x.onload = next; x.onerror = next;
+      (document.head || document.documentElement).appendChild(x);
+    }
+    if (window.RB_I18N_DICT) { next(); return; }
     var s = document.createElement('script');
-    s.src = base + 'rb-i18n-dict.v32.js?v=3';
-    s.onload = ready;
+    s.src = base + 'rb-i18n-dict.v32.js?v=4';
+    s.onload = next;
     s.onerror = function () { whenBody(markReady); };
     (document.head || document.documentElement).appendChild(s);
   }
