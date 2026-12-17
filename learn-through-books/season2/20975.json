@@ -1,0 +1,1005 @@
+{
+ "id": "20975",
+ "note": "Season 2 for 'Around the World with Nellie Bly' (Around the World in Seventy-Two Days, 1890, Project Gutenberg #20975). Pages 1-6 tell the trip; pages 7-12 are the woman behind it: her real name (Elizabeth Cochran, born 1864) and pen name, Ten Days in a Mad-House (1887), fame after the trip (board game, book), George Francis Train's 67 days later in 1890, marriage to Robert Seaman (1895) and running his company (patents, including a milk can), reporting from Europe in the First World War, her column helping children find homes, death in 1922. About 75 words a page like pages 1-6. B1.",
+ "pages": [
+  {
+   "en": "A Pen Name",
+   "ar": "اسم مستعار",
+   "text": "Nellie Bly was not her real name. She was born Elizabeth Cochran in Pennsylvania in 1864. When she started working for a newspaper in Pittsburgh, her editor gave her a pen name taken from a popular song. She soon became known for stories about working women, poor families and people that other reporters ignored. She wanted her readers to see problems that were easy to miss."
+  },
+  {
+   "en": "Ten Days Inside",
+   "ar": "عشرة أيام في الداخل",
+   "text": "Before her trip around the world, Nellie had already done something brave. In 1887, she pretended to be ill so that she could enter a hospital for women on an island in New York. She stayed for ten days and saw cold rooms, bad food and cruel treatment. Her reports shocked readers. Afterward, the city spent more money on care for patients, and many more people learned her name."
+  },
+  {
+   "en": "Everyone Knows Nellie",
+   "ar": "الجميع يعرف نيلي",
+   "text": "After the trip, Nellie was famous across the country. A board game called Round the World with Nellie Bly let children race around the world on paper. Songs and advertisements used her name and her face. She also wrote a book about her journey, and readers wanted to know every detail: what she packed, what she ate and how she felt on the long sea crossings."
+  },
+  {
+   "en": "A Record That Did Not Last",
+   "ar": "رقم قياسي لم يدم",
+   "text": "Records are made to be broken. Later in 1890, a businessman named George Francis Train went around the world in about sixty-seven days. Over the years, ships, trains and then planes made such trips faster and faster. Today a person can fly around the world in a few days. Still, Nellie's journey is remembered, because she did it first, and she did it alone with one small bag."
+  },
+  {
+   "en": "A Different Kind of Work",
+   "ar": "نوع مختلف من العمل",
+   "text": "In 1895, Nellie married Robert Seaman, a rich businessman who was much older than she was. After he died, she took over his company, which made steel cans and other products. She tried to make the factory better for its workers, and she received patents for new designs, including a milk can. Business was hard, however, and the company later ran into serious problems."
+  },
+  {
+   "en": "The Reporter Returns",
+   "ar": "عودة الصحفية",
+   "text": "When the First World War began in 1914, Nellie was in Europe, and she went back to reporting. She wrote about soldiers and about families caught in the war. Later, back in New York, she used her newspaper column to help children who needed homes. She died in 1922. Today she is remembered as a brave reporter who went where others would not go."
+  }
+ ],
+ "vocabulary": [
+  "born",
+  "pen",
+  "popular",
+  "ignored",
+  "miss",
+  "brave",
+  "pretended",
+  "hospital",
+  "island",
+  "cruel",
+  "treatment",
+  "shocked",
+  "patients",
+  "famous",
+  "board",
+  "advertisements",
+  "detail",
+  "packed",
+  "records",
+  "businessman",
+  "planes",
+  "married",
+  "company",
+  "factory",
+  "patents",
+  "designs",
+  "soldiers",
+  "column",
+  "remembered"
+ ],
+ "chunks": [
+  [
+   "become known for something",
+   "become famous because of something",
+   "يشتهر بشيء",
+   "The hotel became known for its breakfast.",
+   "She became known for her brave reports."
+  ],
+  [
+   "pretend to be",
+   "act as if something is true when it is not",
+   "يتظاهر بأنه",
+   "He pretended to be asleep.",
+   "Don't pretend to be busy."
+  ],
+  [
+   "records are made to be broken",
+   "every record will one day be beaten",
+   "الأرقام القياسية وُجدت لتُكسر",
+   "Don't worry: records are made to be broken.",
+   "He beat my time. Records are made to be broken!"
+  ],
+  [
+   "faster and faster",
+   "a little faster each time",
+   "أسرع فأسرع",
+   "The train went faster and faster.",
+   "Technology changes faster and faster."
+  ],
+  [
+   "take over",
+   "take control of something that someone else had",
+   "يتولّى المسؤولية",
+   "She took over the restaurant from her father.",
+   "Who will take over the night shift?"
+  ],
+  [
+   "run into problems",
+   "start to have difficulties",
+   "يواجه مشكلات",
+   "The project ran into problems.",
+   "We ran into problems with the booking."
+  ],
+  [
+   "go back to something",
+   "start doing something again",
+   "يعود إلى شيء",
+   "After the holiday, I went back to work.",
+   "She went back to studying English."
+  ],
+  [
+   "be remembered as",
+   "be thought of in a certain way after a long time",
+   "يُذكر بأنه",
+   "He is remembered as a kind teacher.",
+   "She will be remembered as a hero."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কোনো কিছুর জন্য পরিচিত হওয়া"
+  ],
+  [
+   "এমন ভান করা যেন"
+  ],
+  [
+   "রেকর্ড ভাঙার জন্যই তৈরি"
+  ],
+  [
+   "ক্রমেই আরও দ্রুত"
+  ],
+  [
+   "দায়িত্ব নিয়ে নেওয়া"
+  ],
+  [
+   "সমস্যায় পড়া"
+  ],
+  [
+   "আবার কোনো কিছুতে ফিরে যাওয়া"
+  ],
+  [
+   "কোনো পরিচয়ে স্মরণীয় হওয়া"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "किसी चीज़ के लिए मशहूर होना"
+  ],
+  [
+   "ऐसा दिखावा करना जैसे"
+  ],
+  [
+   "रिकॉर्ड टूटने के लिए ही बनते हैं"
+  ],
+  [
+   "और तेज़, और तेज़"
+  ],
+  [
+   "ज़िम्मेदारी सँभाल लेना"
+  ],
+  [
+   "मुश्किलों में पड़ना"
+  ],
+  [
+   "फिर से किसी काम पर लौटना"
+  ],
+  [
+   "किसी रूप में याद किया जाना"
+  ]
+ ],
+ "summary": [
+  "The Woman Behind the Trip",
+  "Nellie Bly was the pen name of Elizabeth Cochran, a reporter who wrote about people others ignored and who once pretended to be ill to report on a hospital. After her trip she became famous, but her record was soon beaten. She later ran a company, reported from Europe during the First World War and helped children find homes.",
+  "نيلي بلاي هو الاسم المستعار لإليزابيث كوكران، صحفية كتبت عن أناس تجاهلهم غيرها، وتظاهرت مرة بالمرض لتكتب عن مستشفى. بعد رحلتها أصبحت مشهورة، لكن رقمها القياسي كُسر سريعًا. ثم أدارت شركة، وكتبت تقارير من أوروبا خلال الحرب العالمية الأولى، وساعدت أطفالًا على إيجاد بيوت."
+ ],
+ "summary_bn": "নেলি ব্লাই ছিল এলিজাবেথ কোক্র্যানের ছদ্মনাম। তিনি এমন মানুষদের নিয়ে লিখতেন, যাদের অন্য সাংবাদিকেরা উপেক্ষা করত, আর একবার একটি হাসপাতাল নিয়ে লেখার জন্য অসুস্থতার ভান করেছিলেন। ভ্রমণের পর তিনি বিখ্যাত হন, কিন্তু তাঁর রেকর্ড শিগগিরই ভেঙে যায়। পরে তিনি একটি কোম্পানি চালান, প্রথম বিশ্বযুদ্ধের সময় ইউরোপ থেকে খবর পাঠান এবং শিশুদের ঘর খুঁজে পেতে সাহায্য করেন।",
+ "summary_hi": "नेली ब्लाई एलिज़ाबेथ कोक्रन का उपनाम था। वे ऐसे लोगों के बारे में लिखती थीं जिन्हें दूसरे पत्रकार अनदेखा करते थे, और एक बार एक अस्पताल पर रिपोर्ट के लिए बीमार होने का दिखावा किया। यात्रा के बाद वे मशहूर हो गईं, पर उनका रिकॉर्ड जल्द ही टूट गया। बाद में उन्होंने एक कंपनी चलाई, पहले विश्व युद्ध के दौरान यूरोप से रिपोर्टें भेजीं और बच्चों को घर दिलाने में मदद की।",
+ "chars": [
+  "Elizabeth Cochran",
+  "Behind the famous name is a brave, curious woman who keeps finding new ways to work and to help.",
+  "خلف الاسم المشهور امرأة شجاعة وفضولية لا تتوقف عن إيجاد طرق جديدة للعمل والمساعدة."
+ ],
+ "chars_bn": "বিখ্যাত নামের আড়ালে আছেন এক সাহসী, কৌতূহলী নারী, যিনি কাজ আর সাহায্যের নতুন নতুন পথ খুঁজে নেন।",
+ "chars_hi": "मशहूर नाम के पीछे एक बहादुर, जिज्ञासु औरत है, जो काम करने और मदद करने के नए रास्ते ढूँढती रहती है।",
+ "dictionary": {
+  "born": [
+   "وُلدت",
+   "bˈɔːɹn"
+  ],
+  "cochran": [
+   "كوكران، اسم عائلة نيلي الحقيقي",
+   "kˈɑːkɹən"
+  ],
+  "pennsylvania": [
+   "بنسلفانيا، ولاية أمريكية",
+   "pˌɛnsɪlvˈeɪniə"
+  ],
+  "started": [
+   "بدأت",
+   "stˈɑːɹɾᵻd"
+  ],
+  "working": [
+   "العمل",
+   "wˈɜːkɪŋ"
+  ],
+  "pittsburgh": [
+   "بيتسبرغ، مدينة أمريكية",
+   "pˈɪtsbɜːɡ"
+  ],
+  "pen": [
+   "قلم؛ pen name: اسم مستعار",
+   "pˈɛn"
+  ],
+  "taken": [
+   "مأخوذ",
+   "tˈeɪkən"
+  ],
+  "popular": [
+   "مشهور ومحبوب",
+   "pˈɑːpjʊlɚ"
+  ],
+  "song": [
+   "أغنية",
+   "sˈɔŋ"
+  ],
+  "known": [
+   "معروفة؛ become known for: تشتهر بـ",
+   "nˈoʊn"
+  ],
+  "stories": [
+   "قصص؛ تقارير صحفية",
+   "stˈɔːɹiz"
+  ],
+  "women": [
+   "نساء",
+   "wˈɪmɪn"
+  ],
+  "poor": [
+   "فقيرة",
+   "pˈʊɹ"
+  ],
+  "families": [
+   "عائلات",
+   "fˈæmɪliz"
+  ],
+  "reporters": [
+   "صحفيون",
+   "ɹᵻpˈɔːɹɾɚz"
+  ],
+  "ignored": [
+   "تجاهلوا",
+   "ɪɡnˈɔːɹd"
+  ],
+  "problems": [
+   "مشكلات",
+   "pɹˈɑːbləmz"
+  ],
+  "already": [
+   "بالفعل",
+   "ɔːlɹˈɛdi"
+  ],
+  "done": [
+   "فعلت",
+   "dˈʌn"
+  ],
+  "brave": [
+   "شجاع",
+   "bɹˈeɪv"
+  ],
+  "pretended": [
+   "تظاهرت",
+   "pɹɪtˈɛndᵻd"
+  ],
+  "ill": [
+   "مريضة",
+   "ˈɪl"
+  ],
+  "hospital": [
+   "مستشفى",
+   "hˈɑːspɪɾəl"
+  ],
+  "island": [
+   "جزيرة",
+   "ˈaɪlənd"
+  ],
+  "ten": [
+   "عشرة",
+   "tˈɛn"
+  ],
+  "rooms": [
+   "غرف",
+   "ɹˈuːmz"
+  ],
+  "bad": [
+   "سيئ",
+   "bˈæd"
+  ],
+  "cruel": [
+   "قاسٍ",
+   "kɹˈuːəl"
+  ],
+  "treatment": [
+   "معاملة",
+   "tɹˈiːtmənt"
+  ],
+  "reports": [
+   "تقارير",
+   "ɹᵻpˈɔːɹts"
+  ],
+  "shocked": [
+   "صدمت",
+   "ʃˈɑːkt"
+  ],
+  "afterward": [
+   "بعد ذلك",
+   "ˈæftɚwɚd"
+  ],
+  "money": [
+   "مال",
+   "mˈʌni"
+  ],
+  "patients": [
+   "المرضى",
+   "pˈeɪʃənts"
+  ],
+  "famous": [
+   "مشهورة",
+   "fˈeɪməs"
+  ],
+  "board": [
+   "لوح؛ board game: لعبة لوحية",
+   "bˈɔːɹd"
+  ],
+  "game": [
+   "لعبة",
+   "ɡˈeɪm"
+  ],
+  "round": [
+   "حول",
+   "ɹˈaʊnd"
+  ],
+  "children": [
+   "الأطفال",
+   "tʃˈɪldɹən"
+  ],
+  "paper": [
+   "ورق",
+   "pˈeɪpɚ"
+  ],
+  "songs": [
+   "أغانٍ",
+   "sˈɔŋz"
+  ],
+  "advertisements": [
+   "إعلانات",
+   "ˈædvɚtˌaɪzmənts"
+  ],
+  "used": [
+   "استخدمت",
+   "jˈuːzd"
+  ],
+  "face": [
+   "وجه",
+   "fˈeɪs"
+  ],
+  "detail": [
+   "تفصيلة",
+   "diːtˈeɪl"
+  ],
+  "packed": [
+   "حزمت (في الحقيبة)",
+   "pˈækt"
+  ],
+  "ate": [
+   "أكلت",
+   "ˈeɪt"
+  ],
+  "felt": [
+   "شعرت",
+   "fˈɛlt"
+  ],
+  "sea": [
+   "البحر",
+   "sˈiː"
+  ],
+  "crossings": [
+   "رحلات عبور",
+   "kɹˈɔsɪŋz"
+  ],
+  "records": [
+   "أرقام قياسية",
+   "ɹˈɛkɚdz"
+  ],
+  "broken": [
+   "تُكسر",
+   "bɹˈoʊkən"
+  ],
+  "businessman": [
+   "رجل أعمال",
+   "bˈɪznəsmən"
+  ],
+  "george": [
+   "جورج",
+   "dʒˈɔːɹdʒ"
+  ],
+  "francis": [
+   "فرانسيس",
+   "fɹˈænsɪs"
+  ],
+  "sixty-seven": [
+   "سبعة وستون",
+   "sˈɪkstisˈɛvən"
+  ],
+  "planes": [
+   "طائرات",
+   "plˈeɪnz"
+  ],
+  "such": [
+   "مثل هذه",
+   "sˈʌtʃ"
+  ],
+  "trips": [
+   "رحلات",
+   "tɹˈɪps"
+  ],
+  "today": [
+   "اليوم",
+   "tədˈeɪ"
+  ],
+  "fly": [
+   "يطير؛ يسافر بالطائرة",
+   "flˈaɪ"
+  ],
+  "remembered": [
+   "تُذكر",
+   "ɹᵻmˈɛmbɚd"
+  ],
+  "married": [
+   "تزوّجت",
+   "mˈæɹid"
+  ],
+  "seaman": [
+   "سيمان، اسم عائلة زوجها",
+   "sˈiːmən"
+  ],
+  "rich": [
+   "غني",
+   "ɹˈɪtʃ"
+  ],
+  "older": [
+   "أكبر سنًّا",
+   "ˈoʊldɚ"
+  ],
+  "which": [
+   "التي",
+   "wˈɪtʃ"
+  ],
+  "steel": [
+   "فولاذ",
+   "stˈiːl"
+  ],
+  "cans": [
+   "علب",
+   "kˈænz"
+  ],
+  "products": [
+   "منتجات",
+   "pɹˈɑːdʌkts"
+  ],
+  "factory": [
+   "مصنع",
+   "fˈæktɚɹi"
+  ],
+  "workers": [
+   "العمّال",
+   "wˈɜːkɚz"
+  ],
+  "received": [
+   "حصلت على",
+   "ɹᵻsˈiːvd"
+  ],
+  "patents": [
+   "براءات اختراع",
+   "pˈæʔnts"
+  ],
+  "designs": [
+   "تصميمات",
+   "dɪzˈaɪnz"
+  ],
+  "including": [
+   "منها",
+   "ɪŋklˈuːdɪŋ"
+  ],
+  "milk": [
+   "حليب",
+   "mˈɪlk"
+  ],
+  "business": [
+   "العمل التجاري",
+   "bˈɪznəs"
+  ],
+  "however": [
+   "لكن؛ ومع ذلك",
+   "haʊˈɛvɚ"
+  ],
+  "serious": [
+   "خطيرة",
+   "sˈɪɹiəs"
+  ],
+  "war": [
+   "حرب",
+   "wˈɔːɹ"
+  ],
+  "europe": [
+   "أوروبا",
+   "jˈʊɹɹəp"
+  ],
+  "reporting": [
+   "العمل الصحفي",
+   "ɹᵻpˈɔːɹɾɪŋ"
+  ],
+  "soldiers": [
+   "جنود",
+   "sˈoʊldʒɚz"
+  ],
+  "caught": [
+   "عالقة",
+   "kˈɔːt"
+  ],
+  "column": [
+   "عمود صحفي",
+   "kˈɑːlʌm"
+  ],
+  "homes": [
+   "بيوت",
+   "hˈoʊmz"
+  ],
+  "miss": [
+   "يفوت؛ لا يلاحظ",
+   "mˈɪs"
+  ],
+  "company": [
+   "شركة",
+   "kˈʌmpəni"
+  ]
+ },
+ "meanings_i18n": {
+  "وُلدت": [
+   "born",
+   "জন্মেছিলেন",
+   "पैदा हुईं"
+  ],
+  "كوكران، اسم عائلة نيلي الحقيقي": [
+   "Cochran, Nellie's real family name",
+   "কোক্র্যান, নেলির আসল পারিবারিক নাম",
+   "कोक्रन, नेली का असली पारिवारिक नाम"
+  ],
+  "بنسلفانيا، ولاية أمريكية": [
+   "Pennsylvania, a US state",
+   "পেনসিলভানিয়া, যুক্তরাষ্ট্রের অঙ্গরাজ্য",
+   "पेंसिल्वेनिया, अमेरिका का एक राज्य"
+  ],
+  "بدأت": [
+   "started",
+   "শুরু করলেন",
+   "शुरू किया"
+  ],
+  "العمل": [
+   "working",
+   "কাজ করা",
+   "काम करना"
+  ],
+  "بيتسبرغ، مدينة أمريكية": [
+   "Pittsburgh, a US city",
+   "পিটসবার্গ, যুক্তরাষ্ট্রের শহর",
+   "पिट्सबर्ग, अमेरिका का एक शहर"
+  ],
+  "قلم؛ pen name: اسم مستعار": [
+   "pen; pen name = a writer's made-up name",
+   "কলম; pen name = ছদ্মনাম",
+   "क़लम; pen name = उपनाम"
+  ],
+  "مأخوذ": [
+   "taken",
+   "নেওয়া",
+   "लिया गया"
+  ],
+  "مشهور ومحبوب": [
+   "popular",
+   "জনপ্রিয়",
+   "लोकप्रिय"
+  ],
+  "أغنية": [
+   "song",
+   "গান",
+   "गीत"
+  ],
+  "معروفة؛ become known for: تشتهر بـ": [
+   "known; become known for = become famous for",
+   "পরিচিত",
+   "मशहूर"
+  ],
+  "قصص؛ تقارير صحفية": [
+   "stories; news reports",
+   "প্রতিবেদন",
+   "ख़बरें; कहानियाँ"
+  ],
+  "نساء": [
+   "women",
+   "নারীরা",
+   "औरतें"
+  ],
+  "فقيرة": [
+   "poor",
+   "গরিব",
+   "ग़रीब"
+  ],
+  "عائلات": [
+   "families",
+   "পরিবারগুলো",
+   "परिवार"
+  ],
+  "صحفيون": [
+   "reporters",
+   "সাংবাদিকেরা",
+   "पत्रकार"
+  ],
+  "تجاهلوا": [
+   "ignored",
+   "উপেক্ষা করত",
+   "अनदेखा किया"
+  ],
+  "مشكلات": [
+   "problems",
+   "সমস্যা",
+   "समस्याएँ"
+  ],
+  "بالفعل": [
+   "already",
+   "ইতিমধ্যে",
+   "पहले ही"
+  ],
+  "فعلت": [
+   "done",
+   "করেছিলেন",
+   "किया था"
+  ],
+  "شجاع": [
+   "brave",
+   "সাহসী",
+   "बहादुर"
+  ],
+  "تظاهرت": [
+   "pretended",
+   "ভান করলেন",
+   "दिखावा किया"
+  ],
+  "مريضة": [
+   "ill",
+   "অসুস্থ",
+   "बीमार"
+  ],
+  "مستشفى": [
+   "hospital",
+   "হাসপাতাল",
+   "अस्पताल"
+  ],
+  "جزيرة": [
+   "island",
+   "দ্বীপ",
+   "द्वीप"
+  ],
+  "عشرة": [
+   "ten",
+   "দশ",
+   "दस"
+  ],
+  "غرف": [
+   "rooms",
+   "ঘর",
+   "कमरे"
+  ],
+  "سيئ": [
+   "bad",
+   "খারাপ",
+   "बुरा"
+  ],
+  "قاسٍ": [
+   "cruel",
+   "নিষ্ঠুর",
+   "क्रूर"
+  ],
+  "معاملة": [
+   "treatment",
+   "আচরণ",
+   "बर्ताव"
+  ],
+  "تقارير": [
+   "reports",
+   "প্রতিবেদন",
+   "रिपोर्टें"
+  ],
+  "صدمت": [
+   "shocked",
+   "হতবাক করল",
+   "झकझोर दिया"
+  ],
+  "بعد ذلك": [
+   "afterward",
+   "এরপর",
+   "उसके बाद"
+  ],
+  "مال": [
+   "money",
+   "টাকা",
+   "पैसा"
+  ],
+  "المرضى": [
+   "patients",
+   "রোগীরা",
+   "मरीज़"
+  ],
+  "مشهورة": [
+   "famous",
+   "বিখ্যাত",
+   "मशहूर"
+  ],
+  "لوح؛ board game: لعبة لوحية": [
+   "board; board game = a game played on a board",
+   "বোর্ড; board game = বোর্ড খেলা",
+   "बोर्ड; board game = बोर्ड वाला खेल"
+  ],
+  "لعبة": [
+   "game",
+   "খেলা",
+   "खेल"
+  ],
+  "حول": [
+   "round (around)",
+   "চারদিকে",
+   "के चारों ओर"
+  ],
+  "الأطفال": [
+   "children",
+   "শিশুরা",
+   "बच्चे"
+  ],
+  "ورق": [
+   "paper",
+   "কাগজ",
+   "काग़ज़"
+  ],
+  "أغانٍ": [
+   "songs",
+   "গান",
+   "गीत"
+  ],
+  "إعلانات": [
+   "advertisements",
+   "বিজ্ঞাপন",
+   "विज्ञापन"
+  ],
+  "استخدمت": [
+   "used",
+   "ব্যবহার করল",
+   "इस्तेमाल किया"
+  ],
+  "وجه": [
+   "face",
+   "মুখ",
+   "चेहरा"
+  ],
+  "تفصيلة": [
+   "detail",
+   "খুঁটিনাটি",
+   "ब्योरा"
+  ],
+  "حزمت (في الحقيبة)": [
+   "packed (in a bag)",
+   "গুছিয়ে নিয়েছিলেন",
+   "सामान बाँधा"
+  ],
+  "أكلت": [
+   "ate",
+   "খেয়েছিলেন",
+   "खाया"
+  ],
+  "شعرت": [
+   "felt",
+   "অনুভব করেছিলেন",
+   "महसूस किया"
+  ],
+  "البحر": [
+   "sea",
+   "সমুদ্র",
+   "समुद्र"
+  ],
+  "رحلات عبور": [
+   "crossings (trips across the sea)",
+   "পারাপার",
+   "सफ़र (पार करना)"
+  ],
+  "أرقام قياسية": [
+   "records",
+   "রেকর্ড",
+   "रिकॉर्ड"
+  ],
+  "تُكسر": [
+   "broken",
+   "ভাঙা",
+   "टूटना"
+  ],
+  "رجل أعمال": [
+   "businessman",
+   "ব্যবসায়ী",
+   "व्यापारी"
+  ],
+  "جورج": [
+   "George (a name)",
+   "জর্জ",
+   "जॉर्ज"
+  ],
+  "فرانسيس": [
+   "Francis (a name)",
+   "ফ্রান্সিস",
+   "फ़्रांसिस"
+  ],
+  "سبعة وستون": [
+   "sixty-seven",
+   "সাতষট্টি",
+   "सड़सठ"
+  ],
+  "طائرات": [
+   "planes",
+   "বিমান",
+   "हवाई जहाज़"
+  ],
+  "مثل هذه": [
+   "such",
+   "এমন",
+   "ऐसी"
+  ],
+  "رحلات": [
+   "trips",
+   "ভ্রমণ",
+   "यात्राएँ"
+  ],
+  "اليوم": [
+   "today",
+   "আজ",
+   "आज"
+  ],
+  "يطير؛ يسافر بالطائرة": [
+   "fly",
+   "বিমানে যাওয়া",
+   "उड़कर जाना"
+  ],
+  "تُذكر": [
+   "remembered",
+   "স্মরণ করা হয়",
+   "याद किया जाता है"
+  ],
+  "تزوّجت": [
+   "married",
+   "বিয়ে করলেন",
+   "शादी की"
+  ],
+  "سيمان، اسم عائلة زوجها": [
+   "Seaman, her husband's family name",
+   "সিম্যান, তাঁর স্বামীর পারিবারিক নাম",
+   "सीमैन, उनके पति का पारिवारिक नाम"
+  ],
+  "غني": [
+   "rich",
+   "ধনী",
+   "अमीर"
+  ],
+  "أكبر سنًّا": [
+   "older",
+   "বয়সে বড়",
+   "उम्र में बड़ा"
+  ],
+  "التي": [
+   "which",
+   "যা",
+   "जो"
+  ],
+  "فولاذ": [
+   "steel",
+   "ইস্পাত",
+   "इस्पात"
+  ],
+  "علب": [
+   "cans",
+   "ক্যান",
+   "डिब्बे"
+  ],
+  "منتجات": [
+   "products",
+   "পণ্য",
+   "उत्पाद"
+  ],
+  "مصنع": [
+   "factory",
+   "কারখানা",
+   "कारख़ाना"
+  ],
+  "العمّال": [
+   "workers",
+   "শ্রমিকেরা",
+   "मज़दूर"
+  ],
+  "حصلت على": [
+   "received",
+   "পেলেন",
+   "प्राप्त किए"
+  ],
+  "براءات اختراع": [
+   "patents",
+   "পেটেন্ট",
+   "पेटेंट"
+  ],
+  "تصميمات": [
+   "designs",
+   "নকশা",
+   "डिज़ाइन"
+  ],
+  "منها": [
+   "including",
+   "এর মধ্যে",
+   "जिनमें"
+  ],
+  "حليب": [
+   "milk",
+   "দুধ",
+   "दूध"
+  ],
+  "العمل التجاري": [
+   "business",
+   "ব্যবসা",
+   "कारोबार"
+  ],
+  "لكن؛ ومع ذلك": [
+   "however",
+   "তবে",
+   "हालाँकि"
+  ],
+  "خطيرة": [
+   "serious",
+   "গুরুতর",
+   "गंभीर"
+  ],
+  "حرب": [
+   "war",
+   "যুদ্ধ",
+   "युद्ध"
+  ],
+  "أوروبا": [
+   "Europe",
+   "ইউরোপ",
+   "यूरोप"
+  ],
+  "العمل الصحفي": [
+   "reporting",
+   "সংবাদ লেখা",
+   "रिपोर्टिंग"
+  ],
+  "جنود": [
+   "soldiers",
+   "সৈন্যরা",
+   "सैनिक"
+  ],
+  "عالقة": [
+   "caught",
+   "আটকে পড়া",
+   "फँसे हुए"
+  ],
+  "عمود صحفي": [
+   "column (in a newspaper)",
+   "কলাম",
+   "स्तंभ"
+  ],
+  "بيوت": [
+   "homes",
+   "ঘর",
+   "घर"
+  ],
+  "يفوت؛ لا يلاحظ": [
+   "miss; not notice",
+   "চোখ এড়িয়ে যাওয়া",
+   "नज़र से छूट जाना"
+  ],
+  "شركة": [
+   "company",
+   "কোম্পানি",
+   "कंपनी"
+  ]
+ }
+}
