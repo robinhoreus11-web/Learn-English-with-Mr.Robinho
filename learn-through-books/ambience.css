@@ -5,3 +5,6 @@
 .ambient-tools button[aria-pressed="true"]{border-color:#7b4458;background:#7b4458;color:white}
 .ambient-tools button:focus-visible{outline:2px solid #7b4458;outline-offset:2px}
 .ambient-message:not(:empty){margin:4px 0;text-align:center;color:#735741;font-size:.85rem}
+
+.ambient-tools{flex-direction:column;align-items:center;gap:4px}.ambient-volume{display:flex;align-items:center;gap:8px;font:600 .82rem system-ui,sans-serif;color:#735741}.ambient-volume input{width:min(220px,55vw);accent-color:#7b4458}
+[data-book-theme=dark] .ambient-volume{color:#d9c7b1}
