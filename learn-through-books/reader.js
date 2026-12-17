@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), edition=window.ActiveReadingEdition, base=window.bookData, data={pages:edition?.narrators.santa??base.pages,dictionary:{...(window.BookWordGlossary??{}),...base.dictionary,...(edition?.dictionary??{})}}, pages=data.pages, audio=$('voice'), seek=$('seek'), spread=$('spread');
+const $=id=>document.getElementById(id), edition=window.ActiveReadingEdition, base=window.bookData, data={pages:edition?.narrators.santa??base.pages,dictionary:{...(window.BookWordGlossary??{}),...(edition?Object.fromEntries(Object.entries(base.dictionary).filter(([,v])=>!/هنا:/.test(v[0]))):base.dictionary),...(edition?.dictionary??{})}}, pages=data.pages, audio=$('voice'), seek=$('seek'), spread=$('spread');
 const vocabulary=new Set(edition?edition.vocabulary:['lighthouse','sunset','harbor','lantern','flashed','dock','fisherman','guided']);
 const key='rb.books.preview.saved.v1'+(edition?'.'+edition.id:'');
 const voiceKey='rb.books.preview.narrator.v1', narrators=edition?.narrators??window.bookNarrators;
