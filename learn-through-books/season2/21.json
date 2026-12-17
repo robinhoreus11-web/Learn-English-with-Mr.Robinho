@@ -1,0 +1,769 @@
+{
+ "id": "21",
+ "note": "Season 2 for 'Small Things, Big Changes' (Aesop, Townsend translation, Project Gutenberg #21): three more fables retold in simple English, pages 7-12. Same style and level as pages 1-6 (B1). Merge after recording all four narrators.",
+ "pages": [
+  {
+   "en": "Singing All Summer",
+   "ar": "غناء طوال الصيف",
+   "text": "All summer, a grasshopper sang in the warm grass. Nearby, an ant worked from morning to night, carrying grain to her nest. \"Why do you work so hard?\" the grasshopper asked. \"Come and sing with me.\" The ant kept walking. \"I am saving food for the winter,\" she said. \"You should do the same.\""
+  },
+  {
+   "en": "When Winter Came",
+   "ar": "عندما جاء الشتاء",
+   "text": "The grasshopper only laughed and went on singing. Then the cold days came, and snow covered the fields. The hungry grasshopper knocked on the ant's door and asked for something to eat. \"You sang all summer,\" said the ant, \"so now you can see why I worked.\" Small efforts every day had kept her safe."
+  },
+  {
+   "en": "A Race Nobody Expected",
+   "ar": "سباق لم يتوقعه أحد",
+   "text": "A hare liked to laugh at a tortoise because he moved so slowly. One day the tortoise said, \"Let's have a race.\" The other animals laughed, but the race began. In a few seconds, the hare was far ahead. He was so sure of winning that he lay down under a tree for a short rest."
+  },
+  {
+   "en": "Slow and Steady",
+   "ar": "ببطء وثبات",
+   "text": "The hare fell fast asleep. Meanwhile, the tortoise kept going, one slow step after another, without stopping. When the hare finally woke up, he ran as fast as he could, but it was too late. The tortoise was already crossing the finish line. Slow and steady had won the race."
+  },
+  {
+   "en": "The Wind and the Sun",
+   "ar": "الريح والشمس",
+   "text": "One morning, the North Wind and the Sun argued about which of them was stronger. Below them, a traveler was walking along the road in a warm coat. \"Whoever makes him take off his coat is the stronger one,\" said the Sun. The Wind went first and blew as hard as he could."
+  },
+  {
+   "en": "Gentle Is Stronger",
+   "ar": "اللطف أقوى",
+   "text": "But the harder the Wind blew, the tighter the traveler held his coat. Then the Sun came out and shone warmly. Soon the traveler felt hot, and he took off his coat by himself. Like the ant's work, the tortoise's steps and the Sun's warmth, small and gentle things can bring big changes."
+  }
+ ],
+ "vocabulary": [
+  "grasshopper",
+  "grain",
+  "nest",
+  "saving",
+  "winter",
+  "snow",
+  "hungry",
+  "knocked",
+  "efforts",
+  "hare",
+  "tortoise",
+  "race",
+  "ahead",
+  "rest",
+  "asleep",
+  "meanwhile",
+  "steady",
+  "finish",
+  "traveler",
+  "coat",
+  "blew",
+  "tighter",
+  "shone",
+  "warmly",
+  "gentle"
+ ],
+ "chunks": [
+  [
+   "work hard",
+   "put a lot of effort into your work",
+   "يعمل بجد",
+   "She works hard every day.",
+   "If you work hard, you will pass the test."
+  ],
+  [
+   "save something for later",
+   "keep something so you can use it in the future",
+   "يحتفظ بشيء لوقت لاحق",
+   "I'm saving this cake for later.",
+   "Save some money for later."
+  ],
+  [
+   "go on doing something",
+   "continue doing something",
+   "يستمر في فعل شيء",
+   "He went on talking after the bell.",
+   "Please go on reading."
+  ],
+  [
+   "fall asleep",
+   "start sleeping",
+   "يغلبه النوم",
+   "I fell asleep on the sofa.",
+   "The baby fell asleep in the car."
+  ],
+  [
+   "as fast as you can",
+   "with all the speed you have",
+   "بأقصى سرعة ممكنة",
+   "Run as fast as you can!",
+   "She finished the work as fast as she could."
+  ],
+  [
+   "too late",
+   "after the right time has passed",
+   "بعد فوات الأوان",
+   "We got to the station too late.",
+   "It's never too late to learn English."
+  ],
+  [
+   "take something off",
+   "remove a piece of clothing",
+   "يخلع شيئًا من الملابس",
+   "Please take off your shoes.",
+   "He took off his jacket because it was hot."
+  ],
+  [
+   "slow and steady wins the race",
+   "being patient and careful is better than rushing",
+   "الصبر والثبات يوصلان إلى الهدف",
+   "Learn a little every day: slow and steady wins the race.",
+   "Don't rush the project. Slow and steady wins the race."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কঠোর পরিশ্রম করা"
+  ],
+  [
+   "পরে ব্যবহারের জন্য কিছু রেখে দেওয়া"
+  ],
+  [
+   "কিছু করতে থাকা"
+  ],
+  [
+   "ঘুমিয়ে পড়া"
+  ],
+  [
+   "যত দ্রুত সম্ভব"
+  ],
+  [
+   "অনেক দেরি হয়ে যাওয়া"
+  ],
+  [
+   "কিছু খুলে ফেলা (জামাকাপড়)"
+  ],
+  [
+   "ধীর ও স্থির হলেই জেতা যায়"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "मेहनत से काम करना"
+  ],
+  [
+   "किसी चीज़ को बाद के लिए बचाकर रखना"
+  ],
+  [
+   "कुछ करते रहना"
+  ],
+  [
+   "सो जाना"
+  ],
+  [
+   "जितनी तेज़ी से हो सके"
+  ],
+  [
+   "बहुत देर हो जाना"
+  ],
+  [
+   "कुछ उतारना (कपड़े)"
+  ],
+  [
+   "धीरे और लगातार चलने वाला जीतता है"
+  ]
+ ],
+ "summary": [
+  "Three More Small Things",
+  "An ant works all summer while a grasshopper sings, so only the ant has food in the winter. A slow tortoise beats a fast hare who stops to sleep. The Sun, not the strong Wind, makes a traveler take off his coat.",
+  "نملة تعمل طوال الصيف بينما يغني جندب، فلا يجد الطعام في الشتاء إلا النملة. وسلحفاة بطيئة تهزم أرنبًا سريعًا توقف لينام. والشمس، لا الريح القوية، هي التي تجعل مسافرًا يخلع معطفه."
+ ],
+ "summary_bn": "একটি পিঁপড়ে সারা গ্রীষ্ম কাজ করে, আর একটি ফড়িং গান গায়; তাই শীতে খাবার থাকে শুধু পিঁপড়ের কাছে। একটি ধীর কচ্ছপ ঘুমিয়ে পড়া দ্রুত খরগোশকে হারিয়ে দেয়। আর শক্তিশালী বাতাস নয়, সূর্যই একজন পথিককে কোট খুলতে বাধ্য করে।",
+ "summary_hi": "एक चींटी पूरी गर्मी काम करती है, जबकि एक टिड्डा गाता रहता है; इसलिए सर्दी में खाना सिर्फ़ चींटी के पास होता है। एक धीमा कछुआ सो जाने वाले तेज़ खरगोश को हरा देता है। और ताक़तवर हवा नहीं, सूरज एक यात्री से उसका कोट उतरवाता है।",
+ "chars": [
+  "The ant, the tortoise and the Sun",
+  "They win with patience, steady steps and warmth, not with speed or force.",
+  "ينتصرون بالصبر والخطوات الثابتة والدفء، لا بالسرعة أو القوة."
+ ],
+ "chars_bn": "তারা জেতে ধৈর্য, স্থির পদক্ষেপ আর উষ্ণতা দিয়ে, গতি বা জোর দিয়ে নয়।",
+ "chars_hi": "वे धैर्य, स्थिर क़दमों और गर्माहट से जीतते हैं, रफ़्तार या ज़ोर से नहीं।",
+ "title_bn": "ছয়টি ছোট উপকথা",
+ "title_hi": "छह छोटी दंतकथाएँ",
+ "dictionary": {
+  "summer": [
+   "الصيف",
+   "sˈʌmɚ"
+  ],
+  "grasshopper": [
+   "جندب",
+   "ɡɹˈæshɑːpɚ"
+  ],
+  "sang": [
+   "غنّى (ماضي sing)",
+   "sˈæŋ"
+  ],
+  "warm": [
+   "دافئ",
+   "wˈɔːɹm"
+  ],
+  "grass": [
+   "عشب",
+   "ɡɹˈæs"
+  ],
+  "nearby": [
+   "بالقرب",
+   "nɪɹbˈaɪ"
+  ],
+  "ant": [
+   "نملة",
+   "ˈænt"
+  ],
+  "carrying": [
+   "تحمل",
+   "kˈæɹiɪŋ"
+  ],
+  "grain": [
+   "حبوب",
+   "ɡɹˈeɪn"
+  ],
+  "nest": [
+   "عُش",
+   "nˈɛst"
+  ],
+  "sing": [
+   "يغنّي",
+   "sˈɪŋ"
+  ],
+  "walking": [
+   "تمشي",
+   "wˈɔːkɪŋ"
+  ],
+  "am": [
+   "أكون (مع I)",
+   "æm"
+  ],
+  "saving": [
+   "أدّخر؛ أحتفظ به لوقت لاحق",
+   "sˈeɪvɪŋ"
+  ],
+  "said": [
+   "قال",
+   "sˈɛd"
+  ],
+  "singing": [
+   "الغناء",
+   "sˈɪŋɪŋ"
+  ],
+  "days": [
+   "أيام",
+   "dˈeɪz"
+  ],
+  "snow": [
+   "ثلج",
+   "snˈoʊ"
+  ],
+  "fields": [
+   "حقول",
+   "fˈiːldz"
+  ],
+  "hungry": [
+   "جائع",
+   "hˈʌŋɡɹi"
+  ],
+  "knocked": [
+   "طرق على الباب",
+   "nˈɑːkt"
+  ],
+  "efforts": [
+   "جهود",
+   "ˈɛfɚts"
+  ],
+  "hare": [
+   "أرنب بري",
+   "hˈɛɹ"
+  ],
+  "liked": [
+   "كان يحب",
+   "lˈaɪkt"
+  ],
+  "laugh": [
+   "يضحك",
+   "lˈæf"
+  ],
+  "tortoise": [
+   "سلحفاة",
+   "tˈɔːɹɾəs"
+  ],
+  "race": [
+   "سباق",
+   "ɹˈeɪs"
+  ],
+  "seconds": [
+   "ثوانٍ",
+   "sˈɛkəndz"
+  ],
+  "ahead": [
+   "في المقدمة؛ أمام الآخرين",
+   "ɐhˈɛd"
+  ],
+  "sure": [
+   "متأكد",
+   "ʃˈʊɹ"
+  ],
+  "winning": [
+   "الفوز",
+   "wˈɪnɪŋ"
+  ],
+  "lay": [
+   "استلقى (ماضي lie)",
+   "lˈeɪ"
+  ],
+  "fell": [
+   "وقع؛ fell asleep: غلبه النوم",
+   "fˈɛl"
+  ],
+  "fast": [
+   "بسرعة؛ fast asleep: مستغرق في النوم",
+   "fˈæst"
+  ],
+  "asleep": [
+   "نائم",
+   "ɐslˈiːp"
+  ],
+  "meanwhile": [
+   "في هذه الأثناء",
+   "mˈiːnwaɪl"
+  ],
+  "going": [
+   "يواصل؛ kept going: استمر في السير",
+   "ɡˈoʊɪŋ"
+  ],
+  "slow": [
+   "بطيء",
+   "slˈoʊ"
+  ],
+  "stopping": [
+   "التوقف",
+   "stˈɑːpɪŋ"
+  ],
+  "late": [
+   "متأخر",
+   "lˈeɪt"
+  ],
+  "already": [
+   "بالفعل",
+   "ɔːlɹˈɛdi"
+  ],
+  "crossing": [
+   "يعبر",
+   "kɹˈɔsɪŋ"
+  ],
+  "finish": [
+   "النهاية؛ finish line: خط النهاية",
+   "fˈɪnɪʃ"
+  ],
+  "steady": [
+   "ثابت ومنتظم",
+   "stˈɛdi"
+  ],
+  "won": [
+   "فاز (ماضي win)",
+   "wˈʌn"
+  ],
+  "north": [
+   "الشمال؛ North Wind: ريح الشمال",
+   "nˈɔːɹθ"
+  ],
+  "sun": [
+   "الشمس",
+   "sˈʌn"
+  ],
+  "argued": [
+   "تجادلا",
+   "ˈɑːɹɡjuːd"
+  ],
+  "which": [
+   "أيّ؛ أيّهما",
+   "wˈɪtʃ"
+  ],
+  "stronger": [
+   "أقوى",
+   "stɹˈɔŋɡɚ"
+  ],
+  "coat": [
+   "معطف",
+   "kˈoʊt"
+  ],
+  "whoever": [
+   "أيًّا كان مَن",
+   "huːˈɛvɚ"
+  ],
+  "blew": [
+   "هبّت بقوة (ماضي blow)",
+   "blˈuː"
+  ],
+  "tighter": [
+   "بإحكام أكثر",
+   "tˈaɪɾɚ"
+  ],
+  "shone": [
+   "سطعت (ماضي shine)",
+   "ʃˈɑːn"
+  ],
+  "warmly": [
+   "بدفء",
+   "wˈɔːɹmli"
+  ],
+  "felt": [
+   "شعر",
+   "fˈɛlt"
+  ],
+  "himself": [
+   "بنفسه",
+   "hɪmsˈɛlf"
+  ],
+  "warmth": [
+   "الدفء",
+   "wˈɔːɹmθ"
+  ],
+  "gentle": [
+   "لطيف وهادئ",
+   "dʒˈɛntəl"
+  ],
+  "big": [
+   "كبير",
+   "bˈɪɡ"
+  ],
+  "winter": [
+   "الشتاء",
+   "wˈɪntɚ"
+  ],
+  "rest": [
+   "راحة قصيرة",
+   "ɹˈɛst"
+  ],
+  "traveler": [
+   "مسافر",
+   "tɹˈævəlɚ"
+  ]
+ },
+ "meanings_i18n": {
+  "الصيف": [
+   "summer",
+   "গ্রীষ্মকাল",
+   "गर्मी का मौसम"
+  ],
+  "جندب": [
+   "grasshopper",
+   "ফড়িং",
+   "टिड्डा"
+  ],
+  "غنّى (ماضي sing)": [
+   "sang (past of sing)",
+   "গান গাইল",
+   "गाया"
+  ],
+  "دافئ": [
+   "warm",
+   "উষ্ণ",
+   "गर्म"
+  ],
+  "عشب": [
+   "grass",
+   "ঘাস",
+   "घास"
+  ],
+  "بالقرب": [
+   "nearby",
+   "কাছেই",
+   "पास में"
+  ],
+  "نملة": [
+   "ant",
+   "পিঁপড়া",
+   "चींटी"
+  ],
+  "تحمل": [
+   "carrying",
+   "বহন করছে",
+   "उठाए हुए"
+  ],
+  "حبوب": [
+   "grain",
+   "শস্যদানা",
+   "अनाज"
+  ],
+  "عُش": [
+   "nest; an animal's home",
+   "বাসা",
+   "घोंसला; ठिकाना"
+  ],
+  "يغنّي": [
+   "to sing",
+   "গান গাওয়া",
+   "गाना"
+  ],
+  "تمشي": [
+   "walking",
+   "হাঁটছে",
+   "चल रही है"
+  ],
+  "أكون (مع I)": [
+   "am (with I)",
+   "(I-এর সাথে) am",
+   "हूँ (I के साथ)"
+  ],
+  "أدّخر؛ أحتفظ به لوقت لاحق": [
+   "saving; keeping for later",
+   "জমিয়ে রাখছি",
+   "बचाकर रख रही हूँ"
+  ],
+  "قال": [
+   "said",
+   "বলল",
+   "कहा"
+  ],
+  "الغناء": [
+   "singing",
+   "গান গাওয়া",
+   "गाना"
+  ],
+  "أيام": [
+   "days",
+   "দিনগুলো",
+   "दिन"
+  ],
+  "ثلج": [
+   "snow",
+   "তুষার",
+   "बर्फ़"
+  ],
+  "حقول": [
+   "fields",
+   "মাঠগুলো",
+   "खेत"
+  ],
+  "جائع": [
+   "hungry",
+   "ক্ষুধার্ত",
+   "भूखा"
+  ],
+  "طرق على الباب": [
+   "knocked on the door",
+   "দরজায় টোকা দিল",
+   "दरवाज़ा खटखटाया"
+  ],
+  "جهود": [
+   "efforts",
+   "প্রচেষ্টা",
+   "कोशिशें"
+  ],
+  "أرنب بري": [
+   "hare; a fast wild rabbit",
+   "খরগোশ",
+   "खरगोश"
+  ],
+  "كان يحب": [
+   "liked",
+   "পছন্দ করত",
+   "पसंद करता था"
+  ],
+  "يضحك": [
+   "to laugh",
+   "হাসা",
+   "हँसना"
+  ],
+  "سلحفاة": [
+   "tortoise",
+   "কচ্ছপ",
+   "कछुआ"
+  ],
+  "سباق": [
+   "race",
+   "দৌড় প্রতিযোগিতা",
+   "दौड़"
+  ],
+  "ثوانٍ": [
+   "seconds",
+   "সেকেন্ড",
+   "सेकंड"
+  ],
+  "في المقدمة؛ أمام الآخرين": [
+   "ahead; in front",
+   "সামনে",
+   "आगे"
+  ],
+  "متأكد": [
+   "sure",
+   "নিশ্চিত",
+   "पक्का"
+  ],
+  "الفوز": [
+   "winning",
+   "জেতা",
+   "जीतना"
+  ],
+  "استلقى (ماضي lie)": [
+   "lay down (past of lie)",
+   "শুয়ে পড়ল",
+   "लेट गया"
+  ],
+  "وقع؛ fell asleep: غلبه النوم": [
+   "fell; fell asleep = started sleeping",
+   "পড়ল; fell asleep = ঘুমিয়ে পড়ল",
+   "गिरा; fell asleep = सो गया"
+  ],
+  "بسرعة؛ fast asleep: مستغرق في النوم": [
+   "fast; fast asleep = deeply asleep",
+   "দ্রুত; fast asleep = গভীর ঘুমে",
+   "तेज़; fast asleep = गहरी नींद में"
+  ],
+  "نائم": [
+   "asleep",
+   "ঘুমন্ত",
+   "सोया हुआ"
+  ],
+  "في هذه الأثناء": [
+   "meanwhile; at the same time",
+   "এর মধ্যে",
+   "इस बीच"
+  ],
+  "يواصل؛ kept going: استمر في السير": [
+   "going; kept going = continued",
+   "চলা; kept going = চলতেই থাকল",
+   "जाना; kept going = चलता रहा"
+  ],
+  "بطيء": [
+   "slow",
+   "ধীর",
+   "धीमा"
+  ],
+  "التوقف": [
+   "stopping",
+   "থামা",
+   "रुकना"
+  ],
+  "متأخر": [
+   "late",
+   "দেরি",
+   "देर"
+  ],
+  "بالفعل": [
+   "already",
+   "ইতিমধ্যে",
+   "पहले ही"
+  ],
+  "يعبر": [
+   "crossing",
+   "পার হচ্ছে",
+   "पार कर रहा"
+  ],
+  "النهاية؛ finish line: خط النهاية": [
+   "finish; finish line = the end of a race",
+   "শেষ; finish line = দৌড়ের শেষ রেখা",
+   "अंत; finish line = दौड़ की आख़िरी रेखा"
+  ],
+  "ثابت ومنتظم": [
+   "steady; not stopping",
+   "স্থির; থামে না",
+   "लगातार; स्थिर"
+  ],
+  "فاز (ماضي win)": [
+   "won (past of win)",
+   "জিতল",
+   "जीता"
+  ],
+  "الشمال؛ North Wind: ريح الشمال": [
+   "north; North Wind = the wind from the north",
+   "উত্তর; North Wind = উত্তরের বাতাস",
+   "उत्तर; North Wind = उत्तरी हवा"
+  ],
+  "الشمس": [
+   "the sun",
+   "সূর্য",
+   "सूरज"
+  ],
+  "تجادلا": [
+   "argued",
+   "তর্ক করল",
+   "बहस की"
+  ],
+  "أيّ؛ أيّهما": [
+   "which",
+   "কোনটি",
+   "कौन-सा"
+  ],
+  "أقوى": [
+   "stronger",
+   "বেশি শক্তিশালী",
+   "ज़्यादा ताक़तवर"
+  ],
+  "معطف": [
+   "coat",
+   "কোট",
+   "कोट"
+  ],
+  "أيًّا كان مَن": [
+   "whoever",
+   "যে-ই",
+   "जो भी"
+  ],
+  "هبّت بقوة (ماضي blow)": [
+   "blew (past of blow)",
+   "জোরে বইল",
+   "ज़ोर से चली"
+  ],
+  "بإحكام أكثر": [
+   "tighter",
+   "আরও শক্ত করে",
+   "और कसकर"
+  ],
+  "سطعت (ماضي shine)": [
+   "shone (past of shine)",
+   "আলো ছড়াল",
+   "चमका"
+  ],
+  "بدفء": [
+   "warmly",
+   "উষ্ণভাবে",
+   "गर्मजोशी से"
+  ],
+  "شعر": [
+   "felt",
+   "অনুভব করল",
+   "महसूस किया"
+  ],
+  "بنفسه": [
+   "himself",
+   "নিজে নিজেই",
+   "ख़ुद"
+  ],
+  "الدفء": [
+   "warmth",
+   "উষ্ণতা",
+   "गर्माहट"
+  ],
+  "لطيف وهادئ": [
+   "gentle",
+   "কোমল",
+   "कोमल"
+  ],
+  "كبير": [
+   "big",
+   "বড়",
+   "बड़ा"
+  ],
+  "الشتاء": [
+   "winter",
+   "শীতকাল",
+   "सर्दी"
+  ],
+  "راحة قصيرة": [
+   "a short rest",
+   "বিশ্রাম",
+   "आराम"
+  ],
+  "مسافر": [
+   "traveler",
+   "ভ্রমণকারী",
+   "यात्री"
+  ]
+ }
+}
