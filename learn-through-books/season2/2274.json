@@ -1,0 +1,740 @@
+{
+ "id": "2274",
+ "note": "Season 2 for 'How to Live on 24 Hours a Day' (Arnold Bennett, 1908, Project Gutenberg #2274). Pages 7-12 turn the advice into practice, following the book: ninety minutes on three evenings a week (seven and a half hours), do not begin with too much, use the morning journey to concentrate on one short serious text (Bennett suggests Marcus Aurelius or Epictetus), read seriously in one chosen direction and think about it, and do not become a self-important bore about your plan. B1 like pages 1-6.",
+ "pages": [
+  {
+   "en": "Three Evenings a Week",
+   "ar": "ثلاث أمسيات في الأسبوع",
+   "text": "Bennett makes a practical suggestion. Choose three evenings a week and give ninety minutes to something that feeds your mind. That is only seven and a half hours, but he believes it can change the whole week, because those hours belong to you and not to your job."
+  },
+  {
+   "en": "Begin Small",
+   "ar": "ابدأ صغيرًا",
+   "text": "He warns against starting too big. If you promise yourself to study every night, you may give up after a week. It is better to begin with a small plan that you can really keep, and to make it bigger slowly when it has become a habit."
+  },
+  {
+   "en": "Thinking on the Way to Work",
+   "ar": "التفكير في الطريق إلى العمل",
+   "text": "Bennett suggests using the morning journey to concentrate. Before you leave home, choose one short, serious idea, perhaps a page of Marcus Aurelius, and think about it on the way. At first your mind will wander, but with practice you will learn to control it."
+  },
+  {
+   "en": "Reading with a Purpose",
+   "ar": "القراءة بهدف",
+   "text": "For the evenings, he recommends serious reading, but not reading at random. Choose one subject, one period or one writer, and stay with it for a while. Think about what you read and make short notes. One book understood well is worth more than ten books read quickly."
+  },
+  {
+   "en": "Don't Become a Bore",
+   "ar": "لا تصبح مملًّا",
+   "text": "Bennett also gives a funny warning. Someone who follows a new plan can become proud and talk about it all the time. Don't be that person, he says. Other people do not need to hear about your program. Just follow it quietly and enjoy what you learn."
+  },
+  {
+   "en": "Your Twenty-Four Hours",
+   "ar": "ساعاتك الأربع والعشرون",
+   "text": "The book is short, and its message is simple. You will never have more time than you have today. If you use even a small part of it to grow and to think, the rest of the day can feel richer too. The best time to start is tomorrow morning."
+  }
+ ],
+ "vocabulary": [
+  "practical",
+  "suggestion",
+  "evenings",
+  "ninety",
+  "feeds",
+  "belong",
+  "warns",
+  "promise",
+  "habit",
+  "concentrate",
+  "serious",
+  "perhaps",
+  "wander",
+  "control",
+  "recommends",
+  "random",
+  "subject",
+  "period",
+  "notes",
+  "worth",
+  "warning",
+  "proud",
+  "program",
+  "quietly",
+  "richer"
+ ],
+ "chunks": [
+  [
+   "make a suggestion",
+   "give an idea about what someone could do",
+   "يقدّم اقتراحًا",
+   "Can I make a suggestion?",
+   "The guest made a useful suggestion."
+  ],
+  [
+   "warn against something",
+   "tell someone that something is a bad idea",
+   "يحذّر من شيء",
+   "Doctors warn against eating too much sugar.",
+   "He warned against going out in the storm."
+  ],
+  [
+   "give up",
+   "stop trying",
+   "يستسلم؛ يتوقف عن المحاولة",
+   "Don't give up, you're almost there.",
+   "She gave up after one week."
+  ],
+  [
+   "at first",
+   "in the beginning",
+   "في البداية",
+   "At first the job was hard.",
+   "At first I didn't understand him."
+  ],
+  [
+   "at random",
+   "without a plan or order",
+   "عشوائيًا",
+   "He chose a book at random.",
+   "Don't press buttons at random."
+  ],
+  [
+   "be worth more than",
+   "have more value than",
+   "يساوي أكثر من",
+   "Good health is worth more than money.",
+   "One good friend is worth more than ten fans."
+  ],
+  [
+   "all the time",
+   "very often; always",
+   "طوال الوقت",
+   "He talks about football all the time.",
+   "The phone rings all the time."
+  ],
+  [
+   "the best time to",
+   "the most suitable moment to do something",
+   "أفضل وقت لـ",
+   "The best time to visit is spring.",
+   "The best time to start is now."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "পরামর্শ দেওয়া"
+  ],
+  [
+   "কোনো কিছুর বিরুদ্ধে সতর্ক করা"
+  ],
+  [
+   "হাল ছেড়ে দেওয়া"
+  ],
+  [
+   "প্রথমে"
+  ],
+  [
+   "এলোমেলোভাবে"
+  ],
+  [
+   "এর চেয়ে বেশি মূল্যবান"
+  ],
+  [
+   "সবসময়"
+  ],
+  [
+   "কিছু করার সবচেয়ে ভালো সময়"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "सुझाव देना"
+  ],
+  [
+   "किसी चीज़ से सावधान करना"
+  ],
+  [
+   "हार मान लेना"
+  ],
+  [
+   "शुरू में"
+  ],
+  [
+   "बेतरतीब ढंग से"
+  ],
+  [
+   "से ज़्यादा क़ीमती होना"
+  ],
+  [
+   "हर समय"
+  ],
+  [
+   "कुछ करने का सबसे अच्छा समय"
+  ]
+ ],
+ "summary": [
+  "Turning Advice into Practice",
+  "Bennett suggests ninety minutes on three evenings a week, a small plan to begin with, and a short serious idea to think about on the way to work. He recommends reading in one chosen direction, warns readers not to boast about their plan, and reminds them that today is all the time they have.",
+  "يقترح بينيت تسعين دقيقة في ثلاث أمسيات أسبوعيًا، وخطة صغيرة في البداية، وفكرة جادة قصيرة يتأملها القارئ في طريقه إلى العمل. ويوصي بالقراءة في اتجاه واحد مختار، ويحذّر من التفاخر بالخطة، ويذكّر بأن اليوم هو كل ما نملكه من وقت."
+ ],
+ "summary_bn": "বেনেট পরামর্শ দেন সপ্তাহে তিন সন্ধ্যায় নব্বই মিনিট, শুরুতে ছোট একটি পরিকল্পনা, আর কাজে যাওয়ার পথে ভাবার জন্য একটি ছোট গভীর ভাবনা। তিনি একটি বাছাই করা দিকে পড়ার কথা বলেন, পরিকল্পনা নিয়ে বড়াই না করতে সতর্ক করেন, আর মনে করিয়ে দেন যে আজকের দিনটাই আমাদের হাতে থাকা সময়।",
+ "summary_hi": "बेनेट हफ़्ते में तीन शामों को नब्बे मिनट, शुरुआत में एक छोटी योजना, और काम पर जाते समय सोचने के लिए एक छोटा गंभीर विचार सुझाते हैं। वे एक चुनी हुई दिशा में पढ़ने की सलाह देते हैं, अपनी योजना पर शेख़ी न बघारने की चेतावनी देते हैं, और याद दिलाते हैं कि आज ही हमारे पास का पूरा समय है।",
+ "chars": [
+  "The reader with a plan",
+  "Someone who wants more from life, learns to start small, keep going and stay modest about it.",
+  "قارئ يريد المزيد من حياته، فيتعلّم أن يبدأ صغيرًا ويستمر ويبقى متواضعًا."
+ ],
+ "chars_bn": "যে পাঠক জীবন থেকে আরও কিছু চান, তিনি শেখেন ছোট করে শুরু করতে, চালিয়ে যেতে আর বিনয়ী থাকতে।",
+ "chars_hi": "जो पाठक ज़िंदगी से कुछ ज़्यादा चाहता है, वह छोटे से शुरू करना, लगे रहना और विनम्र रहना सीखता है।",
+ "dictionary": {
+  "practical": [
+   "عملي",
+   "pɹˈæktɪkəl"
+  ],
+  "suggestion": [
+   "اقتراح",
+   "sədʒˈɛstʃən"
+  ],
+  "ninety": [
+   "تسعون",
+   "nˈaɪnti"
+  ],
+  "minutes": [
+   "دقائق",
+   "mˈɪnɪts"
+  ],
+  "feeds": [
+   "يغذّي",
+   "fˈiːdz"
+  ],
+  "seven": [
+   "سبعة",
+   "sˈɛvən"
+  ],
+  "half": [
+   "نصف",
+   "hˈæf"
+  ],
+  "believes": [
+   "يعتقد",
+   "bᵻlˈiːvz"
+  ],
+  "those": [
+   "تلك",
+   "ðˈoʊz"
+  ],
+  "belong": [
+   "تخصّ؛ ملك لـ",
+   "bᵻlˈɔŋ"
+  ],
+  "job": [
+   "وظيفة",
+   "dʒˈɑːb"
+  ],
+  "warns": [
+   "يحذّر",
+   "wˈɔːɹnz"
+  ],
+  "starting": [
+   "البدء",
+   "stˈɑːɹɾɪŋ"
+  ],
+  "big": [
+   "كبير",
+   "bˈɪɡ"
+  ],
+  "study": [
+   "يذاكر؛ يدرس",
+   "stˈʌdi"
+  ],
+  "begin": [
+   "يبدأ",
+   "bɪɡˈɪn"
+  ],
+  "really": [
+   "فعلًا",
+   "ɹˈiəli"
+  ],
+  "bigger": [
+   "أكبر",
+   "bˈɪɡɚ"
+  ],
+  "using": [
+   "استخدام",
+   "jˈuːzɪŋ"
+  ],
+  "concentrate": [
+   "يركّز",
+   "kˈɑːnsəntɹˌeɪt"
+  ],
+  "serious": [
+   "جادّ",
+   "sˈɪɹiəs"
+  ],
+  "perhaps": [
+   "ربما",
+   "pɚhˈæps"
+  ],
+  "page": [
+   "صفحة",
+   "pˈeɪdʒ"
+  ],
+  "marcus": [
+   "ماركوس",
+   "mˈɑːɹkəs"
+  ],
+  "aurelius": [
+   "أوريليوس، إمبراطور روماني وفيلسوف",
+   "ɔːɹˈiːlɪəs"
+  ],
+  "will": [
+   "سوف",
+   "wˈɪl"
+  ],
+  "wander": [
+   "يشرد",
+   "wˈɔndɚ"
+  ],
+  "learn": [
+   "يتعلّم",
+   "lˈɜːn"
+  ],
+  "recommends": [
+   "يوصي بـ",
+   "ɹˌɛkəmˈɛndz"
+  ],
+  "random": [
+   "عشوائي؛ at random: بلا ترتيب",
+   "ɹˈændəm"
+  ],
+  "subject": [
+   "موضوع",
+   "sˈʌbdʒɛkt"
+  ],
+  "period": [
+   "حقبة زمنية",
+   "pˈiəɹɪəd"
+  ],
+  "writer": [
+   "كاتب",
+   "ɹˈaɪɾɚ"
+  ],
+  "stay": [
+   "يبقى",
+   "stˈeɪ"
+  ],
+  "while": [
+   "فترة؛ for a while: لبعض الوقت",
+   "wˈaɪl"
+  ],
+  "notes": [
+   "ملاحظات",
+   "nˈoʊts"
+  ],
+  "understood": [
+   "مفهوم جيدًا",
+   "ˌʌndɚstˈʊd"
+  ],
+  "ten": [
+   "عشرة",
+   "tˈɛn"
+  ],
+  "funny": [
+   "طريف",
+   "fˈʌni"
+  ],
+  "follows": [
+   "يتّبع",
+   "fˈɑːloʊz"
+  ],
+  "proud": [
+   "متكبّر؛ فخور",
+   "pɹˈaʊd"
+  ],
+  "talk": [
+   "يتحدّث",
+   "tˈɔːk"
+  ],
+  "don't": [
+   "لا (للنهي)",
+   "dˈoʊnt"
+  ],
+  "person": [
+   "شخص",
+   "pˈɜːsən"
+  ],
+  "says": [
+   "يقول",
+   "sˈɛz"
+  ],
+  "hear": [
+   "يسمع",
+   "hˈɪɹ"
+  ],
+  "program": [
+   "برنامج",
+   "pɹˈoʊɡɹæm"
+  ],
+  "quietly": [
+   "بهدوء",
+   "kwˈaɪətli"
+  ],
+  "enjoy": [
+   "يستمتع بـ",
+   "ɛndʒˈɔɪ"
+  ],
+  "message": [
+   "رسالة",
+   "mˈɛsɪdʒ"
+  ],
+  "today": [
+   "اليوم",
+   "tədˈeɪ"
+  ],
+  "use": [
+   "يستخدم",
+   "jˈuːs"
+  ],
+  "grow": [
+   "ينمو",
+   "ɡɹˈoʊ"
+  ],
+  "feel": [
+   "يبدو؛ يشعر",
+   "fˈiːl"
+  ],
+  "richer": [
+   "أغنى",
+   "ɹˈɪtʃɚ"
+  ],
+  "best": [
+   "الأفضل",
+   "bˈɛst"
+  ],
+  "evenings": [
+   "أمسيات",
+   "ˈiːvnɪŋz"
+  ],
+  "promise": [
+   "يعد",
+   "pɹˈɑːmɪs"
+  ],
+  "habit": [
+   "عادة",
+   "hˈæbɪt"
+  ],
+  "control": [
+   "يتحكّم في",
+   "kəntɹˈoʊl"
+  ],
+  "worth": [
+   "يساوي؛ يستحق",
+   "wˈɜːθ"
+  ]
+ },
+ "meanings_i18n": {
+  "عملي": [
+   "practical",
+   "ব্যবহারিক",
+   "व्यावहारिक"
+  ],
+  "اقتراح": [
+   "suggestion",
+   "পরামর্শ",
+   "सुझाव"
+  ],
+  "تسعون": [
+   "ninety",
+   "নব্বই",
+   "नब्बे"
+  ],
+  "دقائق": [
+   "minutes",
+   "মিনিট",
+   "मिनट"
+  ],
+  "يغذّي": [
+   "feeds",
+   "পুষ্টি জোগায়",
+   "पोषण देता है"
+  ],
+  "سبعة": [
+   "seven",
+   "সাত",
+   "सात"
+  ],
+  "نصف": [
+   "half",
+   "অর্ধেক",
+   "आधा"
+  ],
+  "يعتقد": [
+   "believes",
+   "বিশ্বাস করেন",
+   "मानते हैं"
+  ],
+  "تلك": [
+   "those",
+   "সেগুলো",
+   "वे"
+  ],
+  "تخصّ؛ ملك لـ": [
+   "belong (to)",
+   "নিজের হওয়া",
+   "के होना"
+  ],
+  "وظيفة": [
+   "job",
+   "চাকরি",
+   "नौकरी"
+  ],
+  "يحذّر": [
+   "warns",
+   "সতর্ক করেন",
+   "चेतावनी देते हैं"
+  ],
+  "البدء": [
+   "starting",
+   "শুরু করা",
+   "शुरू करना"
+  ],
+  "كبير": [
+   "big",
+   "বড়",
+   "बड़ा"
+  ],
+  "يذاكر؛ يدرس": [
+   "study",
+   "পড়াশোনা করা",
+   "पढ़ाई करना"
+  ],
+  "يبدأ": [
+   "begin",
+   "শুরু করা",
+   "शुरू करना"
+  ],
+  "فعلًا": [
+   "really",
+   "সত্যিই",
+   "सच में"
+  ],
+  "أكبر": [
+   "bigger",
+   "আরও বড়",
+   "और बड़ा"
+  ],
+  "استخدام": [
+   "using",
+   "ব্যবহার করে",
+   "इस्तेमाल करना"
+  ],
+  "يركّز": [
+   "concentrate",
+   "মনোযোগ দেওয়া",
+   "ध्यान लगाना"
+  ],
+  "جادّ": [
+   "serious",
+   "গুরুত্বপূর্ণ; গভীর",
+   "गंभीर"
+  ],
+  "ربما": [
+   "perhaps",
+   "হয়তো",
+   "शायद"
+  ],
+  "صفحة": [
+   "page",
+   "পৃষ্ঠা",
+   "पन्ना"
+  ],
+  "ماركوس": [
+   "Marcus (a name)",
+   "মার্কাস",
+   "मार्कस"
+  ],
+  "أوريليوس، إمبراطور روماني وفيلسوف": [
+   "Aurelius, a Roman emperor and thinker",
+   "অরেলিয়াস, রোমান সম্রাট ও দার্শনিক",
+   "ऑरेलियस, रोमन सम्राट और दार्शनिक"
+  ],
+  "سوف": [
+   "will (future)",
+   "-বে (ভবিষ্যৎ)",
+   "-गा (भविष्य)"
+  ],
+  "يشرد": [
+   "wander; drift away",
+   "উদাস হওয়া",
+   "भटकना"
+  ],
+  "يتعلّم": [
+   "learn",
+   "শেখা",
+   "सीखना"
+  ],
+  "يوصي بـ": [
+   "recommends",
+   "সুপারিশ করেন",
+   "सलाह देते हैं"
+  ],
+  "عشوائي؛ at random: بلا ترتيب": [
+   "random; at random = without a plan",
+   "এলোমেলো",
+   "बेतरतीब"
+  ],
+  "موضوع": [
+   "subject",
+   "বিষয়",
+   "विषय"
+  ],
+  "حقبة زمنية": [
+   "period (of history)",
+   "যুগ",
+   "काल"
+  ],
+  "كاتب": [
+   "writer",
+   "লেখক",
+   "लेखक"
+  ],
+  "يبقى": [
+   "stay",
+   "থাকা",
+   "रहना"
+  ],
+  "فترة؛ for a while: لبعض الوقت": [
+   "while; for a while = for some time",
+   "সময়; for a while = কিছু সময়",
+   "समय; for a while = कुछ समय तक"
+  ],
+  "ملاحظات": [
+   "notes",
+   "নোট",
+   "नोट्स"
+  ],
+  "مفهوم جيدًا": [
+   "understood",
+   "বোঝা",
+   "समझी हुई"
+  ],
+  "عشرة": [
+   "ten",
+   "দশ",
+   "दस"
+  ],
+  "طريف": [
+   "funny",
+   "মজার",
+   "मज़ेदार"
+  ],
+  "يتّبع": [
+   "follows",
+   "মেনে চলে",
+   "पालन करता है"
+  ],
+  "متكبّر؛ فخور": [
+   "proud",
+   "অহংকারী",
+   "घमंडी"
+  ],
+  "يتحدّث": [
+   "talk",
+   "কথা বলা",
+   "बात करना"
+  ],
+  "لا (للنهي)": [
+   "don't",
+   "করো না",
+   "मत"
+  ],
+  "شخص": [
+   "person",
+   "ব্যক্তি",
+   "व्यक्ति"
+  ],
+  "يقول": [
+   "says",
+   "বলেন",
+   "कहते हैं"
+  ],
+  "يسمع": [
+   "hear",
+   "শোনা",
+   "सुनना"
+  ],
+  "برنامج": [
+   "program; plan",
+   "পরিকল্পনা",
+   "कार्यक्रम"
+  ],
+  "بهدوء": [
+   "quietly",
+   "চুপচাপ",
+   "चुपचाप"
+  ],
+  "يستمتع بـ": [
+   "enjoy",
+   "উপভোগ করা",
+   "आनंद लेना"
+  ],
+  "رسالة": [
+   "message",
+   "বার্তা",
+   "संदेश"
+  ],
+  "اليوم": [
+   "today",
+   "আজ",
+   "आज"
+  ],
+  "يستخدم": [
+   "use",
+   "ব্যবহার করা",
+   "इस्तेमाल करना"
+  ],
+  "ينمو": [
+   "grow",
+   "বেড়ে ওঠা",
+   "बढ़ना"
+  ],
+  "يبدو؛ يشعر": [
+   "feel",
+   "অনুভব হওয়া",
+   "महसूस होना"
+  ],
+  "أغنى": [
+   "richer",
+   "আরও সমৃদ্ধ",
+   "ज़्यादा समृद्ध"
+  ],
+  "الأفضل": [
+   "best",
+   "সবচেয়ে ভালো",
+   "सबसे अच्छा"
+  ],
+  "أمسيات": [
+   "evenings",
+   "সন্ধ্যাগুলো",
+   "शामें"
+  ],
+  "يعد": [
+   "promise",
+   "প্রতিশ্রুতি দেওয়া",
+   "वादा करना"
+  ],
+  "عادة": [
+   "habit",
+   "অভ্যাস",
+   "आदत"
+  ],
+  "يتحكّم في": [
+   "control",
+   "নিয়ন্ত্রণ করা",
+   "नियंत्रित करना"
+  ],
+  "يساوي؛ يستحق": [
+   "worth",
+   "মূল্য আছে",
+   "लायक़"
+  ]
+ }
+}
