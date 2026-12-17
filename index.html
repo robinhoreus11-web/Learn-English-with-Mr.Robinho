@@ -2718,7 +2718,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
   if(kind==='cq'||kind==='wq')return courseQuizAnswered(d.lq,box);const qs=kind==='read'?D.reading.texts.find(v=>v.id===id).q:kind==='pod'?D.listening.topics.find(v=>v.id===id).podcast.q:kind==='rep'?D.listening.topics.find(v=>v.id===id).report.q:D.listening.convos.find(v=>v.id===id).q;
   box.innerHTML=quizHtml(d.lq,qs);
   if(Object.keys(S.lq[d.lq]).length===qs.length&&S.user){const reason=kind==='read'?'reading':'listening';const ref=(kind==='read'?'':kind+':')+id;const p=await API.award(reason,ref);if(p)bump(p);const dc=(kind==='read'?'read:':'listen:')+id;const sc=Math.round(qs.filter((q,i)=>S.lq[d.lq][i]===q.c).length/qs.length*100);S.done.set(dc,sc);safe(()=>API.saveProgress(dc,sc));saveUserCache()}return}
- if('readall' in d){const x=window.RB_LIB.reading.texts.find(v=>v.id===r.split('/')[1]);el.disabled=true;await sayLines(x.paras,i=>$$('#paras .line').forEach((n,j)=>{n.classList.toggle('hl',j===i);if(j===i)n.scrollIntoView({block:'center',behavior:'smooth'})}),i=>$$('#paras .kt')[i],null,{directStory:!!x.scenes,stopOnError:!!x.scenes});el.disabled=false;return}
+ if('readall' in d){const x=window.RB_LIB.reading.texts.find(v=>v.id===r.split('/')[1]);el.disabled=true;let rbLast=-1;await sayLines(x.paras,i=>(rbLast=i,$$('#paras .line')).forEach((n,j)=>{n.classList.toggle('hl',j===i);if(j===i)n.scrollIntoView({block:'center',behavior:'smooth'})}),i=>$$('#paras .kt')[i],null,{directStory:!!x.scenes,stopOnError:!!x.scenes});el.disabled=false;if(rbLast>=x.paras.length-1)window.rbStats?.done?.();return}
  if(d.playlines){const box=$('#'+d.playlines),hotel=d.playlines==='tpdlg'&&hotelDialogueId();if(hotel&&VC.rec)return playHotelDialogue(hotel,$$('.line',box),el);const lines=$$('.line',box).map(n=>n.querySelector('[data-say]').dataset.say);el.disabled=true;await sayLines(lines,i=>$$('.line',box).forEach((n,j)=>n.classList.toggle('hl',j===i)),i=>$$('.line',box)[i]&&$$('.line',box)[i].querySelector('.kt'));el.disabled=false;return}
  if('rpmic' in d||'livemic' in d){const [,k,i]=r.split('/');const sp=rpSpec(window.RB_LIB,k,i);return micToggle(el,tx=>{if(tx)rpSend(k+':'+i,sp,tx)},{keep:'livemic' in d,auto:'livemic' in d,silence:'livemic' in d?2000:2500,max:45,onState:st=>{S.liveState=st==='rec'?'rec':st==='busy'?'busy':'idle';const l=$('#liveStat');if(l)l.textContent=liveLabel()}})}
  if(d.rpend)return rpEnd(d.rpend);
@@ -4027,10 +4027,10 @@ V.path=async(...args)=>{
 };
 
 </script><p style="text-align:center;margin:16px 0 96px"></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.v31.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=1"></script>
+<script defer src="rb-learning-library.v31.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=2"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
-V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=1';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
+V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=2';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
 if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');b.href='./';b.className='rb-beta-tag';b.textContent='🧪 نسخة تجريبية';b.title='اضغط للرجوع للموقع الأساسي';document.body.appendChild(b)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
 if(location.hash.startsWith('#admin')&&S.ready)render();

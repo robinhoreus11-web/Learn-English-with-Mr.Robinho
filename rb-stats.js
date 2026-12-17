@@ -28,7 +28,10 @@
   };
   const seg = () => route().split('/')[0];
   const pathKey = () => page() + (seg() ? '#' + seg() : '');
+  const books = () => /^\/learn-through-books\/?$/.test(page());
   const routeItem = () => {
+    if (books()) { const b = new URLSearchParams(location.search).get('book'); return 'learn-through-books/' + (b && /^[\w-]{1,60}$/.test(b) ? b : 'harbor'); }
+    if (/^\/learn-through-books\//.test(page())) return null;
     const r = route().split('/').filter(Boolean);
     if (r.length > 1) return r.slice(0, 2).join('/');
     const book = spa() ? null : new URLSearchParams(location.search).get('book');   // novels: ?book=…
@@ -85,7 +88,7 @@
       .catch(() => { fails++; });
   };
   const titleNow = () => {
-    const el = document.querySelector('#book-title, #track-title') || document.querySelector('#main h1, main h1, h1');
+    const el = document.querySelector('#book-title, #track-title, .cover-copy h2') || document.querySelector('#main h1, main h1, h1');
     const t = (el?.textContent || document.title || '').replace(/\s+/g, ' ').trim();
     return t.slice(0, 160) || null;
   };
@@ -116,7 +119,7 @@
   document.addEventListener('visibilitychange', ping);
 
   /* listening: 8 seconds or more of a story, episode, lesson or podcast counts as one listen (background music never counts) */
-  const MUSIC = /carefree|rb-music-/;
+  const MUSIC = /carefree|rb-music-|ambience\//;
   const active = new Set(), watched = new WeakSet();
   const watch = (el) => {
     if (!el || watched.has(el)) return;
@@ -150,7 +153,7 @@
     }
     return null;
   };
-  const playItem = () => (spa() ? (routeItem() || seg() || 'home') : (srcItem() || page().replace(/^\//, '')));
+  const playItem = () => (spa() ? (routeItem() || seg() || 'home') : books() ? routeItem() : (srcItem() || page().replace(/^\//, '')));
   const heard = new Map(), counted = new Map();
   setInterval(() => {
     let on = false;
@@ -171,5 +174,17 @@
     }
   }, 1000);
 
-  window.rbStats = { off, vid: () => vid, view };
+  /* finished: a story read aloud to its last line, or a book's last page heard to the end */
+  const done = (item, title) => {
+    const it = item || routeItem();
+    if (!it || Date.now() - (counted.get('done:' + it) || 0) < 600000) return;
+    counted.set('done:' + it, Date.now());
+    send('site_track', { p_vid: vid, p_kind: 'done', p_path: pathKey(), p_item: it, p_title: title || titleNow(),
+      p_lang: lang(), p_device: device, p_ref: null, p_tz: zone });
+  };
+  if (books()) document.addEventListener('ended', (e) => {
+    if (e.target && e.target.id === 'voice' && document.getElementById('next')?.disabled) done();
+  }, true);
+
+  window.rbStats = { off, vid: () => vid, view, done };
 })();

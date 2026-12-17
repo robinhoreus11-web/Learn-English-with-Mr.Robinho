@@ -83,6 +83,25 @@
 .rba-foot a{color:var(--pri);font-weight:600}
 .rba-err{border-color:var(--bad)!important}
 .rba-skel{color:var(--mut);text-align:center;padding:40px 10px}
+
+.rba-funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rba-funnel li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center}
+.rba-fi{grid-row:1/3;font-size:20px;text-align:center}.rba-fl{font-weight:600;font-size:15px;min-width:0}
+.rba-fb{grid-column:2/3;display:block;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin-top:4px}
+.rba-fb i{display:block;height:100%;border-radius:5px;background:var(--rbm)}
+.rba-fv{grid-row:1/3;grid-column:3;text-align:end;font-variant-numeric:tabular-nums}.rba-fv b{font-size:20px;display:block;line-height:1.1}.rba-fv small{color:var(--mut);font-size:12px}
+.rba-stay{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rba-stay span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.rba-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rba-items li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:7px}
+.rba-items li:last-child{border-bottom:0}.rba-items .tt{display:flex;gap:6px;align-items:center;min-width:0;flex:1}
+.rba-items .tt a,.rba-items .tt span.l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.rba-3{display:flex;gap:10px;flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}.rba-3 span{min-width:38px;text-align:end;white-space:nowrap}.rba-3 .z{opacity:.35}
+.rba-who{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rba-who>li{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rba-wh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;font-weight:600}.rba-wh .mut{font-weight:400}
+.rba-steps{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+.rba-steps span{font-size:12.5px;border-radius:8px;padding:2px 8px;background:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rba-steps span.p{background:var(--rbm-soft)}.rba-steps span.d{background:#e2743c33}.rba-steps i{font-style:normal;color:var(--mut);font-size:12px}
 `;
     document.head.appendChild(css);
   }
@@ -149,7 +168,8 @@
     diary: ['يومي بالإنجليزي', 'My day'], action: ['تدريب الشغل', 'Work practice'], tone: ['النبرة', 'Tone'], ms: ['قصص قصيرة', 'Mini stories'],
     admin: ['الإدارة', 'Admin'], privacy: ['الخصوصية', 'Privacy'], terms: ['الشروط', 'Terms'], lib: ['المكتبة', 'Library'] };
   const PAGES = { '/novels/': ['الروايات', 'Novels'], '/novels/sources': ['مصادر الروايات', 'Novel sources'], '/story-listening/': ['دروس الحكايات', 'Story lessons'],
-    '/rb-shadowing': ['الشادووينج', 'Shadowing'], '/rb-first-visit': ['ابدأ من هنا', 'Start here'], '/robinho-guide': ['شرح المنصة', 'Guide video'] };
+    '/rb-shadowing': ['الشادووينج', 'Shadowing'], '/rb-first-visit': ['ابدأ من هنا', 'Start here'], '/robinho-guide': ['شرح المنصة', 'Guide video'],
+    '/learn-through-books/': ['الكتب', 'Books'], '/learn-through-books/study': ['شرح الكتاب', 'Book guide'] };
   const sectionName = (path) => {
     let p = String(path || ''), beta = false;
     if (/^\/beta(#|$)/.test(p)) { beta = true; p = '/' + p.slice(5); }
@@ -161,13 +181,14 @@
     listen20: ['سماع يومي', 'Daily'], novels: ['رواية', 'Novel'], 'story-listening': ['حكاية', 'Story lesson'], 'rb-shadowing': ['شادووينج', 'Shadowing'],
     'rb-first-visit': ['أول تمرين', 'First try'], extra: ['كورس', 'Course'], tlisten: ['مواضيع', 'Topics'], tsub: ['مواضيع', 'Topics'],
     topic: ['مواضيع', 'Topics'], video: ['فيديو', 'Video'], speak: ['محادثة', 'Speaking'], pairs: ['نطق', 'Sounds'], diary: ['يومي', 'My day'],
-    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'] };
+    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'], 'learn-through-books': ['كتاب', 'Book'] };
   const kindOf = (item) => { const k = KINDS[String(item || '').split('/')[0]]; return k ? T(k[0], k[1]) : ''; };
   const hrefOf = (item) => {
     const s = String(item || '');
     if (!/^[\w.\/-]{1,160}$/.test(s)) return null;
     const k = s.split('/')[0];
     if (k === 'novels') { const book = s.split('/')[1]; return book ? 'novels/?book=' + encodeURIComponent(book) : 'novels/'; }
+    if (k === 'learn-through-books') { const b = s.split('/')[1]; return b && b !== 'harbor' ? 'learn-through-books/?book=' + encodeURIComponent(b) : 'learn-through-books/'; }
     if (k === 'story-listening') return 'story-listening/';
     if (['rb-shadowing', 'rb-first-visit', 'robinho-guide'].includes(k)) return k + '.html';
     return '#' + s;
@@ -287,6 +308,68 @@
   const card = (title, body, extra = '') => `<section class="card rba-card"${extra}><div class="rba-ch"><h2>${title}</h2></div>${body}</section>`;
   const seg = (name, items, cur) => `<div class="seg" role="group">${items.map(([k, l]) => `<button type="button" class="${String(cur) === String(k) ? 'on' : ''}" aria-pressed="${String(cur) === String(k)}" data-rba-${name}="${k}">${l}</button>`).join('')}</div>`;
 
+
+  /* ---------- insights (admin_site_insights): journey, each story, first page, time, latest visitors ---------- */
+  const dur = (sec) => {
+    const x = Math.max(0, Math.round(Number(sec) || 0));
+    if (x < 60) return `${x} ${T('ثانية', 'sec')}`;
+    const m = Math.round(x / 60);
+    return m < 60 ? `${m} ${T('دقيقة', 'min')}` : `${Math.floor(m / 60)}${T(' س ', 'h ')}${m % 60}${T(' د', 'm')}`;
+  };
+  const zoneName = (tz) => { const z = ZONES[tz]; return z ? `${z[2]} ${T(z[0], z[1])}` : tz ? String(tz).split('/').pop().replace(/_/g, ' ') : T('غير معروف', 'Unknown'); };
+  const clock = (iso) => {
+    const d = new Date(iso), today = new Date();
+    const t = d.toLocaleTimeString(isAr() ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === today.toDateString() ? t : `${d.toLocaleDateString(isAr() ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })} ${t}`;
+  };
+  function insTop(period) {
+    const F = S.ins && S.ins.funnel;
+    if (!F) return '';
+    const all = Number(F.visitors || 0);
+    const rows = [['👋', T('دخلوا الموقع', 'Came to the site'), F.visitors],
+      ['🧭', T('فتحوا حاجة غير الرئيسية', 'Opened more than the home page'), F.explored],
+      ['📖', T('فتحوا قصة أو درس أو كتاب', 'Opened a story, lesson or book'), F.opened],
+      ['🎧', T('سمعوا ٨ ثواني أو أكتر', 'Listened 8 seconds or more'), F.played],
+      ['🏁', T('كمّلوا قصة أو كتاب للآخر', 'Finished a story or a book'), F.finished],
+      ['🔁', T('رجعوا يوم تاني', 'Came back another day'), F.returned]];
+    const st = S.ins.stay || {};
+    const stay = Number(st.n || 0) ? `<div class="rba-stay"><span>⏱️ ${T('نص الزوار قعدوا أقل من', 'Half the visitors stayed under')} ${dur(st.median)}</span><span>${T('قعدوا أكتر من دقيقة:', 'Stayed over a minute:')} ${num(st.over1m)} ${T('من', 'of')} ${num(st.n)}</span><span>${T('أكتر من ٥ دقايق:', 'Over 5 minutes:')} ${num(st.over5m)}</span></div>` : '';
+    return card(`🧭 ${T('رحلة الزوار', 'The visitor journey')} <small class="mut" style="font-weight:400;font-size:14px">${esc(period || '')}</small>`,
+      `<ol class="rba-funnel">${rows.map(([i, l, v]) => { const n = Number(v || 0), p = all ? Math.round((n * 100) / all) : 0;
+        return `<li><span class="rba-fi" aria-hidden="true">${i}</span><span class="rba-fl">${l}</span><span class="rba-fv"><b>${num(n)}</b><small>${p}%</small></span><span class="rba-fb" aria-hidden="true"><i style="width:${Math.max(n ? 2 : 0, p)}%"></i></span></li>`; }).join('')}</ol>${stay}`);
+  }
+  function insCards() {
+    if (!S.ins) return '';
+    const items = (S.ins.items || []).filter((r) => r.item);
+    const z = (v) => (Number(v || 0) ? '' : ' class="z"');
+    const table = items.length ? `<ol class="rba-items">${items.map((r) => {
+      const href = hrefOf(r.item), chip = kindOf(r.item), name = esc(r.title || pretty(r.item));
+      return `<li><span class="tt">${chip ? `<span class="rba-chip">${esc(chip)}</span>` : ''}${href ? `<a href="${esc(href)}" dir="auto">${name}</a>` : `<span class="l" dir="auto">${name}</span>`}</span><span class="rba-3"><span${z(r.opened)} title="${T('فتحوها', 'opened')}">👀 ${num(r.opened)}</span><span${z(r.played)} title="${T('سمعوها', 'listened')}">🎧 ${num(r.played)}</span><span${z(r.finished)} title="${T('كمّلوها', 'finished')}">🏁 ${num(r.finished)}</span></span></li>`;
+    }).join('')}</ol><p class="mut xs" style="margin:8px 0 0">👀 ${T('فتحوها', 'opened')} · 🎧 ${T('سمعوها', 'listened')} · 🏁 ${T('كمّلوها للآخر (بيتحسب من دلوقتي)', 'finished (counted from now on)')} — ${T('بعدد الأشخاص', 'number of people')}</p>` : list([], {});
+    const landings = list(S.ins.landings, { label: (r) => (r.item ? r.title || pretty(r.item) : sectionName(r.sec)), value: (r) => r.people,
+      sub: () => T('شخص', 'people'), href: (r) => (r.item ? hrefOf(r.item) : null), chip: (r) => (r.item ? kindOf(r.item) : '') });
+    return card(`📚 ${T('كل قصة ودرس وكتاب', 'Each story, lesson and book')}`, table) +
+      card(`🚪 ${T('أول صفحة دخلوا عليها (الزوار الجداد)', 'First page they landed on (new visitors)')}`, landings);
+  }
+  function insRecent() {
+    const R = S.ins && S.ins.recent;
+    if (!R || !R.length) return '';
+    const DEV = { m: '📱', t: '📲', d: '💻' };
+    const step = (x) => {
+      const name = x.i ? x.t || pretty(x.i) : sectionName(x.p);
+      if (x.k === 'play') return `<span class="p" dir="auto">🎧 ${esc(name)}</span>`;
+      if (x.k === 'done') return `<span class="d" dir="auto">🏁 ${esc(name)}</span>`;
+      return `<span dir="auto">${x.i ? `${esc(kindOf(x.i))}: ` : ''}${esc(name)}</span>`;
+    };
+    return card(`🕵️ ${T('آخر الزوار، خطوة بخطوة', 'Latest visitors, step by step')}`, `<ol class="rba-who">${R.map((r) => {
+      const l = LANGS[r.lang || '?'] || [r.lang, r.lang];
+      const steps = []; let prev = '';
+      for (const x of r.steps || []) { const k = x.k + '|' + (x.i || x.p); if (k === prev) continue; prev = k; steps.push(step(x)); }
+      const stayed = (new Date(r.last) - new Date(r.first)) / 1000;
+      return `<li><div class="rba-wh"><span>${esc(zoneName(r.tz))}</span><span class="mut">${DEV[r.device] || ''} ${esc(T(l[0], l[1]))}</span><span class="mut">${esc(refName(r.ref || 'direct'))}</span><span class="mut">🕑 ${esc(clock(r.last))}</span>${Number(r.days) > 1 ? `<span>🔁 ${T('رجع', 'back')} ${num(r.days)} ${T('أيام', 'days')}</span>` : `<span class="mut">⏱️ ${dur(stayed)}</span>`}</div><div class="rba-steps">${steps.join(`<i aria-hidden="true">${isAr() ? '←' : '→'}</i>`)}</div></li>`;
+    }).join('')}</ol><p class="mut xs" style="margin:8px 0 0">${T('من غير أسماء ولا أرقام تليفونات: كل زائر رقم عشوائي على جهازه.', 'No names or numbers: each visitor is a random number on their own device.')}</p>`);
+  }
+
   /* ---------- screens ---------- */
   function loginScreen(msg = '', kind = 'bad') {
     clearInterval(S.timer);
@@ -349,17 +432,20 @@ ${seg('metric', [['v', T('زوار', 'Visitors')], ['pv', T('صفحات', 'Pages
 ${chartSlot('daily', vals, { tick: (i) => (i === daily.length - 1 ? T('النهارده', 'Today') : dayLabel(daily[i].d)), tip: (i) => dayLabel(daily[i].d, true), every: (i) => i === daily.length - 1 || (daily.length - 1 - i) % 7 === 0, unit: metricName, title: T('عدد كل يوم في آخر 30 يوم', 'Each day, last 30 days') })}
 </section>
 <div class="rba-period"><span>${T('القوايم اللي تحت عن:', 'Lists below cover:')}</span>${seg('days', [[1, T('النهارده', 'Today')], [7, T('7 أيام', '7 days')], [30, T('30 يوم', '30 days')]], S.days)}</div>
+${insTop(periodName)}
 <div class="rba-grid">
 ${card(`🎧 ${T('أكتر حاجة بيسمعوها', 'Most listened')}`, list(d.top_played, { label: (r) => r.title || pretty(r.item), value: (r) => r.plays, sub: (r) => `${num(r.people)} ${T('شخص', 'people')}`, href: (r) => hrefOf(r.item), chip: (r) => kindOf(r.item) }))}
 ${card(`🟢 ${T('موجودين فين دلوقتي', 'Where people are now')}`, list(d.online_pages, { label: (r) => sectionName(r.path), value: (r) => r.n }))}
 ${card(`👀 ${T('أكتر قصص ودروس اتفتحت', 'Most opened')}`, list(d.top_viewed, { label: (r) => r.title || pretty(r.item), value: (r) => r.people, sub: (r) => `${num(r.views)} ${T('مرة', 'times')}`, href: (r) => hrefOf(r.item), chip: (r) => kindOf(r.item) }))}
-${card(`🧭 ${T('أكتر الأقسام زيارة', 'Top sections')}`, list(d.top_pages, { label: (r) => sectionName(r.path), value: (r) => r.people, sub: (r) => `${num(r.views)} ${T('مرة', 'times')}` }))}
+${card(`🧭 ${T('أكتر الأقسام زيارة', 'Top sections')}`, list((S.ins && S.ins.sections) || d.top_pages, { label: (r) => sectionName(r.path), value: (r) => r.people, sub: (r) => `${num(r.views)} ${T('مرة', 'times')}` }))}
 ${card(`🔗 ${T('جايين منين', 'Where they came from')}`, list(d.refs, { label: (r) => refName(r.ref), value: (r) => r.people }))}
 ${card(`🌍 ${T('من أنهي بلد (تقريبًا)', 'Countries (approx.)')}`, list(countries(S.zones), { label: (r) => r.name, value: (r) => r.people }) + `<p class="mut xs" style="margin:8px 0 0">${T('من توقيت جهاز الزائر، من غير ما نعرف عنوانه.', 'From the visitor’s time zone; no addresses are used.')}</p>`)}
 ${card(`🗣️ ${T('لغة المنصة', 'Interface language')}`, list(d.langs, { label: (r) => { const l = LANGS[r.k] || [r.k, r.k]; return T(l[0], l[1]); }, value: (r) => r.people }))}
 ${card(`📱 ${T('الأجهزة', 'Devices')}`, list(d.devices, { label: (r) => { const l = DEVICES[r.k] || [r.k, r.k]; return T(l[0], l[1]); }, value: (r) => r.people }))}
 ${card(`⏰ ${T('أوقات الذروة (آخر 7 أيام، بتوقيتك)', 'Busiest hours (7 days, your time)')}`, chartSlot('hours', hours, { tick: (i) => hourLabel(i), tip: (i) => `${T('الساعة', 'Hour')} ${hourLabel(i)}`, every: (i) => i % 6 === 0, unit: T('زائر', 'visitors'), title: T('الزوار حسب الساعة', 'Visitors by hour') }))}
+${insCards()}
 </div>
+${insRecent()}
 <footer class="rba-foot">
 <label><input type="checkbox" data-rba-skip ${store.get('rb_admin') === '1' ? 'checked' : ''}> ${T('ما تحسبش زياراتي من الجهاز ده', 'Do not count my visits from this device')}</label>
 <a href="https://moatazrobinho.goatcounter.com" target="_blank" rel="noopener">📊 ${T('لوحة GoatCounter (عداد احتياطي)', 'GoatCounter (backup counter)')}</a>
@@ -377,11 +463,12 @@ ${card(`⏰ ${T('أوقات الذروة (آخر 7 أيام، بتوقيتك)', 
       const t = await token();
       if (!t) { loginScreen(); return; }
       const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } })();
-      const [d, z] = await Promise.all([
+      const [d, z, ins] = await Promise.all([
         call('/rest/v1/rpc/admin_site_stats', { body: { p_tz: tz, p_days: S.days }, token: t }),
         call('/rest/v1/rpc/admin_site_zones', { body: { p_days: S.days }, token: t }).catch(() => []),
+        call('/rest/v1/rpc/admin_site_insights', { body: { p_tz: tz, p_days: S.days }, token: t }).catch(() => null),
       ]);
-      S.data = d; S.zones = Array.isArray(z) ? z : []; S.at = new Date();
+      S.data = d; S.zones = Array.isArray(z) ? z : []; S.ins = ins && typeof ins === 'object' && !Array.isArray(ins) ? ins : null; S.at = new Date();
       if (here()) dashboard();
     } catch (e) {
       if (/42501|not allowed/i.test(String(e.message)) || e.status === 403) {
