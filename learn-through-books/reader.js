@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), edition=window.ActiveReadingEdition, base=window.bookData, data=edition?{pages:edition.narrators.santa,dictionary:{...base.dictionary,...edition.dictionary}}:base, pages=data.pages, audio=$('voice'), seek=$('seek'), spread=$('spread');
+const $=id=>document.getElementById(id), edition=window.ActiveReadingEdition, base=window.bookData, data={pages:edition?.narrators.santa??base.pages,dictionary:{...(window.BookWordGlossary??{}),...base.dictionary,...(edition?.dictionary??{})}}, pages=data.pages, audio=$('voice'), seek=$('seek'), spread=$('spread');
 const vocabulary=new Set(edition?edition.vocabulary:['lighthouse','sunset','harbor','lantern','flashed','dock','fisherman','guided']);
 const key='rb.books.preview.saved.v1'+(edition?'.'+edition.id:'');
 const voiceKey='rb.books.preview.narrator.v1', narrators=edition?.narrators??window.bookNarrators;
@@ -25,7 +25,10 @@ function positionTip(){
 function showTip(el,w,pi){
  if(!translation)return;
  if(anchor===el){closeTip();return}
- const lookup=data.dictionary[w];selected=lookup?w:'';anchor=el;const [meaning,ipa]=lookup??['المعنى مش مضاف للكلمة دي في القارئ.',''];$('save').hidden=!lookup;$('ipa').hidden=!ipa;
+ const entry=data.dictionary[w];
+ const usage=w==='told'?(/\btold the story\b/i.test(el.parentElement.textContent)?['حكى','told the story = حكى القصة']:['قال؛ أخبر','الماضي من tell']):null;
+ const lookup=usage?[usage[0],entry?.[1]??'toʊld']:entry;selected=lookup?w:'';anchor=el;const [meaning,ipa]=lookup??['المعنى غير متاح للكلمة دي.',''];
+ $('word-usage').hidden=!usage;$('word-usage').textContent=usage?.[1]??'';$('save').hidden=!lookup;$('ipa').hidden=!ipa;
  $('word').textContent=w;$('ipa').textContent='/'+ipa+'/';
  $('meaning').textContent=!edition&&w==='it'&&pi===1?'هي؛ هنا: المنارة':meaning;
  $('popover').hidden=false;positionTip();updateSaved();$('announce').textContent=w+'، '+$('meaning').textContent;
@@ -67,8 +70,9 @@ function paint(){
 }
 function drawControls(){const playing=!audio.paused&&!audio.ended;$('play').textContent=playing?'إيقاف مؤقت':'تشغيل';$('listen').setAttribute('aria-pressed',String(playing));$('read').setAttribute('aria-pressed',String(!playing));}
 function frame(){paint();if(!audio.paused)anim=requestAnimationFrame(frame)}
-function selectPage(i,continuePlaying=false){
+function selectPage(i,continuePlaying=false,manual=false){
  if(i<0||i>=pages.length)return;
+ if(manual&&i!==page)window.playBookPaperTurn?.(continuePlaying);
  closeTip();pendingSeek=null;++audioRevision;audio.pause();page=i;syncCues();audio.src=chapter().audio;audio.load();seeking=false;seek.value=0;
  [...spread.children].forEach((el,j)=>{el.hidden=Math.floor(j/2)!==Math.floor(page/2);el.classList.toggle('active',j===page);el.classList.remove('turn');if(j===page){void el.offsetWidth;el.classList.add('turn')}});
  spread.classList.toggle('end-single',pages.length%2===1&&page===pages.length-1);
@@ -81,7 +85,7 @@ function openBook(){if(isOpen)return;isOpen=true;$('cover').hidden=true;$('reade
 function playNow(){
  openBook();
  if(audio.ended)audio.currentTime=0;
- $('hint').textContent=edition?.compactDictionary?'اضغط على الكلمات المظللة لمعناها ونطقها. تتبّع الكلمات تقريبي في القارئ.':'الكلمات المهمة بالأصفر. اضغط على أي كلمة لمعناها ونطقها. تتبّع الكلمات تقريبي في هذا القارئ.';
+ $('hint').textContent='اضغط على أي كلمة لمعناها ونطقها. الكلمات المهمة مظللة، وتتبّع الصوت تقريبي.';
  const rev=audioRevision;
  audio.play().catch(e=>{if(rev!==audioRevision||e.name==='AbortError')return;$('hint').textContent='الصوت ما اشتغلش في المتصفح ده. جرّب زر «تشغيل» مرة تانية.';drawControls()});
 }
@@ -95,7 +99,7 @@ $('translate').onclick=()=>{
  spread.querySelectorAll('.token').forEach(el=>el.tabIndex=translation?0:-1);
  $('announce').textContent=translation?'الترجمة مفعّلة':'الترجمة متوقفة';
 };
-$('prev').onclick=()=>selectPage(page-1,!audio.paused);$('next').onclick=()=>selectPage(page+1,!audio.paused);
+$('prev').onclick=()=>selectPage(page-1,!audio.paused,true);$('next').onclick=()=>selectPage(page+1,!audio.paused,true);
 audio.onplay=()=>{drawControls();cancelAnimationFrame(anim);frame()};
 audio.onpause=()=>{cancelAnimationFrame(anim);drawControls();paint()};
 audio.onended=()=>{if(page+1<pages.length)selectPage(page+1,true);else{drawControls();paint()}};
@@ -124,7 +128,7 @@ audio.ontimeupdate=audio.onseeked=paint;
 seek.oninput=()=>{seeking=true;if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value);paint()};seek.onchange=()=>{seeking=false;paint()};
 let sx=0,sy=0;
 spread.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
-spread.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)selectPage(page+(dx<0?1:-1),!audio.paused)},{passive:true});
+spread.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)selectPage(page+(dx<0?1:-1),!audio.paused,true)},{passive:true});
 document.addEventListener('click',e=>{if(anchor&&!$('popover').contains(e.target)&&!e.target.closest('.token'))closeTip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&anchor)closeTip(true)});
 window.addEventListener('resize',()=>closeTip());window.addEventListener('scroll',()=>closeTip(),{passive:true});

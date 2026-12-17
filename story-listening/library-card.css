@@ -11,3 +11,7 @@
 .rbpl .rbpl-course-summary,.rbpl .rbpl-course-byline{margin:4px 0 0;font-size:.88rem;line-height:1.45;text-align:start}
 .rbpl .rbpl-course-summary{color:#b4c8c2}
 .rbpl .rbpl-course-byline{font-size:.78rem}
+
+/* Keep Nellie Bly’s face visible on the Learn Through Books card only. */
+.rbpl-books-feature .rbpl-course-art{aspect-ratio:4/3}
+.rbpl-books-feature .rbpl-course-art img{object-position:50% 5%}
