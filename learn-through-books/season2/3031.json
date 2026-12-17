@@ -1,0 +1,755 @@
+{
+ "id": "3031",
+ "note": "Season 2 for 'Lobo: The Wolf of Currumpaw' (Seton, Wild Animals I Have Known, Project Gutenberg #3031). Pages 1-6 tell the hunt to its end; pages 7-12 are part two: how clever Lobo was, how the story was written, and what changed after it. Facts kept general and checked: the story was published in 1898; Seton helped start the Boy Scouts of America in 1910; Mexican gray wolves were set free again in Arizona and New Mexico in 1998.",
+ "pages": [
+  {
+   "en": "Why the Ranchers Worried",
+   "ar": "لماذا قلق مربّو الماشية",
+   "text": "In the 1890s, many families in New Mexico lived by raising cattle. Most of the wild animals that wolves used to hunt were already gone, so the pack sometimes attacked cows instead. Every lost animal meant lost money. That is why the ranchers offered a big reward to anyone who could stop Lobo."
+  },
+  {
+   "en": "A Clever Leader",
+   "ar": "قائد ذكي",
+   "text": "Lobo seemed to understand the hunters' plans. He refused to eat meat that he had not killed himself, so poisoned meat did not work. He found many of the hidden traps and led his pack around them. Seton tried new tricks for weeks, and each time the old wolf was one step ahead."
+  },
+  {
+   "en": "From Notes to a Book",
+   "ar": "من ملاحظات إلى كتاب",
+   "text": "Seton wrote down what he saw in the valley, day after day. A few years later, he turned his notes into a story. In 1898, it appeared in his book Wild Animals I Have Known. Readers did not only see a dangerous wolf. They also saw a leader, a partner and a living creature."
+  },
+  {
+   "en": "A New Kind of Animal Story",
+   "ar": "نوع جديد من قصص الحيوانات",
+   "text": "Before Seton, many animal stories were short lessons with talking animals. Seton tried something different. He wrote about real animals as individuals, each with its own life and character. Some writers said he gave animals too many human feelings. Still, his stories made thousands of people curious about wild animals."
+  },
+  {
+   "en": "Teaching People to Look Closely",
+   "ar": "تعليم الناس أن ينظروا بعناية",
+   "text": "After Lobo, Seton spent much of his life writing about nature and teaching young people to enjoy it. He showed them how to follow animal tracks, build a camp and respect wild places. In 1910, he helped start the Boy Scouts of America and became one of its first leaders."
+  },
+  {
+   "en": "Wolves Come Back",
+   "ar": "عودة الذئاب",
+   "text": "For many years, wolves almost disappeared from the American Southwest. Later, people worked hard to bring some of them back. In 1998, a small number of Mexican gray wolves were set free in the wild in Arizona and New Mexico. More than a hundred years later, one wolf's story still makes people think."
+  }
+ ],
+ "vocabulary": [
+  "ranchers",
+  "attacked",
+  "reward",
+  "clever",
+  "refused",
+  "poisoned",
+  "traps",
+  "tricks",
+  "notes",
+  "appeared",
+  "partner",
+  "creature",
+  "individuals",
+  "character",
+  "curious",
+  "tracks",
+  "camp",
+  "respect",
+  "nature",
+  "disappeared",
+  "southwest",
+  "wild"
+ ],
+ "chunks": [
+  [
+   "live by doing something",
+   "get the money or food you need from a kind of work",
+   "يعيش من عمل معيّن",
+   "Many people here live by fishing.",
+   "They lived by raising sheep."
+  ],
+  [
+   "offer a reward",
+   "promise money to the person who does something",
+   "يعرض مكافأة",
+   "The hotel offered a reward for the lost ring.",
+   "They offered a reward to anyone with information."
+  ],
+  [
+   "refuse to do something",
+   "say or show that you will not do something",
+   "يرفض أن يفعل شيئًا",
+   "The child refused to eat.",
+   "He refused to answer the question."
+  ],
+  [
+   "one step ahead",
+   "always a little faster or smarter than others",
+   "متقدّم خطوة على الآخرين",
+   "A good guest manager stays one step ahead.",
+   "The wolf was always one step ahead."
+  ],
+  [
+   "write something down",
+   "put words on paper so you do not forget them",
+   "يدوّن شيئًا",
+   "Please write down your room number.",
+   "I wrote down the new words."
+  ],
+  [
+   "day after day",
+   "every day for a long time",
+   "يومًا بعد يوم",
+   "She practiced English day after day.",
+   "Day after day, the rain continued."
+  ],
+  [
+   "make someone curious",
+   "make someone want to know more",
+   "يثير فضول شخص",
+   "The title made me curious.",
+   "Her story made the guests curious."
+  ],
+  [
+   "bring something back",
+   "make something return or exist again",
+   "يعيد شيئًا",
+   "This song brings back happy memories.",
+   "They want to bring back the old garden."
+  ]
+ ],
+ "chunks_bn": [
+  [
+   "কোনো কাজ করে জীবিকা চালানো"
+  ],
+  [
+   "পুরস্কার ঘোষণা করা"
+  ],
+  [
+   "কিছু করতে অস্বীকার করা"
+  ],
+  [
+   "সবসময় অন্যদের চেয়ে এক ধাপ এগিয়ে"
+  ],
+  [
+   "কিছু লিখে রাখা"
+  ],
+  [
+   "দিনের পর দিন"
+  ],
+  [
+   "কারো কৌতূহল জাগানো"
+  ],
+  [
+   "কিছু ফিরিয়ে আনা"
+  ]
+ ],
+ "chunks_hi": [
+  [
+   "किसी काम से गुज़ारा करना"
+  ],
+  [
+   "इनाम की पेशकश करना"
+  ],
+  [
+   "कुछ करने से मना करना"
+  ],
+  [
+   "हमेशा दूसरों से एक क़दम आगे"
+  ],
+  [
+   "कुछ लिख लेना"
+  ],
+  [
+   "दिन-ब-दिन"
+  ],
+  [
+   "किसी की जिज्ञासा जगाना"
+  ],
+  [
+   "कुछ वापस लाना"
+  ]
+ ],
+ "summary": [
+  "Part Two: After the Hunt",
+  "The ranchers feared Lobo because lost cattle meant lost money, and Lobo avoided poison and traps for a long time. Seton later turned his notes into a famous story, wrote about animals as individuals, taught young people to respect nature and helped start the Boy Scouts of America. In 1998, Mexican gray wolves were set free again in the wild.",
+  "خاف مربّو الماشية من لوبو لأن خسارة الماشية تعني خسارة المال، وظلّ لوبو يتجنّب السمّ والفخاخ فترة طويلة. وبعد ذلك حوّل سيتون ملاحظاته إلى قصة مشهورة، وكتب عن الحيوانات كأفراد، وعلّم الشباب احترام الطبيعة، وساعد في تأسيس الكشافة الأمريكية. وفي عام ١٩٩٨ أُطلقت ذئاب رمادية مكسيكية في البرية من جديد."
+ ],
+ "summary_bn": "গবাদি পশু হারানো মানে টাকা হারানো, তাই খামারিরা লোবোকে ভয় পেত; আর লোবো অনেক দিন বিষ আর ফাঁদ এড়িয়ে চলেছিল। পরে সিটন তাঁর নোট থেকে একটি বিখ্যাত গল্প লেখেন, প্রাণীদের আলাদা আলাদা ব্যক্তি হিসেবে তুলে ধরেন, তরুণদের প্রকৃতিকে সম্মান করতে শেখান এবং আমেরিকার বয় স্কাউটস শুরু করতে সাহায্য করেন। ১৯৯৮ সালে মেক্সিকান ধূসর নেকড়েদের আবার বনে ছেড়ে দেওয়া হয়।",
+ "summary_hi": "मवेशी खोने का मतलब पैसा खोना था, इसलिए पालक लोबो से डरते थे; और लोबो लंबे समय तक ज़हर और फंदों से बचता रहा। बाद में सीटन ने अपने नोट्स से एक मशहूर कहानी लिखी, जानवरों को अलग-अलग व्यक्तियों की तरह दिखाया, युवाओं को प्रकृति का सम्मान करना सिखाया और अमेरिका के बॉय स्काउट्स की शुरुआत में मदद की। 1998 में मैक्सिकन भूरे भेड़ियों को फिर से जंगल में छोड़ा गया।",
+ "chars": [
+  "Seton after the hunt",
+  "The hunter becomes a writer and a teacher who helps people see wild animals with respect.",
+  "يصبح الصيّاد كاتبًا ومعلّمًا يساعد الناس على النظر إلى الحيوانات البرية باحترام."
+ ],
+ "chars_bn": "শিকারি হয়ে ওঠেন লেখক ও শিক্ষক, যিনি মানুষকে বন্য প্রাণীদের সম্মানের চোখে দেখতে শেখান।",
+ "chars_hi": "शिकारी एक लेखक और शिक्षक बन जाता है, जो लोगों को जंगली जानवरों को सम्मान से देखना सिखाता है।",
+ "dictionary": {
+  "families": [
+   "عائلات",
+   "fˈæmɪliz"
+  ],
+  "raising": [
+   "تربية (الماشية)",
+   "ɹˈeɪzɪŋ"
+  ],
+  "most": [
+   "معظم",
+   "mˈoʊst"
+  ],
+  "wild": [
+   "بري",
+   "wˈaɪld"
+  ],
+  "used": [
+   "اعتادت (used to)",
+   "jˈuːzd"
+  ],
+  "already": [
+   "بالفعل",
+   "ɔːlɹˈɛdi"
+  ],
+  "gone": [
+   "اختفت؛ لم تعد موجودة",
+   "ɡˈɔn"
+  ],
+  "attacked": [
+   "هاجم",
+   "ɐtˈækt"
+  ],
+  "cows": [
+   "أبقار",
+   "kˈaʊz"
+  ],
+  "meant": [
+   "كان يعني",
+   "mˈɛnt"
+  ],
+  "money": [
+   "مال",
+   "mˈʌni"
+  ],
+  "offered": [
+   "عرضوا",
+   "ˈɔfɚd"
+  ],
+  "big": [
+   "كبير",
+   "bˈɪɡ"
+  ],
+  "reward": [
+   "مكافأة",
+   "ɹᵻwˈɔːɹd"
+  ],
+  "anyone": [
+   "أي شخص",
+   "ˈɛnɪwˌʌn"
+  ],
+  "hunters'": [
+   "الصيادين (ملكية)",
+   "hˈʌntɚz"
+  ],
+  "plans": [
+   "خطط",
+   "plˈænz"
+  ],
+  "refused": [
+   "رفض",
+   "ɹᵻfjˈuːzd"
+  ],
+  "meat": [
+   "لحم",
+   "mˈiːt"
+  ],
+  "killed": [
+   "قتل",
+   "kˈɪld"
+  ],
+  "himself": [
+   "بنفسه",
+   "hɪmsˈɛlf"
+  ],
+  "poisoned": [
+   "مسموم",
+   "pˈɔɪzənd"
+  ],
+  "hidden": [
+   "مخفي",
+   "hˈɪdən"
+  ],
+  "traps": [
+   "فخاخ",
+   "tɹˈæps"
+  ],
+  "tricks": [
+   "حيل",
+   "tɹˈɪks"
+  ],
+  "weeks": [
+   "أسابيع",
+   "wˈiːks"
+  ],
+  "ahead": [
+   "في المقدمة؛ أمام الآخرين",
+   "ɐhˈɛd"
+  ],
+  "notes": [
+   "ملاحظات",
+   "nˈoʊts"
+  ],
+  "appeared": [
+   "ظهرت؛ نُشرت",
+   "ɐpˈɪɹd"
+  ],
+  "known": [
+   "عرفتُ (I have known)",
+   "nˈoʊn"
+  ],
+  "leader": [
+   "قائد",
+   "lˈiːdɚ"
+  ],
+  "partner": [
+   "شريك",
+   "pˈɑːɹtnɚ"
+  ],
+  "creature": [
+   "مخلوق",
+   "kɹˈiːtʃɚ"
+  ],
+  "stories": [
+   "قصص",
+   "stˈɔːɹiz"
+  ],
+  "lessons": [
+   "دروس",
+   "lˈɛsənz"
+  ],
+  "talking": [
+   "تتكلّم",
+   "tˈɔːkɪŋ"
+  ],
+  "real": [
+   "حقيقي",
+   "ɹˈiːəl"
+  ],
+  "individuals": [
+   "أفراد",
+   "ˌɪndᵻvˈɪdʒuːəlz"
+  ],
+  "character": [
+   "شخصية",
+   "kˈæɹɪktɚ"
+  ],
+  "writers": [
+   "كُتّاب",
+   "ɹˈaɪɾɚz"
+  ],
+  "said": [
+   "قال",
+   "sˈɛd"
+  ],
+  "human": [
+   "إنساني؛ بشري",
+   "hjˈuːmən"
+  ],
+  "thousands": [
+   "آلاف",
+   "θˈaʊzəndz"
+  ],
+  "curious": [
+   "فضولي",
+   "kjˈʊɹɹiəs"
+  ],
+  "spent": [
+   "قضى (الوقت)",
+   "spˈɛnt"
+  ],
+  "writing": [
+   "الكتابة",
+   "ɹˈaɪɾɪŋ"
+  ],
+  "nature": [
+   "الطبيعة",
+   "nˈeɪtʃɚ"
+  ],
+  "enjoy": [
+   "يستمتع بـ",
+   "ɛndʒˈɔɪ"
+  ],
+  "tracks": [
+   "آثار الأقدام",
+   "tɹˈæks"
+  ],
+  "build": [
+   "يبني",
+   "bˈɪld"
+  ],
+  "camp": [
+   "مخيّم",
+   "kˈæmp"
+  ],
+  "respect": [
+   "يحترم",
+   "ɹᵻspˈɛkt"
+  ],
+  "scouts": [
+   "الكشافة",
+   "skˈaʊts"
+  ],
+  "america": [
+   "أمريكا",
+   "ɐmˈɛɹɪkə"
+  ],
+  "leaders": [
+   "قادة",
+   "lˈiːdɚz"
+  ],
+  "almost": [
+   "تقريبًا",
+   "ˈɔːlmoʊst"
+  ],
+  "disappeared": [
+   "اختفى",
+   "dˌɪsɐpˈɪɹd"
+  ],
+  "american": [
+   "أمريكي",
+   "ɐmˈɛɹɪkən"
+  ],
+  "southwest": [
+   "الجنوب الغربي",
+   "saʊθwˈɛst"
+  ],
+  "mexican": [
+   "مكسيكي",
+   "mˈɛksɪkən"
+  ],
+  "arizona": [
+   "أريزونا، ولاية أمريكية",
+   "ˌæɹɪzˈoʊnə"
+  ],
+  "hundred": [
+   "مئة",
+   "hˈʌndɹɪd"
+  ],
+  "clever": [
+   "ذكي",
+   "klˈɛvɚ"
+  ]
+ },
+ "meanings_i18n": {
+  "عائلات": [
+   "families",
+   "পরিবারগুলো",
+   "परिवार"
+  ],
+  "تربية (الماشية)": [
+   "raising (animals)",
+   "পালন করা",
+   "पालना"
+  ],
+  "معظم": [
+   "most",
+   "বেশিরভাগ",
+   "ज़्यादातर"
+  ],
+  "بري": [
+   "wild",
+   "বন্য",
+   "जंगली"
+  ],
+  "اعتادت (used to)": [
+   "used to = did often in the past",
+   "আগে করত (used to)",
+   "पहले करते थे (used to)"
+  ],
+  "بالفعل": [
+   "already",
+   "ইতিমধ্যে",
+   "पहले ही"
+  ],
+  "اختفت؛ لم تعد موجودة": [
+   "gone; not there any more",
+   "হারিয়ে গেছে",
+   "ख़त्म हो चुके"
+  ],
+  "هاجم": [
+   "attacked",
+   "আক্রমণ করল",
+   "हमला किया"
+  ],
+  "أبقار": [
+   "cows",
+   "গরু",
+   "गायें"
+  ],
+  "كان يعني": [
+   "meant",
+   "মানে ছিল",
+   "मतलब था"
+  ],
+  "مال": [
+   "money",
+   "টাকা",
+   "पैसा"
+  ],
+  "عرضوا": [
+   "offered",
+   "প্রস্তাব দিল",
+   "पेशकश की"
+  ],
+  "كبير": [
+   "big",
+   "বড়",
+   "बड़ा"
+  ],
+  "مكافأة": [
+   "reward",
+   "পুরস্কার",
+   "इनाम"
+  ],
+  "أي شخص": [
+   "anyone",
+   "যে কেউ",
+   "कोई भी"
+  ],
+  "الصيادين (ملكية)": [
+   "the hunters'",
+   "শিকারিদের",
+   "शिकारियों के"
+  ],
+  "خطط": [
+   "plans",
+   "পরিকল্পনা",
+   "योजनाएँ"
+  ],
+  "رفض": [
+   "refused",
+   "অস্বীকার করল",
+   "मना कर दिया"
+  ],
+  "لحم": [
+   "meat",
+   "মাংস",
+   "मांस"
+  ],
+  "قتل": [
+   "killed",
+   "মেরেছিল",
+   "मारा था"
+  ],
+  "بنفسه": [
+   "himself",
+   "নিজে নিজেই",
+   "ख़ुद"
+  ],
+  "مسموم": [
+   "poisoned",
+   "বিষ মেশানো",
+   "ज़हरीला"
+  ],
+  "مخفي": [
+   "hidden",
+   "লুকানো",
+   "छिपा हुआ"
+  ],
+  "فخاخ": [
+   "traps",
+   "ফাঁদ",
+   "फंदे"
+  ],
+  "حيل": [
+   "tricks",
+   "কৌশল",
+   "चालें"
+  ],
+  "أسابيع": [
+   "weeks",
+   "সপ্তাহ",
+   "हफ़्ते"
+  ],
+  "في المقدمة؛ أمام الآخرين": [
+   "ahead; in front",
+   "সামনে",
+   "आगे"
+  ],
+  "ملاحظات": [
+   "notes",
+   "নোট",
+   "नोट्स"
+  ],
+  "ظهرت؛ نُشرت": [
+   "appeared; was published",
+   "প্রকাশিত হল",
+   "छपी; सामने आई"
+  ],
+  "عرفتُ (I have known)": [
+   "known (I have known = I have met)",
+   "চিনেছি",
+   "जाना है"
+  ],
+  "قائد": [
+   "leader",
+   "নেতা",
+   "नेता"
+  ],
+  "شريك": [
+   "partner",
+   "সঙ্গী",
+   "साथी"
+  ],
+  "مخلوق": [
+   "creature; a living thing",
+   "প্রাণী",
+   "जीव"
+  ],
+  "قصص": [
+   "stories",
+   "গল্পগুলো",
+   "कहानियाँ"
+  ],
+  "دروس": [
+   "lessons",
+   "পাঠ",
+   "सबक"
+  ],
+  "تتكلّم": [
+   "talking",
+   "কথা বলা",
+   "बोलने वाले"
+  ],
+  "حقيقي": [
+   "real",
+   "সত্যিকারের",
+   "असली"
+  ],
+  "أفراد": [
+   "individuals; single persons or animals",
+   "আলাদা আলাদা ব্যক্তি",
+   "अलग-अलग व्यक्ति"
+  ],
+  "شخصية": [
+   "character",
+   "স্বভাব",
+   "स्वभाव"
+  ],
+  "كُتّاب": [
+   "writers",
+   "লেখকেরা",
+   "लेखक"
+  ],
+  "قال": [
+   "said",
+   "বলল",
+   "कहा"
+  ],
+  "إنساني؛ بشري": [
+   "human",
+   "মানবিক",
+   "इंसानी"
+  ],
+  "آلاف": [
+   "thousands",
+   "হাজার হাজার",
+   "हज़ारों"
+  ],
+  "فضولي": [
+   "curious",
+   "কৌতূহলী",
+   "जिज्ञासु"
+  ],
+  "قضى (الوقت)": [
+   "spent (time)",
+   "কাটালেন",
+   "बिताया"
+  ],
+  "الكتابة": [
+   "writing",
+   "লেখা",
+   "लेखन"
+  ],
+  "الطبيعة": [
+   "nature",
+   "প্রকৃতি",
+   "प्रकृति"
+  ],
+  "يستمتع بـ": [
+   "enjoy",
+   "উপভোগ করা",
+   "आनंद लेना"
+  ],
+  "آثار الأقدام": [
+   "tracks; footprints",
+   "পায়ের ছাপ",
+   "पैरों के निशान"
+  ],
+  "يبني": [
+   "build",
+   "তৈরি করা",
+   "बनाना"
+  ],
+  "مخيّم": [
+   "camp",
+   "ক্যাম্প",
+   "शिविर"
+  ],
+  "يحترم": [
+   "respect",
+   "সম্মান করা",
+   "सम्मान करना"
+  ],
+  "الكشافة": [
+   "scouts",
+   "স্কাউট",
+   "स्काउट"
+  ],
+  "أمريكا": [
+   "America",
+   "আমেরিকা",
+   "अमेरिका"
+  ],
+  "قادة": [
+   "leaders",
+   "নেতারা",
+   "नेता"
+  ],
+  "تقريبًا": [
+   "almost",
+   "প্রায়",
+   "लगभग"
+  ],
+  "اختفى": [
+   "disappeared",
+   "হারিয়ে গেল",
+   "ग़ायब हो गए"
+  ],
+  "أمريكي": [
+   "American",
+   "আমেরিকান",
+   "अमेरिकी"
+  ],
+  "الجنوب الغربي": [
+   "southwest",
+   "দক্ষিণ-পশ্চিম",
+   "दक्षिण-पश्चिम"
+  ],
+  "مكسيكي": [
+   "Mexican",
+   "মেক্সিকান",
+   "मैक्सिकन"
+  ],
+  "أريزونا، ولاية أمريكية": [
+   "Arizona, a US state",
+   "অ্যারিজোনা, যুক্তরাষ্ট্রের একটি অঙ্গরাজ্য",
+   "एरिज़ोना, अमेरिका का एक राज्य"
+  ],
+  "مئة": [
+   "hundred",
+   "একশো",
+   "सौ"
+  ],
+  "ذكي": [
+   "clever",
+   "চালাক",
+   "चतुर"
+  ]
+ }
+}
