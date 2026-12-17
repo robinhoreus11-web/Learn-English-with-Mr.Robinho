@@ -187,7 +187,7 @@
   function load() {
     if (window.RB_I18N_DICT) { ready(); return; }
     var s = document.createElement('script');
-    s.src = base + 'rb-i18n-dict.v32.js?v=2';
+    s.src = base + 'rb-i18n-dict.v32.js?v=3';
     s.onload = ready;
     s.onerror = function () { whenBody(markReady); };
     (document.head || document.documentElement).appendChild(s);
