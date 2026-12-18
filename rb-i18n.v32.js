@@ -3,7 +3,9 @@
    on the visitor's phone, using rb-i18n-dict.v32.js (Arabic text -> [English, Bengali, Hindi]).
    Language: ?lang=xx, else the visitor's saved choice (rb_lang, shared with the app),
    else a guess from the phone's language and time zone. Arabic visitors get nothing extra.
-   Options (set before this file loads):  window.RB_I18N_OPTS = { switcher: true|false } */
+   Options (set before this file loads):  window.RB_I18N_OPTS = { switcher: true|false,
+     extra: [more dictionary files], extraLangs: { bn: [files only Bengali visitors need], hi: [...] } }
+   RBI18N.ready turns true once the dictionary can be used; the page then gets an 'rb-i18n-ready' event. */
 (function () {
   'use strict';
   if (window.RBI18N) return;
@@ -37,7 +39,7 @@
   if (!lang) lang = guess();
 
   var api = window.RBI18N = {
-    lang: lang, guessed: guessed, missing: new Set(),
+    lang: lang, guessed: guessed, missing: new Set(), ready: false,
     t: function (s) { return s; },
     set: function (l) {
       if (SUP.indexOf(l) < 0) return;
@@ -64,7 +66,7 @@
   }
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
 
-  if (lang === 'ar') { markReady(); switcher(); return; }
+  if (lang === 'ar') { api.ready = true; markReady(); switcher(); return; }
 
   // keep the Arabic from flashing while the dictionary loads
   var root = document.documentElement;
@@ -168,6 +170,7 @@
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     switcher();
     markReady();
+    try { document.dispatchEvent(new CustomEvent('rb-i18n-ready')); } catch (e) {}
     if (/[?&]i18ndebug=1/.test(location.search)) setTimeout(function () { console.log('RBI18N missing', Array.from(api.missing)); }, 3000);
   }
   function markReady() {
@@ -182,11 +185,12 @@
     DICT = window.RB_I18N_DICT || {};
     PATS = (window.RB_I18N_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; });
     if ((lang === 'bn' || lang === 'hi') && window.RB_I18N_EN) EN = window.RB_I18N_EN;
+    api.ready = true;
     whenBody(start);
   }
   // RB_I18N_OPTS.extra: more dictionary files for one section (they add to RB_I18N_DICT / RB_I18N_PATTERNS)
   function load() {
-    var extra = [].concat(opts.extra || []);
+    var extra = [].concat(opts.extra || [], (opts.extraLangs && opts.extraLangs[lang]) || []);
     function next() {
       if (!extra.length) { ready(); return; }
       var x = document.createElement('script');
