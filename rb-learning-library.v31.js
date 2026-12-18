@@ -166,9 +166,21 @@
     shadowArt.append(shadowCover);
     const shadowDetails=node('div','rbpl-course-details');
     const shadowTitle=node('strong','rbpl-course-title','Shadowing'); shadowTitle.lang='en'; shadowTitle.dir='ltr';
-    shadowDetails.append(shadowTitle,node('p','rbpl-course-summary',words('٣٠ مقطع. اسمع، قلّد، وسجّل مع الفيديو.','30 clips. Listen, shadow and record with the video.','৩০টি ক্লিপ। ভিডিও শুনুন, অনুকরণ করুন ও রেকর্ড করুন।','30 क्लिप। वीडियो सुनें, दोहराएँ और रिकॉर्ड करें।')));
+    shadowDetails.append(shadowTitle,node('p','rbpl-course-summary',words('٣٠ مقطع بالنص. قلّد وسجّل صوتك: تمرين للسانك ونطقك.','30 clips with text. Copy and record yourself: practice for your speaking and pronunciation.','লেখাসহ ৩০টি ক্লিপ। অনুকরণ করে নিজের কণ্ঠ রেকর্ড করুন: বলা ও উচ্চারণের অনুশীলন।','टेक्स्ट के साथ 30 क्लिप। नकल करें और अपनी आवाज़ रिकॉर्ड करें: बोलने और उच्चारण का अभ्यास।')));
     shadowCard.append(shadowArt,shadowDetails);
     launch.append(shadowCard);
+    // World podcasts sits right under Shadowing: Shadowing trains the mouth line by line, World podcasts trains the ear on real episodes
+    const worldCard=link('#world','',false,'rbpl-course-feature rbpl-world-feature');
+    const worldArt=node('div','rbpl-course-art'), worldCover=node('img','');
+    worldCover.src='rb-open-listening.webp'; worldCover.alt=words('متعلّمة لابسة سماعات وبتسمع بتركيز','A learner with headphones, listening closely','হেডফোন পরে মন দিয়ে শুনছে এক শিক্ষার্থী','हेडफ़ोन लगाकर ध्यान से सुनती एक विद्यार्थी');
+    worldCover.width=1200; worldCover.height=675; worldCover.loading='lazy'; worldCover.decoding='async';
+    const worldLevel=node('span','rbpl-course-level','A1–C1'); worldLevel.dir='ltr';
+    worldArt.append(worldCover,worldLevel);
+    const worldDetails=node('div','rbpl-course-details');
+    worldDetails.append(node('strong','rbpl-course-title',words('بودكاست العالم','World podcasts','বিশ্বের পডকাস্ট','दुनिया के पॉडकास्ट')),
+      node('p','rbpl-course-summary',words('٩ بودكاست حقيقية من BBC وغيرها. تمرين لودنك على الإنجليزي الطبيعي.','9 real podcasts from the BBC and more. Practice for your ear on natural English.','BBC সহ ৯টি আসল পডকাস্ট। স্বাভাবিক ইংরেজির জন্য কানের অনুশীলন।','BBC समेत 9 असली पॉडकास्ट। स्वाभाविक अंग्रेज़ी के लिए कान का अभ्यास।')));
+    worldCard.append(worldArt,worldDetails);
+    launch.append(worldCard);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
