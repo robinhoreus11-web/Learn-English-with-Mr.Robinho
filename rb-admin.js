@@ -169,6 +169,7 @@
     admin: ['الإدارة', 'Admin'], privacy: ['الخصوصية', 'Privacy'], terms: ['الشروط', 'Terms'], lib: ['المكتبة', 'Library'] };
   const PAGES = { '/novels/': ['الروايات', 'Novels'], '/novels/sources': ['مصادر الروايات', 'Novel sources'], '/story-listening/': ['دروس الحكايات', 'Story lessons'],
     '/rb-shadowing': ['الشادووينج', 'Shadowing'], '/rb-first-visit': ['ابدأ من هنا', 'Start here'], '/robinho-guide': ['شرح المنصة', 'Guide video'],
+    '/say/': ['صفحات التعبيرات', 'Expressions'],
     '/learn-through-books/': ['الكتب', 'Books'], '/learn-through-books/study': ['شرح الكتاب', 'Book guide'] };
   const sectionName = (path) => {
     let p = String(path || ''), beta = false;
@@ -181,7 +182,7 @@
     listen20: ['سماع يومي', 'Daily'], novels: ['رواية', 'Novel'], 'story-listening': ['حكاية', 'Story lesson'], 'rb-shadowing': ['شادووينج', 'Shadowing'],
     'rb-first-visit': ['أول تمرين', 'First try'], extra: ['كورس', 'Course'], tlisten: ['مواضيع', 'Topics'], tsub: ['مواضيع', 'Topics'],
     topic: ['مواضيع', 'Topics'], video: ['فيديو', 'Video'], speak: ['محادثة', 'Speaking'], pairs: ['نطق', 'Sounds'], diary: ['يومي', 'My day'],
-    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'], 'learn-through-books': ['كتاب', 'Book'] };
+    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'], 'learn-through-books': ['كتاب', 'Book'], say: ['تعبير', 'Expression'] };
   const kindOf = (item) => { const k = KINDS[String(item || '').split('/')[0]]; return k ? T(k[0], k[1]) : ''; };
   const hrefOf = (item) => {
     const s = String(item || '');
@@ -189,6 +190,7 @@
     const k = s.split('/')[0];
     if (k === 'novels') { const book = s.split('/')[1]; return book ? 'novels/?book=' + encodeURIComponent(book) : 'novels/'; }
     if (k === 'learn-through-books') { const b = s.split('/')[1]; return b && b !== 'harbor' ? 'learn-through-books/?book=' + encodeURIComponent(b) : 'learn-through-books/'; }
+    if (k === 'say') return 'say/' + (s.split('/')[1] ? s.split('/')[1] + '.html' : '');
     if (k === 'story-listening') return 'story-listening/';
     if (['rb-shadowing', 'rb-first-visit', 'robinho-guide'].includes(k)) return k + '.html';
     return '#' + s;

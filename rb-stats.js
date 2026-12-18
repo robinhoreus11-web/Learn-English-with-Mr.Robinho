@@ -15,11 +15,13 @@
   const off = () => owner() || (!testing && (!onSite || navigator.webdriver));
 
   const base = (() => { try { return new URL('.', document.currentScript.src).pathname; } catch { return '/'; } })();
-  const page = () => {
+  const raw = () => {
     let p = location.pathname;
     p = p.startsWith(base) ? p.slice(base.length) : p.replace(/^\//, '');
     return '/' + p.replace(/index\.html$/, '').replace(/\.html$/, '');
   };
+  const phrases = () => /^\/say(\/|$)/.test(raw());   // the 1,248 expression pages are one section; each page is an item
+  const page = () => (phrases() ? '/say/' : raw());
   const spa = () => /^\/(beta)?$/.test(page());
   const route = () => {
     let h = '';
@@ -30,6 +32,7 @@
   const pathKey = () => page() + (seg() ? '#' + seg() : '');
   const books = () => /^\/learn-through-books\/?$/.test(page());
   const routeItem = () => {
+    if (phrases()) { const n = raw().slice(5); return /^[\w-]{1,120}$/.test(n) ? 'say/' + n : null; }
     if (books()) { const b = new URLSearchParams(location.search).get('book'); return 'learn-through-books/' + (b && /^[\w-]{1,60}$/.test(b) ? b : 'harbor'); }
     if (/^\/learn-through-books\//.test(page())) return null;
     const r = route().split('/').filter(Boolean);
@@ -83,7 +86,7 @@
   let fails = 0;
   const send = (fn, body) => {
     if (off() || fails >= 3) return;
-    fetch(API + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    fetch(API + fn, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then((r) => { fails = r.ok ? 0 : fails + 1; })
       .catch(() => { fails++; });
   };
@@ -95,30 +98,41 @@
 
   /* page views: once per page or story, a moment after it opens (skips quick redirects) */
   let shown = 0, lastView = '', viewTimer = 0;
-  const view = () => {
+  const view = (_, tries = 0) => {
     clearTimeout(viewTimer);
     viewTimer = setTimeout(() => {
+      // a story opened directly on a slow phone: give its title a few seconds to appear
+      if (tries < 4 && routeItem() && document.readyState !== 'complete' && !document.querySelector('#main h1, main h1, h1')) { view(_, tries + 1); return; }
       const key = pathKey() + '|' + (routeItem() || '');
       if (key === lastView) return;
-      lastView = key; lastPing = Date.now();
+      lastView = key; lastPing = Date.now(); pings = 0;
       send('site_track', { p_vid: vid, p_kind: 'view', p_path: pathKey(), p_item: routeItem(),
         p_title: routeItem() ? titleNow() : null, p_lang: lang(), p_device: device, p_ref: shown++ ? null : landing, p_tz: zone });
     }, 1200);
   };
   addEventListener('hashchange', view);
-  if (document.readyState === 'complete') view(); else addEventListener('load', view, { once: true });
+  // start as soon as the page is readable, not after every picture and sound has loaded (slow phones were missed)
+  if (document.readyState !== 'loading') view(); else document.addEventListener('DOMContentLoaded', () => view(), { once: true });
 
-  /* "online now": a small signal every minute while the page is open on screen */
-  let lastPing = 0;
+  /* "online now" and time on the site: a signal after about 25 seconds, then every minute while the page is open
+     on screen, and one when the visitor switches away (best effort on closing; the server ignores signals closer than 20 seconds) */
+  let lastPing = 0, pings = 0, visibleAt = document.hidden ? 0 : Date.now();
+  const signal = () => { lastPing = Date.now(); pings++; send('site_ping', { p_vid: vid, p_path: pathKey() }); };
   const ping = () => {
-    if (document.hidden || !shown || Date.now() - lastPing < 50000) return;
-    lastPing = Date.now();
-    send('site_ping', { p_vid: vid, p_path: pathKey() });
+    if (document.hidden || !shown || Date.now() - lastPing < (pings ? 55000 : 22000)) return;
+    signal();
   };
-  setInterval(ping, 60000);
-  document.addEventListener('visibilitychange', ping);
+  const leave = () => {
+    if (visibleAt && shown && Date.now() - Math.max(visibleAt, lastPing) >= 21000) signal();
+    visibleAt = 0;
+  };
+  setInterval(ping, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) leave(); else { visibleAt = Date.now(); ping(); }
+  });
+  addEventListener('pagehide', leave);
 
-  /* listening: 8 seconds or more of a story, episode, lesson or podcast counts as one listen (background music never counts) */
+  /* listening (an expression is short, so 2 seconds is enough there): 8 seconds or more of a story, episode, lesson or podcast counts as one listen (background music never counts) */
   const MUSIC = /carefree|rb-music-|ambience\//;
   const active = new Set(), watched = new WeakSet();
   const watch = (el) => {
@@ -153,7 +167,7 @@
     }
     return null;
   };
-  const playItem = () => (spa() ? (routeItem() || seg() || 'home') : books() ? routeItem() : (srcItem() || page().replace(/^\//, '')));
+  const playItem = () => (phrases() ? (routeItem() || 'say') : spa() ? (routeItem() || seg() || 'home') : books() ? routeItem() : (srcItem() || page().replace(/^\//, '')));
   const heard = new Map(), counted = new Map();
   setInterval(() => {
     let on = false;
@@ -167,7 +181,7 @@
     const item = playItem();
     const s = (heard.get(item) || 0) + 1;
     heard.set(item, s);
-    if (s >= 8 && Date.now() - (counted.get(item) || 0) > 600000) {
+    if (s >= (phrases() ? 2 : 8) && Date.now() - (counted.get(item) || 0) > 600000) {
       counted.set(item, Date.now()); heard.set(item, 0);
       send('site_track', { p_vid: vid, p_kind: 'play', p_path: pathKey(), p_item: item, p_title: titleNow(),
         p_lang: lang(), p_device: device, p_ref: null, p_tz: zone });

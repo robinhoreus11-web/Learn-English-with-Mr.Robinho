@@ -18,7 +18,7 @@ import pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRY = '--dry-run' in sys.argv
 COUNTER = ('<script data-goatcounter="https://moatazrobinho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
-           '<script defer src="{up}rb-stats.js?v=1"></script>')
+           '<script defer src="{up}rb-stats.js?v=3"></script>')
 PAGES = {  # page: how to reach the site root from it
     'novels/index.html': '../', 'novels/sources.html': '../', 'story-listening/index.html': '../',
     'rb-shadowing.html': '', 'rb-first-visit.html': '', 'robinho-guide.html': '',
