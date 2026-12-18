@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#183d37"/><stop offset=".65" stop-color="#0d2424"/><stop offset="1" stop-color="#091b1c"/></linearGradient>
+ <radialGradient id="light" cy=".34"><stop stop-color="#357e6f" stop-opacity=".72"/><stop offset="1" stop-color="#234c42" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2=".85" y2="1"><stop stop-color="#ffedc9"/><stop offset=".43" stop-color="#eab97a"/><stop offset=".72" stop-color="#a9643d"/><stop offset="1" stop-color="#ffd7a0"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2=".35"><stop stop-color="#31605a"/><stop offset=".43" stop-color="#102927"/><stop offset="1" stop-color="#071817"/></linearGradient>
+ <filter id="drop" x="-.4" y="-.4" width="1.8" height="1.8"><feDropShadow dx="5" dy="11" stdDeviation="11" flood-color="#010d0a" flood-opacity=".8"/></filter>
+ <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#f5ca91" opacity=".57"/></pattern>
+</defs>
+<rect width="320" height="320" fill="url(#bg)"/><rect width="320" height="320" fill="url(#light)"/>
+<rect x="11" y="11" width="298" height="298" rx="28" fill="none" stroke="#f5c88a" stroke-opacity=".25"/>
+<circle cx="160" cy="140" r="109" stroke="#f5c88a" stroke-opacity=".22" fill="none"/><circle cx="160" cy="140" r="90" stroke="#f5c88a" stroke-opacity=".12" fill="none"/>
+<g stroke="#9eeed2" stroke-opacity=".55" stroke-linecap="round" stroke-width="3"><path d="M52 137v7m11-19v31m11-42v53m11-41v31m11-19v7m129 0v-7m11 18v-30m11 40v-51m11 40v-28m11 16v-6"/></g>
+<ellipse cx="160" cy="232" rx="89" ry="21" fill="#071716" opacity=".64"/>
+<g filter="url(#drop)">
+<path d="M108 231c0-10 24-16 52-16s52 6 52 16v10c0 9-24 17-52 17s-52-8-52-17z" fill="#132827" stroke="#9b6144" stroke-width="2"/><ellipse cx="160" cy="230" rx="52" ry="15" fill="#254941" stroke="url(#gold)" stroke-width="2"/>
+<path d="M160 196v33m-20 4h40" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+<path d="M112 143v15a48 48 0 0 0 96 0v-15" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+<rect x="124" y="71" width="72" height="116" rx="36" fill="url(#metal)" stroke="url(#gold)" stroke-width="4"/>
+<rect x="133" y="79" width="54" height="66" rx="26" fill="url(#grid)"/><path d="M127 147h66" stroke="url(#gold)" stroke-width="3"/>
+<path d="M142 165h36" stroke="#6dd4b5" stroke-width="2" opacity=".8"/><circle cx="160" cy="176" r="2" fill="#ffc78a"/>
+</g><circle cx="160" cy="279" r="14" fill="#f1c287"/><text x="160" y="284" font-size="16" font-weight="700" text-anchor="middle" fill="#183832" font-family="Georgia,serif">R</text>
+</svg>
