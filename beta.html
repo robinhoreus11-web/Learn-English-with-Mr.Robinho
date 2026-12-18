@@ -1154,8 +1154,8 @@ function shell(){document.documentElement.lang=LANG;document.documentElement.dir
  const r=S.route.split('/')[0]||'home';const nav=S.user?NAV:[['home'],['library'],['admin']];
  const current=k=>on(k)?' aria-current="'+(r===k?'page':'location')+'"':'';
  const on=k=>r===k||(k==='path'&&r==='lesson')||(k==='library'&&['sounds','pairs','videos','video','read','listen','speak','write','lib','skills','words','tutor','placement','topics','topic','tsub','tvid','tlisten','treview','ttest','tspeak','ms','talk','extra','listen20','world','episode','myday','diary','events','action','tone'].includes(r));
- $('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}>${t(k)}</a>`).join('');
- $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}><i>${ico(k)}</i>${t(k)}</a>`).join('');
+ const lab=k=>k==='me'?pick('تقدّمي','My progress'):t(k);$('#tabs').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}>${lab(k)}</a>`).join('');
+ $('#bnav').innerHTML=nav.map(([k])=>`<a href="#${k}" class="${on(k)?'on':''}"${current(k)}><i>${ico(k)}</i>${lab(k)}</a>`).join('');
  $('#topR').innerHTML=`${rbOwner()?`<button class="tbtn ic" data-rb-crown title="${pick('لوحة الإدارة','Admin dashboard')}" aria-label="${pick('لوحة الإدارة','Admin dashboard')}">👑</button>`:''}<button class="tbtn ic" data-studio title="${pick('استوديو الصوت','Voice studio')}">🎙️</button><button class="tbtn ic" data-themetog title="${pick('الوضع الداكن','Dark mode')}">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button><button class="tbtn ic" data-lang title="${t('lang')}" aria-label="Language">${LANG==='ar'?'ع':LANG==='bn'?'বাং':LANG==='hi'?'हि':'EN'} ▾</button>${S.user?'':`<a class="tbtn" href="#auth" style="text-decoration:none">${t('signin')}</a>`}`}
 let rendering=false, renderAgain=false;
 async function render(){
@@ -4027,10 +4027,10 @@ V.path=async(...args)=>{
 };
 
 </script><p style="text-align:center;margin:16px 0 96px"></p><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.v32.js?v=1"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.js?v=4"></script>
+<script defer src="rb-learning-library.v32.js?v=2"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.next.js?v=1"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
-V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=5';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
+V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=6';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
 if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');b.href='./';b.className='rb-beta-tag';b.textContent='🧪 نسخة تجريبية';b.title='اضغط للرجوع للموقع الأساسي';document.body.appendChild(b)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
 if(location.hash.startsWith('#admin')&&S.ready)render();

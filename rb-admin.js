@@ -140,9 +140,27 @@
     }
   }
   const markDevice = (on) => {
-    if (on) { store.set('rb_admin', '1'); store.set('skipgc', 't'); }
+    if (on) { store.set('rb_admin', '1'); store.set('skipgc', 't'); forgetMe(); }
     else { store.del('rb_admin'); store.del('skipgc'); }
   };
+  /* the owner's own visits leave the numbers: once this device is marked as the owner's, the visits it made
+     before signing in (for example inside Facebook's browser, which forgets the sign-in) are removed (admin_forget_visitor) */
+  let forgot = '';
+  async function forgetMe() {
+    const vid = window.rbStats && typeof window.rbStats.vid === 'function' ? window.rbStats.vid() : '';
+    if (!vid || vid === forgot || store.get('rb_admin') !== '1') return;
+    forgot = vid;
+    await new Promise((ok) => setTimeout(ok, 2500));   // a visit that is still on its way is removed too
+    try {
+      const t = await token();
+      if (!t) { forgot = ''; return; }
+      const n = await call('/rest/v1/rpc/admin_forget_visitor', { body: { p_vid: vid }, token: t });
+      if (Number(n) > 0 && here()) {
+        if (typeof window.toast === 'function') window.toast(T('زياراتك من الجهاز ده اتشالت من الأرقام ✓', 'Your visits from this device were removed from the numbers ✓'));
+        refresh(true);
+      }
+    } catch { forgot = ''; }
+  }
   const errText = (e) => {
     const m = String((e && e.message) || '');
     if (e instanceof TypeError || /fetch|network|load failed/i.test(m)) return T('مفيش اتصال بالإنترنت، أو السيرفر مش بيرد. جرّب تاني.', 'No connection, or the server is not answering. Try again.');
@@ -473,6 +491,7 @@ ${insRecent()}
       ]);
       S.data = d; S.zones = Array.isArray(z) ? z : []; S.ins = ins && typeof ins === 'object' && !Array.isArray(ins) ? ins : null; S.at = new Date();
       if (here()) dashboard();
+      if (store.get('rb_admin') === '1') forgetMe();
     } catch (e) {
       if (/42501|not allowed/i.test(String(e.message)) || e.status === 403) {
         store.del(AK);
