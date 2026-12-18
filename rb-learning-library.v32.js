@@ -172,7 +172,7 @@
     // World podcasts sits right under Shadowing: Shadowing trains the mouth line by line, World podcasts trains the ear on real episodes
     const worldCard=link('#world','',false,'rbpl-course-feature rbpl-world-feature');
     const worldArt=node('div','rbpl-course-art'), worldCover=node('img','');
-    worldCover.src='rb-open-listening.webp'; worldCover.alt=words('متعلّمة لابسة سماعات وبتسمع بتركيز','A learner with headphones, listening closely','হেডফোন পরে মন দিয়ে শুনছে এক শিক্ষার্থী','हेडफ़ोन लगाकर ध्यान से सुनती एक विद्यार्थी');
+    worldCover.src='rb-world-listening.webp'; worldCover.alt=words('متعلّمة لابسة سماعات وبتسمع، وحواليها كرة أرضية وراديو وميكروفون وموبايل','A learner with headphones listening, with a globe, a radio, a microphone and a phone around her','হেডফোন পরে শুনছে এক শিক্ষার্থী, চারপাশে গ্লোব, রেডিও, মাইক্রোফোন ও ফোন','हेडफ़ोन लगाकर सुनती एक विद्यार्थी, चारों ओर ग्लोब, रेडियो, माइक्रोफ़ोन और फ़ोन');
     worldCover.width=1200; worldCover.height=675; worldCover.loading='lazy'; worldCover.decoding='async';
     const worldLevel=node('span','rbpl-course-level','A1–C1'); worldLevel.dir='ltr';
     worldArt.append(worldCover,worldLevel);

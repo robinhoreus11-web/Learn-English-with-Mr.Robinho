@@ -20,8 +20,8 @@
     { s: 'ted', link: 'https://www.ted.com/talks', lv: ['B2', 'C1'], n: 'TED Talks', by: 'TED', d: () => L('محاضرات بالنص والترجمة، على موقع TED نفسه.', 'Talks with transcripts and subtitles, on TED’s own site.', 'TED-এর নিজের সাইটে বক্তৃতা, লেখা ও সাবটাইটেলসহ।', 'TED की अपनी साइट पर भाषण, टेक्स्ट और सबटाइटल के साथ।') }];
   const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
   // the section picture (also on its card in the library)
-  const ART = 'rb-open-listening.webp';
-  const artAlt = () => L('متعلّمة لابسة سماعات وبتسمع بتركيز', 'A learner with headphones, listening closely', 'হেডফোন পরে মন দিয়ে শুনছে এক শিক্ষার্থী', 'हेडफ़ोन लगाकर ध्यान से सुनती एक विद्यार्थी');
+  const ART = 'rb-world-listening.webp';
+  const artAlt = () => L('متعلّمة لابسة سماعات وبتسمع، وحواليها كرة أرضية وراديو وميكروفون وموبايل', 'A learner with headphones listening, with a globe, a radio, a microphone and a phone around her', 'হেডফোন পরে শুনছে এক শিক্ষার্থী, চারপাশে গ্লোব, রেডিও, মাইক্রোফোন ও ফোন', 'हेडफ़ोन लगाकर सुनती एक विद्यार्थी, चारों ओर ग्लोब, रेडियो, माइक्रोफ़ोन और फ़ोन');
 
   const KEY = 'rb_world_v1';
   const M = Object.assign({ heard: {}, miss: {}, pos: {}, bank: [], sum: {}, rate: 1, lv: '', pl: 5, shrec: false }, ls.get(KEY, {}));
