@@ -11,15 +11,20 @@
   .concat((window.FreeBookCatalog||[]).filter(x=>Object.hasOwn(ready,String(x.id))).map(x=>{const b=ready[String(x.id)];
    return {id:String(x.id),title:b.title,level:b.level,art:'book-art/'+x.id+'.webp',min:minutes(b.narrators?.santa),pages:b.pages.length}}));
 
- /* progress: the furthest page reached in each book */
- const progress=load(KEY)||{};
- const digits=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[०-९]/g,d=>d.charCodeAt(0)-2406);
- const status=$('pageStatus');
- if(status)new MutationObserver(()=>{
-  const n=(digits(status.textContent).match(/\d+/g)||[]).map(Number);if(n.length<2)return;
-  const [page,total]=n, old=progress[current]||{max:0,total};
-  progress[current]={max:Math.max(old.max||0,page),total,at:Date.now()};save(KEY,progress);save(LAST,current);paintShelf();
- }).observe(status,{childList:true,characterData:true,subtree:true});
+ /* Save the last page and the furthest page separately. */
+ let progress={};
+ function readProgress(){
+  const stored=load(KEY);
+  return stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{};
+ }
+ progress=readProgress();
+ document.addEventListener('rb:book-page',({detail:{page,total}})=>{
+  const latest=readProgress();
+  const old=latest[current]??progress[current];
+  const max=Number.isInteger(old?.max)&&old.max>=1?old.max:0;
+  progress={...progress,...latest,[current]:{max:Math.max(max,page),lastPage:page,total,at:Date.now()}};
+  save(KEY,progress);save(LAST,current);paintShelf();
+ });
 
  /* the shelf */
  const intro=document.querySelector('.intro');

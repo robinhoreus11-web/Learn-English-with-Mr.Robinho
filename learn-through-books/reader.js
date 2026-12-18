@@ -8,7 +8,18 @@ try{const stored=localStorage.getItem(voiceKey);if(Object.hasOwn(narrators,store
 $('narrator').value=narrator;
 const chapter=()=>narrators[narrator][page];
 const wordNodes=[];
-let saved=new Set(), page=0, isOpen=false, translation=true, selected='', anchor=null, anim=0, seeking=false;
+// Resume a page, not the furthest point reached. Older saved progress only has max.
+function resumePage(){
+ try{
+  const bookId=edition?String(edition.id):'harbor';
+  const entry=JSON.parse(localStorage.getItem('rb.books.progress.v1')||'null')?.[bookId];
+  const last=entry?.lastPage, max=entry?.max;
+  if(Number.isInteger(last)&&last>=1&&last<=pages.length)return last-1;
+  if(Number.isInteger(max)&&max>=1)return Math.min(max,pages.length)-1;
+ }catch{}
+ return 0;
+}
+let saved=new Set(), page=resumePage(), isOpen=false, translation=true, selected='', anchor=null, anim=0, seeking=false;
 try{const previous=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(previous))saved=new Set(previous.filter(w=>Object.hasOwn(data.dictionary,w)))}catch{}
 const ar=n=>n.toLocaleString('ar-EG');
 const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
@@ -84,6 +95,7 @@ function selectPage(i,continuePlaying=false,manual=false){
  spread.classList.toggle('end-single',pages.length%2===1&&page===pages.length-1);
  $('pageStatus').textContent='الصفحة '+ar(page+1)+' من '+ar(pages.length);
  $('prev').disabled=page===0;$('next').disabled=page===pages.length-1;
+ document.dispatchEvent(new CustomEvent('rb:book-page',{detail:{page:page+1,total:pages.length}}));
  drawControls();paint();if(continuePlaying)playNow();
 }
 let opening;
