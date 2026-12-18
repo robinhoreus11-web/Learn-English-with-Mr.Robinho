@@ -41,7 +41,7 @@
   const episodes = (sh) => cache[sh.s] || (cache[sh.s] = lookup(sh.id).then((j) => {
     const all = j.results || [], head = all.find((x) => x.kind === 'podcast') || {};
     const list = all.filter((x) => /Episode/i.test(x.kind || x.wrapperType) && x.episodeUrl && x.trackId).map((x) => ({
-      id: String(x.trackId), t: String(x.trackName || ''), url: String(x.episodeUrl).replace(/^http:/, 'https:'), sec: (x.trackTimeMillis || 0) / 1000,
+      id: String(x.trackId), t: String(x.trackName || ''), url: String(x.episodeUrl).replace(/^http:/, 'https:').replace('/proto/http/', '/proto/https/')   /* BBC: ask its server for the secure copy */, sec: (x.trackTimeMillis || 0) / 1000,
       date: x.releaseDate, page: /^https:\/\//.test(x.trackViewUrl || '') ? x.trackViewUrl : '', info: String(x.description || x.shortDescription || '').replace(/https?:\S+/g, '').trim() }))
       .filter((x) => /^https:/.test(x.url)).sort((a, b) => new Date(b.date) - new Date(a.date));
     if (!list.length) throw new Error('empty');
