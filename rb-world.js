@@ -21,13 +21,19 @@
   const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
   const KEY = 'rb_world_v1';
-  const M = Object.assign({ heard: {}, miss: {}, pos: {}, bank: [], rate: 1, lv: '' }, ls.get(KEY, {}));
+  const M = Object.assign({ heard: {}, miss: {}, pos: {}, bank: [], sum: {}, rate: 1, lv: '' }, ls.get(KEY, {}));
   const save = () => ls.set(KEY, M);
   const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const mmss = (s) => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 
   /* ---------- live episode list ---------- */
   const cache = {};
+  // the owner's own short description, without the promotion lines that follow it
+  const blurb = (s) => {
+    let t = String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').split(/https?:|www\.|\b(?:Download our|Become a|Find (?:a |the |more|us|out)|Follow us|Subscribe|Visit |Learn more about your|Hosted on|Sign up|Join |Get (?:the|our|a) |You might like|Try )/)[0].trim();
+    if (t.length > 320) t = t.slice(0, 320).replace(/\s+\S*$/, '') + '…';
+    return t.length >= 40 ? t : '';
+  };
   function lookup(id) {
     const url = `https://itunes.apple.com/lookup?id=${id}&entity=podcastEpisode&limit=200`;
     const viaScript = () => new Promise((ok, no) => {           // same directory, for browsers that block the first way
@@ -38,20 +44,27 @@
     const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
     return fetch(url, { signal: c.signal }).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch(viaScript).finally(() => clearTimeout(t));
   }
+  // cover pictures come from the same Apple directory, shown next to a link to the owner; they are never copied here
+  const safeArt = (u) => (/^https:\/\/[\w.-]+\.mzstatic\.com\//.test(String(u || '')) ? String(u) : '');
+  const pic = (u, cls = '', alt = '') => (safeArt(u) ? `<img class="wd-i ${cls}" src="${esc(safeArt(u))}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="wd-i ${cls} no" aria-hidden="true">♪</span>`);
+  let covers = null;
+  const loadCovers = () => covers || (covers = fetch('https://itunes.apple.com/lookup?entity=podcast&id=' + SHOWS.filter((x) => x.id).map((x) => x.id).join(',')).then((x) => x.json())
+    .then((j) => { for (const x of j.results || []) { const s = SHOWS.find((y) => y.id === x.collectionId); if (s) s.art = x.artworkUrl600 || x.artworkUrl100; } }).catch(() => { covers = null; }));
   const episodes = (sh) => cache[sh.s] || (cache[sh.s] = lookup(sh.id).then((j) => {
     const all = j.results || [], head = all.find((x) => x.kind === 'podcast') || {};
     const list = all.filter((x) => /Episode/i.test(x.kind || x.wrapperType) && x.episodeUrl && x.trackId).map((x) => ({
       id: String(x.trackId), t: String(x.trackName || ''), url: String(x.episodeUrl).replace(/^http:/, 'https:').replace('/proto/http/', '/proto/https/')   /* BBC: ask its server for the secure copy */, sec: (x.trackTimeMillis || 0) / 1000,
-      date: x.releaseDate, page: /^https:\/\//.test(x.trackViewUrl || '') ? x.trackViewUrl : '', info: String(x.description || x.shortDescription || '').replace(/https?:\S+/g, '').trim() }))
+      date: x.releaseDate, page: /^https:\/\//.test(x.trackViewUrl || '') ? x.trackViewUrl : '', art: x.artworkUrl600 || x.artworkUrl160 || head.artworkUrl600, info: blurb(x.description || x.shortDescription) }))
       .filter((x) => /^https:/.test(x.url)).sort((a, b) => new Date(b.date) - new Date(a.date));
     if (!list.length) throw new Error('empty');
+    if (!sh.art) sh.art = head.artworkUrl600;
     return { total: head.trackCount || list.length, list };
   }).catch((e) => { delete cache[sh.s]; throw e; }));
 
   /* ---------- sound ---------- */
   const au = new Audio(); au.preload = 'metadata';
   let E = null, stopAt = 0, shadow = false, gap = 0, lastSave = 0;
-  const halt = () => { clearTimeout(gap); gap = 0; stopAt = 0; shadow = false; au.pause(); };
+  const halt = () => { clearTimeout(gap); try { selfStop(); } catch {} gap = 0; stopAt = 0; shadow = false; au.pause(); };
   const go2 = () => { if (typeof stopSpeech === 'function') stopSpeech(); return au.play()?.catch((e) => { if (e.name !== 'AbortError' && !document.getElementById('wd-alt')?.firstChild) toast(L('الحلقة ما اشتغلتش. جرّب تاني أو افتحها من موقعها.', 'The episode did not play. Try again, or open it on its own site.', 'পর্বটি চলেনি। আবার চেষ্টা করুন বা মূল সাইটে খুলুন।', 'एपिसोड नहीं चला। फिर कोशिश करें या मूल साइट पर खोलें।')); }); };
   const PIECE = 5;                                           // seconds in one shadowing piece
   function piece(from) { au.currentTime = Math.max(0, from); stopAt = Math.max(0, from) + PIECE; go2(); }
@@ -95,6 +108,14 @@
 .wd-s{margin:22px 0}.wd-s h2{margin:0 0 4px}.wd-7{display:flex;gap:7px;direction:ltr;margin:10px 0}.wd-7 i{flex:1;max-width:46px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px var(--fe);color:var(--mut)}.wd-7 i.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .wd-m{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;direction:ltr}.wd-m span{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.wd-m button{min-height:44px;border:0;background:none;color:var(--ink);padding:0 12px;font:600 15px var(--fe);cursor:pointer}.wd-m button+button{border-left:1px solid var(--line);color:var(--ok)}
 .wd-a{display:flex;gap:8px;margin-top:10px}.wd-a input{flex:1;min-width:0;min-height:48px;direction:ltr;font-size:16px}
+.wd-i{flex:none;width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:24px}.wd-i.cover{width:100%;height:auto;aspect-ratio:1;border-radius:12px;margin-bottom:8px;font-size:40px}.wd-i.head{width:92px;height:92px}.wd-i.play{width:84px;height:84px}
+:root .wd .wd-l .ep{min-height:92px;align-items:center}.wd-l b small{display:block;font:400 14px/1.45 var(--fe);color:var(--mut);margin-top:2px}.wd-more{width:100%;min-height:52px}
+.wd-h,.wd-ph{display:flex;gap:14px;align-items:center}.wd-h{margin:12px 0 4px}.wd-h h1{margin:0}.wd-h>div,.wd-ph>div{flex:1;min-width:0}.wd-ph{direction:ltr}.wd-ph p{text-align:left}
+.wd .wd-g{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))}.wd .wd-c{padding:12px}.wd-c b{font-size:16px}
+.wd-start{text-align:left;font-weight:600}.wd-rec{width:100%;min-height:58px;font-size:17px;margin:6px 0}#wd-tip p{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0}
+.wd-v2 li{display:flex;align-items:center;gap:10px;min-height:56px}.wd .wd-v2 span{flex:1;text-align:start;color:var(--ink);font-size:15px}
+.wd-w{margin-top:10px}.wd-w summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--pri)}.wd-w textarea{width:100%;font-size:16px;text-align:left}
+.wd-o{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:14px}.wd-o h3{margin:0 0 6px}.wd-o .en{text-align:left}
 .wd button:focus-visible,.wd a:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}`;
   document.head.appendChild(css);
 
@@ -107,19 +128,20 @@
     set(`<div class="wd" data-wd-page>${back('#listen', L('الاستماع', 'Listening', 'শোনা', 'सुनना'))}<h1>${title()}</h1>
 <p class="mut">${L('حلقات حقيقية من أصحابها، وبتتجدد لوحدها. اختار مستواك وابدأ.', 'Real episodes from their makers, always up to date. Pick your level and start.', 'নির্মাতাদের আসল পর্ব, নিজে থেকেই আপডেট হয়। লেভেল বেছে শুরু করুন।', 'असली एपिसोड, सीधे बनाने वालों से, अपने आप अपडेट। स्तर चुनें और शुरू करें।')}</p>
 <div class="wd-f" role="group" aria-label="${L('المستوى', 'Level', 'লেভেল', 'स्तर')}"><button type="button" data-wd-lv="" aria-pressed="${!f}">${L('الكل', 'All', 'সব', 'सभी')}</button>${LV.map((x) => `<button type="button" data-wd-lv="${x}" aria-pressed="${x === f}">${x}</button>`).join('')}</div>
-<div class="wd-g">${list.map((x) => `<a class="wd-c" href="${x.link || '#world/' + x.s}"${x.link ? ' target="_blank" rel="noopener"' : ''}><span class="wd-v">${x.lv.map((l) => `<i>${l}</i>`).join('')}</span><b>${esc(x.n)}${x.link ? ' ↗' : ''}</b><span>${x.d()}</span><small><bdi>${esc(x.by)}</bdi></small></a>`).join('')}</div>
+<div class="wd-g">${list.map((x) => `<a class="wd-c" href="${x.link || '#world/' + x.s}"${x.link ? ' target="_blank" rel="noopener"' : ''}>${x.link ? '' : `<span data-wd-cover="${x.s}">${pic(x.art, 'cover')}</span>`}<span class="wd-v">${x.lv.map((l) => `<i>${l}</i>`).join('')}</span><b>${esc(x.n)}${x.link ? ' ↗' : ''}</b><span>${x.d()}</span><small><bdi>${esc(x.by)}</bdi></small></a>`).join('')}</div>
 <p class="mt"><a class="btn" href="#world/bank">★ ${L('عباراتي المحفوظة', 'My saved phrases', 'আমার সংরক্ষিত বাক্যাংশ', 'मेरे सहेजे वाक्यांश')} (${M.bank.length})</a></p>
-<p class="mut xs">${L('الحلقات ملك أصحابها وبتتشغّل من سيرفراتهم مباشرة، وممكن يكون فيها إعلاناتهم. منصة Mr. Robinho مش تابعة لهم.', 'Episodes belong to their owners, play straight from their servers and may carry their ads. Mr. Robinho is not affiliated with them.', 'পর্বগুলো মালিকদের, তাঁদের সার্ভার থেকেই চলে এবং বিজ্ঞাপন থাকতে পারে। Mr. Robinho তাঁদের সঙ্গে যুক্ত নয়।', 'एपिसोड उनके मालिकों के हैं, उन्हीं के सर्वर से चलते हैं और उनमें विज्ञापन हो सकते हैं। Mr. Robinho उनसे संबद्ध नहीं है।')}</p></div>`);
+<p class="mut xs">${L('الحلقات والصور والأوصاف ملك أصحابها، وبتيجي منهم ومن دليل Apple مباشرة من غير نسخ، وممكن يكون فيها إعلاناتهم. منصة Mr. Robinho مش تابعة لهم.', 'Episodes, pictures and descriptions belong to their owners. They come straight from them and Apple’s directory, nothing is copied, and they may carry their ads. Mr. Robinho is not affiliated with them.', 'পর্বগুলো মালিকদের, তাঁদের সার্ভার থেকেই চলে এবং বিজ্ঞাপন থাকতে পারে। Mr. Robinho তাঁদের সঙ্গে যুক্ত নয়।', 'एपिसोड उनके मालिकों के हैं, उन्हीं के सर्वर से चलते हैं और उनमें विज्ञापन हो सकते हैं। Mr. Robinho उनसे संबद्ध नहीं है।')}</p></div>`);
+    loadCovers().then(() => document.querySelectorAll('[data-wd-cover]').forEach((n) => { const s = SHOWS.find((x) => x.s === n.dataset.wdCover); if (s?.art && !n.querySelector('img')) n.innerHTML = pic(s.art, 'cover'); }));
   }
-  let shown = 25, find = '';
-  const rows = (sh, list) => { const q = find.toLowerCase(), l = list.filter((e) => !q || e.t.toLowerCase().includes(q)); return `<ul class="wd-l">${l.slice(0, shown).map((e) => { const n = (M.heard[e.id] || []).length; return `<li><a href="#world/${sh.s}/${e.id}"><b>${esc(e.t)}</b><span>${e.sec ? mmss(e.sec) : ''}${n ? `<em>${n}/7</em>` : ''}</span></a></li>`; }).join('')}</ul>${l.length > shown ? `<button type="button" class="btn" data-wd="more">${L('حلقات أكتر', 'More episodes', 'আরও পর্ব', 'और एपिसोड')}</button>` : ''}${l.length ? '' : `<p class="mut">${L('مفيش حلقة بالاسم ده.', 'No episode with that name.', 'এই নামে কোনো পর্ব নেই।', 'इस नाम का कोई एपिसोड नहीं।')}</p>`}`; };
+  const FIRST = 5; let shown = FIRST, find = '';
+  const rows = (sh, list) => { const q = find.toLowerCase(), l = list.filter((e) => !q || e.t.toLowerCase().includes(q)); return `<ul class="wd-l">${l.slice(0, shown).map((e) => { const n = (M.heard[e.id] || []).length; return `<li><a class="ep" href="#world/${sh.s}/${e.id}">${pic(e.art || sh.art)}<b>${esc(e.t)}${e.info ? `<small>${esc(e.info.length > 90 ? e.info.slice(0, 90).replace(/\s+\S*$/, '') + '…' : e.info)}</small>` : ''}</b><span>${e.sec ? mmss(e.sec) : ''}${n ? `<em>${n}/7</em>` : ''}</span></a></li>`; }).join('')}</ul>${l.length > shown ? `<button type="button" class="btn wd-more" data-wd="more">${L('حلقات أكتر', 'More episodes', 'আরও পর্ব', 'और एपिसोड')}${LANG === 'ar' ? ' <bdi class="en">More</bdi>' : ''} ↓</button>` : ''}${l.length ? '' : `<p class="mut">${L('مفيش حلقة بالاسم ده.', 'No episode with that name.', 'এই নামে কোনো পর্ব নেই।', 'इस नाम का कोई एपिसोड नहीं।')}</p>`}`; };
   async function show(sh) {
-    const route = location.hash, top = `${back('#world', title())}<h1 class="en" dir="ltr">${esc(sh.n)}</h1><p>${sh.d()} <a href="${sh.site}" target="_blank" rel="noopener">${L('الموقع الرسمي', 'Official site', 'মূল ওয়েবসাইট', 'आधिकारिक साइट')} ↗</a></p>`;
+    const route = location.hash, top = `${back('#world', title())}<div class="wd-h"><span data-wd-cover="${sh.s}">${pic(sh.art, 'head', sh.n)}</span><div><h1 class="en">${esc(sh.n)}</h1><small class="mut"><bdi>${esc(sh.by)}</bdi></small></div></div><p>${sh.d()} <a href="${sh.site}" target="_blank" rel="noopener">${L('الموقع الرسمي', 'Official site', 'মূল ওয়েবসাইট', 'आधिकारिक साइट')} ↗</a></p>`;
     set(`<div class="wd" data-wd-page>${top}<p class="mut" role="status">${L('بنجيب أحدث الحلقات…', 'Getting the latest episodes…', 'সর্বশেষ পর্ব আনা হচ্ছে…', 'ताज़ा एपिसोड ला रहे हैं…')}</p></div>`);
     let r; try { r = await episodes(sh); } catch { if (location.hash === route) set(`<div class="wd" data-wd-page>${top}<p role="alert">${L('القائمة ما حمّلتش. دي أحدث حلقة من المشغّل الرسمي:', 'The list did not load. Here is the latest episode in the official player:', 'তালিকা লোড হয়নি। অফিসিয়াল প্লেয়ারে সর্বশেষ পর্ব:', 'सूची लोड नहीं हुई। आधिकारिक प्लेयर में ताज़ा एपिसोड:')}</p><iframe title="${esc(sh.n)}" src="https://embed.podcasts.apple.com/us/podcast/id${sh.id}" height="340" style="width:100%;border:0;border-radius:14px" allow="autoplay *; encrypted-media *" loading="lazy"></iframe></div>`); return; }
-    if (location.hash !== route) return; shown = 25; find = ''; SH = { sh, list: r.list };
-    set(`<div class="wd" data-wd-page>${top}<p class="mut sm">${L(`أحدث ${r.list.length} حلقة من ${r.total}`, `Latest ${r.list.length} of ${r.total} episodes`, `${r.total}টির মধ্যে সর্বশেষ ${r.list.length}টি পর্ব`, `${r.total} में से ताज़ा ${r.list.length} एपिसोड`)}</p><input class="inp" type="search" id="wd-find" dir="ltr" autocomplete="off" aria-label="${L('دوّر على حلقة', 'Find an episode', 'পর্ব খুঁজুন', 'एपिसोड खोजें')}" placeholder="${L('دوّر: food, travel, job…', 'Find: food, travel, job…', 'খুঁজুন: food, travel, job…', 'खोजें: food, travel, job…')}"><div id="wd-rows">${rows(sh, r.list)}</div></div>`);
-    document.getElementById('wd-find').addEventListener('input', (e) => { find = e.target.value.trim(); shown = 25; document.getElementById('wd-rows').innerHTML = rows(sh, r.list); });
+    if (location.hash !== route) return; shown = FIRST; find = ''; SH = { sh, list: r.list }; const c0 = pic(sh.art, 'head', sh.n);
+    set(`<div class="wd" data-wd-page>${top.replace(/(data-wd-cover="[^"]*">).*?(<\/span>)(?=<div>)/, (_, a, b) => a + c0 + b)}<p class="mut sm">${L(`أحدث ${r.list.length} حلقة من ${r.total}`, `Latest ${r.list.length} of ${r.total} episodes`, `${r.total}টির মধ্যে সর্বশেষ ${r.list.length}টি পর্ব`, `${r.total} में से ताज़ा ${r.list.length} एपिसोड`)}</p><input class="inp" type="search" id="wd-find" dir="ltr" autocomplete="off" aria-label="${L('دوّر على حلقة', 'Find an episode', 'পর্ব খুঁজুন', 'एपिसोड खोजें')}" placeholder="${L('دوّر: food, travel, job…', 'Find: food, travel, job…', 'খুঁজুন: food, travel, job…', 'खोजें: food, travel, job…')}"><div id="wd-rows">${rows(sh, r.list)}</div></div>`);
+    document.getElementById('wd-find').addEventListener('input', (e) => { find = e.target.value.trim(); shown = FIRST; document.getElementById('wd-rows').innerHTML = rows(sh, r.list); });
   }
   let SH = null;
   const missHtml = () => { const m = M.miss[E.id] || []; return m.length ? `<div class="wd-m">${m.map((t, i) => `<span><button type="button" data-wd="replay" data-i="${i}">▶ ${mmss(t)}</button><button type="button" data-wd="got" data-i="${i}" aria-label="${L('فهمتها', 'Got it now', 'বুঝেছি', 'समझ गया')} ${mmss(t)}">✓</button></span>`).join('')}</div>` : `<p class="mut sm">${L('لسه فاضية. اضغط الزرار وانت بتسمع.', 'Empty for now. Tap the button while you listen.', 'এখনো খালি। শুনতে শুনতে বোতাম চাপুন।', 'अभी ख़ाली है। सुनते समय बटन दबाएँ।')}</p>`; };
@@ -129,7 +151,7 @@
     if (!E || E.id !== e.id) { halt(); E = { ...e, sh }; au.src = e.url; const p = M.pos[e.id] || 0; if (p > 5) au.addEventListener('loadedmetadata', () => { if (E && E.id === e.id) au.currentTime = p; }, { once: true }); }
     au.preservesPitch = true; au.defaultPlaybackRate = au.playbackRate = M.rate;
     set(`<div class="wd" data-wd-page>${back('#world/' + sh.s, `<bdi>${esc(sh.n)}</bdi>`)}
-<section class="wd-p"><h1>${esc(e.t)}</h1><p><bdi>${esc(sh.by)}</bdi></p>
+<section class="wd-p"><div class="wd-ph">${pic(e.art || sh.art, 'play', '')}<div><h1>${esc(e.t)}</h1><p><bdi>${esc(sh.by)}</bdi></p></div></div>
 <input type="range" id="wd-seek" min="0" max="${e.sec || 600}" value="${M.pos[e.id] || 0}" step="1" aria-label="${L('مكانك في الحلقة', 'Position in the episode', 'পর্বে অবস্থান', 'एपिसोड में स्थान')}"><div class="wd-t"><span id="wd-now">${mmss(M.pos[e.id])}</span><span id="wd-len">${mmss(e.sec)}</span></div>
 <div class="wd-k"><button type="button" data-wd="back" aria-label="${L('ارجع 5 ثواني', 'Back 5 seconds', '৫ সেকেন্ড পেছনে', '5 सेकंड पीछे')}">−5</button><button type="button" class="big" data-wd="play" aria-label="${L('شغّل', 'Play', 'চালান', 'चलाएँ')}">▶</button><button type="button" data-wd="fwd" aria-label="${L('قدّم 15 ثانية', 'Forward 15 seconds', '১৫ সেকেন্ড সামনে', '15 सेकंड आगे')}">+15</button></div>
 <button type="button" class="wd-miss" data-wd="miss">✋ ${L('دي ما فهمتهاش', 'I missed that', 'এটা বুঝিনি', 'यह समझ नहीं आया')}</button>
@@ -137,9 +159,13 @@
 <section class="wd-s"><h2>${L('اللحظات اللي وقّفتك', 'Moments you missed', 'যে মুহূর্তগুলো বুঝেননি', 'जो पल छूट गए')}</h2><p class="mut sm">${L('كل ضغطة بتحفظ المكان. ارجع له هنا أبطأ لحد ما تفهمه، وبعدين علّم ✓.', 'Each tap saves the place. Replay it slower here until it is clear, then tick ✓.', 'প্রতি চাপে জায়গাটা থাকে। এখানে আস্তে শুনুন, বুঝলে ✓ দিন।', 'हर टैप जगह सहेजता है। यहाँ धीमे सुनें, समझ आने पर ✓ करें।')}</p><div id="wd-missed">${missHtml()}</div></section>
 <section class="wd-s"><h2>${L('سبع سمعات', 'Seven listens', 'সাতবার শোনা', 'सात बार सुनें')}</h2><p class="mut sm">${L('اسمع نفس الحلقة يوم ورا يوم. كل يوم تسمع فيه بيتعلّم لوحده.', 'Hear the same episode day after day. Each day is ticked for you.', 'একই পর্ব দিনের পর দিন শুনুন। প্রতিদিন নিজে থেকেই টিক পড়বে।', 'एक ही एपिसोड रोज़ सुनें। हर दिन अपने आप टिक लगेगा।')}</p><div class="wd-7" id="wd-seven">${seven(e.id)}</div></section>
 <section class="wd-s"><h2>${L('عبارة عجبتك؟', 'Heard a phrase you like?', 'কোনো বাক্যাংশ ভালো লেগেছে?', 'कोई वाक्यांश पसंद आया?')}</h2><form class="wd-a" id="wd-add"><input class="inp" name="p" maxlength="120" lang="en" autocomplete="off" aria-label="${L('العبارة بالإنجليزي', 'The phrase in English', 'ইংরেজিতে বাক্যাংশ', 'अंग्रेज़ी में वाक्यांश')}" placeholder="by the way…"><button class="btn pri">★ ${L('احفظ', 'Save', 'রাখুন', 'सहेजें')}</button></form><div id="wd-bank">${bankHtml(bankOf(e.id))}</div></section>
-<section class="wd-s"><h2>${L('اتكلم', 'Speak', 'বলুন', 'बोलें')}</h2><p>${L('اقفل الصوت وقول في نص دقيقة: الحلقة عن إيه؟ وإيه اللي عجبك؟', 'Stop the sound and say it in half a minute: what was it about, and what did you like?', 'শব্দ থামিয়ে আধা মিনিটে বলুন: পর্বটি কী নিয়ে, আর কী ভালো লাগল?', 'आवाज़ रोककर आधे मिनट में बोलें: एपिसोड किस बारे में था और क्या पसंद आया?')}</p><p class="en" dir="ltr" style="text-align:left"><b>This episode is about… · I liked the part where… · I learned that…</b></p><button type="button" class="btn" data-wd="talk">${L('ابدأ 30 ثانية', 'Start 30 seconds', '৩০ সেকেন্ড শুরু', '30 सेकंड शुरू')}</button></section>
+<section class="wd-s" id="wd-speak"><h2>${L('قول اللي فهمته', 'Say what you understood', 'যা বুঝলেন বলুন', 'जो समझा वह बोलें')}</h2><p>${L('سجّل ملخصك بالإنجليزي واسمع نفسك. ارجع بعد كام يوم وسجّله تاني، وقارن صوتك.', 'Record your summary in English and hear yourself. Come back in a few days, record again and compare.', 'ইংরেজিতে সারাংশ রেকর্ড করে নিজেকে শুনুন। কয়েক দিন পর আবার রেকর্ড করে তুলনা করুন।', 'अंग्रेज़ी में सारांश रिकॉर्ड करके ख़ुद को सुनें। कुछ दिन बाद फिर रिकॉर्ड करें और तुलना करें।')}</p><p class="en wd-start" dir="ltr">This episode is about… · I liked the part where… · I learned that…</p>
+<button type="button" class="btn pri wd-rec" data-wd="rec">● ${L('سجّل صوتي', 'Record my voice', 'আমার কণ্ঠ রেকর্ড করুন', 'मेरी आवाज़ रिकॉर्ड करें')}</button><div id="wd-tip" role="status"></div><div id="wd-recs"></div>
+<details class="wd-w" ${M.sum[e.id] ? 'open' : ''}><summary>${L('أو اكتبه، ونقراه لك بصوت إنجليزي', 'Or write it, and hear it read in English', 'অথবা লিখুন, ইংরেজি কণ্ঠে শুনুন', 'या लिखें और अंग्रेज़ी आवाज़ में सुनें')}</summary><textarea class="inp en" id="wd-sum" dir="ltr" lang="en" rows="4" maxlength="800" aria-label="${L('ملخصك بالإنجليزي', 'Your summary in English', 'ইংরেজিতে আপনার সারাংশ', 'अंग्रेज़ी में आपका सारांश')}" placeholder="This episode is about…">${esc(M.sum[e.id] || '')}</textarea><div class="row mt"><button type="button" class="btn" data-wd="readsum">▶ ${L('اسمع اللي كتبته', 'Hear what I wrote', 'যা লিখেছি শুনুন', 'जो लिखा वह सुनें')}</button>${e.info ? `<button type="button" class="btn" data-wd="check">${L('قارن بالأصل', 'Compare with the original', 'মূলের সঙ্গে তুলনা', 'मूल से तुलना')}</button>` : ''}</div></details><div id="wd-cmp"></div></section>
 <p class="sm">${e.page ? `<a href="${esc(e.page)}" target="_blank" rel="noopener">${L('الحلقة في Apple Podcasts', 'This episode on Apple Podcasts', 'Apple Podcasts-এ এই পর্ব', 'Apple Podcasts पर यह एपिसोड')} ↗</a> · ` : ''}<a href="${sh.site}" target="_blank" rel="noopener">${L('النص والمزيد في الموقع الرسمي', 'Transcript and more on the official site', 'মূল সাইটে লেখা ও আরও', 'आधिकारिक साइट पर टेक्स्ट और अधिक')} ↗</a></p></div>`);
     document.getElementById('wd-seek').addEventListener('input', (x) => { stopAt = 0; au.currentTime = +x.target.value; });
+    document.getElementById('wd-sum').addEventListener('input', (x) => { const v = x.target.value; if (v.trim()) M.sum[e.id] = v; else delete M.sum[e.id]; const k = Object.keys(M.sum); if (k.length > 80) delete M.sum[k[0]]; save(); });
+    drawRecs();
     document.getElementById('wd-add').addEventListener('submit', (x) => { x.preventDefault(); const i = x.target.p, p = i.value.trim(); if (!p) return; M.bank.push({ p, id: e.id, s: sh.s, t: e.t, at: Math.max(0, Math.floor(au.currentTime - 6)) }); if (M.bank.length > 300) M.bank.shift(); save(); i.value = ''; document.getElementById('wd-bank').innerHTML = bankHtml(bankOf(e.id)); });
   }
   async function episode(sh, id, at) {
@@ -156,7 +182,7 @@
     const b = ev.target.closest?.('[data-wd],[data-wd-lv]'); if (!b || !b.closest('[data-wd-page]')) return;
     if (b.dataset.wdLv != null) { M.lv = b.dataset.wdLv; save(); return keepY(hub); }
     const a = b.dataset.wd, i = +b.dataset.i;
-    if (a === 'more') { shown += 50; document.getElementById('wd-rows').innerHTML = rows(SH.sh, SH.list); return; }
+    if (a === 'more') { shown += 10; document.getElementById('wd-rows').innerHTML = rows(SH.sh, SH.list); return; }
     if (a === 'bankdel') { M.bank.splice(i, 1); save(); return E && document.getElementById('wd-bank') ? void (document.getElementById('wd-bank').innerHTML = bankHtml(bankOf(E.id))) : keepY(bank); }
     if (a === 'bankplay') { const x = M.bank[i]; if (E && E.id === x.id) { shadowOff(); au.currentTime = x.at; stopAt = x.at + 10; return void go2(); } return go(`world/${x.s}/${x.id}/${x.at}`); }
     if (!E) return;
@@ -168,10 +194,69 @@
     if (a === 'replay') { shadowOff(); const t = (M.miss[E.id] || [])[i]; au.playbackRate = .75; au.currentTime = t; stopAt = t + 7; return void go2(); }
     if (a === 'got') { M.miss[E.id].splice(i, 1); if (!M.miss[E.id].length) delete M.miss[E.id]; save(); return missed(); }
     if (a === 'shadow') { if (shadow) return shadowOff(); shadow = true; b.setAttribute('aria-pressed', 'true'); au.playbackRate = Math.min(M.rate, 1); hint(L('اسمع…', 'Listen…', 'শুনুন…', 'सुनिए…')); return piece(au.currentTime); }
-    if (a === 'talk') { shadowOff(); au.pause(); let n = 30; b.disabled = true; const t0 = b.textContent, iv = setInterval(() => { if (!b.isConnected) return clearInterval(iv); b.textContent = String(--n); if (n <= 0) { clearInterval(iv); b.disabled = false; b.textContent = t0; toast(L('برافو. اتكلمت نص دقيقة كاملة.', 'Well done. That was a full half minute.', 'দারুণ। পুরো আধা মিনিট বলেছেন।', 'शाबाश। पूरा आधा मिनट बोले।')); } }, 1000); }
+    if (a === 'rec') { shadowOff(); au.pause(); selfStop(); return void micToggle(b, (_, wav) => gotRec(wav), { max: 60, localOnly: true }); }
+    if (a === 'recplay') return void recPlay(+b.dataset.k, b);
+    if (a === 'recdel') return void recDel(+b.dataset.k);
+    if (a === 'readsum') { const v = document.getElementById('wd-sum').value.trim(); shadowOff(); au.pause(); selfStop(); if (!v) return void document.getElementById('wd-sum').focus(); return readOut(v); }
+    if (a === 'check') return compare(document.getElementById('wd-sum').value);
   });
   const missed = () => { const d = document.getElementById('wd-missed'); if (d) d.innerHTML = missHtml(); };
   function shadowOff() { if (!shadow && !gap) return; shadow = false; clearTimeout(gap); gap = 0; stopAt = 0; au.pause(); hint(''); document.querySelector('[data-wd=shadow]')?.setAttribute('aria-pressed', 'false'); }
+
+  /* ---------- the learner's own voice: recorded, kept and replayed on this device only ---------- */
+  let dbp = null;
+  const db = () => dbp || (dbp = new Promise((ok, no) => { const q = indexedDB.open('rb_world_voice', 1); q.onupgradeneeded = () => q.result.createObjectStore('r', { keyPath: 'k', autoIncrement: true }).createIndex('ep', 'ep'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }).catch((e) => { dbp = null; throw e; }));
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction('r', mode), q = fn(t.objectStore('r')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
+  const recsOf = (ep) => tx('readonly', (s) => s.index('ep').getAll(ep)).catch(() => []);
+  let temp = [];                                              // private windows may refuse storage: keep it until the page closes
+  const allRecs = async () => [...await recsOf(E.id), ...temp.filter((x) => x.ep === E.id)].sort((x, y) => x.at - y.at);
+  const me = new Audio(); let meUrl = '', meBtn = null;
+  function selfStop() { me.pause(); try { speechSynthesis.cancel(); } catch {} if (meBtn) { meBtn.textContent = '▶'; meBtn = null; } }
+  me.addEventListener('ended', selfStop);
+  addEventListener('hashchange', selfStop);
+  async function voiceFacts(wav) {                             // measured from the recording itself: length, and the longest silence inside it
+    const v = new Int16Array(await wav.slice(44).arrayBuffer()), n = 1600, e = [];
+    for (let i = 0; i + n <= v.length; i += n) { let s = 0; for (let k = i; k < i + n; k++) s += v[k] * v[k]; e.push(Math.sqrt(s / n)); }
+    const top = e.slice().sort((a, b) => b - a)[Math.floor(e.length * .1)] || 1; let gap = 0, run = 0;
+    for (const x of e) { if (x < top * .09) { run++; gap = Math.max(gap, run); } else run = 0; }
+    return { sec: v.length / 16000, pause: gap / 10 };
+  }
+  async function gotRec(wav) {
+    const ep = E?.id; if (!ep || !wav) return; const f = await voiceFacts(wav), rec = { ep, at: Date.now(), sec: f.sec, pause: f.pause, wav };
+    const old = await recsOf(ep);
+    try { await tx('readwrite', (s) => s.add(rec)); if (old.length > 3) await tx('readwrite', (s) => s.delete(old.sort((x, y) => x.at - y.at)[1].k)); }   // the first one always stays, to compare with
+    catch { temp.push({ ...rec, k: -Date.now() }); }
+    if (E?.id !== ep) return; await drawRecs();
+    const tip = document.getElementById('wd-tip'); if (tip) tip.innerHTML = `<p><b>${L(`اتكلمت ${Math.round(f.sec)} ثانية. أطول سكتة ${f.pause.toFixed(1)} ثانية.`, `You spoke for ${Math.round(f.sec)} seconds. Longest pause: ${f.pause.toFixed(1)} s.`, `আপনি ${Math.round(f.sec)} সেকেন্ড বলেছেন। দীর্ঘতম বিরতি ${f.pause.toFixed(1)} সে.।`, `आप ${Math.round(f.sec)} सेकंड बोले। सबसे लंबा विराम ${f.pause.toFixed(1)} से.।`)}</b><br>${f.sec < 12 ? L('المرة الجاية زوّد جملة تبدأ بـ I liked the part where.', 'Next time add a sentence starting “I liked the part where”.', 'পরের বার “I liked the part where” দিয়ে আরেকটি বাক্য যোগ করুন।', 'अगली बार “I liked the part where” से एक वाक्य और जोड़ें।') : f.pause > 2.5 ? L('لما تقف، قول well أو let me think بدل السكوت.', 'When you get stuck, say “well” or “let me think” instead of going silent.', 'আটকে গেলে চুপ না থেকে “well” বা “let me think” বলুন।', 'अटकें तो चुप रहने की जगह “well” या “let me think” कहें।') : L('كلامك ماشي من غير سكتات طويلة. سجّل تاني بعد يومين وقارن.', 'You kept going without long gaps. Record again in two days and compare.', 'লম্বা বিরতি ছাড়াই বলেছেন। দুই দিন পর আবার রেকর্ড করে তুলনা করুন।', 'आप बिना लंबे विराम के बोले। दो दिन बाद फिर रिकॉर्ड करके तुलना करें।')}</p>`;
+    compare(null);
+  }
+  async function drawRecs() {
+    if (!E) return; const ep = E.id, l = await allRecs(), box = document.getElementById('wd-recs'); if (!box || E?.id !== ep) return;
+    box.innerHTML = l.length ? `<ul class="wd-l wd-v2">${l.map((x, i) => `<li><button type="button" class="btn sm" data-wd="recplay" data-k="${x.k}" aria-label="${L('اسمع تسجيلك', 'Play your recording', 'আপনার রেকর্ডিং চালান', 'अपनी रिकॉर्डिंग चलाएँ')} ${i + 1}">▶</button><span>${i === 0 && l.length > 1 ? L('أول مرة', 'First time', 'প্রথমবার', 'पहली बार') : i === l.length - 1 ? L('آخر تسجيل', 'Latest', 'সর্বশেষ', 'ताज़ा') : ''} <bdi>${new Date(x.at).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' })}</bdi> · <bdi>${mmss(x.sec)}</bdi></span><button type="button" class="btn sm ghost" data-wd="recdel" data-k="${x.k}" aria-label="${L('احذف التسجيل', 'Delete recording', 'রেকর্ডিং মুছুন', 'रिकॉर्डिंग हटाएँ')} ${i + 1}">✕</button></li>`).join('')}</ul><p class="mut xs">${L('تسجيلاتك على جهازك بس. محدش غيرك بيسمعها.', 'Your recordings stay on this device. Nobody else hears them.', 'রেকর্ডিং শুধু আপনার ডিভাইসে থাকে। আর কেউ শোনে না।', 'रिकॉर्डिंग सिर्फ़ आपके डिवाइस पर रहती है। कोई और नहीं सुनता।')}</p>` : '';
+  }
+  function recPlay(k, b) {
+    if (meBtn === b) return selfStop(); selfStop(); shadowOff(); au.pause();
+    me.src = ''; meBtn = b; b.textContent = '❚❚';
+    return allRecs().then((l) => { const x = l.find((y) => y.k === k); if (!x || meBtn !== b) return; if (meUrl) URL.revokeObjectURL(meUrl); me.src = meUrl = URL.createObjectURL(x.wav); return me.play(); }).catch(() => { selfStop(); toast(L('اضغط تاني عشان تسمع.', 'Tap again to listen.', 'শুনতে আবার চাপুন।', 'सुनने के लिए फिर दबाएँ।')); });
+  }
+  async function recDel(k) { selfStop(); temp = temp.filter((x) => x.k !== k); if (k > 0) await tx('readwrite', (s) => s.delete(k)).catch(() => {}); drawRecs(); }
+  function readOut(v) {
+    if (!('speechSynthesis' in window)) return toast(L('المتصفح ده ما عندوش صوت إنجليزي. افتح الصفحة في Chrome أو Safari.', 'This browser has no English voice. Open the page in Chrome or Safari.', 'এই ব্রাউজারে ইংরেজি কণ্ঠ নেই। Chrome বা Safari ব্যবহার করুন।', 'इस ब्राउज़र में अंग्रेज़ी आवाज़ नहीं है। Chrome या Safari में खोलें।'));
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(v); u.lang = 'en-US'; u.rate = .92; const en = speechSynthesis.getVoices().filter((x) => /^en/i.test(x.lang)); if (en.length) u.voice = en.find((x) => /natural|neural|samantha|google/i.test(x.name)) || en[0]; speechSynthesis.speak(u);
+  }
+  const STOP = new Set('about above after again also another around because been before being between both came come could does doing done down during each even ever every find first from gave give goes going have here hers himself into itself just know like look made make many more most much must never only other over people really said same says should show some such take talk tell than that their them then there these they thing things this those through told took two under until very want well were what when where which while will with would year years your episode spotlight podcast listen story stories learn english'.split(' '));
+  const keys = (t) => [...new Set((String(t).toLowerCase().match(/[a-z][a-z']{3,}/g) || []).filter((w) => !STOP.has(w) && !w.includes("'")))];
+  const stem = (w) => w.replace(/(ing|ed|es|s)$/, '');
+  function compare(text) {                                     // after the learner has tried: the owner's own description, and the words shared with it
+    const box = document.getElementById('wd-cmp'); if (!box || !E.info) return;
+    let words = '';
+    if (text !== null) {
+      if (!String(text).trim()) return void document.getElementById('wd-sum').focus();
+      const mine = new Set(keys(text).map(stem)), k = keys(E.info), hit = k.filter((w) => mine.has(stem(w))), miss = k.filter((w) => !mine.has(stem(w))).sort((x, y) => y.length - x.length).slice(0, 5);
+      words = `${hit.length ? `<p>${L('كلمات من الحلقة استخدمتها:', 'Words from the episode you used:', 'পর্বের যে শব্দ ব্যবহার করেছেন:', 'एपिसोड के जो शब्द आपने इस्तेमाल किए:')} <b class="okc en" dir="ltr">${hit.map(esc).join(', ')}</b></p>` : ''}${miss.length ? `<p>${L('جرّب تزوّد منها:', 'Try adding some of these:', 'এগুলো থেকে যোগ করে দেখুন:', 'इनमें से कुछ जोड़कर देखें:')} <b class="en" dir="ltr">${miss.map(esc).join(', ')}</b></p>` : ''}`;
+    }
+    box.innerHTML = `<div class="wd-o"><h3>${L('قارن نفسك باللي كتبه صاحب الحلقة', 'Compare with the owner’s own words', 'মালিকের নিজের কথার সঙ্গে তুলনা করুন', 'मालिक के अपने शब्दों से तुलना करें')}</h3><p class="en" dir="ltr">${esc(E.info)}</p><p class="xs mut"><bdi>${esc(E.sh.by)}</bdi></p>${words}</div>`;
+  }
 
   V.world = (s, id, at) => {
     if (!s) { halt(); E = null; return hub(); }
