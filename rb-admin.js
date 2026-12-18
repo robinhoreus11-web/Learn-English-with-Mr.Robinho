@@ -166,7 +166,7 @@
     treview: ['مواضيع الحياة', 'Life topics'], ttest: ['مواضيع الحياة', 'Life topics'], tspeak: ['مواضيع الحياة', 'Life topics'],
     placement: ['اختبار المستوى', 'Placement test'], words: ['كلماتي', 'My words'], skills: ['مهاراتي', 'Skills'], myday: ['يومي بالإنجليزي', 'My day'],
     diary: ['يومي بالإنجليزي', 'My day'], action: ['تدريب الشغل', 'Work practice'], tone: ['النبرة', 'Tone'], ms: ['قصص قصيرة', 'Mini stories'],
-    admin: ['الإدارة', 'Admin'], privacy: ['الخصوصية', 'Privacy'], terms: ['الشروط', 'Terms'], lib: ['المكتبة', 'Library'] };
+    ear: ['غرفة الأذن', 'Ear Room'], admin: ['الإدارة', 'Admin'], privacy: ['الخصوصية', 'Privacy'], terms: ['الشروط', 'Terms'], lib: ['المكتبة', 'Library'] };
   const PAGES = { '/novels/': ['الروايات', 'Novels'], '/novels/sources': ['مصادر الروايات', 'Novel sources'], '/story-listening/': ['دروس الحكايات', 'Story lessons'],
     '/rb-shadowing': ['الشادووينج', 'Shadowing'], '/rb-first-visit': ['ابدأ من هنا', 'Start here'], '/robinho-guide': ['شرح المنصة', 'Guide video'],
     '/say/': ['صفحات التعبيرات', 'Expressions'],
@@ -182,7 +182,7 @@
     listen20: ['سماع يومي', 'Daily'], novels: ['رواية', 'Novel'], 'story-listening': ['حكاية', 'Story lesson'], 'rb-shadowing': ['شادووينج', 'Shadowing'],
     'rb-first-visit': ['أول تمرين', 'First try'], extra: ['كورس', 'Course'], tlisten: ['مواضيع', 'Topics'], tsub: ['مواضيع', 'Topics'],
     topic: ['مواضيع', 'Topics'], video: ['فيديو', 'Video'], speak: ['محادثة', 'Speaking'], pairs: ['نطق', 'Sounds'], diary: ['يومي', 'My day'],
-    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'], 'learn-through-books': ['كتاب', 'Book'], say: ['تعبير', 'Expression'] };
+    myday: ['يومي', 'My day'], home: ['الرئيسية', 'Home'], ms: ['قصة قصيرة', 'Mini story'], write: ['كتابة', 'Writing'], 'learn-through-books': ['كتاب', 'Book'], say: ['تعبير', 'Expression'], ear: ['غرفة الأذن', 'Ear Room'] };
   const kindOf = (item) => { const k = KINDS[String(item || '').split('/')[0]]; return k ? T(k[0], k[1]) : ''; };
   const hrefOf = (item) => {
     const s = String(item || '');
