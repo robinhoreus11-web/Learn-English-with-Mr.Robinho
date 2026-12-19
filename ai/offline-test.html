@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>اختبار النسخة من غير حد</title>
-<style>body{font:16px/1.6 system-ui;margin:16px;background:#0d1f22;color:#f3ece0}button,select{font:inherit;padding:10px 14px;margin:4px 0;max-width:100%}p.r{direction:ltr;text-align:left;border-bottom:1px solid #2a4a50;margin:0;padding:8px 0}.bad{color:#f0776c}.ok{color:#6fcf97}</style>
+<style>body{font:16px/1.6 system-ui;margin:16px;background:#0d1f22;color:#f3ece0}button,select{font:inherit;padding:10px 14px;margin:4px 0;max-width:100%}p.r{overflow-wrap:anywhere;direction:ltr;text-align:left;border-bottom:1px solid #2a4a50;margin:0;padding:8px 0}.bad{color:#f0776c}.ok{color:#6fcf97}</style>
 <h1>المخ على الموبايل نفسه</h1><p>بينزّل الموديل مرة واحدة ويشتغل من غير سيرفر. استخدم الواي فاي.</p>
 <select id="m" aria-label="الموديل"><option value="unsloth/Qwen3.5-0.8B-GGUF|Qwen3.5-0.8B-Q4_0.gguf">Qwen3.5 0.8B · 507 MB</option><option value="LiquidAI/LFM2.5-1.2B-Instruct-GGUF|LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf">LFM2.5 1.2B · 696 MB</option><option value="unsloth/Qwen3.5-2B-GGUF|Qwen3.5-2B-Q4_0.gguf">Qwen3.5 2B · 1.2 GB</option></select><br>
 <p id="last"></p><button id="go">نزّل واختبر</button><p id="st" role="status"></p><div id="out" dir="ltr"></div>
@@ -13,18 +13,25 @@ const FIX=[{role:'system',content:'You correct the grammar of English sentences 
 let w;
 const chat=async(messages,max,temp)=>{const r=await w.createChatCompletion({messages,max_tokens:max,temperature:temp,chat_template_kwargs:{enable_thinking:false}});return String(r.choices[0].message.content||'').replace(/<think>[\s\S]*?<\/think>/g,'').trim()};
 $('go').onclick=async()=>{$('go').disabled=true;$('out').textContent='';const[repo,file]=$('m').value.split('|');
- try{if(w)await w.exit();w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});const t=Date.now();
-  const opt={n_ctx:1024},pc=({loaded,total})=>st('بينزّل… '+Math.round(loaded/total*100)+'%');
-  try{await w.loadModelFromHF({repo,file},{...opt,progressCallback:pc})}
-  catch(e){if(!/space|quota/i.test(String(e&&e.message||e)))throw e;   // no room to keep it: run from memory this time
-   try{await w.modelManager.clear()}catch(_){}
-   const r=await fetch('https://huggingface.co/'+repo+'/resolve/main/'+file),total=+r.headers.get('content-length')||1,rd=r.body.getReader(),parts=[];let loaded=0;
-   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);loaded+=value.length;pc({loaded,total})}
-   await w.exit().catch(()=>{});w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});await w.loadModel([new Blob(parts)],opt)}
-st('اشتغل بعد '+Math.round((Date.now()-t)/1000)+' ثانية. بيختبر…');
+ try{const t=Date.now();let mem1=null;
+  const load=async cpu=>{if(w)await w.exit().catch(()=>{});w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});
+   const opt={n_ctx:1024,...(cpu?{n_gpu_layers:0}:{})},pc=({loaded,total})=>st((cpu?'بيجهّز على المعالج… ':'بينزّل… ')+Math.round(loaded/total*100)+'%');
+   if(mem1)return w.loadModel([mem1],opt);
+   try{await w.loadModelFromHF({repo,file},{...opt,progressCallback:pc})}
+   catch(e){if(!/space|quota/i.test(String(e&&e.message||e)))throw e;   // no room to keep it: run from memory this time
+    try{await w.modelManager.clear()}catch(_){}
+    const r=await fetch('https://huggingface.co/'+repo+'/resolve/main/'+file),total=+r.headers.get('content-length')||1,rd=r.body.getReader(),parts=[];let loaded=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);loaded+=value.length;pc({loaded,total})}
+    mem1=new Blob(parts);await w.exit().catch(()=>{});w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});await w.loadModel([mem1],opt)}};
+  // the iPhone's graphics chip can return nonsense: ask something easy, and use the processor if the answer is wrong
+  const sane=async()=>/went/i.test(await chat([...FIX,{role:'user',content:'he go to school yesterday'}],24,0));
+  let cpu=localStorage.getItem('rb-offline-cpu')==='1'||new URLSearchParams(location.search).has('cpu');
+  await load(cpu);st('بيتأكد إن الموديل بيرد صح…');
+  if(!cpu&&!await sane()){cpu=true;localStorage.setItem('rb-offline-cpu','1');st('كارت الرسومات بيغلط، بينقل على المعالج…');await load(true);await chat([...FIX,{role:'user',content:'hello'}],8,0)}
+  st('اشتغل بعد '+Math.round((Date.now()-t)/1000)+' ثانية. بيختبر…');
   let ok=0,msF=0,msR=0;for(const[i,[s,need]]of S.entries()){let t=Date.now();const f=(await chat([...FIX,{role:'user',content:s}],60,0)).split('\n')[0];msF+=Date.now()-t;t=Date.now();
    const a=await chat([{role:'system',content:'You are a friendly English speaking partner. Answer in 1 or 2 short simple sentences and end with one easy question. No emoji.'},{role:'user',content:s}],70,.5);msR+=Date.now()-t;
    const good=need?need.test(f):bare(f)===bare(s);ok+=good;const p=document.createElement('p');p.className='r '+(good?'ok':'bad');p.textContent=s+'  →  '+f+'  |  '+a;$('out').append(p);st((i+1)+'/'+S.length)}
-  st('خلص: التصحيح '+ok+' من '+S.length+' · وقت التصحيح '+(msF/S.length/1000).toFixed(1)+' ث · وقت الرد '+(msR/S.length/1000).toFixed(1)+' ث · WebGPU: '+(navigator.gpu?'موجود':'لأ'));
+  st('خلص: التصحيح '+ok+' من '+S.length+' · وقت التصحيح '+(msF/S.length/1000).toFixed(1)+' ث · وقت الرد '+(msR/S.length/1000).toFixed(1)+' ث · '+(cpu?'على المعالج':'على كارت الرسومات'));
  }catch(e){st('ما اشتغلش: '+String(e&&e.message||e).slice(0,200))}$('go').disabled=false};
 </script></html>
