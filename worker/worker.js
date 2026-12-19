@@ -9,6 +9,8 @@
       and a daily keep-alive ping so the free Supabase database does not go to sleep.
 */
 
+import { partner, groqStt } from './partner.js';
+
 const ALLOWED_ORIGINS = [
   'https://robinhoreus11-web.github.io',
 ];
@@ -33,6 +35,8 @@ const globalHits = [];
 const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
 const sttHits = new Map();
+const partnerHits = new Map();
+const PARTNER_LIMIT = 60;           // Mr. Robinho AI messages per visitor every 10 minutes
 let MODEL = null;                   // cached working model
 let MODEL_LIST = null, MODEL_LIST_AT = 0;
 const BACKUP_MODEL = '@cf/google/gemma-4-26b-a4b-it';   // free Workers AI model, used only when Gemini is busy or down
@@ -125,13 +129,15 @@ async function stt(request, env, origin) {
   if (globalBusy() || limited(ip, sttHits, STT_LIMIT)) return json({ error: 'Too many recordings. Please wait a few minutes.' }, 429, origin);
   try {
     // a stuck model call must not keep the learner waiting: give up after 8 s (the browser then tries again)
-    const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: 'en' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+    const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: body.lang === 'ar' ? 'ar' : 'en' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
     const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
     const words = [];
     for (const sg of (r && r.segments) || []) for (const w of sg.words || []) words.push([String(w.word || '').trim(), +w.start || 0, +w.end || 0]);
     return json({ text, words: words.slice(0, 400), dur: r && r.transcription_info && r.transcription_info.duration, model: STT_MODEL }, 200, origin);
   } catch (e) {
     const m = String(e && e.message || e);
+    const backup = await groqStt(audio, body.lang === 'ar' ? 'ar' : 'en', env);
+    if (backup !== null) return json({ text: backup, words: [], model: 'groq/whisper-large-v3-turbo' }, 200, origin);
     if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Speech recognition is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
     return json({ error: 'Speech error: ' + m.slice(0, 120), retry: 0 }, /limit|exceed|capacity/i.test(m) ? 429 : m === 'timeout' ? 504 : 502, origin);
   }
@@ -204,6 +210,13 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method === 'POST' && url.pathname === '/tts') return tts(request, env, origin, ctx);
     if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin);
+    if (request.method === 'POST' && url.pathname === '/partner') {   // Mr. Robinho AI (/ai/ page), see partner.js
+      if (globalBusy() || limited(request.headers.get('CF-Connecting-IP') || 'x', partnerHits, PARTNER_LIMIT)) return json({ error: 'slow' }, 429, origin);
+      const rawP = await readLimited(request, 200_000);
+      if (rawP === null) return json({ error: 'bad' }, 413, origin);
+      const r = await partner(rawP, env, secsToUtcMidnight);
+      return json(r.body, r.status, origin);
+    }
     if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);
 
     const key = env.GEMINI_API_KEY;

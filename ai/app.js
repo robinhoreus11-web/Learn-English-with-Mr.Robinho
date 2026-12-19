@@ -1,0 +1,373 @@
+/* Mr. Robinho AI — standalone English speaking partner.
+   Brain: POST /partner on the academy's own Cloudflare Worker (worker/partner.js). No key is ever in this page.
+   Ears: /stt (Whisper). Voice: the phone's own voice, or /tts when "natural voice" is on.
+   Everything the learner says is stored only in this browser (localStorage). Test without a server: ?mock=1 */
+'use strict';
+const API = 'https://robinho-ai.robinhoreus11.workers.dev';
+const MOCK = new URLSearchParams(location.search).has('mock');
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const btn = (text, fn, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+const MODES = {
+  talk: ['محادثة حرة', 'اتكلم في أي موضوع، وهو يسألك ويرد عليك'],
+  hotel: ['شغل الفندق', 'هو ضيف وإنت موظف الاستقبال'],
+  interview: ['مقابلة شغل', 'أسئلة مقابلة حقيقية، سؤال ورا سؤال'],
+  travel: ['مواقف يومية', 'مطعم، مطار، صيدلية، تاكسي'],
+  assist: ['مساعد عام', 'إيميلات، ترجمة، أفكار، وأي سؤال بالعربي أو الإنجليزي'],
+};
+
+/* ---------- saved state ---------- */
+const KEY = 'rb-ai-v1';
+const DEF = { level: 'b', speed: 1, auto: true, voice: '', cloud: false, code: '' };
+let st = { set: { ...DEF }, chats: [] };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats }; } catch (e) {}
+function save() {
+  st.chats = st.chats.slice(0, 40);
+  for (;;) {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); return; }
+    catch (e) { if (st.chats.length < 2) return; st.chats.pop(); }   // storage full: drop the oldest conversation
+  }
+}
+let chat = null, busy = false, live = false, micLang = 'en', turn = 0;
+
+let toastT; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3800); }
+function status(text, cls) { $('state').textContent = text; $('dot').className = cls || ''; }
+
+/* ---------- server ---------- */
+class ApiError extends Error { constructor(kind, retry) { super(kind); this.kind = kind; this.retry = retry; } }
+async function post(path, body, ms) {
+  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), ms);
+  let r; try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal }); }
+  catch (e) { throw new ApiError(navigator.onLine === false ? 'offline' : 'busy'); } finally { clearTimeout(tm); }
+  if (r.ok) return r;
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  throw new ApiError(r.status === 401 ? 'code' : r.status === 429 ? (j.retry > 600 ? 'quota' : 'slow') : 'busy', j.retry);
+}
+async function brain(body) {
+  if (MOCK) return mock(body);
+  return (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json();
+}
+const errText = e => ({
+  offline: 'مفيش إنترنت دلوقتي. كلامك محفوظ، وصّل النت وجرّب تاني.',
+  code: 'المنصة محمية بكود. اكتبه في الإعدادات.',
+  quota: 'الحصة المجانية بتاعة النهارده خلصت. هتتجدد الساعة ' + new Date(Date.now() + (e.retry || 3600) * 1000).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) + '.',
+  slow: 'طلبات كتير ورا بعض. استنى كام دقيقة وجرّب تاني.',
+}[e.kind] || 'السيرفر ما ردّش. جرّب تاني.');
+
+/* ---------- voice output ---------- */
+const synth = window.speechSynthesis;
+const player = new Audio(); let speakId = 0, unlocked = false, speakDone = null;
+const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+// iPhone lets a page speak later only if it made a sound during a tap
+function unlock() {
+  if (unlocked) return; unlocked = true;
+  try { if (synth) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {}
+  try { player.src = SILENCE; player.play().catch(() => {}); } catch (e) {}
+}
+const GOOD = [/premium/i, /enhanced/i, /natural/i, /siri/i, /^ava|^zoe|^evan|^nathan/i, /samantha/i, /google us/i, /daniel|karen/i];
+const JUNK = /albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+function enVoices() {
+  const rank = v => { const i = GOOD.findIndex(r => r.test(v.name)); return (i < 0 ? 20 : i) + (/US|GB/.test(v.lang) ? 0 : 5); };
+  return (synth ? synth.getVoices() : []).filter(v => /^en/i.test(v.lang) && !JUNK.test(v.name)).sort((a, b) => rank(a) - rank(b));
+}
+function stopVoice() { speakId++; try { synth && synth.cancel(); } catch (e) {} player.pause(); document.querySelectorAll('.acts .on').forEach(b => b.classList.remove('on')); if (speakDone) { const d = speakDone; speakDone = null; d(false); } }
+/* resolves true when the whole text was spoken, false when it was stopped */
+function speak(text, mark) {
+  stopVoice(); const id = speakId; mark && mark.classList.add('on');
+  return new Promise(resolve => {
+    const fin = ok => { if (speakDone !== fin) return; speakDone = null; mark && mark.classList.remove('on'); resolve(ok); };
+    speakDone = fin;
+    const clean = text.replace(/[*_`#>]/g, '');
+    const device = () => {
+      if (!synth) return fin(true);
+      const parts = clean.split(/\n+|(?<=[.!?؟])\s+/).filter(x => x.trim());
+      const pickV = enVoices().find(v => v.voiceURI === st.set.voice) || enVoices()[0];
+      const next = i => {
+        if (id !== speakId) return; if (i >= parts.length) return fin(true);
+        const u = new SpeechSynthesisUtterance(parts[i]); const ar = /[\u0600-\u06ff]/.test(parts[i]);
+        if (ar) u.lang = 'ar-SA'; else if (pickV) { u.voice = pickV; u.lang = pickV.lang; } else u.lang = 'en-US';
+        u.rate = st.set.speed; let went = false; const go = () => { if (!went) { went = true; clearTimeout(w); next(i + 1); } };
+        // some phones never report the end of a sentence
+        const w = setTimeout(go, 3000 + parts[i].length * 130 / st.set.speed);
+        u.onend = go; u.onerror = go; speak.u = u; synth.speak(u);
+      }; next(0);
+    };
+    if (st.set.cloud && !MOCK && !/[\u0600-\u06ff]/.test(clean)) {
+      post('/tts', { text: clean.slice(0, 1400) }, 12000).then(r => r.blob()).then(b => {
+        if (id !== speakId) return; const url = URL.createObjectURL(b);
+        player.src = url; player.playbackRate = st.set.speed; player.preservesPitch = true;
+        player.onended = () => { URL.revokeObjectURL(url); fin(true); }; player.onerror = () => id === speakId && device();
+        return player.play();
+      }).catch(() => { if (id === speakId) device(); });
+    } else device();
+  });
+}
+
+/* ---------- microphone ---------- */
+const WORKLET = `class C extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0}process(i){const c=i[0]&&i[0][0];if(c)for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0}}return true}}registerProcessor('rb-ai-cap',C)`;
+let actx = null, rec = null, opening = false;
+function audioCtx() {   // one context, opened during a tap and kept, so continuous mode can listen again without a tap
+  if (!actx || actx.state === 'closed') actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state !== 'running') actx.resume().catch(() => {});
+  return actx;
+}
+async function record(b, { wait = 9000, quiet = 1700, max = 55 } = {}) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nomic');
+  const ctx = audioCtx();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  let src, node; const mute = ctx.createGain(); mute.gain.value = 0;
+  const chunks = []; let resolve, stopped = false; const done = new Promise(r => resolve = r);
+  let floor = null, started = false, above = 0, silent = 0, last = Date.now(); const t0 = last;
+  const onData = f => {
+    if (stopped) return; chunks.push(f); let s = 0; for (const v of f) s += v * v;
+    const db = dbOf(Math.sqrt(s / f.length)), now = Date.now(), dt = now - last, t = now - t0; last = now;
+    if (t < 260) floor = floor === null ? db : Math.min(floor, db);
+    const sp = db > Math.max((floor === null ? -60 : floor) + 11, -52);
+    if (t >= 260) floor = db < floor ? floor * .7 + db * .3 : Math.min(floor + dt * (sp ? .0004 : .003), -25);
+    if (sp) { above += dt; if (above > 90) { started = true; silent = 0; } } else { above = 0; if (started) silent += dt; }
+    b.style.setProperty('--lv', Math.max(0, Math.min(1, (db + 60) / 45)).toFixed(2));
+    if (t > max * 1000) stop('max'); else if (!started && t > wait) stop('none'); else if (started && silent > quiet) stop('auto');
+  };
+  function stop(why) {
+    if (stopped) return; stopped = true; clearTimeout(guard);
+    try { src.disconnect(); node.disconnect(); mute.disconnect(); } catch (e) {}
+    stream.getTracks().forEach(t => t.stop()); b.style.removeProperty('--lv');
+    let n = 0; chunks.forEach(c => n += c.length); const pcm = new Float32Array(n); let o = 0; chunks.forEach(c => { pcm.set(c, o); o += c.length; });
+    resolve({ pcm, sr: ctx.sampleRate, why, started });
+  }
+  const guard = setTimeout(() => stop('max'), (max + 3) * 1000);   // if the phone stops sending sound
+  try {
+    if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 1500))]);
+    src = ctx.createMediaStreamSource(stream);
+    try {
+      if (!ctx.rbReady) { const u = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' })); await ctx.audioWorklet.addModule(u); URL.revokeObjectURL(u); ctx.rbReady = true; }
+      node = new AudioWorkletNode(ctx, 'rb-ai-cap'); node.port.onmessage = e => onData(e.data);
+    } catch (e) { node = ctx.createScriptProcessor(4096, 1, 1); node.onaudioprocess = e => onData(new Float32Array(e.inputBuffer.getChannelData(0))); }
+    src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+  } catch (e) { stop('error'); throw e; }
+  return { stop, done };
+}
+const cleanHeard = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return /^(thank you\.?|thanks for watching!?|you\.?|\[.*\]|\(.*\))$/i.test(t) ? '' : t; };
+/* one recording → text ('' when nothing was heard, null when cancelled) */
+async function listen(b, lang, hint) {
+  if (rec) { rec.stop('user'); return null; }
+  if (opening) return null; opening = true; stopVoice();
+  try { rec = await record(b); }
+  catch (e) {
+    opening = false; setLive(false);
+    toast(/NotAllowed|Permission|Security/i.test(e.name + e.message) ? 'اسمح للموقع يستخدم الميكروفون من إعدادات المتصفح' : 'مش قادر أفتح الميكروفون. اقفل أي تطبيق تاني بيستخدمه وجرّب تاني.');
+    return null;
+  }
+  opening = false; b.classList.add('rec'); status(hint || 'بسمعك… اضغط تاني لما تخلص', 'bad');
+  const r = await rec.done; rec = null; b.classList.remove('rec');
+  if (r.why === 'cancel') { status('جاهز'); return null; }
+  const c = r.started || r.why === 'user' ? voxClean(r.pcm, r.sr) : null;
+  if (!c || c.speechMs < 250) { status('جاهز'); return ''; }
+  status('بكتب اللي قلته…', 'busy'); b.disabled = true;
+  try {
+    if (MOCK) return 'Yesterday I go to the beach with my friend';
+    const audio = await blobB64(voxWav(c.pcm, c.sr));
+    const j = await (await post('/stt', { audio, lang }, 12000).catch(e => { if (e.kind !== 'busy') throw e; return post('/stt', { audio, lang }, 12000); })).json();
+    return cleanHeard(j.text);
+  } finally { b.disabled = false; status('جاهز'); }
+}
+
+/* ---------- conversation ---------- */
+function setLive(on) { live = on; const b = $('bLive'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'إيقاف المتواصلة' : 'محادثة متواصلة'; }
+function setLang(l) { micLang = l; $('bLang').textContent = 'المايك: ' + (l === 'ar' ? 'عربي' : 'English'); }
+function leave() { turn++; busy = false; setLive(false); if (rec) rec.stop('cancel'); stopVoice(); status('جاهز'); $('bMic').disabled = false; }
+
+async function start(mode) {
+  leave(); chat = { id: Date.now(), mode, level: st.set.level, msgs: [], ts: Date.now() };
+  setLang(mode === 'assist' ? 'ar' : 'en'); render();
+  if (mode !== 'assist') await reply();
+}
+function keep() { chat.ts = Date.now(); if (!st.chats.includes(chat)) st.chats.unshift(chat); st.chats.sort((a, b) => b.ts - a.ts); save(); }
+
+async function send(text) {
+  text = text.trim(); if (!text || busy || !chat) return;
+  stopVoice(); chat.msgs.push({ role: 'me', text }); delete chat.report; keep(); render(); await reply();
+}
+async function reply() {
+  const my = ++turn, c = chat; busy = true; status('بيفكر…', 'busy'); render();
+  let m;
+  try {
+    const r = await brain({ mode: c.mode, level: c.level, messages: c.msgs.map(x => ({ role: x.role === 'me' ? 'me' : 'ai', text: x.text })) });
+    if (my !== turn) return;
+    if (!r || !r.text) throw new ApiError('busy');
+    const last = c.msgs[c.msgs.length - 1]; if (r.fix && last && last.role === 'me') last.fix = r.fix;
+    m = { role: 'ai', text: r.text }; c.msgs.push(m);
+    if (c.msgs.length > 1) keep();
+  } catch (e) {
+    if (my !== turn) return; busy = false; setLive(false); status('مشكلة في الاتصال', 'bad'); render(e); return;
+  }
+  busy = false; status('جاهز'); render();
+  if (st.set.auto || live) {
+    if (live) status('بيتكلم…', 'busy');
+    const ok = await speak(m.text, document.querySelector('.m.ai:last-of-type .say'));
+    if (my === turn && live && ok) { status('جاهز'); setTimeout(() => my === turn && live && !rec && talk(), 250); }
+  }
+}
+async function talk() {
+  if (busy) return; unlock(); audioCtx(); const my = turn, c = chat;
+  let t; try { t = await listen($('bMic'), micLang); } catch (e) { setLive(false); toast(errText(e)); return; }
+  if (t === null || my !== turn || c !== chat) return;
+  if (!t) { toast(live ? 'ما سمعتش حاجة، فوقفت المتواصلة. اضغطها تاني لما تبقى جاهز.' : 'ما سمعتش صوتك. قرّب الموبايل واتكلم بوضوح.'); setLive(false); return; }
+  await send(t);
+}
+
+/* ---------- say it again correctly ---------- */
+const words = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+function compare(target, said) {
+  const T = target.split(/\s+/).filter(x => words(x).length), a = T.map(x => words(x).join('')), b = words(said);
+  const d = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ok = a.map(() => false); let i = 0, j = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok[i++] = true; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return T.map((w, k) => ({ w, ok: ok[k] }));
+}
+function fixCard(fix) {
+  const f = el('div', 'fix');
+  if (fix.said) f.append(el('span', 'en no', fix.said));
+  f.append(el('span', 'en yes', fix.better)); if (fix.why) f.append(el('p', '', fix.why));
+  const res = el('div', 'res');
+  const b = btn('قولها صح بصوتك', async () => {
+    if (busy && !rec) return; unlock(); audioCtx(); setLive(false); if (!rec) res.textContent = '';
+    if (rec && !b.classList.contains('rec')) return;
+    let t; const was = b.textContent; if (!rec) b.textContent = 'بسمعك… اضغط لما تخلص';
+    try { t = await listen(b, 'en'); } catch (e) { toast(errText(e)); t = null; } finally { if (!rec) b.textContent = was; }
+    if (t === null) return; if (!t) return toast('ما سمعتش صوتك. جرّب تاني.');
+    const r = compare(fix.better, t); res.textContent = '';
+    r.forEach(x => { res.append(el('span', x.ok ? 'g' : 'w', x.w), ' '); });
+    const n = r.filter(x => !x.ok).length, p = el('p', '', n ? 'الكلام الأحمر ما اتسمعش صح. اسمعها وعيدها.' : 'ممتاز، قلتها صح!'); p.dir = 'rtl'; res.append(p);
+  });
+  const hear = btn('اسمعها', () => { unlock(); speak(fix.better); });
+  const row = el('div'); row.append(b, ' ', hear); f.append(row, res); return f;
+}
+
+/* ---------- screens ---------- */
+function rich(text, into) {   // small, safe markdown: builds elements, never HTML from the model
+  const inline = (s, p) => s.split(/(\*\*[^*]+\*\*)/).forEach(x => p.append(/^\*\*.+\*\*$/.test(x) ? el('b', '', x.slice(2, -2)) : x));
+  let list = null, pre = null;
+  for (const line of text.split('\n')) {
+    if (/^\s*```/.test(line)) { pre = pre ? null : into.appendChild(el('pre')); list = null; continue; }
+    if (pre) { pre.append(line + '\n'); continue; }
+    const li = line.match(/^\s*(?:([-*•])|(\d+)[.)])\s+(.*)/);
+    if (li) { const tag = li[1] ? 'UL' : 'OL'; if (!list || list.tagName !== tag) { list = el(tag); list.dir = 'auto'; if (li[2]) list.start = +li[2]; into.append(list); } const x = el('li'); x.dir = 'auto'; inline(li[3], x); list.append(x); continue; }
+    if (!line.trim()) continue; list = null;   // a blank line inside a list keeps the list
+    const p = el('p'); p.dir = 'auto'; const h = line.match(/^#{1,4}\s+(.*)/); inline(h ? '**' + h[1].replace(/\*/g, '') + '**' : line, p); into.append(p);
+  }
+}
+function bubble(m) {
+  const assist = chat.mode === 'assist', w = el('div', 'm ' + m.role + (assist && m.role === 'ai' ? ' rich' : '')), b = el('div', 'b'); b.dir = 'auto';
+  if (assist && m.role === 'ai') rich(m.text, b); else b.textContent = m.text;
+  w.append(b);
+  if (m.role === 'ai') {
+    const a = el('div', 'acts');
+    const say = btn('▶ اسمع', () => { unlock(); if (say.classList.contains('on')) { setLive(false); stopVoice(); status('جاهز'); } else speak(m.text, say); }, 'say'); a.append(say);
+    if (assist) a.append(btn('نسخ', () => navigator.clipboard.writeText(m.text).then(() => toast('اتنسخ'), () => toast('مش قادر أنسخ من المتصفح ده'))));
+    else {
+      const tr = el('div', 'tr'); tr.dir = 'rtl'; tr.hidden = !m.open; tr.textContent = m.ar || '';
+      const t = btn('ترجمة', async () => {
+        if (m.ar) { m.open = !m.open; tr.hidden = !m.open; return; }
+        t.disabled = true; try { m.ar = (await brain({ task: 'translate', text: m.text })).text; m.open = true; tr.textContent = m.ar; tr.hidden = false; save(); } catch (e) { toast(errText(e)); } t.disabled = false;
+      }); a.append(t); w.append(tr);
+    }
+    w.append(a);
+  } else if (m.fix) w.append(fixCard(m.fix));
+  return w;
+}
+function render(err) {
+  const M = $('main'); M.textContent = ''; $('foot').hidden = !chat;
+  if (!chat) return home(M);
+  $('bReport').hidden = $('bLang').hidden = false; $('bReport').hidden = chat.mode === 'assist';
+  if (chat.mode === 'assist' && !chat.msgs.length) M.append(el('h1', '', 'أساعدك في إيه؟'), el('p', 'sub', 'اكتب أو اتكلم، بالعربي أو بالإنجليزي. ما بيدخلش على النت، فراجع الأخبار والأسعار من مصدرها.'));
+  chat.msgs.forEach(m => M.append(bubble(m)));
+  if (busy) { const w = el('div', 'm ai'), b = el('div', 'b think'); b.append(el('i'), el('i'), el('i')); w.append(b); M.append(w); }
+  if (err) { const x = el('div', 'err'); x.append(el('p', '', errText(err)), err.kind === 'code' ? btn('افتح الإعدادات', settings, 'btn') : btn('جرّب تاني', () => { unlock(); reply(); }, 'btn')); M.append(x); }
+  M.scrollTop = M.scrollHeight;
+}
+function seg(val, opts, on) { const s = el('div', 'seg'); opts.forEach(([v, t]) => { const b = btn(t, () => { [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); on(v); }); b.setAttribute('aria-pressed', v === val); s.append(b); }); return s; }
+const LV = [['a', 'مبتدئ A1–A2'], ['b', 'متوسط B1–B2'], ['c', 'متقدم C1']];
+function home(M) {
+  M.append(el('h1', '', 'يلا نتكلم إنجليزي'), el('p', 'sub', 'اتكلم بصوتك، وهو يرد عليك ويصلّح أهم غلطة.'), el('p', 'lbl', 'مستواك في الكلام'), seg(st.set.level, LV, v => { st.set.level = v; save(); }));
+  const g = el('div', 'modes');
+  Object.entries(MODES).forEach(([k, [t, d]]) => { const b = btn('', () => { unlock(); start(k); }, 'mode' + (k === 'talk' ? ' main' : '')); b.append(el('b', '', t), el('span', '', d)); g.append(b); });
+  M.append(g);
+}
+
+/* ---------- sheets ---------- */
+function sheet(title, fill) { $('dTitle').textContent = title; const B = $('dBody'); B.textContent = ''; fill(B); if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }
+const row = (label, small, ctl) => { const r = el('label', 'row'), l = el('span', '', label); if (small) l.append(el('small', '', small)); r.append(l, ctl); return r; };
+function settings() {
+  sheet('الإعدادات', B => {
+    const put = (k, v) => { st.set[k] = v; save(); };
+    const check = k => { const c = el('input'); c.type = 'checkbox'; c.checked = st.set[k]; c.onchange = () => put(k, c.checked); return c; };
+    B.append(el('p', 'lbl', 'سرعة الصوت'), seg(st.set.speed, [[.8, 'بطيء'], [1, 'عادي'], [1.2, 'سريع']], v => put('speed', v)));
+    B.append(row('اقرا الرد بصوت', '', check('auto')));
+    const v = el('select'); v.dir = 'ltr'; const vs = enVoices(); v.append(new Option('أحسن صوت تلقائي', '')); vs.forEach(x => v.append(new Option(x.name + ' · ' + x.lang, x.voiceURI))); v.value = st.set.voice; if (v.selectedIndex < 0) v.value = '';
+    v.onchange = () => { put('voice', v.value); unlock(); speak('Hello! Nice to talk with you.'); }; B.append(row('صوت الموبايل', 'من غير حد يومي', v));
+    B.append(row('صوت السيرفر الطبيعي', 'أجمل، بس بيخلّص الحصة اليومية أسرع', check('cloud')));
+    const c = el('input'); c.type = 'password'; c.autocomplete = 'off'; c.dir = 'ltr'; c.value = st.set.code; c.onchange = () => put('code', c.value.trim()); B.append(row('كود الدخول', 'سيبه فاضي لو مفيش كود', c));
+    B.append(el('p', 'sub', 'محادثاتك محفوظة على الجهاز ده بس. كلامك بيتبعت لسيرفر الذكاء الاصطناعي عشان يرد، فما تكتبش كلمات سر أو بيانات بنوك.'));
+    const e = el('div', 'end');
+    e.append(btn('نزّل محادثاتي', () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(st.chats, null, 1)], { type: 'application/json' })); a.download = 'robinho-ai-chats.json'; a.click(); }, 'btn'));
+    const del = btn('امسح كل المحادثات', () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'متأكد؟ اضغط تاني للمسح'; return; } leave(); st.chats = []; chat = null; save(); render(); $('dlg').close(); toast('المحادثات اتمسحت'); }, 'btn del'); e.append(del);
+    const a = el('a', '', 'موقع تعلم الإنجليزية مع Mr. Robinho'); a.href = '../'; a.style.cssText = 'color:var(--gold);display:block;margin-top:18px'; B.append(e, a);
+  });
+}
+function history() {
+  sheet('محادثاتي', B => {
+    B.append(btn('محادثة جديدة', () => { leave(); chat = null; render(); $('dlg').close(); }, 'btn pri'));
+    if (!st.chats.length) B.append(el('p', 'sub', 'لسه مفيش محادثات محفوظة.'));
+    st.chats.forEach(c => {
+      const r = el('div', 'hrow'), first = c.msgs.find(m => m.role === 'me');
+      const o = btn('', () => { leave(); chat = c; setLang(c.mode === 'assist' ? 'ar' : 'en'); render(); $('dlg').close(); }, 'o'), b = el('b', '', first ? first.text : MODES[c.mode][0]); b.dir = 'auto';
+      o.append(b, el('small', '', MODES[c.mode][0] + ' · ' + new Date(c.ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })));
+      const x = btn('مسح', () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = 'متأكد؟'; return; } st.chats = st.chats.filter(y => y !== c); if (chat === c) { leave(); chat = null; render(); } save(); history(); }, 'btn del');
+      r.append(o, x); B.append(r);
+    });
+  });
+}
+async function report() {
+  const mine = chat.msgs.filter(m => m.role === 'me').length;
+  if (mine < 3) return toast('اتكلم 3 مرات على الأقل الأول، عشان التقرير يبقى له معنى.');
+  if (busy) return; leave(); const c = chat;
+  if (!c.report) {
+    sheet('تقرير المحادثة', B => B.append(el('p', 'sub', 'بيراجع كلامك… ثواني.')));
+    try { c.report = (await brain({ task: 'report', mode: c.mode, messages: c.msgs })).report; keep(); } catch (e) { $('dlg').close(); return toast(errText(e)); }
+  }
+  if (!$('dlg').open || c !== chat) return; const r = c.report;
+  sheet('تقرير المحادثة', B => {
+    const s = el('div', 'score'); [['القواعد', r.grammar], ['المفردات', r.vocab], ['الاسترسال', r.flow]].forEach(([t, n]) => { const d = el('div', '', t); d.prepend(el('b', '', n + '/10')); s.append(d); }); B.append(s);
+    B.append(el('p', 'sub', (r.level ? 'مستوى تقريبي في المحادثة دي: ' + r.level + '. ' : '') + 'التقييم على الكلام المكتوب، مش على النطق.'));
+    if (r.good) B.append(el('h3', '', 'اللي عملته كويس'), el('p', '', r.good));
+    if (r.mistakes.length) { B.append(el('h3', '', 'صلّح دول')); r.mistakes.forEach(m => B.append(fixCard(m))); }
+    if (r.phrases.length) { B.append(el('h3', '', 'تعبيرات أحسن')); r.phrases.forEach(p => { const d = el('div', 'ph'); d.append(el('b', '', p.en), el('span', '', p.ar)); B.append(d); }); }
+    if (r.next) B.append(el('h3', '', 'المرة الجاية'), el('p', '', r.next));
+  });
+}
+
+/* ---------- test answers (?mock=1) ---------- */
+async function mock(b) {
+  await new Promise(r => setTimeout(r, 400));
+  if (b.task === 'translate') return { text: 'أهلًا! يومك كان عامل إيه؟' };
+  if (b.task === 'report') return { report: { grammar: 6, vocab: 7, flow: 7, level: 'B1', good: 'جاوبت على كل الأسئلة بجمل كاملة.', mistakes: [{ said: 'Yesterday I go', better: 'Yesterday I went to the beach.', why: 'الماضي من go هو went.' }], phrases: [{ en: 'I had a blast', ar: 'انبسطت جدًا' }], next: 'احكي قصة قصيرة بالماضي.' } };
+  if (b.mode === 'assist') return { text: 'دي **نسخة تجريبية**:\n\n- Dear guest,\n- We are sorry <b>x</b>' };
+  const n = b.messages.filter(m => m.role === 'me').length;
+  return { text: n ? 'That sounds lovely! What did you enjoy most about it?' : "Hi there! I'm Mr. Robinho. How was your day?", fix: n === 1 ? { said: 'Yesterday I go to the beach', better: 'Yesterday I went to the beach with my friend.', why: 'الكلام عن إمبارح، فبنستخدم الماضي: went.' } : null };
+}
+
+/* ---------- wiring ---------- */
+$('bMic').onclick = talk;
+$('bLive').onclick = () => { unlock(); audioCtx(); if (live) { setLive(false); if (rec) rec.stop('cancel'); stopVoice(); status('جاهز'); } else { setLive(true); if (!busy && !rec) talk(); } };
+$('bLang').onclick = () => setLang(micLang === 'en' ? 'ar' : 'en');
+$('bReport').onclick = report; $('bSet').onclick = settings; $('bHist').onclick = history;
+$('dClose').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dlg').addEventListener('close', () => { if (rec && !$('bMic').classList.contains('rec')) rec.stop('cancel'); });
+const inp = $('inp'); const grow = () => { inp.style.height = 'auto'; inp.style.height = inp.scrollHeight + 2 + 'px'; };
+inp.oninput = grow;
+inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('form').requestSubmit(); } };
+$('form').onsubmit = e => { e.preventDefault(); if (busy) return; unlock(); if (rec) rec.stop('cancel'); const t = inp.value; if (!t.trim()) return; inp.value = ''; grow(); send(t); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (rec) rec.stop('cancel'); setLive(false); } });   // never listen in the background
+if (synth) { synth.getVoices(); synth.onvoiceschanged = () => {}; }
+render();
