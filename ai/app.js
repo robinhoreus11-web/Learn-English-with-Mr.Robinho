@@ -1,6 +1,6 @@
 /* Mr. Robinho AI — standalone English speaking partner.
    Brain: POST /partner on the academy's own Cloudflare Worker (worker/partner.js). No key is ever in this page.
-   Ears: /stt (Whisper). Voice (set.say): 'n:…' natural voice made on the phone (voice-worker.mjs, no limit), 'c:…' natural voice from
+   Ears: /stt (Whisper). Voice (set.say): 'p:…' Phonon, made on the phone (phonon/, no limit, the best choice), 'n:…' natural voice made on the phone (voice-worker.mjs, no limit), 'c:…' natural voice from
    the server (/tts, uses the daily allowance), 'd:…' the phone's own voice.
    Everything the learner says is stored only in this browser (localStorage). Test without a server: ?mock=1 */
 'use strict';
@@ -66,6 +66,14 @@ function unlock() {
   try { player.src = SILENCE; const p = player.play(); p && p.then(() => { unlock.ok = true; }, () => {}); } catch (e) {}
 }
 const GOOD = [/premium/i, /enhanced/i, /natural/i, /siri/i, /^ava|^zoe|^evan|^nathan/i, /samantha/i, /google us/i, /daniel|karen/i];
+// Phonon 31M by Gradium (Apache 2.0): voices from the public catalogue, pinned to one version
+const PH_URL = 'https://huggingface.co/gradium/phonon-voices/resolve/0ee17205f254b5abc43b266c8a0f215565c352f7/voices/';
+const PHON = {
+  'qIxlZ7Ei8KvWlyQH': 'بريستون · أمريكي، هادي وواضح', '6MFfc37kq0sBjBjy': 'ستيرلنج · أمريكي، دافي', 'd9XCyhjo4JhkHF1d': 'مايلز · أمريكي، قوي',
+  'JOW0vchyswkQUMDS': 'سبنسر · بريطاني، بطيء وصبور', 'YyKcxPG7iIgS3jsK': 'هيو · بريطاني، ناعم',
+  'bXwrkHhURL1VFJdG': 'هادلي · أمريكية، واضحة', 'nGzMHMPAWGaJFHOo': 'ديليا · أمريكية، هادية', 'gfP44RlHwr2kEwk7': 'برايوني · بريطانية، هادية',
+  'gSgG5Tor0GPEnqzC': 'الساحر ألدريك · عجوز حكيم (زي سانتا)', 'cYtsRSxV5q9IMehn': 'الغول جراب · شخصية كرتون',
+};
 const NAT = { am_santa: 'سانتا', am_michael: 'مايكل · أمريكي', am_fenrir: 'فينرير · أمريكي', am_puck: 'بَك · أمريكي', af_heart: 'هارت · أمريكية (الأنقى)', af_bella: 'بيلا · أمريكية', bm_george: 'جورج · بريطاني', bf_emma: 'إيما · بريطانية' };
 const CLOUD = { orion: 'أوريون · أمريكي', arcas: 'أركاس · أمريكي', asteria: 'أستيريا · أمريكية', luna: 'لونا · أمريكية', helios: 'هيليوس · بريطاني', athena: 'أثينا · بريطانية' };
 const JUNK = /albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
@@ -73,7 +81,7 @@ function enVoices() {
   const rank = v => { const i = GOOD.findIndex(r => r.test(v.name)); return (i < 0 ? 20 : i) + (/US|GB/.test(v.lang) ? 0 : 5); };
   return (synth ? synth.getVoices() : []).filter(v => /^en/i.test(v.lang) && !JUNK.test(v.name)).sort((a, b) => rank(a) - rank(b));
 }
-function stopVoice() { speakId++; try { synth && synth.cancel(); } catch (e) {} player.onended = player.onerror = null; player.pause(); nat.job++; nat.waits.clear(); document.querySelectorAll('.acts .on').forEach(b => b.classList.remove('on')); if (speakDone) { const d = speakDone; speakDone = null; d(false); } }
+function stopVoice() { speakId++; try { synth && synth.cancel(); } catch (e) {} player.onended = player.onerror = null; player.pause(); nat.job++; nat.waits.clear(); if (ph.stop) { ph.stop.abort(); ph.stop = null; } document.querySelectorAll('.acts .on').forEach(b => b.classList.remove('on')); if (speakDone) { const d = speakDone; speakDone = null; d(false); } }
 /* --- natural voice on the phone --- */
 const FLAG = 'rb-ai-nat';   // 'init' while the engine starts; still 'init' on the next visit means the phone closed the page
 const flag = v => { try { if (v === undefined) return localStorage.getItem(FLAG); localStorage.setItem(FLAG, v); } catch (e) {} return null; };
@@ -100,6 +108,38 @@ function natClip(job, i, text, voice) {
     nat.waits.set(job + '/' + i, b => { if (b) { nat.clips.set(key, b); if (nat.clips.size > 40) nat.clips.delete(nat.clips.keys().next().value); } res(b); });
     nat.w.postMessage({ type: 'say', job, i, text, voice });
   });
+}
+/* --- Phonon: the same job, lighter and faster --- */
+const ph = { tts: null, loading: null, stop: null, slow: 0, fails: 0 };
+function phLoad(onP) {
+  ph.onP = onP || ph.onP; if (ph.tts) return Promise.resolve(); if (ph.loading) return ph.loading;
+  return ph.loading = import('./phonon/index.js?v=1').then(({ PhononTTS }) => PhononTTS.load({
+    lang: 'en', threads: 1, device: st.set.cpu ? 'cpu' : 'auto',
+    onProgress: ({ file, loaded, total }) => { if (total > 2e7) { ph.onP && ph.onP(Math.round(loaded / total * 100)); if (loaded >= total) flag('init'); } },
+  })).then(t => { ph.tts = t; ph.loading = null; ph.added = new Set(); flag('ok'); }, e => { ph.loading = null; flag('no'); console.warn('voice', e); throw e; });
+}
+async function phClip(text, voice, signal) {
+  const key = 'p' + voice + '|' + text; if (nat.clips.has(key)) return nat.clips.get(key);
+  if (!ph.added.has(voice)) { await ph.tts.addVoice(voice, PH_URL + voice + '.safetensors'); ph.added.add(voice); }
+  if (signal.aborted) throw new Error('stopped');
+  const t = performance.now(), pcm = await ph.tts.synth(text, { voice, signal });
+  if (signal.aborted) throw new Error('stopped');
+  if (!pcm || !pcm.length) throw new Error('empty');
+  ph.slow = (performance.now() - t) / 1000 / (pcm.length / ph.tts.sampleRate);
+  const b = voxWav(pcm, ph.tts.sampleRate); nat.clips.set(key, b); if (nat.clips.size > 40) nat.clips.delete(nat.clips.keys().next().value); return b;
+}
+async function phSpeak(text, voice, live) {
+  const P = pieces(text); let i = 0;
+  try {
+    await giveUp(phLoad(), 15000); if (!live()) return;
+    const ac = ph.stop = new AbortController(); let nextOne = phClip(P[0], voice, ac.signal);
+    for (; i < P.length; i++) {
+      const b = await giveUp(nextOne, 12000); if (!live()) return;
+      if (i + 1 < P.length) { nextOne = phClip(P[i + 1], voice, ac.signal); nextOne.catch(() => {}); }   // prepared while this one is heard
+      if ((await playBlob(b, 'الموبايل')) === false) throw new Error('voice'); if (!live()) return;
+    }
+    ph.fails = 0;
+  } catch (e) { if (ph.stop) ph.stop.abort(); e.rest = P.slice(i).join(' '); throw e; }
 }
 /* short first piece, so the voice starts sooner; the rest is prepared while it speaks */
 function pieces(t) {
@@ -177,6 +217,11 @@ function speak(text, mark) {
     });
     if (kind === 'd' || /[\u0600-\u06ff]/.test(clean)) return device(clean);   // the natural voices speak English only
     if (kind === 'c') return void cloud(clean, name);
+    if (kind === 'p') return void phSpeak(clean, name, on).then(() => on() && fin(true), e => {
+      if (!on()) return; console.warn('voice', e);
+      if (++ph.fails > 1) { st.set.say = 'c:orion'; save(); toast('الصوت ده ما اشتغلش على الموبايل ده، فحوّلتك لصوت السيرفر.'); }
+      cloud(e.rest || clean, 'orion');
+    });
     natSpeak(clean, name, on).then(() => on() && fin(true), e => {
       if (!on()) return; st.set.say = 'c:orion'; save();   // too slow or silent on this phone: the server voice from now on
       toast('الصوت ده تقيل على الموبايل ده، فحوّلتك لصوت السيرفر السريع.'); cloud(e.rest || clean, 'orion');
@@ -187,13 +232,18 @@ const HELLO = "Hello! I'm Mr. Robinho. Let's practise your English together.";
 /* choose a voice; a phone-made voice is downloaded the first time */
 async function setVoice(v, note) {
   unlock(); const was = st.set.say; st.set.say = v; save();
-  if (v[0] === 'n' && !nat.ready) {
+  if ((v[0] === 'n' && !nat.ready) || (v[0] === 'p' && !ph.tts)) {
     stopVoice(); note.textContent = 'بيحضّر الصوت…';
-    try { await natLoad(p => { note.textContent = p < 100 ? `بينزّل الصوت… ${p}% · سيب الصفحة مفتوحة` : 'بيشغّل الصوت… ثواني'; }); }
-    catch (e) { note.textContent = 'الصوت ما اشتغلش على الموبايل ده. جرّب صوت من السيرفر.'; st.set.say = was[0] === 'n' ? 'd:' : was; save(); return false; }
+    try { await (v[0] === 'p' ? phLoad : natLoad)(p => { note.textContent = p < 100 ? `بينزّل الصوت… ${p}% · سيب الصفحة مفتوحة` : 'بيشغّل الصوت… ثواني'; }); }
+    catch (e) { note.textContent = 'الصوت ما اشتغلش على الموبايل ده. جرّب صوت من السيرفر.'; st.set.say = /[np]/.test(was[0]) ? 'd:' : was; save(); return false; }
   }
   if (st.set.say !== v) return false;   // another voice was chosen while this one was loading
-  note.textContent = 'اسمع التجربة…'; await speak(HELLO); note.textContent = ''; return true;
+  note.textContent = 'اسمع التجربة…'; await speak(HELLO);
+  if (v[0] === 'p' && ph.tts && ph.tts.device === 'webgpu' && ph.slow > .8 && !st.set.cpu) {   // on some phones the processor is faster than the graphics chip
+    const gpu = ph.slow; st.set.cpu = true; ph.tts.dispose(); ph.tts = null; nat.clips.clear();
+    try { await phLoad(); await phClip('One moment, please.', v.slice(2), new AbortController().signal); if (ph.slow > gpu) { st.set.cpu = false; ph.tts.dispose(); ph.tts = null; await phLoad(); } } catch (e) {}
+  }
+  save(); note.textContent = ''; return true;
 }
 
 /* ---------- microphone ---------- */
@@ -204,9 +254,11 @@ function audioCtx() {   // one context, opened during a tap and kept, so continu
   if (actx.state !== 'running') actx.resume().catch(() => {});
   return actx;
 }
+const route = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };   // iPhone: use the loudspeaker, also with the silent switch on
 async function record(b, { wait = 9000, quiet = 1400, max = 55 } = {}) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nomic');
   const ctx = audioCtx();
+  route('play-and-record');
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
   let src, node; const mute = ctx.createGain(); mute.gain.value = 0;
   const chunks = []; let resolve, stopped = false; const done = new Promise(r => resolve = r);
@@ -224,7 +276,7 @@ async function record(b, { wait = 9000, quiet = 1400, max = 55 } = {}) {
   function stop(why) {
     if (stopped) return; stopped = true; clearTimeout(guard);
     try { src.disconnect(); node.disconnect(); mute.disconnect(); } catch (e) {}
-    stream.getTracks().forEach(t => t.stop()); b.style.removeProperty('--lv');
+    stream.getTracks().forEach(t => t.stop()); route('playback'); b.style.removeProperty('--lv');
     let n = 0; chunks.forEach(c => n += c.length); const pcm = new Float32Array(n); let o = 0; chunks.forEach(c => { pcm.set(c, o); o += c.length; });
     resolve({ pcm, sr: ctx.sampleRate, why, started });
   }
@@ -384,12 +436,12 @@ function home(M) {
   M.append(el('h1', '', 'يلا نتكلم إنجليزي'), el('p', 'sub', 'اتكلم بصوتك، وهو يرد عليك ويصلّح أهم غلطة.'), el('p', 'lbl', 'مستواك في الكلام'), seg(st.set.level, LV, v => { st.set.level = v; save(); }));
   const g = el('div', 'modes');
   Object.entries(MODES).forEach(([k, [t, d]]) => { const b = btn('', () => { unlock(); start(k); }, 'mode' + (k === 'talk' ? ' main' : '')); b.append(el('b', '', t), el('span', '', d)); g.append(b); });
-  if (st.set.say[0] === 'd' && !st.set.seen) {
+  if (st.set.say[0] !== 'p' && !st.set.seen) {
     const c = el('div', 'nat'), note = el('p', 'sub'); note.setAttribute('role', 'status');
-    const quick = btn('شغّل الصوت الطبيعي', async () => { quick.disabled = true; const ok = await setVoice('c:orion', note); quick.disabled = false; if (ok && !chat) render(); }, 'btn pri');
-    const go = btn('لأ، سيب صوت الجهاز', () => { st.set.seen = true; save(); render(); }, 'btn');
+    const quick = btn('نزّل الصوت الجديد', async () => { quick.disabled = true; const ok = await setVoice('p:qIxlZ7Ei8KvWlyQH', note); quick.disabled = false; if (ok && !chat) render(); }, 'btn pri');
+    const go = btn('لأ، سيب الصوت الحالي', () => { st.set.seen = true; save(); render(); }, 'btn');
     const w = el('div', 'end'); w.append(quick, go);
-    c.append(el('b', '', 'عايز صوت طبيعي؟'), el('p', 'sub', 'سريع ومن غير تحميل، وله حصة مجانية يومية. سانتا وباقي الأصوات في الإعدادات.'), w, note); M.append(c);
+    c.append(el('b', '', 'جديد: صوت طبيعي من غير حد يومي'), el('p', 'sub', 'بينزل مرة واحدة (حوالي 70 ميجا، الأحسن واي فاي) وبعدها بيشتغل على موبايلك نفسه. في الإعدادات 10 أصوات تختار منهم.'), w, note); M.append(c);
   }
   M.append(g);
 }
@@ -405,12 +457,13 @@ function settings() {
     B.append(row('اقرا الرد بصوت', '', check('auto')));
     const v = el('select'), note = el('p', 'sub'); note.setAttribute('role', 'status');
     const group = (t, list) => { const g = el('optgroup'); g.label = t; list.forEach(([k, n]) => g.append(new Option(n, k))); v.append(g); };
+    group('الأحسن · على الموبايل ومن غير حد يومي', Object.entries(PHON).map(([k, n]) => ['p:' + k, n]));
     group('سريع من السيرفر · له حصة يومية', Object.entries(CLOUD).map(([k, n]) => ['c:' + k, n]));
-    group('على الموبايل · تحميل كبير وأبطأ', Object.entries(NAT).map(([k, n]) => ['n:' + k, n]));
+    group('سانتا ومجموعته · تحميل كبير وبطيء', Object.entries(NAT).map(([k, n]) => ['n:' + k, n]));
     group('صوت الجهاز', [['d:', 'تلقائي'], ...enVoices().map(x => ['d:' + x.voiceURI, x.name])]);
     v.value = st.set.say; if (v.selectedIndex < 0) v.value = 'd:';
     v.onchange = async () => { await setVoice(v.value, note); v.value = st.set.say; };
-    B.append(row('صوت المدرس', 'سانتا ومجموعته بينزلوا مرة واحدة، حوالي 115 ميجا، وممكن يبقوا بطيئين', v), note);
+    B.append(row('صوت المدرس', 'المجموعة الأولى بتنزل مرة واحدة، حوالي 70 ميجا', v), note);
     const out = el('p', 'sub'); out.setAttribute('role', 'status');
     const chk = btn('افحص الصوت والسرعة', async () => {
       unlock(); chk.disabled = true; out.textContent = 'بيفحص…'; const sec = x => (x / 1000).toFixed(1) + ' ث';
@@ -483,8 +536,10 @@ inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing &&
 $('form').onsubmit = e => { e.preventDefault(); if (busy) return; unlock(); if (rec) rec.stop('cancel'); const t = inp.value; if (!t.trim()) return; inp.value = ''; grow(); send(t); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (rec) rec.stop('cancel'); setLive(false); } });   // never listen in the background
 if (synth) { synth.getVoices(); synth.onvoiceschanged = () => {}; }
-if (st.set.say[0] === 'n') {
-  if (flag() === 'init') { st.set.say = 'd:'; save(); flag('no'); toast('الصوت الطبيعي كان تقيل على الموبايل وقفل الصفحة، فرجّعت صوت الجهاز. جرّب صوت من السيرفر في الإعدادات.'); }
-  else natLoad().catch(() => {});
+const back = m => { st.set.say = 'c:orion'; save(); flag('no'); toast(m); };
+if (/[np]/.test(st.set.say[0]) && flag() === 'init') {   // the phone closed the page while the voice was starting
+  if (st.set.say[0] === 'p' && !st.set.cpu) { st.set.cpu = true; save(); flag('no'); } else back('الصوت كان تقيل على الموبايل وقفل الصفحة، فحوّلتك لصوت السيرفر.');
 }
+if (st.set.say[0] === 'n') natLoad().catch(() => {}); else if (st.set.say[0] === 'p') phLoad().catch(() => {});
+route('playback');
 render();
