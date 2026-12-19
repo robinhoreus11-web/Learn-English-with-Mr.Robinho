@@ -54,7 +54,7 @@ async function ask(p){if(share()>=SHARE)throw new Error(T('خلصت ردود ا�
  if(!q.ok)throw new Error(q.status===429?T('الرصيد المجاني خلص دلوقتي. جرّب بعد شوية.','The free AI allowance is used up for now. Try later.','বিনামূল্যের AI সীমা শেষ। পরে চেষ্টা করুন।','मुफ़्त AI सीमा अभी ख़त्म। बाद में कोशिश करें।'):gone());const t=String((await q.json()).text||'');share(true);try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){throw new Error(gone())}}
 const marks=(a,b)=>{const r=pronCompare(a,b);return {score:r.score,html:r.marked.map(x=>`<span class="${x.ok?'ok':'no'}">${esc(x.w)}</span>`).join(' ')}};
 const en=h=>`<p class="en" dir="ltr" lang="en">${h}</p>`,p=x=>x?`<p dir="auto">${esc(x)}</p>`:'';
-const real=x=>x&&x.better&&spokenWords(x.said||'').join(' ')!==spokenWords(x.better).join(' ');
+const real=x=>{if(!x||!x.better)return false;const a=spokenWords(x.said||'');return a.length<=10&&a.join('')!==spokenWords(x.better).join('')};
 const arr=a=>(Array.isArray(a)?a:[]).slice(0,4);
 function button(label,fn,main){const b=document.createElement('button');b.type='button';b.textContent=label;if(main)b.className='primary';b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){const x=document.createElement('p');x.textContent=e.message;b.after(x);b.disabled=false}};out().append(b);return b}
 const add=h=>{const d=document.createElement('div');d.innerHTML=h;out().append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d};
