@@ -14,7 +14,7 @@ document.head.append(css);
 const $$id=id=>document.getElementById(id);let cur=null;
 const bar=p=>`<div class="rbc-bar"><i style="width:${p}%"></i></div>`;
 const jsonOf=t=>{t=String(t);const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)throw new Error(pick('الرد ما وصلش كامل. جرّب تاني.','The answer was not complete. Try again.'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error(pick('الرد ما وصلش كامل. جرّب تاني.','The answer was not complete. Try again.'))}};
-const ask=async p=>jsonOf(await ai([{role:'user',parts:[{text:p+`\nReturn only valid JSON. The English sentences to learn (better, sentence, question, phrases, words) stay in English. All other values are explanations: write them in ${LLN()}${LANG==='ar'?' (simple Egyptian Arabic, never in English)':''}, one short sentence each.`}]}],.4));
+const ask=async p=>jsonOf(await ai([{role:'user',parts:[{text:p.replace(/"(good|why|task|tip|mean|when|pattern|how|missed|got)":(\[?)"/g,(m,k,b)=>`"${k}":${b}"(in ${LLN()}) `)+`\nReturn only valid JSON. The English sentences to learn (better, sentence, question, phrases, words) stay in English. All other values are explanations: write them in ${LLN()}${LANG==='ar'?' (simple Egyptian Arabic, never in English)':''}, one short sentence each.`}]}],.4));
 const real=x=>x&&x.better&&spokenWords(x.said||'').join(' ')!==spokenWords(x.better).join(' ');   // a comma or a capital letter is not a mistake
 const list=a=>(Array.isArray(a)?a:[]).map(x=>String(x)).filter(Boolean).slice(0,5);
 const best=(k,id,v)=>{const o=ls.get(k,{});o[id]=Math.max(o[id]||0,v);const ks=Object.keys(o);if(ks.length>200)delete o[ks[0]];ls.set(k,o)};
