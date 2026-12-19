@@ -1,4 +1,4 @@
--- migration-14: how much AI the site uses, for the admin page. NOT APPLIED YET: waits for the owner's yes.
+-- migration-14: how much AI the site uses, for the admin page. Applied 19 December 2026 with the owner's approval.
 -- Counts only: no texts, no visitor data. Nobody can read or write the table directly. It changes no existing table.
 -- ai_track(p_kind) adds one to a known kind (called by the Worker, and by /ai/ when the phone brain answers).
 -- admin_ai_usage() returns the last 14 days, only to the admin.
