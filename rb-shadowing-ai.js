@@ -91,6 +91,7 @@ window.rbPageCoach=o=>{let last='';const draw=()=>{const key=o.key()+'|'+lang();
  draw();new MutationObserver(()=>requestAnimationFrame(draw)).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['lang']});addEventListener('hashchange',draw)};
 {const P=location.pathname,q=new URLSearchParams(location.search),tx=s=>()=>(document.querySelector(s)?.innerText||'').replace(/\s+/g,' ');
  const start=()=>{if(/learn-through-books\/study/.test(P))rbPageCoach({key:()=>(document.querySelector('#study-content')?.innerText||'').length>200?'s'+location.search:'',at:'#study-content',where:'afterend',text:tx('#study-content')});
+ else if(/learn-through-books\/(index\.html)?$/.test(P))rbPageCoach({key:()=>{const r=document.querySelector('#reader');return r&&r.offsetParent&&(document.querySelector('#spread')?.innerText||'').length>150?'b'+location.search:''},at:'#reader',where:'afterend',text:tx('#spread')});
  else if(/novels\//.test(P))rbPageCoach({key:()=>(document.querySelector('#chapter-text')?.innerText||'').length>200?(location.search||'n'):'',at:'#chapter-text',where:'afterend',text:tx('#chapter-text')});
  else if(/story-listening\//.test(P))rbPageCoach({key:()=>{const l=document.querySelector('#lesson');return l&&!l.hidden&&l.innerText.length>200?(location.hash||'l'):''},at:'#lesson',where:'afterend',text:tx('#lesson')})};
  document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start()}
