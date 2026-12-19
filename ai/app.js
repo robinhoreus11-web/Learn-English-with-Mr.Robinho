@@ -21,7 +21,7 @@ const MODES = {
 const KEY = 'rb-ai-v1';
 const DEF = { level: 'b', speed: 1, auto: true, say: 'd:', code: '', brain: 'server' };
 let st = { set: { ...DEF }, chats: [], fixes: [], day: null };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null, used: s.used }; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null, used: s.used, phone: s.phone }; } catch (e) {}
 /* my mistakes: a corrected sentence comes back after 1, 3 and 7 days, until it was said right three times */
 const DAY = 864e5, GOAL = 10, GAP = [1, 3, 7];
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
