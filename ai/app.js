@@ -58,12 +58,12 @@ const errText = e => ({
 /* ---------- voice output ---------- */
 const synth = window.speechSynthesis;
 const player = new Audio(); let speakId = 0, unlocked = false, speakDone = null;
-const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
-// iPhone lets a page speak later only if it made a sound during a tap
+const SILENCE = URL.createObjectURL(voxWav(new Float32Array(1600), 8000));
+// iPhone lets a page speak later only if it made a sound during a tap. Tried again on every tap until it worked.
 function unlock() {
-  if (unlocked) return; unlocked = true;
-  try { if (synth) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {}
-  try { player.src = SILENCE; player.play().catch(() => {}); } catch (e) {}
+  if (!unlocked && synth) { unlocked = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }
+  if (unlock.ok || !player.paused) return;
+  try { player.src = SILENCE; const p = player.play(); p && p.then(() => { unlock.ok = true; }, () => {}); } catch (e) {}
 }
 const GOOD = [/premium/i, /enhanced/i, /natural/i, /siri/i, /^ava|^zoe|^evan|^nathan/i, /samantha/i, /google us/i, /daniel|karen/i];
 const NAT = { am_santa: 'سانتا', am_michael: 'مايكل · أمريكي', am_fenrir: 'فينرير · أمريكي', am_puck: 'بَك · أمريكي', af_heart: 'هارت · أمريكية (الأنقى)', af_bella: 'بيلا · أمريكية', bm_george: 'جورج · بريطاني', bf_emma: 'إيما · بريطانية' };
@@ -109,33 +109,58 @@ function pieces(t) {
   if (out[0] && out[0].length > 70) { const c = out[0].indexOf(', ', 15); if (c > 0 && c < out[0].length - 12) out.splice(0, 1, out[0].slice(0, c + 1), out[0].slice(c + 2)); }
   return out;
 }
-/* plays one recording; true = finished, false = could not play (a stopped one never answers) */
-function playBlob(blob) {
+/* plays one recording; true = finished, false = the phone did not play it (a stopped one never answers) */
+function playBlob(blob, via) {
   return new Promise(res => {
-    const url = URL.createObjectURL(blob), end = ok => { player.onended = player.onerror = null; URL.revokeObjectURL(url); res(ok); };
-    player.onended = () => end(true); player.onerror = () => end(false);
+    const id = speakId, url = URL.createObjectURL(blob); let over = false, at = -1, stuck = 0;
+    const end = ok => { if (over) return; over = true; clearInterval(w); if (id === speakId) player.onended = player.onerror = null; URL.revokeObjectURL(url); res(ok); };
+    // events of an earlier sound must not end this one
+    player.onended = () => player.src === url && end(true); player.onerror = () => player.src === url && end(false);
     player.src = url; player.preservesPitch = true; player.defaultPlaybackRate = player.playbackRate = st.set.speed;
-    player.play().catch(e => { if (e.name !== 'AbortError') end(false); });
+    const go = () => { const p = player.play(); p && p.catch(e => { if (id === speakId && e.name !== 'AbortError') end(false); }); }; go();
+    const w = setInterval(() => {   // some phones accept the sound and stay silent: try once more, then use another voice
+      if (id !== speakId) return end(null);
+      if (player.currentTime > 0) heard(via);
+      if (player.currentTime !== at) { at = player.currentTime; stuck = 0; return; }
+      if (++stuck === 4) go(); else if (stuck > 9) end(at > 0 && at >= (player.duration || 0) - .3);
+    }, 250);
   });
 }
+/* how long the learner waited for the first sound */
+const wait = { t0: 0, ms: 0, via: '' };
+function heard(via) { if ($('state').textContent === 'بيجهّز الصوت…') status('بيتكلم…', 'busy'); if (wait.t0) { wait.ms = Date.now() - wait.t0; wait.via = via; wait.t0 = 0; } }
+const giveUp = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error('slow')), ms); })]).finally(() => clearTimeout(t)); };
+/* natural voice from the server: the sentences are asked for together, the first one is played as soon as it arrives */
+async function cloudSpeak(text, voice, live) {
+  const P = pieces(text.slice(0, 1400)), get = t => {
+    const key = 'c' + voice + '|' + t, had = nat.clips.get(key); if (had) return Promise.resolve(had);
+    return post('/tts', { text: t, voice }, 12000).then(r => r.blob()).then(b => { nat.clips.set(key, b); if (nat.clips.size > 40) nat.clips.delete(nat.clips.keys().next().value); return b; });
+  };
+  const clips = P.map(get); clips.forEach(c => c.catch(() => {}));
+  let i = 0;
+  try { for (; i < P.length; i++) { const b = await clips[i]; if (!live()) return; if ((await playBlob(b, 'السيرفر')) === false) throw new Error('voice'); if (!live()) return; } }
+  catch (e) { e.rest = P.slice(i).join(' '); throw e; }
+}
 async function natSpeak(text, voice, live) {   // live() is false once this speech was stopped
-  if (!nat.ready) { status('بيجهّز الصوت…', 'busy'); await Promise.race([natLoad(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]); if (!live()) return; status('جاهز'); }
-  const P = pieces(text), job = ++nat.job, clips = P.map((t, i) => natClip(job, i, t, voice));
-  for (const c of clips) { const b = await c; if (!live()) return; if (!b || !(await playBlob(b))) throw new Error('voice'); if (!live()) return; }
-  if (nat.slow > 1.6 && !nat.told) { nat.told = true; toast('الصوت ده تقيل على موبايلك. جرّب صوت من السيرفر في الإعدادات.'); }
+  const P = pieces(text); let i = 0;
+  try {
+    if (!nat.ready) { await giveUp(natLoad(), 6000); if (!live()) return; }
+    const job = ++nat.job, clips = P.map((t, k) => natClip(job, k, t, voice));
+    for (; i < P.length; i++) { const b = await giveUp(clips[i], 7000); if (!live()) return; if (!b || (await playBlob(b, 'الموبايل')) === false) throw new Error('voice'); if (!live()) return; }
+  } catch (e) { e.rest = P.slice(i).join(' '); throw e; }
 }
 
 /* resolves true when the whole text was spoken, false when it was stopped */
 function speak(text, mark) {
   stopVoice(); const id = speakId; mark && mark.classList.add('on');
   return new Promise(resolve => {
-    const fin = ok => { if (speakDone !== fin) return; speakDone = null; mark && mark.classList.remove('on'); resolve(ok); };
+    const fin = ok => { if (speakDone !== fin) return; speakDone = null; mark && mark.classList.remove('on'); if (id === speakId && !busy && !rec) status('جاهز'); resolve(ok); };
     speakDone = fin;
-    const clean = text.replace(/[*_`#>]/g, ''), on = () => id === speakId;
-    const kind = st.set.say[0], name = st.set.say.slice(2);
-    const device = () => {
+    const clean = text.replace(/[*_`#>]/g, '').replace(/\b(Mr|Mrs|Ms|Dr)\.\s/g, '$1 '), on = () => id === speakId;
+    const kind = st.set.say[0], name = st.set.say.slice(2); wait.t0 = Date.now(); status('بيجهّز الصوت…', 'busy');
+    const device = say => {
       if (!on()) return; if (!synth) return fin(true);
-      const parts = clean.split(/\n+|(?<=[.!?؟])\s+/).filter(x => x.trim());
+      const parts = say.split(/\n+|(?<=[.!?؟])\s+/).filter(x => x.trim());
       const vs = enVoices(), pickV = (kind === 'd' && vs.find(v => v.voiceURI === name)) || vs[0];
       const next = i => {
         if (!on()) return; if (i >= parts.length) return fin(true);
@@ -144,13 +169,18 @@ function speak(text, mark) {
         u.rate = st.set.speed; let went = false; const go = () => { if (!went) { went = true; clearTimeout(w); next(i + 1); } };
         // some phones never report the end of a sentence
         const w = setTimeout(go, 3000 + parts[i].length * 130 / st.set.speed);
-        u.onend = go; u.onerror = go; speak.u = u; synth.speak(u);
+        u.onstart = () => heard('الجهاز'); u.onend = go; u.onerror = go; speak.u = u; synth.speak(u);
       }; next(0);
     };
-    if (kind === 'd' || /[\u0600-\u06ff]/.test(clean)) return device();   // the natural voices speak English only
-    (kind === 'n' ? natSpeak(clean, name, on)
-      : post('/tts', { text: clean.slice(0, 1400), voice: name }, 12000).then(r => r.blob()).then(b => on() && playBlob(b)).then(ok => { if (ok === false) throw new Error('voice'); })
-    ).then(() => on() && fin(true), e => { if (!on()) return; if (e.kind === 'quota') toast('صوت السيرفر حصته خلصت النهارده. هكمّل بصوت الموبايل.'); device(); });
+    const cloud = (say, v) => cloudSpeak(say, v, on).then(() => on() && fin(true), e => {
+      if (!on()) return; if (e.kind === 'quota') toast('صوت السيرفر حصته خلصت النهارده. هكمّل بصوت الجهاز.'); device(e.rest || say);
+    });
+    if (kind === 'd' || /[\u0600-\u06ff]/.test(clean)) return device(clean);   // the natural voices speak English only
+    if (kind === 'c') return void cloud(clean, name);
+    natSpeak(clean, name, on).then(() => on() && fin(true), e => {
+      if (!on()) return; st.set.say = 'c:orion'; save();   // too slow or silent on this phone: the server voice from now on
+      toast('الصوت ده تقيل على الموبايل ده، فحوّلتك لصوت السيرفر السريع.'); cloud(e.rest || clean, 'orion');
+    });
   });
 }
 const HELLO = "Hello! I'm Mr. Robinho. Let's practise your English together.";
@@ -174,7 +204,7 @@ function audioCtx() {   // one context, opened during a tap and kept, so continu
   if (actx.state !== 'running') actx.resume().catch(() => {});
   return actx;
 }
-async function record(b, { wait = 9000, quiet = 1700, max = 55 } = {}) {
+async function record(b, { wait = 9000, quiet = 1400, max = 55 } = {}) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nomic');
   const ctx = audioCtx();
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
@@ -266,7 +296,6 @@ async function reply() {
   }
   busy = false; status('جاهز'); render();
   if (st.set.auto || live) {
-    if (live) status('بيتكلم…', 'busy');
     const ok = await speak(m.text, document.querySelector('.m.ai:last-of-type .say'));
     if (my === turn && live && ok) { status('جاهز'); setTimeout(() => my === turn && live && !rec && talk(), 250); }
   }
@@ -355,12 +384,12 @@ function home(M) {
   M.append(el('h1', '', 'يلا نتكلم إنجليزي'), el('p', 'sub', 'اتكلم بصوتك، وهو يرد عليك ويصلّح أهم غلطة.'), el('p', 'lbl', 'مستواك في الكلام'), seg(st.set.level, LV, v => { st.set.level = v; save(); }));
   const g = el('div', 'modes');
   Object.entries(MODES).forEach(([k, [t, d]]) => { const b = btn('', () => { unlock(); start(k); }, 'mode' + (k === 'talk' ? ' main' : '')); b.append(el('b', '', t), el('span', '', d)); g.append(b); });
-  if (st.set.say[0] === 'd') {
+  if (st.set.say[0] === 'd' && !st.set.seen) {
     const c = el('div', 'nat'), note = el('p', 'sub'); note.setAttribute('role', 'status');
-    const go = btn('نزّل صوت سانتا', async () => { go.disabled = quick.disabled = true; const ok = await setVoice('n:am_santa', note); go.disabled = quick.disabled = false; if (ok && !chat) render(); }, 'btn pri');
-    const quick = btn('صوت سريع من السيرفر', async () => { go.disabled = quick.disabled = true; const ok = await setVoice('c:orion', note); go.disabled = quick.disabled = false; if (ok && !chat) render(); }, 'btn');
-    const w = el('div', 'end'); w.append(go, quick);
-    c.append(el('b', '', 'عايز صوت طبيعي؟'), el('p', 'sub', 'صوت سانتا بينزل مرة واحدة (حوالي 115 ميجا، الأحسن واي فاي) وبعدها من غير حد يومي. باقي الأصوات في الإعدادات.'), w, note); M.append(c);
+    const quick = btn('شغّل الصوت الطبيعي', async () => { quick.disabled = true; const ok = await setVoice('c:orion', note); quick.disabled = false; if (ok && !chat) render(); }, 'btn pri');
+    const go = btn('لأ، سيب صوت الجهاز', () => { st.set.seen = true; save(); render(); }, 'btn');
+    const w = el('div', 'end'); w.append(quick, go);
+    c.append(el('b', '', 'عايز صوت طبيعي؟'), el('p', 'sub', 'سريع ومن غير تحميل، وله حصة مجانية يومية. سانتا وباقي الأصوات في الإعدادات.'), w, note); M.append(c);
   }
   M.append(g);
 }
@@ -376,12 +405,21 @@ function settings() {
     B.append(row('اقرا الرد بصوت', '', check('auto')));
     const v = el('select'), note = el('p', 'sub'); note.setAttribute('role', 'status');
     const group = (t, list) => { const g = el('optgroup'); g.label = t; list.forEach(([k, n]) => g.append(new Option(n, k))); v.append(g); };
-    group('طبيعي على الموبايل · من غير حد يومي', Object.entries(NAT).map(([k, n]) => ['n:' + k, n]));
-    group('طبيعي من السيرفر · أسرع وله حصة يومية', Object.entries(CLOUD).map(([k, n]) => ['c:' + k, n]));
+    group('سريع من السيرفر · له حصة يومية', Object.entries(CLOUD).map(([k, n]) => ['c:' + k, n]));
+    group('على الموبايل · تحميل كبير وأبطأ', Object.entries(NAT).map(([k, n]) => ['n:' + k, n]));
     group('صوت الجهاز', [['d:', 'تلقائي'], ...enVoices().map(x => ['d:' + x.voiceURI, x.name])]);
     v.value = st.set.say; if (v.selectedIndex < 0) v.value = 'd:';
     v.onchange = async () => { await setVoice(v.value, note); v.value = st.set.say; };
-    B.append(row('صوت المدرس', 'أصوات الموبايل الطبيعية بتنزل مرة واحدة، حوالي 115 ميجا', v), note);
+    B.append(row('صوت المدرس', 'سانتا ومجموعته بينزلوا مرة واحدة، حوالي 115 ميجا، وممكن يبقوا بطيئين', v), note);
+    const out = el('p', 'sub'); out.setAttribute('role', 'status');
+    const chk = btn('افحص الصوت والسرعة', async () => {
+      unlock(); chk.disabled = true; out.textContent = 'بيفحص…'; const sec = x => (x / 1000).toFixed(1) + ' ث';
+      try {
+        const t = Date.now(), r = await brain({ mode: 'talk', level: st.set.level, messages: [{ role: 'me', text: 'I am happy today.' }] }), ai = Date.now() - t; wait.ms = 0; wait.via = '';
+        out.textContent = 'الرد: ' + sec(ai) + ' · بيجرّب الصوت…'; await speak(r.text);
+        out.textContent = `الرد: ${sec(ai)} · أول صوت بعده: ${wait.ms ? sec(wait.ms) + ' من ' + wait.via : 'ما اشتغلش'} · ${(r.model || '').split('/').pop()}`;
+      } catch (e) { out.textContent = errText(e); } chk.disabled = false;
+    }, 'btn'); B.append(chk, out);
     const c = el('input'); c.type = 'password'; c.autocomplete = 'off'; c.dir = 'ltr'; c.value = st.set.code; c.onchange = () => put('code', c.value.trim()); B.append(row('كود الدخول', 'سيبه فاضي لو مفيش كود', c));
     B.append(el('p', 'sub', 'محادثاتك محفوظة على الجهاز ده بس. كلامك بيتبعت لسيرفر الذكاء الاصطناعي عشان يرد، فما تكتبش كلمات سر أو بيانات بنوك.'));
     const e = el('div', 'end');
