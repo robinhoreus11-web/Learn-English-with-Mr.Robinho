@@ -79,3 +79,4 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #toast{position:fixed;inset-inline:16px;bottom:150px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#16282b;padding:10px 16px;border-radius:13px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;z-index:5}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nat{border:1px solid var(--gold);border-radius:16px;padding:13px 16px;margin:0 0 16px}.nat .sub{margin:2px 0 0;font-size:14.5px}.nat .end{margin-top:10px}

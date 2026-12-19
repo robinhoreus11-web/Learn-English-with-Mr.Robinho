@@ -5,3 +5,4 @@ Hugging Face Transformers.js 3.5.1: https://github.com/huggingface/transformers.
 ONNX Runtime web components: https://github.com/microsoft/onnxruntime/tree/v1.21.0
 Phonemizer: https://github.com/xenova/phonemizer (including eSpeak NG, https://github.com/espeak-ng/espeak-ng)
 Kokoro model: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+Voices Santa, Fenrir, Puck, Bella, George and Emma (used by /ai/): voices/*.bin from the same kokoro-js 1.2.1 package.

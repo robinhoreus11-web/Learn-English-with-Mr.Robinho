@@ -27,6 +27,7 @@ const TTS_LIMIT = 120;              // voice requests per visitor every 10 minut
 const TTS_MAX_CHARS = 1500;
 const TTS_MODEL = '@cf/deepgram/aura-1';   // natural voice (MeloTTS was retired by Cloudflare on 2026-11-20)
 const TTS_SPEAKER = 'asteria';
+const TTS_SPEAKERS = ['asteria', 'luna', 'stella', 'athena', 'hera', 'orion', 'arcas', 'perseus', 'angus', 'orpheus', 'helios', 'zeus'];
 const SUPABASE_URL = 'https://pjwtwuuvilqkybgzzvod.supabase.co';
 const SUPABASE_PUBLIC_KEY = 'sb_publishable_Z8U9SBJiEk29cdy_eFI6Ww_VLPt8E2R'; // public key, safe to keep here
 
@@ -95,7 +96,8 @@ async function tts(request, env, origin, ctx) {
   if (!body || typeof body !== 'object') return json({ error: 'Bad request.' }, 400, origin);
   const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, TTS_MAX_CHARS);
   if (!text) return json({ error: 'Bad request.' }, 400, origin);
-  const cacheKey = new Request('https://tts.cache/' + (await sha(TTS_MODEL + '|' + TTS_SPEAKER + '|' + text)));
+  const speaker = TTS_SPEAKERS.includes(body.voice) ? body.voice : TTS_SPEAKER;
+  const cacheKey = new Request('https://tts.cache/' + (await sha(TTS_MODEL + '|' + speaker + '|' + text)));
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
   if (hit) { const h = new Headers(hit.headers); Object.entries(cors(origin)).forEach(([k, v]) => h.set(k, v)); return new Response(hit.body, { headers: h }); }
@@ -103,7 +105,7 @@ async function tts(request, env, origin, ctx) {
   if (globalBusy() || limited(ip, ttsHits, TTS_LIMIT)) return json({ error: 'Too many voice requests. Please wait a few minutes.', retry: 90 }, 429, origin);
   let bytes;
   try {
-    const r = await env.AI.run(TTS_MODEL, { text, speaker: TTS_SPEAKER, encoding: 'mp3' }, { returnRawResponse: true });
+    const r = await env.AI.run(TTS_MODEL, { text, speaker, encoding: 'mp3' }, { returnRawResponse: true });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 80));
     bytes = new Uint8Array(await r.arrayBuffer());
   } catch (e) {
