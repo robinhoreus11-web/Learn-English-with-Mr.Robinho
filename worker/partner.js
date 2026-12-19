@@ -7,6 +7,8 @@
   Optional: a PARTNER_CODE secret makes the page private (the page then asks for the code).
   The instructions for the AI live here, so the page only sends the conversation.
 */
+// only these may be asked for by name, by the comparison page ai/brain-test.html
+const TRIALS = ['@cf/openai/gpt-oss-120b', '@cf/openai/gpt-oss-20b', '@cf/zai-org/glm-4.7-flash', '@cf/qwen/qwen3-30b-a3b-fp8'];
 const CF_MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-20b'];
 // Outside providers: the first goes before Cloudflare, the others after it. Each one is used only if its secret exists in Cloudflare; to add another
 // OpenAI-compatible provider, add a line here.
@@ -77,6 +79,7 @@ export function textOf(r) {
   return '';
 }
 export function parseObj(t) {
+  t = t.replace(/^[\s\S]*<\/think>/, '');
   const a = t.indexOf('{'), b = t.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
   try { const o = JSON.parse(t.slice(a, b + 1)); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
@@ -111,7 +114,7 @@ export function shapeReport(t) {
 const timeout = (p, ms) => { let t; return Promise.race([p, new Promise((_, j) => { t = setTimeout(() => j(new Error('timeout')), ms); })]).finally(() => clearTimeout(t)); };
 
 // shape(text) returns null when the answer cannot be used; the next model is then asked
-async function ask(env, messages, max, temperature, shape) {
+async function ask(env, messages, max, temperature, shape, models = CF_MODELS, only = false) {
   let quota = false, weak = null;
   const use = (t, model) => { const o = shape(t); if (o && o.weak) { weak = weak || { text: o.text, fix: null, model }; return null; } return o && { ...o, model }; };
   const outside = async p => {
@@ -130,11 +133,12 @@ async function ask(env, messages, max, temperature, shape) {
     return null;
   };
   // the Cloudflare allowance is shared with the learners of the main site, so Groq goes first once its key is added
-  const first = await outside(BACKUPS[0]); if (first) return first;
-  if (env.AI) for (const model of CF_MODELS) {
+  const first = only ? null : await outside(BACKUPS[0]); if (first) return first;
+  if (env.AI) for (const model of models) {
     try {
       const opt = { messages, max_tokens: max, temperature };
       if (model.includes('gpt-oss')) opt.reasoning_effort = 'low';
+      else if (/glm|qwen/.test(model)) opt.chat_template_kwargs = { enable_thinking: false };   // answer at once
       const out = use(textOf(await timeout(env.AI.run(model, opt), CF_TIMEOUT)), model);
       if (out) return out;
     } catch (e) {
@@ -143,7 +147,7 @@ async function ask(env, messages, max, temperature, shape) {
       if (/4006|neuron|daily free|allocation|quota/i.test(m)) { quota = true; break; }   // the allowance is shared by all models
     }
   }
-  for (const p of BACKUPS.slice(1)) { const out = await outside(p); if (out) return out; }
+  if (!only) for (const p of BACKUPS.slice(1)) { const out = await outside(p); if (out) return out; }
   return weak || { quota, failed: true };
 }
 
@@ -183,7 +187,8 @@ export async function partner(raw, env, secsToReset) {
     messages = [{ role: 'system', content: sys }, ...msgs]; max = mode === 'assist' ? 3000 : 900; temp = mode === 'assist' ? 0.5 : 0.7;
     shape = mode === 'assist' ? plain : t => { const o = shapeTalk(t); if (o && arabic) { if (o.fix) o.fix.said = ''; else o.weak = true; } return o; };
   }
-  const r = await ask(env, messages, max, temp, shape);
+  const trial = TRIALS.includes(b.model) ? b.model : null;
+  const r = await ask(env, messages, max, temp, shape, trial ? [trial] : CF_MODELS, !!trial);
   if (r.failed) return r.quota ? { status: 429, body: { error: 'quota', retry: secsToReset() } } : { status: 502, body: { error: 'busy' } };
   return { status: 200, body: r };
 }

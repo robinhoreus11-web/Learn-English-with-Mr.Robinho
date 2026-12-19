@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brain test</title>
+<style>body{font:15px/1.5 system-ui;margin:16px;background:#0d1f22;color:#f3ece0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #2a4a50;padding:6px;vertical-align:top;text-align:left}.bad{color:#f0776c}.ok{color:#6fcf97}button{font:inherit;padding:10px 16px}small{color:#a3b8b8}</style>
+<h1>Which model corrects best?</h1><p>Each sentence goes to every model. "Needs" is what a good correction must contain; "none" means the sentence is right and must not be corrected. Uses the daily allowance.</p>
+<button id="go">Run</button> <b id="st"></b><div id="sum"></div><table id="t"></table>
+<script>
+const M=['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b','@cf/zai-org/glm-4.7-flash','@cf/qwen/qwen3-30b-a3b-fp8'];
+const S=[['talk','Yesterday I go to the market with my brother',/went/i],['talk','She don\'t like coffee',/doesn't|does not/i],['talk','I am work in hotel since five years',/(have|'ve) (been working|worked).*for five/i],['hotel','How I can help you sir',/how can i/i],
+['talk','I have 30 years old',/(am|'m) (30|thirty)/i],['talk','He explained me the problem',/explained the problem to me/i],['hotel','The breakfast it starts at seven',/^(?!.*breakfast it).*breakfast starts/i],['talk','I finished my work early today so I went for a walk.',null],['hotel','Of course, sir. Let me check that for you.',null],['hotel','عايز اقوله ان الاوضة هتبقى جاهزة بعد عشر دقايق',/room will be ready in ten/i]];
+const $=i=>document.getElementById(i),sh=m=>m.split('/').pop();
+$('go').onclick=async()=>{$('go').disabled=true;$('t').innerHTML='';const sc=M.map(()=>({ok:0,ms:0,n:0}));const add=(r,tag,txt,c)=>{const e=document.createElement(tag);e.textContent=txt;if(c)e.className=c;r.append(e)};
+ let r=$('t').insertRow();add(r,'th','Sentence');M.forEach(m=>add(r,'th',sh(m)));
+ for(const[i,[mode,text,need]]of S.entries()){$('st').textContent=(i+1)+'/'+S.length;r=$('t').insertRow();add(r,'td',text);
+  const res=await Promise.all(M.map(async model=>{const t=Date.now();try{const q=await fetch('https://robinho-ai.robinhoreus11.workers.dev/partner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,level:'b',model,messages:[{role:'ai',text:'Hello! How are you today?'},{role:'me',text}]})});return{j:await q.json(),ms:Date.now()-t}}catch(e){return{j:{error:'net'},ms:Date.now()-t}}}));
+  res.forEach(({j,ms},k)=>{const f=j.fix&&j.fix.better,ok=!j.error&&(need?!!f&&need.test(f):!f);sc[k].ok+=ok;sc[k].ms+=ms;add(r,'td',(j.error?'ERROR '+j.error:(f||'(no correction)')+(j.fix?' — '+j.fix.why:'')+' ⇒ '+j.text)+' ['+(ms/1000).toFixed(1)+'s]',ok?'ok':'bad')})}
+ $('sum').textContent=sc.map((x,k)=>sh(M[k])+': '+x.ok+'/'+S.length+', '+(x.ms/S.length/1000).toFixed(1)+'s').join('  |  ');$('st').textContent='done';$('go').disabled=false}
+</script></html>
