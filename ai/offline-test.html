@@ -13,7 +13,14 @@ let w;
 const chat=async(messages,max,temp)=>{const r=await w.createChatCompletion({messages,max_tokens:max,temperature:temp,chat_template_kwargs:{enable_thinking:false}});return String(r.choices[0].message.content||'').replace(/<think>[\s\S]*?<\/think>/g,'').trim()};
 $('go').onclick=async()=>{$('go').disabled=true;$('out').textContent='';const[repo,file]=$('m').value.split('|');
  try{if(w)await w.exit();w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});const t=Date.now();
-  await w.loadModelFromHF({repo,file},{n_ctx:1536,progressCallback:({loaded,total})=>st('بينزّل… '+Math.round(loaded/total*100)+'%')});st('اشتغل بعد '+Math.round((Date.now()-t)/1000)+' ثانية. بيختبر…');
+  const opt={n_ctx:1536},pc=({loaded,total})=>st('بينزّل… '+Math.round(loaded/total*100)+'%');
+  try{await w.loadModelFromHF({repo,file},{...opt,progressCallback:pc})}
+  catch(e){if(!/space|quota/i.test(String(e&&e.message||e)))throw e;   // no room to keep it: run from memory this time
+   try{await w.modelManager.clear()}catch(_){}
+   const r=await fetch('https://huggingface.co/'+repo+'/resolve/main/'+file),total=+r.headers.get('content-length')||1,rd=r.body.getReader(),parts=[];let loaded=0;
+   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);loaded+=value.length;pc({loaded,total})}
+   await w.exit().catch(()=>{});w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});await w.loadModel([new Blob(parts)],opt)}
+st('اشتغل بعد '+Math.round((Date.now()-t)/1000)+' ثانية. بيختبر…');
   let ok=0,msF=0,msR=0;for(const[i,[s,need]]of S.entries()){let t=Date.now();const f=(await chat([...FIX,{role:'user',content:s}],60,0)).split('\n')[0];msF+=Date.now()-t;t=Date.now();
    const a=await chat([{role:'system',content:'You are a friendly English speaking partner. Answer in 1 or 2 short simple sentences and end with one easy question.'},{role:'user',content:s}],70,.5);msR+=Date.now()-t;
    const good=need?need.test(f):bare(f)===bare(s);ok+=good;const p=document.createElement('p');p.className='r '+(good?'ok':'bad');p.textContent=s+'  →  '+f+'  |  '+a;$('out').append(p);st((i+1)+'/'+S.length)}
