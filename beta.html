@@ -2105,7 +2105,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-msmo
  try{for(let i=0;i<lines.length&&tok===SP.tok;i++){L.forEach((n,j)=>n.classList.toggle('hl',j===i));if(!await sayLine(lines[i],tok))break}}
  finally{if(tok===SP.tok){setBusy(-1);L.forEach(n=>n.classList.remove('hl'))}}return;
  }
- if('msretell' in d){const out=$('#msRetell');return micToggle(b,async(_said,wav)=>localReplay(out,wav),{max:75,silence:3500})}});
+ if('msretell' in d){const out=$('#msRetell');return micToggle(b,async(said,wav)=>{localReplay(out,wav);if(said&&window.rbCoach)rbCoach.retold(out,said)},{max:75,silence:3500})}});
 
 /* ---------- a 10-minute conversation with the AI teacher, then a lesson summary ---------- */
 const TOPICS=[['life',pick('يومي وحياتي','My day and my life','আমার দিন ও জীবন'),'the student\'s daily life, family and plans'],['work',pick('شغلي','My work','আমার কাজ'),'the student\'s job; if they work in a hotel, real situations with guests'],
@@ -3969,7 +3969,7 @@ function render(){
  <div class="act-grid">
  <article class="act-panel" dir="ltr" lang="en"><p class="act-kicker">01 / Read the situation</p><h2>${topic==='hotel'?'Handle a late-night hotel complaint':'Should we try a four-day workweek?'}</h2><p>Original practice material · fictional scenario</p>${c.brief}${c.sources}${c.meaning?`<details><summary>Three quick comprehension questions</summary>${c.meaning}<details><summary>Check your understanding</summary>${c.check}</details></details>`:''}${c.language}</article>
  <article class="act-panel" dir="ltr" lang="en"><p class="act-kicker">02 / Respond · ${level}</p><h2>${item.title}</h2><p><strong>Goal:</strong> ${item.goal}</p><p><strong>Your task:</strong> ${item.task}</p>
- <p class="act-privacy" dir="rtl" lang="ar">مسودتك بتتحفظ في المتصفح ده، ومش بتغيّر تقدّمك في المسار. مفيش رفع أو تقييم آلي، ومفيش تسجيل صوت في التمرين ده.</p>
+ <p class="act-privacy" dir="auto">${pick('مسودتك بتتحفظ في المتصفح ده. لو طلبت تصحيح، بتتبعت للذكاء الاصطناعي ومش بنحفظها عندنا.','Your draft stays in this browser. If you ask for a correction, it is sent to the AI; we do not keep it.','খসড়া এই ব্রাউজারেই থাকে। সংশোধন চাইলে AI-এর কাছে যায়; আমরা রাখি না।')}</p>
  ${draft(topic,level,'first')}
  <details><summary>03 / راجع إجابتك <span lang="en">· Self-check</span></summary><p>${item.review}</p><details><summary>اعرض نموذج الإجابة <span lang="en">· Model answer</span></summary><div class="act-model">${item.model}</div></details></details>
  <details class="act-retry"${read(storageKey(topic,level,'second'))?' open':''}><summary>04 / جرّب مرة تانية <span lang="en">· Try again</span></summary><p>Pick one thing to improve before you rewrite. Your first draft stays above.</p>${draft(topic,level,'second')}</details></article>
@@ -3993,10 +3993,10 @@ const key=l=>'rb_tone_draft_v1_'+l;
 const e=s=>String(s).replace(/[&<>"']/g,c=>({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const read=l=>{if(fallback.has(l))return fallback.get(l);try{return localStorage.getItem(key(l))||'';}catch{return '';}};
 const labels={
-  ar:['مختبر النبرة','اختار رد يناسب الموقف، شوف أثره، وبعدين اكتب ردك أنت.','المكتبة الحرة','اختيار المستوى','اكتب ردّك','راجع نفسك ونموذج الإجابة','المسودة على المتصفح ده بس. مفيش رفع أو تقييم آلي.','مناسب للموقف.','جرّب اختيارًا تاني.','اتحفظت على المتصفح ده','الحفظ الدائم مش متاح'],
-  en:['English Tone Lab','Choose a reply for the situation, see its effect, then write your own.','Free Library','Choose a level','Write your reply','Self-check and model reply','Drafts stay in this browser. No upload or automatic scoring.','Fits the situation.','Try another reply.','Saved in this browser','Persistent storage unavailable'],
-  bn:['ইংরেজি টোন ল্যাব','পরিস্থিতির উপযুক্ত উত্তর বেছে নিন, তারপর নিজের উত্তর লিখুন।','ফ্রি লাইব্রেরি','স্তর বেছে নিন','নিজের উত্তর লিখুন','নিজে যাচাই করুন ও নমুনা উত্তর দেখুন','খসড়া এই ব্রাউজারেই থাকে। আপলোড বা স্বয়ংক্রিয় মূল্যায়ন নেই।','পরিস্থিতির উপযুক্ত।','অন্য একটি উত্তর চেষ্টা করুন।','এই ব্রাউজারে সংরক্ষিত','স্থায়ী সংরক্ষণ সম্ভব নয়'],
-  hi:['इंग्लिश टोन लैब','स्थिति के लिए जवाब चुनें, उसका असर समझें और अपना जवाब लिखें।','मुफ़्त लाइब्रेरी','स्तर चुनें','अपना जवाब लिखें','स्वयं जाँचें और उदाहरण देखें','ड्राफ़्ट इसी ब्राउज़र में रहता है। कोई अपलोड या स्वचालित मूल्यांकन नहीं।','स्थिति के लिए सही है।','दूसरा जवाब आज़माएँ।','इस ब्राउज़र में सहेजा गया','स्थायी रूप से सहेजना उपलब्ध नहीं है']
+  ar:['مختبر النبرة','اختار رد يناسب الموقف، شوف أثره، وبعدين اكتب ردك أنت.','المكتبة الحرة','اختيار المستوى','اكتب ردّك','راجع نفسك ونموذج الإجابة','المسودة على المتصفح ده. لو طلبت تصحيح، بتتبعت للذكاء الاصطناعي ومش بنحفظها.','مناسب للموقف.','جرّب اختيارًا تاني.','اتحفظت على المتصفح ده','الحفظ الدائم مش متاح'],
+  en:['English Tone Lab','Choose a reply for the situation, see its effect, then write your own.','Free Library','Choose a level','Write your reply','Self-check and model reply','Drafts stay in this browser. If you ask for a correction, the text is sent to the AI; we do not keep it.','Fits the situation.','Try another reply.','Saved in this browser','Persistent storage unavailable'],
+  bn:['ইংরেজি টোন ল্যাব','পরিস্থিতির উপযুক্ত উত্তর বেছে নিন, তারপর নিজের উত্তর লিখুন।','ফ্রি লাইব্রেরি','স্তর বেছে নিন','নিজের উত্তর লিখুন','নিজে যাচাই করুন ও নমুনা উত্তর দেখুন','খসড়া এই ব্রাউজারেই থাকে। সংশোধন চাইলে AI-এর কাছে যায়; আমরা রাখি না।','পরিস্থিতির উপযুক্ত।','অন্য একটি উত্তর চেষ্টা করুন।','এই ব্রাউজারে সংরক্ষিত','স্থায়ী সংরক্ষণ সম্ভব নয়'],
+  hi:['इंग्लिश टोन लैब','स्थिति के लिए जवाब चुनें, उसका असर समझें और अपना जवाब लिखें।','मुफ़्त लाइब्रेरी','स्तर चुनें','अपना जवाब लिखें','स्वयं जाँचें और उदाहरण देखें','ड्राफ़्ट इसी ब्राउज़र में रहता है। सुधार माँगने पर AI को भेजा जाता है; हम नहीं रखते।','स्थिति के लिए सही है।','दूसरा जवाब आज़माएँ।','इस ब्राउज़र में सहेजा गया','स्थायी रूप से सहेजना उपलब्ध नहीं है']
 };
 const locale=()=>labels[document.documentElement.lang]?document.documentElement.lang:'en';
 V.tone=(level)=>{
@@ -4053,11 +4053,11 @@ V.path=async(...args)=>{
  main.append(panel);
 };
 
-</script><p style="text-align:center;margin:16px 0 96px"></p><script defer src="rb-natural-voice.js?v=1"></script><script defer src="rb-coach.js?v=4"></script><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
+</script><p style="text-align:center;margin:16px 0 96px"></p><script defer src="rb-natural-voice.js?v=1"></script><script defer src="rb-coach.js?v=5"></script><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
 <script defer src="rb-learning-library.v32.js?v=3"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.js?v=9"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
-V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=6';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
+V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=7';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};
 if(/\/beta\.html$/.test(location.pathname)){const b=document.createElement('a');b.href='./';b.className='rb-beta-tag';b.textContent='🧪 نسخة تجريبية';b.title='اضغط للرجوع للموقع الأساسي';document.body.appendChild(b)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rb-crown]'))location.hash='#admin'});
 if(location.hash.startsWith('#admin')&&S.ready)render();

@@ -62,7 +62,7 @@ async function brain(body) {
   const phone = st.set.brain !== 'server' && !body.task;   // the report and the translation need the server
   if (phone && (st.set.brain === 'phone' || Date.now() < spent.until)) return phoneBrain(body);
   if (mineToday() >= SHARE && !st.set.owner) { if (phone) return phoneBrain(body); throw new ApiError('share'); }
-  try { const a = await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); used.n++; save(); return a; }
+  try { const a = await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); used.n++; save(); const u = document.getElementById('unlimited'); if (u) u.hidden = true; return a; }
   catch (e) { if (!phone || !/quota|offline|busy/.test(e.kind)) throw e; return phoneBrain(body); }
 }
 /* the server's free allowance is one for everybody: each device gets a fair share of it per day (the owner's device, opened once with ?owner=1, does not count) */
@@ -78,12 +78,19 @@ async function phoneLoad(onP) {
   if (lbFlag() !== 'ok') lbFlag('get');
   await local.load(p => { if (p >= 100 && lbFlag() !== 'ok') lbFlag('init'); onP && onP(p); });
 }
+/* the unlimited brain is answering now: a line stays on the page, and the admin page counts it (a number only) */
+function phoneOn() {
+  let b = document.getElementById('unlimited'); if (!b) { b = document.createElement('div'); b.id = 'unlimited'; b.setAttribute('role', 'status'); document.body.append(b); }
+  b.textContent = '♾️ شغّال من الموبايل، من غير حد'; b.hidden = false;
+  st.phone = st.phone && st.phone.d === today() ? { d: today(), n: st.phone.n + 1 } : { d: today(), n: 1 }; save();
+  if (!MOCK) fetch('https://pjwtwuuvilqkybgzzvod.supabase.co/rest/v1/rpc/ai_track', { method: 'POST', headers: { apikey: 'sb_publishable_Z8U9SBJiEk29cdy_eFI6Ww_VLPt8E2R', 'Content-Type': 'application/json' }, body: '{"p_kind":"phone"}' }).catch(() => {});
+}
 async function phoneBrain(body) {
   if (!spent.told) { spent.told = true; toast(st.set.brain === 'phone' ? 'بيرد من مخ الموبايل.' : 'كمّلت معاك على مخ الموبايل. أبطأ شوية وتصحيحه أضعف، بس من غير حد.'); }
   try {
     if (!body.messages.length) { phoneLoad().catch(() => {}); return { text: await (local = local || await import('./local-brain.js?v=1')).reply(body), local: true, model: 'qwen3.5-0.8b' }; }
     status('مخ الموبايل بيفكر…', 'busy'); await phoneLoad(p => p < 100 && status('بيجهّز مخ الموبايل… ' + p + '%', 'busy'));
-    status('مخ الموبايل بيفكر…', 'busy'); const text = await local.reply(body); lbFlag('ok'); return { text, local: true, model: 'qwen3.5-0.8b' };
+    status('مخ الموبايل بيفكر…', 'busy'); const text = await local.reply(body); lbFlag('ok'); phoneOn(); return { text, local: true, model: 'qwen3.5-0.8b' };
   } catch (e) { console.warn('phone brain', e); throw new ApiError('phone'); }
 }
 const errText = e => ({

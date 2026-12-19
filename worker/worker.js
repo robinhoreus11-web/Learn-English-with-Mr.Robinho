@@ -121,7 +121,14 @@ async function tts(request, env, origin, ctx) {
 }
 
 // speech to text: the browser sends a cleaned 16 kHz mono WAV as base64; Whisper writes down exactly what was said
-async function stt(request, env, origin) {
+// counts for the admin page (numbers only): public.ai_track in Supabase, never delays an answer
+function track(ctx, kind) {
+  if (!ctx || !kind) return;
+  ctx.waitUntil(fetch(SUPABASE_URL + '/rest/v1/rpc/ai_track', { method: 'POST', headers: { apikey: SUPABASE_PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: kind }) }).catch(() => {}));
+}
+const kindOf = m => { m = String(m || ''); return /^groq\//.test(m) ? (/120b/.test(m) ? 'groq_120b' : /20b/.test(m) ? 'groq_20b' : 'groq_qwen') : /^openrouter/.test(m) ? 'openrouter' : 'cloudflare'; };
+
+async function stt(request, env, origin, ctx) {
   if (!env.AI) return json({ error: 'Speech recognition is not enabled on the server yet.' }, 501, origin);
   const raw = await readLimited(request, STT_MAX_B64 + 2000);
   if (raw === null) return json({ error: 'Recording too long.' }, 413, origin);
@@ -136,10 +143,12 @@ async function stt(request, env, origin) {
     const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
     const words = [];
     for (const sg of (r && r.segments) || []) for (const w of sg.words || []) words.push([String(w.word || '').trim(), +w.start || 0, +w.end || 0]);
+    track(ctx, 'stt');
     return json({ text, words: words.slice(0, 400), dur: r && r.transcription_info && r.transcription_info.duration, model: STT_MODEL }, 200, origin);
   } catch (e) {
     const m = String(e && e.message || e);
     const backup = await groqStt(audio, body.lang === 'ar' ? 'ar' : 'en', env);
+    if (backup !== null) track(ctx, 'stt_groq');
     if (backup !== null) return json({ text: backup, words: [], model: 'groq/whisper-large-v3-turbo' }, 200, origin);
     if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Speech recognition is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
     return json({ error: 'Speech error: ' + m.slice(0, 120), retry: 0 }, /limit|exceed|capacity/i.test(m) ? 429 : m === 'timeout' ? 504 : 502, origin);
@@ -212,7 +221,7 @@ export default {
     if (!allowed) return new Response('Forbidden', { status: 403 });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method === 'POST' && url.pathname === '/tts') return tts(request, env, origin, ctx);
-    if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin);
+    if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin, ctx);
     if (request.method === 'POST' && url.pathname === '/partner') {   // Mr. Robinho AI (/ai/ page), see partner.js
       if (globalBusy() || limited(request.headers.get('CF-Connecting-IP') || 'x', partnerHits, PARTNER_LIMIT)) return json({ error: 'slow' }, 429, origin);
       const dayKey = new Date().toISOString().slice(0, 10) + '|' + (request.headers.get('CF-Connecting-IP') || 'x'), dayN = (partnerDay.get(dayKey) || 0) + 1;
@@ -221,6 +230,7 @@ export default {
       const rawP = await readLimited(request, 200_000);
       if (rawP === null) return json({ error: 'bad' }, 413, origin);
       const r = await partner(rawP, env, secsToUtcMidnight);
+      track(ctx, r.status === 200 ? kindOf(r.body.model) : r.body.error === 'quota' ? 'quota' : '');
       return json(r.body, r.status, origin);
     }
     if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);

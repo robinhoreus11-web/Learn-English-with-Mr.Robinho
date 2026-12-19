@@ -173,8 +173,9 @@ export async function partner(raw, env, secsToReset) {
     const text = S(b.text, 3000); if (!text) return { status: 400, body: { error: 'bad' } };
     messages = [{ role: 'system', content: TRANSLATE }, { role: 'user', content: text }]; max = 1200; temp = 0.2; shape = plain;
   } else if (b.task === 'site') {
-    const all = (Array.isArray(b.messages) ? b.messages : []).filter(m => m && typeof m.text === 'string' && m.text.trim()).slice(-16).map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, 7000) }));
+    const all = (Array.isArray(b.messages) ? b.messages : []).filter(m => m && typeof m.text === 'string' && m.text.trim()).map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, 7000) }));
     if (!all.some(m => m.role === 'user')) return { status: 400, body: { error: 'bad' } };
+    if (all.length > 24) all.splice(1, all.length - 24);   // the first message holds the exercise: a long conversation must never lose it
     messages = [{ role: 'system', content: SITE(['Arabic', 'Bengali', 'Hindi', 'English'].includes(b.lang) ? b.lang : 'Arabic') }, ...all]; max = 1800; temp = 0.4; shape = plain;
   } else if (b.task === 'report') {
     if (!msgs.some(m => m.role === 'user')) return { status: 400, body: { error: 'bad' } };

@@ -421,6 +421,31 @@
 <p class="rba-msg bad" role="status">${msg}</p>
 </form></div></section>`;
   }
+  /* ---------- how much AI the site used today ---------- */
+  function aiCard() {
+    const a = S.ai || { today: '', rows: [] };
+    const rows = a.rows || [], of = (d) => rows.filter((r) => r.d === d), get = (k) => of(a.today).find((r) => r.k === k) || { n: 0 };
+    const LIM = [['groq_120b', 'Groq · gpt-oss-120b', 100], ['groq_20b', 'Groq · gpt-oss-20b', 100], ['groq_qwen', 'Groq · Qwen', 100], ['cloudflare', T('كلاود فلير', 'Cloudflare'), 300], ['openrouter', 'OpenRouter', 50]];
+    const sum = (d) => of(d).filter((r) => LIM.some((l) => l[0] === r.k)).reduce((n, r) => n + r.n, 0), used = sum(a.today), all = 600;
+    const hear = get('stt').n + get('stt_groq').n, quota = get('quota'), phone = get('phone');
+    const time = (x) => new Date(x).toLocaleTimeString(isAr() ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+    const reset = new Date(); reset.setUTCHours(24, 0, 0, 0);
+    const line = (n, v, m) => `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${n}</span><b dir="ltr">${num(v)} / ~${num(m)}</b></div><div style="height:8px;border-radius:9px;background:rgba(128,128,128,.22);overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${Math.min(100, v / m * 100)}%;background:${v / m >= .9 ? '#c2410c' : v / m >= .7 ? '#b45309' : '#16805f'}"></i></div></div>`;
+    const days = [...new Set(rows.map((r) => r.d))].filter((d) => d !== a.today).slice(-6).reverse();
+    const mine = (() => { try { const x = JSON.parse(localStorage.getItem('rb-ai-v1')) || {}; const n = new Date(), d = Math.floor((n - n.getTimezoneOffset() * 6e4) / 864e5); return { n: x.phone && x.phone.d === d ? x.phone.n : 0, u: x.used && x.used.d === d ? x.used.n : 0, got: localStorage.getItem('rb-ai-local') === 'ok' }; } catch { return { n: 0, u: 0, got: false }; } })();
+    if (!S.ai) return `<section class="card rba-card" id="rba-ai"><div class="rba-ch"><h2>✨ ${T('استهلاك الذكاء الاصطناعي', 'AI use')}</h2></div>
+<p>📱 ${T('من الجهاز ده النهارده', 'From this device today')}: <b>${num(mine.u)}</b> ${T('رد من السيرفر', 'server answers')} · <b>${num(mine.n)}</b> ${T('رد لا محدود من الموبايل', 'unlimited answers from the phone')}</p>
+${mine.n ? `<div class="rba-note">♾️ <b>${T('الاستخدام اللامحدود اشتغل النهارده', 'The unlimited brain was used today')}</b></div>` : `<p class="mut sm">♾️ ${mine.got ? T('النسخة اللامحدودة (507 ميجا) جاهزة على الجهاز ده، وما اشتغلتش النهارده.', 'The unlimited brain (507 MB) is ready here and was not used today.') : T('النسخة اللامحدودة (507 ميجا) ما اشتغلتش على الجهاز ده.', 'The unlimited brain (507 MB) has not run on this device.')}</p>`}
+<p class="mut xs">${T('أرقام كل الطلاب هتظهر بعد تفعيل عدّاد الذكاء في قاعدة البيانات.', 'Numbers for all learners appear once the AI counter is switched on in the database.')}</p></section>`;
+    const note = quota.n ? `<div class="rba-note">🔴 ${T(`الرصيد المجاني خلص النهارده، و${num(quota.n)} طلب ما اتردش عليه من السيرفر. آخر مرة ${time(quota.at)}.`, `The free allowance ran out today; ${num(quota.n)} requests had no server answer. Last at ${time(quota.at)}.`)}</div>` : used >= all * .8 ? `<div class="rba-note">🟠 ${T('الرصيد المجاني قرّب يخلص.', 'The free allowance is nearly used up.')}</div>` : '';
+    const inf = phone.n ? `<div class="rba-note">♾️ <b>${T('الاستخدام اللامحدود اشتغل النهارده', 'The unlimited brain was used today')}</b>: ${num(phone.n)} ${T('رد من الموبايلات', 'answers made on phones')}. ${T('آخر مرة', 'Last at')} ${time(phone.at)}.</div>` : `<p class="mut sm">♾️ ${T('الاستخدام اللامحدود (507 ميجا) ما اشتغلش النهارده.', 'The unlimited brain (507 MB) was not used today.')}</p>`;
+    return `<section class="card rba-card" id="rba-ai"><div class="rba-ch"><h2>✨ ${T('استهلاك الذكاء الاصطناعي النهارده', 'AI used today')}</h2><b dir="ltr">${num(used)} / ~${num(all)}</b></div>${note}${inf}
+${LIM.filter((l) => l[0] !== 'openrouter' || get(l[0]).n).map((l) => line(l[1], get(l[0]).n, l[2])).join('')}
+<p>🎙 ${T('تسجيلات اتكتبت', 'Recordings written down')}: <b>${num(hear)}</b></p>
+<p class="sm">📱 ${T('الجهاز ده', 'This device')}: ${mine.got ? T(`النسخة اللامحدودة جاهزة ✓ · ${num(mine.n)} رد النهارده`, `unlimited brain ready ✓ · ${num(mine.n)} answers today`) : T('النسخة اللامحدودة مش متجرّبة هنا.', 'the unlimited brain has not run here.')}</p>
+${days.length ? `<details><summary>${T('الأيام اللي فاتت', 'Earlier days')}</summary>${days.map((d) => `<p class="sm"><bdi>${d}</bdi>: ${num(sum(d))} ${T('رد', 'answers')}${(of(d).find((r) => r.k === 'phone') || {}).n ? ` · ♾️ ${num(of(d).find((r) => r.k === 'phone').n)}` : ''}${(of(d).find((r) => r.k === 'quota') || {}).n ? ' · 🔴 ' + T('الرصيد خلص', 'ran out') : ''}</p>`).join('')}</details>` : ''}
+<p class="mut xs">${T('الحدود تقريبية. العدّ بيبدأ من جديد الساعة', 'Limits are approximate. The count starts again at')} ${time(reset)}. ${T('مفيش أي كلام للطلاب بيتحفظ هنا، أرقام بس.', 'Numbers only: no learner text is kept.')}</p></section>`;
+  }
   function dashboard() {
     for (const k of Object.keys(charts)) delete charts[k];
     const d = S.data || {};
@@ -448,6 +473,7 @@ ${kpi(T('كل الزوار', 'All visitors'), d.visitors_all, since ? `${T('من
 ${kpi(T('استماع النهارده', 'Listens today'), d.plays_today, `${num(d.plays_7d)} ${T('في 7 أيام', 'in 7 days')}`)}
 ${kpi(T('صفحات اتفتحت النهارده', 'Pages opened today'), d.views_today, `${num(d.views_7d)} ${T('في 7 أيام', 'in 7 days')}`)}
 </div>
+${aiCard()}
 <section class="card rba-card"><div class="rba-ch"><h2>📈 ${T('كل يوم في آخر 30 يوم', 'Every day, last 30 days')}</h2>
 ${seg('metric', [['v', T('زوار', 'Visitors')], ['pv', T('صفحات', 'Pages')], ['pl', T('استماع', 'Listens')], ['nw', T('جداد', 'New')]], S.metric)}</div>
 ${chartSlot('daily', vals, { tick: (i) => (i === daily.length - 1 ? T('النهارده', 'Today') : dayLabel(daily[i].d)), tip: (i) => dayLabel(daily[i].d, true), every: (i) => i === daily.length - 1 || (daily.length - 1 - i) % 7 === 0, unit: metricName, title: T('عدد كل يوم في آخر 30 يوم', 'Each day, last 30 days') })}
@@ -484,12 +510,13 @@ ${insRecent()}
       const t = await token();
       if (!t) { loginScreen(); return; }
       const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } })();
-      const [d, z, ins] = await Promise.all([
+      const [d, z, ins, ai] = await Promise.all([
         call('/rest/v1/rpc/admin_site_stats', { body: { p_tz: tz, p_days: S.days }, token: t }),
         call('/rest/v1/rpc/admin_site_zones', { body: { p_days: S.days }, token: t }).catch(() => []),
         call('/rest/v1/rpc/admin_site_insights', { body: { p_tz: tz, p_days: S.days }, token: t }).catch(() => null),
+        call('/rest/v1/rpc/admin_ai_usage', { body: {}, token: t }).catch(() => null),
       ]);
-      S.data = d; S.zones = Array.isArray(z) ? z : []; S.ins = ins && typeof ins === 'object' && !Array.isArray(ins) ? ins : null; S.at = new Date();
+      S.data = d; S.zones = Array.isArray(z) ? z : []; S.ins = ins && typeof ins === 'object' && !Array.isArray(ins) ? ins : null; S.ai = ai && ai.rows ? ai : null; S.at = new Date();
       if (here()) dashboard();
       if (store.get('rb_admin') === '1') forgetMe();
     } catch (e) {
