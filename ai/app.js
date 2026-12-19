@@ -21,7 +21,7 @@ const MODES = {
 const KEY = 'rb-ai-v1';
 const DEF = { level: 'b', speed: 1, auto: true, say: 'd:', code: '', brain: 'server' };
 let st = { set: { ...DEF }, chats: [], fixes: [], day: null };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null }; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null, used: s.used }; } catch (e) {}
 /* my mistakes: a corrected sentence comes back after 1, 3 and 7 days, until it was said right three times */
 const DAY = 864e5, GOAL = 10, GAP = [1, 3, 7];
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
@@ -61,9 +61,13 @@ async function brain(body) {
   if (MOCK) return mock(body);
   const phone = st.set.brain !== 'server' && !body.task;   // the report and the translation need the server
   if (phone && (st.set.brain === 'phone' || Date.now() < spent.until)) return phoneBrain(body);
-  try { return await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); }
+  if (mineToday() >= SHARE && !st.set.owner) { if (phone) return phoneBrain(body); throw new ApiError('share'); }
+  try { const a = await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); used.n++; save(); return a; }
   catch (e) { if (!phone || !/quota|offline|busy/.test(e.kind)) throw e; return phoneBrain(body); }
 }
+/* the server's free allowance is one for everybody: each device gets a fair share of it per day (the owner's device, opened once with ?owner=1, does not count) */
+const SHARE = 30; let used = { d: 0, n: 0 };
+function mineToday() { used = st.used = st.used && st.used.d === today() ? st.used : { d: today(), n: 0 }; return used.n; }
 /* --- the brain on the phone (local-brain.js): 'backup' = when the server's daily allowance is used up, 'phone' = always --- */
 const spent = { until: 0, told: false };
 const LB = 'rb-ai-local';   // 'init' while the model starts or answers for the first time; still 'init' on the next visit = the phone closed the page
@@ -84,6 +88,7 @@ async function phoneBrain(body) {
 }
 const errText = e => ({
   offline: 'مفيش إنترنت دلوقتي. كلامك محفوظ، وصّل النت وجرّب تاني.',
+  share: 'خلصت ردود السيرفر بتاعتك النهارده (30 رد). تقدر تكمّل من غير حد لو نزّلت مخ الموبايل، أو ترجع بكرة.',
   phone: 'مخ الموبايل ما اشتغلش المرة دي. جرّب تاني، أو اقفل صفحات تانية مفتوحة.',
   code: 'المنصة محمية بكود. اكتبه في الإعدادات.',
   quota: 'الحصة المجانية بتاعة النهارده خلصت. هتتجدد الساعة ' + new Date(Date.now() + (e.retry || 3600) * 1000).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) + '.',
@@ -495,8 +500,18 @@ function render(err) {
   if (chat.mode === 'assist' && !chat.msgs.length) M.append(el('h1', '', 'أساعدك في إيه؟'), el('p', 'sub', 'اكتب أو اتكلم، بالعربي أو بالإنجليزي. ما بيدخلش على النت، فراجع الأخبار والأسعار من مصدرها.'));
   chat.msgs.forEach(m => M.append(bubble(m)));
   if (busy) { const w = el('div', 'm ai'), b = el('div', 'b think'); b.append(el('i'), el('i'), el('i')); w.append(b); M.append(w); }
-  if (err) { const x = el('div', 'err'); x.append(el('p', '', errText(err)), err.kind === 'code' ? btn('افتح الإعدادات', settings, 'btn') : btn('جرّب تاني', () => { unlock(); reply(); }, 'btn')); M.append(x); }
+  if (err) { const x = el('div', 'err'); x.append(el('p', '', errText(err)), err.kind === 'code' ? btn('افتح الإعدادات', settings, 'btn') : /share|quota/.test(err.kind) && st.set.brain === 'server' ? btn('كمّل من غير حد', () => getPhone(x), 'btn pri') : btn('جرّب تاني', () => { unlock(); reply(); }, 'btn')); M.append(x); }
   M.scrollTop = M.scrollHeight;
+}
+/* the learner's allowance is used up: offer the brain that has no limit, in the same place */
+async function getPhone(box) {
+  unlock(); box.textContent = ''; const t = el('p', '', ''), e = el('div', 'end'); box.append(t, e);
+  t.textContent = 'هينزل مخ صغير على موبايلك: حوالي 507 ميجا مرة واحدة، والأحسن واي فاي. بعدها الكلام من غير حد يومي، بس أبطأ وتصحيحه أضعف. ممكن ما يشتغلش على الموبايلات الضعيفة.';
+  const go = btn('نزّله', async () => {
+    e.textContent = '';
+    try { await phoneLoad(p => { t.textContent = p < 100 ? `بينزّل المخ… ${p}% · سيب الصفحة مفتوحة` : 'بيشغّله… ممكن ياخد دقيقة'; }); lbFlag('ok'); st.set.brain = 'backup'; save(); if (chat && !busy) reply(); }
+    catch (x) { console.warn('phone brain', x); t.textContent = 'ما اشتغلش على الموبايل ده. ارجع بكرة لما الردود تتجدد.'; }
+  }, 'btn pri'); e.append(go, btn('مش دلوقتي', () => { chat = null; render(); }, 'btn'));
 }
 function seg(val, opts, on) { const s = el('div', 'seg'); opts.forEach(([v, t]) => { const b = btn(t, () => { [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); on(v); }); b.setAttribute('aria-pressed', v === val); s.append(b); }); return s; }
 const LV = [['a', 'مبتدئ A1–A2'], ['b', 'متوسط B1–B2'], ['c', 'متقدم C1']];
@@ -516,7 +531,7 @@ function home(M) {
     const w = el('div', 'end'); w.append(quick, go);
     c.append(el('b', '', 'جديد: صوت طبيعي من غير حد يومي'), el('p', 'sub', 'بينزل مرة واحدة (حوالي 70 ميجا، الأحسن واي فاي) وبعدها بيشتغل على موبايلك نفسه. في الإعدادات 10 أصوات تختار منهم.'), w, note); M.append(c);
   }
-  M.append(g);
+  M.append(g, el('p', 'sub foot', 'صوتك وكلامك بيتبعتوا لخدمة ذكاء اصطناعي عشان ترد عليك. ما تقولش كلمات سر ولا بيانات شخصية ليك أو لحد غيرك.'));
 }
 
 /* ---------- sheets ---------- */
@@ -626,5 +641,6 @@ if (st.set.say[0] === 'n') natLoad().catch(() => {}); else if (st.set.say[0] ===
 if (st.set.brain !== 'server' && lbFlag() === 'init') {   // the phone closed the page while its brain was starting: first free some memory, then give up
   lbFlag('no'); if (st.set.say[0] === 'p' || st.set.say[0] === 'n') { st.set.say = 'd:'; toast('الموبايل ما استحملش المخ والصوت مع بعض، فرجّعت صوت الجهاز.'); } else { st.set.brain = 'server'; toast('مخ الموبايل كان تقيل وقفل الصفحة، فرجعت للسيرفر بس.'); } save();
 }
+if (new URLSearchParams(location.search).has('owner')) { st.set.owner = true; save(); toast('الجهاز ده اتسجل كجهاز المالك: من غير حد الـ 30 رد.'); }
 route('playback');
 render();

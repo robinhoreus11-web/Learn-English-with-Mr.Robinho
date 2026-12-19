@@ -36,7 +36,8 @@ const globalHits = [];
 const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
 const sttHits = new Map();
-const partnerHits = new Map();
+const partnerHits = new Map(), partnerDay = new Map();
+const PARTNER_DAY = 200;            // and per day from one address (a whole hotel may share one); the page itself allows 30 per device
 const PARTNER_LIMIT = 60;           // Mr. Robinho AI messages per visitor every 10 minutes
 let MODEL = null;                   // cached working model
 let MODEL_LIST = null, MODEL_LIST_AT = 0;
@@ -214,6 +215,9 @@ export default {
     if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin);
     if (request.method === 'POST' && url.pathname === '/partner') {   // Mr. Robinho AI (/ai/ page), see partner.js
       if (globalBusy() || limited(request.headers.get('CF-Connecting-IP') || 'x', partnerHits, PARTNER_LIMIT)) return json({ error: 'slow' }, 429, origin);
+      const dayKey = new Date().toISOString().slice(0, 10) + '|' + (request.headers.get('CF-Connecting-IP') || 'x'), dayN = (partnerDay.get(dayKey) || 0) + 1;
+      if (partnerDay.size > 5000) partnerDay.clear();
+      partnerDay.set(dayKey, dayN); if (dayN > PARTNER_DAY) return json({ error: 'quota', retry: secsToUtcMidnight() }, 429, origin);
       const rawP = await readLimited(request, 200_000);
       if (rawP === null) return json({ error: 'bad' }, 413, origin);
       const r = await partner(rawP, env, secsToUtcMidnight);
