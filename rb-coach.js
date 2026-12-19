@@ -2,6 +2,7 @@
    Uses the page's own tools (say, micToggle, transcribe, pronCompare, ai, errAdd). Recordings are not kept. */
 (()=>{
 const css=document.createElement('style');css.textContent=`
+#wd-turn{background:#fffaf1;color:#1e3433;border-radius:14px;padding:12px;text-align:start}#wd-turn .mut{color:#52605f}#wd-turn .btn{background:#0f6e6a;color:#fff}
 .rbc{position:fixed;inset:0;z-index:1001;background:var(--bg,#faf1e4);overflow:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 .rbc>div{max-width:640px;margin:0 auto}.rbc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.rbc-top h2{margin:0;flex:1;font-size:20px}
 .rbc-bar{height:8px;border-radius:9px;background:var(--line,#0002);overflow:hidden;margin:8px 0 14px}.rbc-bar i{display:block;height:100%;background:var(--ok,#16805f);transition:width .3s}
