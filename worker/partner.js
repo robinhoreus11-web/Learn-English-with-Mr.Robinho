@@ -150,7 +150,7 @@ export async function partner(raw, env, secsToReset) {
     .filter(m => m && typeof m.text === 'string' && m.text.trim())
     .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, cap) }));
 
-  let messages, max, temp, shape;
+  let messages, max, temp, shape, arabic = false;
   const plain = t => (t ? { text: t } : null);
   if (b.task === 'translate') {
     const text = S(b.text, 3000); if (!text) return { status: 400, body: { error: 'bad' } };
@@ -166,12 +166,14 @@ export async function partner(raw, env, secsToReset) {
       for (const m of msgs) if (m.role === 'assistant') m.content = JSON.stringify({ fix: null, reply: m.content });
       const last = msgs[msgs.length - 1];
       if (!last) msgs.push({ role: 'user', content: '(' + OPENING[mode] + ' "fix" must be null.)' });
+      else if (last.role === 'user' && (arabic = /[\u0600-\u06ff]/.test(last.content))) last.content = 'The learner does not know how to say this in English, so they wrote it in Arabic: ' + JSON.stringify(last.content) +
+        '\n"fix" must NOT be null now. Put in "better" the natural English sentence the learner should say out loud to you in this scene (if they wrote "I want to tell him that...", give only the sentence itself, spoken to you). Put in "why" one short tip in Egyptian Arabic about a useful word in it. Then "reply" is your answer in your own role, as if the learner had just said that English sentence. JSON only.';
       else if (last.role === 'user') last.content = 'The learner said: ' + JSON.stringify(last.content) + '\n(Check this sentence for a mistake first, then reply in your role. JSON only.)';
       if (msgs[0].role === 'assistant') msgs.unshift({ role: 'user', content: '(' + OPENING[mode] + ')' });
     }
     const sys = mode === 'assist' ? ASSIST : talkPrompt(mode, b.level);
     messages = [{ role: 'system', content: sys }, ...msgs]; max = mode === 'assist' ? 3000 : 900; temp = mode === 'assist' ? 0.5 : 0.7;
-    shape = mode === 'assist' ? plain : shapeTalk;
+    shape = mode === 'assist' ? plain : t => { const o = shapeTalk(t); if (o && arabic) { if (o.fix) o.fix.said = ''; else o.weak = true; } return o; };
   }
   const r = await ask(env, messages, max, temp, shape);
   if (r.failed) return r.quota ? { status: 429, body: { error: 'quota', retry: secsToReset() } } : { status: 502, body: { error: 'busy' } };
