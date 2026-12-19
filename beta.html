@@ -1108,12 +1108,18 @@ let ws=el._ws;if(!ws){ws=[...el.querySelectorAll('.wd')];const L=ws.map(w=>w.tex
 const AI_SHARE=30;
 function aiShare(add){let o={};try{o=JSON.parse(localStorage.getItem('rb-ai-v1'))||{}}catch{}const d=new Date(),day=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
  if(!o.used||o.used.d!==day)o.used={d:day,n:0};if(add){o.used.n++;o.chats=o.chats||[];try{localStorage.setItem('rb-ai-v1',JSON.stringify(o))}catch{}}return o.set&&o.set.owner?0:o.used.n}
+/* the server's share is used up: the way to the brain on the phone, which has no limit */
+function aiMore(){if(document.getElementById('aiMore'))return;const d=document.createElement('div');d.id='aiMore';d.setAttribute('role','status');d.style.cssText='position:fixed;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1200;max-width:520px;margin:auto;background:#16805f;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px #0005';
+ d.innerHTML=`<span style="flex:1">♾️ ${esc(pick('ردود النهارده خلصت هنا. تقدر تكمّل محادثة من غير حد من مخ الموبايل.','Today\'s answers are used up here. You can go on without a limit with the brain on your phone.','আজকের উত্তর শেষ। ফোনের মস্তিষ্ক দিয়ে সীমাহীন চালিয়ে যান।'))}</span><a href="ai/" style="color:#16805f;background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;text-decoration:none">${esc(pick('افتح','Open','খুলুন'))}</a><button type="button" aria-label="${esc(pick('إغلاق','Close','বন্ধ'))}" style="background:none;border:0;color:#fff;font-size:20px;min-width:40px;min-height:44px">✕</button>`;
+ d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
 async function ai(contents){
+ if(aiShare()>=AI_SHARE)aiMore();
  if(aiShare()>=AI_SHARE)throw new Error(pick('خلصت ردود الذكاء الاصطناعي بتاعتك النهارده. كمّل تدريب، والردود بترجع بكرة.','You have used today\'s AI answers. Keep practising; they come back tomorrow.','আজকের AI উত্তর শেষ। অনুশীলন চালিয়ে যান, কাল আবার পাবেন।'));
  const messages=contents.map(c=>({role:c.role==='model'?'ai':'me',text:(c.parts||[]).map(x=>x.text||'').join('\n')})).filter(m=>m.text.trim());
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),60000);let q=null;
  try{q=await fetch(AI_SITE+'/partner',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'site',lang:LLN(),messages})})}catch(e){}finally{clearTimeout(tm)}
- if(q&&q.ok){const j=await q.json();if(j.text){aiShare(true);return j.text}}
+ if(q&&q.ok){const j=await q.json();if(j.text){if(!j.cached)aiShare(true);return j.text}}
+ if(q&&q.status===429)aiMore();
  throw new Error(q&&q.status===429?pick('الرصيد المجاني للذكاء الاصطناعي خلص دلوقتي. جرّب بعد شوية.','The free AI allowance is used up for now. Try again later.','বিনামূল্যের AI সীমা এখন শেষ। পরে চেষ্টা করুন।'):pick('الذكاء الاصطناعي ما ردّش. جرّب تاني.','The AI did not answer. Try again.','AI উত্তর দেয়নি। আবার চেষ্টা করুন।'))}
 /* recording, recognition and word matching live in voice.js */
 
@@ -1573,7 +1579,7 @@ const STT={off:false,until:0,last:null};
 /* recognition: free Whisper on the academy server first, Gemini as a backup; both write exactly what was said */
 async function transcribe(blob){STT.last=null;if(!blob||Date.now()<STT.until)return '';const audio=await blobB64(blob);
  for(let i=0;i<2;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
-  try{const q=await fetch(AI_SITE+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio})});
+  try{const q=await fetch(AI_SITE+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio,lite:1})});
    if(q.ok){const j=await q.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}return ''}
    if(q.status===429){let w=120;try{const j=await q.json();if(+j.retry>0)w=Math.min(+j.retry,21600)}catch{}STT.until=Date.now()+w*1000;return ''}
    if(q.status<500)return ''}catch(e){}finally{clearTimeout(tm)}}

@@ -125,12 +125,13 @@ async function ask(env, messages, max, temperature, shape, models = CF_MODELS, o
   const outside = async p => {
     if (!env[p.secret]) return null;
     for (const model of p.models) {
+    if (!rested(model)) continue;
     try {
       const r = await timeout(fetch(p.url, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env[p.secret] },
         body: JSON.stringify({ model, messages, max_tokens: max, temperature, ...(model.startsWith('qwen/') ? { reasoning_effort: 'none' } : {}) }),
       }), BACKUP_TIMEOUT);
-      if (!r.ok) { console.log('partner', p.name, model, r.status); continue; }
+      if (!r.ok) { console.log('partner', p.name, model, r.status); rest(model, r); continue; }
       const out = use(textOf(await r.json()), p.name + '/' + model);
       if (out) return out;
     } catch (e) { console.log('partner', p.name, model, String(e && e.message || e).slice(0, 200)); }
@@ -156,6 +157,7 @@ async function ask(env, messages, max, temperature, shape, models = CF_MODELS, o
   return weak || { quota, failed: true };
 }
 
+const same = new Map();
 /* returns { status, body } */
 export async function partner(raw, env, secsToReset) {
   let b; try { b = JSON.parse(raw); } catch (e) { return { status: 400, body: { error: 'bad' } }; }
@@ -167,7 +169,7 @@ export async function partner(raw, env, secsToReset) {
     .filter(m => m && typeof m.text === 'string' && m.text.trim())
     .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, cap) }));
 
-  let messages, max, temp, shape, arabic = false, light = false;
+  let messages, max, temp, shape, arabic = false, light = false, key = '';
   const plain = t => (t ? { text: t } : null);
   if (b.task === 'translate') {
     const text = S(b.text, 3000); if (!text) return { status: 400, body: { error: 'bad' } };
@@ -175,6 +177,9 @@ export async function partner(raw, env, secsToReset) {
   } else if (b.task === 'site') {
     const all = (Array.isArray(b.messages) ? b.messages : []).filter(m => m && typeof m.text === 'string' && m.text.trim()).map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, 7000) }));
     if (!all.some(m => m.role === 'user')) return { status: 400, body: { error: 'bad' } };
+    // "why is it wrong?" is the same question for every learner who picks the same answer: one AI answer serves them all
+    if (all.length === 1 && all[0].content.startsWith('A learner got this exercise wrong.')) { key = b.lang + '|' + all[0].content; if (same.has(key)) return { status: 200, body: { text: same.get(key), cached: true, model: 'cache' } }; }
+    light = true;   // if Groq is used up: the light model is as good on corrections and takes about half of the Cloudflare allowance
     if (all.length > 24) all.splice(1, all.length - 24);   // the first message holds the exercise: a long conversation must never lose it
     messages = [{ role: 'system', content: SITE(['Arabic', 'Bengali', 'Hindi', 'English'].includes(b.lang) ? b.lang : 'Arabic') }, ...all]; max = 1800; temp = 0.4; shape = plain;
   } else if (b.task === 'report') {
@@ -200,19 +205,29 @@ export async function partner(raw, env, secsToReset) {
   }
   const trial = TRIALS.includes(b.model) ? b.model : null;
   const r = await ask(env, messages, max, temp, shape, trial ? [trial] : light ? CF_LIGHT : CF_MODELS, !!trial);
+  if (key && r && r.text) { if (same.size > 500) same.delete(same.keys().next().value); same.set(key, r.text); }
   if (r.failed) return r.quota ? { status: 429, body: { error: 'quota', retry: secsToReset() } } : { status: 502, body: { error: 'busy' } };
   return { status: 200, body: r };
 }
 
 /* backup for /stt when the free Cloudflare allowance is used up: the same Whisper model on Groq. Returns null when it cannot help. */
+// a model whose daily or minute count is used up is left alone until it can answer again (per Worker instance)
+export const resting = new Map();
+const rest = (model, r) => { if (r.status === 429) resting.set(model, Date.now() + Math.min(Math.max(+r.headers?.get?.('retry-after') || 60, 5), 3600) * 1000); };
+const rested = model => (resting.get(model) || 0) <= Date.now();
+// Groq counts its two Whisper models separately: about 100 recordings a day each
 export async function groqStt(b64, lang, env) {
+  for (const model of ['whisper-large-v3-turbo', 'whisper-large-v3']) { if (!rested(model)) continue; const t = await groqHear(b64, lang, env, model); if (t !== null) return t; }
+  return null;
+}
+async function groqHear(b64, lang, env, model) {
   if (!env.GROQ_API_KEY) return null;
   try {
     const f = new FormData();
     f.append('file', new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: 'audio/wav' }), 'a.wav');
-    f.append('model', 'whisper-large-v3-turbo'); f.append('language', lang); f.append('response_format', 'json');
+    f.append('model', model); f.append('language', lang); f.append('response_format', 'json');
     const r = await timeout(fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: f }), 9000);
-    if (!r.ok) return null;
+    if (!r.ok) { rest(model, r); return null; }
     const j = await r.json(); return typeof j.text === 'string' ? j.text.replace(/\s+/g, ' ').trim() : null;
   } catch (e) { return null; }
 }

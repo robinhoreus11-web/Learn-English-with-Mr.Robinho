@@ -137,6 +137,8 @@ async function stt(request, env, origin, ctx) {
   if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return json({ error: 'Bad request.' }, 400, origin);
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
   if (globalBusy() || limited(ip, sttHits, STT_LIMIT)) return json({ error: 'Too many recordings. Please wait a few minutes.' }, 429, origin);
+  // the site's exercises need only the text: Groq hears them first, so the Cloudflare allowance is kept for answers
+  if (body.lite) { const t = await groqStt(audio, body.lang === 'ar' ? 'ar' : 'en', env); if (t !== null) { track(ctx, 'stt_groq'); return json({ text: t, words: [], model: 'groq/whisper' }, 200, origin); } }
   try {
     // a stuck model call must not keep the learner waiting: give up after 8 s (the browser then tries again)
     const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: body.lang === 'ar' ? 'ar' : 'en' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
@@ -230,7 +232,7 @@ export default {
       const rawP = await readLimited(request, 200_000);
       if (rawP === null) return json({ error: 'bad' }, 413, origin);
       const r = await partner(rawP, env, secsToUtcMidnight);
-      track(ctx, r.status === 200 ? kindOf(r.body.model) : r.body.error === 'quota' ? 'quota' : '');
+      track(ctx, r.body.cached ? '' : r.status === 200 ? kindOf(r.body.model) : r.body.error === 'quota' ? 'quota' : '');
       return json(r.body, r.status, origin);
     }
     if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);
