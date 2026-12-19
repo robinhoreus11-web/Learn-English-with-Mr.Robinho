@@ -1,5 +1,7 @@
 /* Bengali and Hindi for the AI coach (rb-coach.js) and the AI messages of index.html. Key = the exact English text: [Bengali, Hindi]. An empty string = already translated elsewhere. */
 (()=>{const T={
+"Talk with Mr. Robinho AI":["Mr. Robinho AI-এর সাথে কথা বলুন","Mr. Robinho AI से बात करें"],
+"Say it aloud: he listens, answers and corrects you":["মুখে বলুন: তিনি শোনেন, উত্তর দেন ও ঠিক করেন","बोलकर कहें: वह सुनते हैं, जवाब देते हैं और सुधारते हैं"],
 "The answer was not complete. Try again.":["উত্তর সম্পূর্ণ আসেনি। আবার চেষ্টা করুন।","जवाब पूरा नहीं आया। फिर कोशिश करें।"],
 "Close":["বন্ধ করুন","बंद करें"],
 "Listen & repeat":["শুনে বলুন","सुनकर बोलें"],

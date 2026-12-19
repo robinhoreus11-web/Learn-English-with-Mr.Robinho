@@ -9,6 +9,9 @@ const MOCK = new URLSearchParams(location.search).has('mock');
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const btn = (text, fn, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+/* interface language: ar, en, bn, hi (rb-i18n.v32.js swaps the Arabic texts of this page, see i18n.js) */
+const UI = (window.RBI18N && RBI18N.lang) || 'ar', LNAME = { ar: 'Arabic', en: 'English', bn: 'Bengali', hi: 'Hindi' }[UI], OWN = { bn: 'bn', hi: 'hi' }[UI] || 'ar';   // OWN: the learner's own language at the microphone
+const tongue = s => /[\u0980-\u09ff]/.test(s) ? 'bn-IN' : /[\u0900-\u097f]/.test(s) ? 'hi-IN' : /[\u0600-\u06ff]/.test(s) ? 'ar-SA' : '';
 const MODES = {
   talk: ['محادثة حرة', 'اتكلم في أي موضوع، وهو يسألك ويرد عليك'],
   hotel: ['شغل الفندق', 'هو ضيف وإنت موظف الاستقبال'],
@@ -62,7 +65,7 @@ async function brain(body) {
   const phone = st.set.brain !== 'server' && !body.task;   // the report and the translation need the server
   if (phone && (st.set.brain === 'phone' || Date.now() < spent.until)) return phoneBrain(body);
   if (mineToday() >= SHARE && !st.set.owner) { if (phone) return phoneBrain(body); throw new ApiError('share'); }
-  try { const a = await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); used.n++; save(); const u = document.getElementById('unlimited'); if (u) u.hidden = true; return a; }
+  try { const a = await (await post('/partner', { ...body, lang: LNAME, code: st.set.code || undefined }, 75000)).json(); used.n++; save(); const u = document.getElementById('unlimited'); if (u) u.hidden = true; return a; }
   catch (e) { if (!phone || !/quota|offline|busy/.test(e.kind)) throw e; return phoneBrain(body); }
 }
 /* the server's free allowance is one for everybody: each device gets a fair share of it per day (the owner's device, opened once with ?owner=1, does not count) */
@@ -251,8 +254,8 @@ function speak(text, mark) {
       const vs = enVoices(), pickV = (kind === 'd' && vs.find(v => v.voiceURI === name)) || vs[0];
       const next = i => {
         if (!on()) return; if (i >= parts.length) return fin(true);
-        const u = new SpeechSynthesisUtterance(parts[i]); const ar = /[\u0600-\u06ff]/.test(parts[i]);
-        if (ar) u.lang = 'ar-SA'; else if (pickV) { u.voice = pickV; u.lang = pickV.lang; } else u.lang = 'en-US';
+        const u = new SpeechSynthesisUtterance(parts[i]); const ar = tongue(parts[i]);
+        if (ar) u.lang = ar; else if (pickV) { u.voice = pickV; u.lang = pickV.lang; } else u.lang = 'en-US';
         u.rate = st.set.speed; let went = false; const go = () => { if (!went) { went = true; clearTimeout(w); next(i + 1); } };
         // some phones never report the end of a sentence
         const w = setTimeout(go, 3000 + parts[i].length * 130 / st.set.speed);
@@ -262,7 +265,7 @@ function speak(text, mark) {
     const cloud = (say, v) => cloudSpeak(say, v, on).then(() => on() && fin(true), e => {
       if (!on()) return; if (e.kind === 'quota') toast('صوت السيرفر حصته خلصت النهارده. هكمّل بصوت الجهاز.'); device(e.rest || say);
     });
-    if (kind === 'd' || /[\u0600-\u06ff]/.test(clean)) return device(clean);   // the natural voices speak English only
+    if (kind === 'd' || tongue(clean)) return device(clean);   // the natural voices speak English only
     if (kind === 'c') return void cloud(clean, name);
     if (kind === 'p') return void phSpeak(clean, name, on).then(() => on() && fin(true), e => {
       if (!on()) return; console.warn('voice', e);
@@ -343,7 +346,7 @@ const cleanHeard = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); retur
 const AppleSR = /iPhone|iPad|iPod/.test(navigator.userAgent) ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 function appleListen(b, lang) {
   return new Promise(res => {
-    stopVoice(); const sr = new AppleSR(); let text = '', over = false; sr.lang = lang === 'ar' ? 'ar-EG' : 'en-US'; sr.interimResults = true; sr.continuous = false;
+    stopVoice(); const sr = new AppleSR(); let text = '', over = false; sr.lang = lang === 'ar' ? { bn: 'bn-BD', hi: 'hi-IN' }[UI] || 'ar-EG' : 'en-US'; sr.interimResults = true; sr.continuous = false;
     const end = v => { if (over) return; over = true; clearTimeout(t); rec = null; b.classList.remove('rec'); status('جاهز'); res(v); };
     const t = setTimeout(() => { try { sr.stop(); } catch (e) {} setTimeout(() => end(text), 800); }, 45000);
     sr.onresult = e => { text = [...e.results].map(x => x[0].transcript).join(' ').trim(); };
@@ -372,7 +375,7 @@ async function listen(b, lang, hint) {
   try {
     if (MOCK) return 'Yesterday I go to the beach with my friend';
     const audio = await blobB64(voxWav(c.pcm, c.sr));
-    const j = await (await post('/stt', { audio, lang }, 12000).catch(e => { if (e.kind !== 'busy') throw e; return post('/stt', { audio, lang }, 12000); })).json();
+    const j = await (await post('/stt', { audio, lang: lang === 'ar' ? OWN : 'en' }, 12000).catch(e => { if (e.kind !== 'busy') throw e; return post('/stt', { audio, lang: lang === 'ar' ? OWN : 'en' }, 12000); })).json();
     return cleanHeard(j.text);
   } finally { b.disabled = false; status('جاهز'); }
 }
@@ -445,7 +448,7 @@ function fixCard(fix, done) {
     if (t === null) return; if (!t) return toast('ما سمعتش صوتك. جرّب تاني.');
     const r = compare(fix.better, t); res.textContent = '';
     r.forEach(x => { res.append(el('span', x.ok ? 'g' : 'w', x.w), ' '); });
-    const n = r.filter(x => !x.ok).length; spoke(); done && done(n / r.length <= .15); const p = el('p', '', n ? 'الكلام الأحمر ما اتسمعش صح. اسمعها وعيدها.' : 'ممتاز، قلتها صح!'); p.dir = 'rtl'; res.append(p);
+    const n = r.filter(x => !x.ok).length; spoke(); done && done(n / r.length <= .15); const p = el('p', '', n ? 'الكلام الأحمر ما اتسمعش صح. اسمعها وعيدها.' : 'ممتاز، قلتها صح!'); p.dir = 'auto'; res.append(p);
   });
   const hear = btn('اسمعها', () => { unlock(); speak(fix.better); });
   const row = el('div'); row.append(b, ' ', hear); f.append(row, res); return f;
@@ -490,7 +493,7 @@ function bubble(m) {
     const say = btn('▶ اسمع', () => { unlock(); if (say.classList.contains('on')) { setLive(false); stopVoice(); status('جاهز'); } else speak(m.text, say); }, 'say'); a.append(say);
     if (assist) a.append(btn('نسخ', () => navigator.clipboard.writeText(m.text).then(() => toast('اتنسخ'), () => toast('مش قادر أنسخ من المتصفح ده'))));
     else {
-      const tr = el('div', 'tr'); tr.dir = 'rtl'; tr.hidden = !m.open; tr.textContent = m.ar || '';
+      const tr = el('div', 'tr'); tr.dir = 'auto'; tr.hidden = !m.open; tr.textContent = m.ar || '';
       const t = btn('ترجمة', async () => {
         if (m.ar) { m.open = !m.open; tr.hidden = !m.open; return; }
         t.disabled = true; try { m.ar = (await brain({ task: 'translate', text: m.text })).text; m.open = true; tr.textContent = m.ar; tr.hidden = false; save(); } catch (e) { toast(errText(e)); } t.disabled = false;

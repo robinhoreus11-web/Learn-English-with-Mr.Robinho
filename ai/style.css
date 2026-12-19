@@ -38,7 +38,7 @@ h1{font-size:26px;line-height:1.4;margin:10px 0 4px}
 .acts button{min-height:40px;padding:4px 10px;font-size:14px;color:var(--mute);border-radius:10px}
 .acts button.on{color:var(--gold)}
 .tr{color:var(--mute);font-size:15.5px;padding:2px 14px}
-.fix{margin-top:8px;border:1px solid var(--gold);border-radius:14px;padding:10px 13px;font-size:15.5px;direction:rtl}
+.fix{margin-top:8px;border:1px solid var(--gold);border-radius:14px;padding:10px 13px;font-size:15.5px;direction:rtl}html[dir=ltr] .fix{direction:ltr}
 .fix .en{direction:ltr;text-align:left;display:block}
 .fix .no{color:var(--mute);text-decoration:line-through}.fix .yes{font-weight:600;font-size:17px}
 .fix p{margin:4px 0 0;color:var(--mute)}

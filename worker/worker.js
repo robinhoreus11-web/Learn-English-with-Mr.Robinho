@@ -128,6 +128,7 @@ function track(ctx, kind) {
 }
 const kindOf = m => { m = String(m || ''); return /^groq\//.test(m) ? (/120b/.test(m) ? 'groq_120b' : /20b/.test(m) ? 'groq_20b' : 'groq_qwen') : /^openrouter/.test(m) ? 'openrouter' : 'cloudflare'; };
 
+const hearLang = l => (['ar', 'bn', 'hi'].includes(l) ? l : 'en');
 async function stt(request, env, origin, ctx) {
   if (!env.AI) return json({ error: 'Speech recognition is not enabled on the server yet.' }, 501, origin);
   const raw = await readLimited(request, STT_MAX_B64 + 2000);
@@ -138,10 +139,10 @@ async function stt(request, env, origin, ctx) {
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
   if (globalBusy() || limited(ip, sttHits, STT_LIMIT)) return json({ error: 'Too many recordings. Please wait a few minutes.' }, 429, origin);
   // the site's exercises need only the text: Groq hears them first, so the Cloudflare allowance is kept for answers
-  if (body.lite) { const t = await groqStt(audio, body.lang === 'ar' ? 'ar' : 'en', env); if (t !== null) { track(ctx, 'stt_groq'); return json({ text: t, words: [], model: 'groq/whisper' }, 200, origin); } }
+  if (body.lite) { const t = await groqStt(audio, hearLang(body.lang), env); if (t !== null) { track(ctx, 'stt_groq'); return json({ text: t, words: [], model: 'groq/whisper' }, 200, origin); } }
   try {
     // a stuck model call must not keep the learner waiting: give up after 8 s (the browser then tries again)
-    const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: body.lang === 'ar' ? 'ar' : 'en' }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+    const r = await Promise.race([env.AI.run(STT_MODEL, { audio, task: 'transcribe', language: hearLang(body.lang) }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
     const text = String((r && r.text) || '').replace(/\s+/g, ' ').trim();
     const words = [];
     for (const sg of (r && r.segments) || []) for (const w of sg.words || []) words.push([String(w.word || '').trim(), +w.start || 0, +w.end || 0]);
@@ -149,7 +150,7 @@ async function stt(request, env, origin, ctx) {
     return json({ text, words: words.slice(0, 400), dur: r && r.transcription_info && r.transcription_info.duration, model: STT_MODEL }, 200, origin);
   } catch (e) {
     const m = String(e && e.message || e);
-    const backup = await groqStt(audio, body.lang === 'ar' ? 'ar' : 'en', env);
+    const backup = await groqStt(audio, hearLang(body.lang), env);
     if (backup !== null) track(ctx, 'stt_groq');
     if (backup !== null) return json({ text: backup, words: [], model: 'groq/whisper-large-v3-turbo' }, 200, origin);
     if (/4006|neuron|daily free|allocation|quota/i.test(m)) return json({ error: 'Speech recognition is resting until tomorrow.', retry: secsToUtcMidnight() }, 429, origin);
