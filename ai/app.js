@@ -19,7 +19,7 @@ const MODES = {
 
 /* ---------- saved state ---------- */
 const KEY = 'rb-ai-v1';
-const DEF = { level: 'b', speed: 1, auto: true, say: 'd:', code: '' };
+const DEF = { level: 'b', speed: 1, auto: true, say: 'd:', code: '', brain: 'server' };
 let st = { set: { ...DEF }, chats: [], fixes: [], day: null };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null }; } catch (e) {}
 /* my mistakes: a corrected sentence comes back after 1, 3 and 7 days, until it was said right three times */
@@ -54,14 +54,37 @@ async function post(path, body, ms) {
   catch (e) { throw new ApiError(navigator.onLine === false ? 'offline' : 'busy'); } finally { clearTimeout(tm); }
   if (r.ok) return r;
   let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 429 && j.retry > 600) spent.until = Date.now() + j.retry * 1000;
   throw new ApiError(r.status === 401 ? 'code' : r.status === 429 ? (j.retry > 600 ? 'quota' : 'slow') : 'busy', j.retry);
 }
 async function brain(body) {
   if (MOCK) return mock(body);
-  return (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json();
+  const phone = st.set.brain !== 'server' && !body.task;   // the report and the translation need the server
+  if (phone && (st.set.brain === 'phone' || Date.now() < spent.until)) return phoneBrain(body);
+  try { return await (await post('/partner', { ...body, code: st.set.code || undefined }, 75000)).json(); }
+  catch (e) { if (!phone || !/quota|offline|busy/.test(e.kind)) throw e; return phoneBrain(body); }
+}
+/* --- the brain on the phone (local-brain.js): 'backup' = when the server's daily allowance is used up, 'phone' = always --- */
+const spent = { until: 0, told: false };
+const LB = 'rb-ai-local';   // 'init' while the model starts or answers for the first time; still 'init' on the next visit = the phone closed the page
+const lbFlag = v => { try { if (v === undefined) return localStorage.getItem(LB); localStorage.setItem(LB, v); } catch (e) {} return null; };
+let local = null;
+async function phoneLoad(onP) {
+  local = local || await import('./local-brain.js?v=1');
+  if (lbFlag() !== 'ok') lbFlag('get');
+  await local.load(p => { if (p >= 100 && lbFlag() !== 'ok') lbFlag('init'); onP && onP(p); });
+}
+async function phoneBrain(body) {
+  if (!spent.told) { spent.told = true; toast(st.set.brain === 'phone' ? 'بيرد من مخ الموبايل.' : 'كمّلت معاك على مخ الموبايل. أبطأ شوية وتصحيحه أضعف، بس من غير حد.'); }
+  try {
+    if (!body.messages.length) { phoneLoad().catch(() => {}); return { text: await (local = local || await import('./local-brain.js?v=1')).reply(body), local: true, model: 'qwen3.5-0.8b' }; }
+    status('مخ الموبايل بيفكر…', 'busy'); await phoneLoad(p => p < 100 && status('بيجهّز مخ الموبايل… ' + p + '%', 'busy'));
+    status('مخ الموبايل بيفكر…', 'busy'); const text = await local.reply(body); lbFlag('ok'); return { text, local: true, model: 'qwen3.5-0.8b' };
+  } catch (e) { console.warn('phone brain', e); throw new ApiError('phone'); }
 }
 const errText = e => ({
   offline: 'مفيش إنترنت دلوقتي. كلامك محفوظ، وصّل النت وجرّب تاني.',
+  phone: 'مخ الموبايل ما اشتغلش المرة دي. جرّب تاني، أو اقفل صفحات تانية مفتوحة.',
   code: 'المنصة محمية بكود. اكتبه في الإعدادات.',
   quota: 'الحصة المجانية بتاعة النهارده خلصت. هتتجدد الساعة ' + new Date(Date.now() + (e.retry || 3600) * 1000).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) + '.',
   slow: 'طلبات كتير ورا بعض. استنى كام دقيقة وجرّب تاني.',
@@ -305,9 +328,22 @@ async function record(b, { wait = 9000, quiet = 1400, max = 55 } = {}) {
   return { stop, done };
 }
 const cleanHeard = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return /^(thank you\.?|thanks for watching!?|you\.?|\[.*\]|\(.*\))$/i.test(t) ? '' : t; };
+const AppleSR = /iPhone|iPad|iPod/.test(navigator.userAgent) ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
+function appleListen(b, lang) {
+  return new Promise(res => {
+    stopVoice(); const sr = new AppleSR(); let text = '', over = false; sr.lang = lang === 'ar' ? 'ar-EG' : 'en-US'; sr.interimResults = true; sr.continuous = false;
+    const end = v => { if (over) return; over = true; clearTimeout(t); rec = null; b.classList.remove('rec'); status('جاهز'); res(v); };
+    const t = setTimeout(() => { try { sr.stop(); } catch (e) {} setTimeout(() => end(text), 800); }, 45000);
+    sr.onresult = e => { text = [...e.results].map(x => x[0].transcript).join(' ').trim(); };
+    sr.onerror = e => { if (/not-allowed|service/.test(e.error)) { toast('مايك الآيفون مش مسموح هنا. اكتب، أو استخدم مايك الكيبورد.'); end(null); } }; sr.onend = () => end(text);
+    rec = { stop: why => { if (why === 'cancel') { end(null); try { sr.abort(); } catch (e) {} } else try { sr.stop(); } catch (e) {} } };
+    route('play-and-record'); try { sr.start(); } catch (e) { return end(null); } b.classList.add('rec'); status('بسمعك… اضغط تاني لما تخلص', 'bad');
+  }).finally(() => route('playback'));
+}
 /* one recording → text ('' when nothing was heard, null when cancelled) */
 async function listen(b, lang, hint) {
   if (rec) { rec.stop('user'); return null; }
+  if (AppleSR && Date.now() < spent.until) return appleListen(b, lang);
   if (opening) return null; opening = true; stopVoice();
   try { rec = await record(b); }
   catch (e) {
@@ -355,6 +391,8 @@ async function reply() {
     const last = c.msgs[c.msgs.length - 1]; if (r.fix && last && last.role === 'me') { last.fix = r.fix; addFix(r.fix); }
     m = { role: 'ai', text: r.text }; c.msgs.push(m);
     if (c.msgs.length > 1) keep();
+    // the phone answers first; its correction comes while the answer is heard
+    if (r.local && last && last.role === 'me' && c.mode !== 'assist') local.correct(last.text).then(f => { if (!f) return; last.fix = f; addFix(f); save(); if (c === chat && !busy && !rec && !opening) render(); }).catch(() => {});
   } catch (e) {
     if (my !== turn) return; busy = false; setLive(false); status('مشكلة في الاتصال', 'bad'); render(e); return;
   }
@@ -366,7 +404,7 @@ async function reply() {
 }
 async function talk() {
   if (busy) return; unlock(); audioCtx(); const my = turn, c = chat;
-  let t; try { t = await listen($('bMic'), micLang); } catch (e) { setLive(false); toast(errText(e)); return; }
+  let t; try { t = await listen($('bMic'), micLang); } catch (e) { setLive(false); toast(e.kind === 'quota' ? (AppleSR ? 'حصة السمع خلصت. اضغط المايك تاني وهسمعك بمايك الآيفون.' : 'حصة السمع خلصت النهارده. اكتب، أو استخدم مايك الكيبورد.') : errText(e)); return; }
   if (t === null || my !== turn || c !== chat) return;
   if (!t) { toast(live ? 'ما سمعتش حاجة، فوقفت المتواصلة. اضغطها تاني لما تبقى جاهز.' : 'ما سمعتش صوتك. قرّب الموبايل واتكلم بوضوح.'); setLive(false); return; }
   if (c.mode !== 'assist' && micLang === 'en') spoke();
@@ -499,6 +537,15 @@ function settings() {
     v.value = st.set.say; if (v.selectedIndex < 0) v.value = 'd:';
     v.onchange = async () => { await setVoice(v.value, note); v.value = st.set.say; };
     B.append(row('صوت المدرس', 'المجموعة الأولى بتنزل مرة واحدة، حوالي 70 ميجا', v), note);
+    const br = el('select'), bn = el('p', 'sub'); bn.setAttribute('role', 'status');
+    [['server', 'السيرفر بس'], ['backup', 'السيرفر، ولما يخلص الموبايل'], ['phone', 'الموبايل دايمًا · من غير حد']].forEach(([k, n]) => br.append(new Option(n, k))); br.value = st.set.brain;
+    br.onchange = async () => {
+      const v = br.value; if (v === 'server') { put('brain', v); bn.textContent = ''; return; }
+      br.disabled = true; bn.textContent = 'بيحضّر…';
+      try { await phoneLoad(p => { bn.textContent = p < 100 ? `بينزّل المخ… ${p}% · سيب الصفحة مفتوحة` : 'بيشغّله… ممكن ياخد دقيقة'; }); lbFlag('ok'); put('brain', v); spent.told = false; bn.textContent = 'جاهز.'; }
+      catch (e) { console.warn('phone brain', e); br.value = st.set.brain; bn.textContent = 'ما اشتغلش على الموبايل ده. المنصة هتفضل على السيرفر.'; } br.disabled = false;
+    };
+    B.append(row('المخ', 'مخ الموبايل بينزل مرة واحدة، حوالي 507 ميجا، والأحسن واي فاي', br), bn);
     const out = el('p', 'sub'); out.setAttribute('role', 'status');
     const chk = btn('افحص الصوت والسرعة', async () => {
       unlock(); chk.disabled = true; out.textContent = 'بيفحص…'; const sec = x => (x / 1000).toFixed(1) + ' ث';
@@ -576,5 +623,8 @@ if (/[np]/.test(st.set.say[0]) && flag() === 'init') {   // the phone closed the
   if (st.set.say[0] === 'p' && !st.set.cpu) { st.set.cpu = true; save(); flag('no'); } else back('الصوت كان تقيل على الموبايل وقفل الصفحة، فحوّلتك لصوت السيرفر.');
 }
 if (st.set.say[0] === 'n') natLoad().catch(() => {}); else if (st.set.say[0] === 'p') phLoad().catch(() => {});
+if (st.set.brain !== 'server' && lbFlag() === 'init') {   // the phone closed the page while its brain was starting: first free some memory, then give up
+  lbFlag('no'); if (st.set.say[0] === 'p' || st.set.say[0] === 'n') { st.set.say = 'd:'; toast('الموبايل ما استحملش المخ والصوت مع بعض، فرجّعت صوت الجهاز.'); } else { st.set.brain = 'server'; toast('مخ الموبايل كان تقيل وقفل الصفحة، فرجعت للسيرفر بس.'); } save();
+}
 route('playback');
 render();
