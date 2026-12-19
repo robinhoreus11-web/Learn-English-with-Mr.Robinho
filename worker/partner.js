@@ -15,7 +15,7 @@ const CF_LIGHT = ['@cf/openai/gpt-oss-20b', '@cf/openai/gpt-oss-120b', '@cf/meta
 // Outside providers: the first goes before Cloudflare, the others after it. Each one is used only if its secret exists in Cloudflare; to add another
 // OpenAI-compatible provider, add a line here.
 const BACKUPS = [
-  { name: 'groq', secret: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] },
+  { name: 'groq', secret: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'] },
   { name: 'openrouter', secret: 'OPENROUTER_API_KEY', url: 'https://openrouter.ai/api/v1/chat/completions', models: ['openrouter/free'] },
 ];
 const CF_TIMEOUT = 20000, BACKUP_TIMEOUT = 15000;
@@ -128,7 +128,7 @@ async function ask(env, messages, max, temperature, shape, models = CF_MODELS, o
     try {
       const r = await timeout(fetch(p.url, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env[p.secret] },
-        body: JSON.stringify({ model, messages, max_tokens: max, temperature }),
+        body: JSON.stringify({ model, messages, max_tokens: max, temperature, ...(model.startsWith('qwen/') ? { reasoning_effort: 'none' } : {}) }),
       }), BACKUP_TIMEOUT);
       if (!r.ok) { console.log('partner', p.name, model, r.status); continue; }
       const out = use(textOf(await r.json()), p.name + '/' + model);
