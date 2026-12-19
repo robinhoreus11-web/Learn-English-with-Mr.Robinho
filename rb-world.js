@@ -120,10 +120,12 @@
   au.addEventListener('playing', () => { clearTimeout(stuck); loading(false); });
 
   /* «كرّر ورايا»: a short piece plays and stops, the learner says it out loud; with «سجّلني» the turn is recorded and played back
-     before the next piece (the recording is never kept or sent). The piece is 3, 5 or 8 seconds. */
+     before the next piece (the recording goes to our server only to be written down, and is not kept). The piece is 3, 5 or 8 seconds. */
   const PLS = [3, 5, 8];
   const plen = () => (PLS.includes(M.pl) ? M.pl : 5);
-  function piece(from) { pieceAt = Math.max(0, from); au.currentTime = pieceAt; stopAt = pieceAt + plen(); shSay('listen'); go2(); }
+  let cueText = '', again = false;
+  const cueFrom = (t) => (E?.local && Array.isArray(E.cues) ? E.cues.find((c) => Number.isFinite(c[2]) && Number.isFinite(c[3]) && c[3] > t + .3) : null);
+  function piece(from) { const c = cueFrom(from); cueText = c ? c[1] : ''; pieceAt = Math.max(0, c ? c[2] : from); au.currentTime = pieceAt; stopAt = c ? c[3] : pieceAt + plen(); shSay('listen'); go2(); }
   const SAY = {
     listen: () => L('اسمع…', 'Listen…', 'শুনুন…', 'सुनिए…'),
     turn: () => L('دورك. قول اللي سمعته بصوت عالي.', 'Your turn. Say what you heard, out loud.', 'আপনার পালা। যা শুনলেন জোরে বলুন।', 'आपकी बारी। जो सुना, ज़ोर से बोलिए।'),
@@ -131,7 +133,7 @@
     me: () => '🔁 ' + L('اسمع نفسك…', 'Hear yourself…', 'নিজেকে শুনুন…', 'ख़ुद को सुनिए…') };
   const shSay = (k) => hint(SAY[k] ? SAY[k]() : '', k);
   async function yourTurn(end) {
-    const tok = ++shTok, wait = (plen() / (au.playbackRate || 1) + 1.5) * 1000;
+    const tok = ++shTok, wait = ((end - pieceAt) * (cueText ? 1.4 : 1) / (au.playbackRate || 1) + 1.5) * 1000;
     const pause = () => { shSay('turn'); gap = setTimeout(() => { if (tok === shTok && shadow) piece(end); }, wait); };
     if (!M.shrec || !canRec()) return pause();
     let blob = null;
@@ -143,7 +145,13 @@
       return pause();
     }
     if (tok !== shTok || !shadow) return;
-    if (blob) { shSay('me'); await playBlob(blob); if (tok !== shTok || !shadow) return; }
+    if (blob) {
+      const heard = window.rbWorldAI ? window.rbWorldAI.turn(blob, cueText) : null;
+      shSay('me'); await playBlob(blob); if (tok !== shTok || !shadow) return;
+      const res = await heard; if (tok !== shTok || !shadow) return;
+      const redo = !!res && res.score != null && res.score < 60 && !again; again = redo;      // one more try for a weak sentence, then go on
+      if (res) { gap = setTimeout(() => { if (tok === shTok && shadow) piece(redo ? pieceAt : end); }, 2600); return; }
+    }
     piece(end);
   }
   function shCancel() { shTok++; clearTimeout(gap); gap = 0; stopAt = 0; recStop(); playStop(); }
@@ -292,9 +300,9 @@
     document.getElementById('wd-find').addEventListener('input', (e) => { find = e.target.value.trim(); shown = FIRST; document.getElementById('wd-rows').innerHTML = rows(sh, r.list); });
   }
   let SH = null;
-  const missHtml = () => { const m = M.miss[E.id] || []; return m.length ? `<div class="wd-m">${m.map((t, i) => `<span><button type="button" data-wd="replay" data-i="${i}">▶ ${mmss(t)}</button><button type="button" data-wd="got" data-i="${i}" aria-label="${L('فهمتها', 'Got it now', 'বুঝেছি', 'समझ गया')} ${mmss(t)}">✓</button></span>`).join('')}</div>` : `<p class="mut sm">${L('لسه فاضية. اضغط الزرار وانت بتسمع.', 'Empty for now. Tap the button while you listen.', 'এখনো খালি। শুনতে শুনতে বোতাম চাপুন।', 'अभी ख़ाली है। सुनते समय बटन दबाएँ।')}</p>`; };
+  const missHtml = () => { const m = M.miss[E.id] || []; return m.length ? `<div class="wd-m">${m.map((t, i) => `<span><button type="button" data-wd="replay" data-i="${i}">▶ ${mmss(t)}</button><button type="button" data-wai="why" data-i="${i}" aria-label="${L('ساعدني أفهمها', 'Help me understand it', 'বুঝতে সাহায্য করুন', 'समझने में मदद')}">✨</button><button type="button" data-wd="got" data-i="${i}" aria-label="${L('فهمتها', 'Got it now', 'বুঝেছি', 'समझ गया')} ${mmss(t)}">✓</button></span>`).join('')}</div>` : `<p class="mut sm">${L('لسه فاضية. اضغط الزرار وانت بتسمع.', 'Empty for now. Tap the button while you listen.', 'এখনো খালি। শুনতে শুনতে বোতাম চাপুন।', 'अभी ख़ाली है। सुनते समय बटन दबाएँ।')}</p>`; };
   const bankOf = (id) => M.bank.map((b, i) => ({ ...b, i })).filter((b) => !id || b.id === id);
-  const bankHtml = (l, where) => l.length ? `<ul class="wd-l">${l.slice().reverse().map((b) => `<li style="display:flex;gap:8px;align-items:center;min-height:56px"><button type="button" class="btn sm" data-wd="bankplay" data-i="${b.i}" aria-label="${L('اسمعها في مكانها', 'Hear it in place', 'জায়গামতো শুনুন', 'वहीं सुनें')}">▶</button><b>${esc(b.p)}${where ? `<small class="mut" style="display:block;font-weight:400">${esc(b.t)}</small>` : ''}</b><button type="button" class="btn sm ghost" data-wd="bankdel" data-i="${b.i}" aria-label="${L('احذف', 'Delete', 'মুছুন', 'हटाएँ')} ${esc(b.p)}">✕</button></li>`).join('')}</ul>` : '';
+  const bankHtml = (l, where) => l.length ? `<ul class="wd-l">${l.slice().reverse().map((b) => `<li style="display:flex;gap:8px;align-items:center;min-height:56px"><button type="button" class="btn sm" data-wd="bankplay" data-i="${b.i}" aria-label="${L('اسمعها في مكانها', 'Hear it in place', 'জায়গামতো শুনুন', 'वहीं सुनें')}">▶</button><b>${esc(b.p)}${where ? `<small class="mut" style="display:block;font-weight:400">${esc(b.t)}</small>` : ''}</b><button type="button" class="btn sm" data-wai="phrase" data-i="${b.i}" aria-label="${L('اشرحها لي', 'Explain it', 'বুঝিয়ে দিন', 'समझाइए')}">✨</button><button type="button" class="btn sm ghost" data-wd="bankdel" data-i="${b.i}" aria-label="${L('احذف', 'Delete', 'মুছুন', 'हटाएँ')} ${esc(b.p)}">✕</button></li>`).join('')}</ul>` : '';
   function transcriptHtml(e) {
     if (!e.local || !Array.isArray(e.cues) || !e.cues.length) return '';
     return `<details class="wd-s wd-transcript" id="wd-transcript">
@@ -348,7 +356,7 @@ ${APPLE && e.page ? `<p class="sm">📱 ${L('على الآيفون: افتح ا�
 <section class="wd-s"><h2>${L('عبارة عجبتك؟', 'Heard a phrase you like?', 'কোনো বাক্যাংশ ভালো লেগেছে?', 'कोई वाक्यांश पसंद आया?')}</h2><form class="wd-a" id="wd-add"><input class="inp" name="p" maxlength="120" lang="en" autocomplete="off" aria-label="${L('العبارة بالإنجليزي', 'The phrase in English', 'ইংরেজিতে বাক্যাংশ', 'अंग्रेज़ी में वाक्यांश')}" placeholder="by the way…"><button class="btn pri">★ ${L('احفظ', 'Save', 'রাখুন', 'सहेजें')}</button></form><div id="wd-bank">${bankHtml(bankOf(e.id))}</div></section>
 <section class="wd-s" id="wd-speak"><h2>${L('قول اللي فهمته', 'Say what you understood', 'যা বুঝলেন বলুন', 'जो समझा वह बोलें')}</h2><p>${L('سجّل ملخصك بالإنجليزي واسمع نفسك. ارجع بعد كام يوم وسجّله تاني، وقارن صوتك.', 'Record your summary in English and hear yourself. Come back in a few days, record again and compare.', 'ইংরেজিতে সারাংশ রেকর্ড করে নিজেকে শুনুন। কয়েক দিন পর আবার রেকর্ড করে তুলনা করুন।', 'अंग्रेज़ी में सारांश रिकॉर्ड करके ख़ुद को सुनें। कुछ दिन बाद फिर रिकॉर्ड करें और तुलना करें।')}</p><p class="en wd-start" dir="ltr">This episode is about… · I liked the part where… · I learned that…</p>
 <button type="button" class="btn pri wd-rec" data-wd="rec">● ${L('سجّل صوتي', 'Record my voice', 'আমার কণ্ঠ রেকর্ড করুন', 'मेरी आवाज़ रिकॉर्ड करें')}</button><div id="wd-tip" role="status"></div><div id="wd-recs"></div>
-<details class="wd-w" ${M.sum[e.id] ? 'open' : ''}><summary>${L('أو اكتبه، ونقراه لك بصوت إنجليزي', 'Or write it, and hear it read in English', 'অথবা লিখুন, ইংরেজি কণ্ঠে শুনুন', 'या लिखें और अंग्रेज़ी आवाज़ में सुनें')}</summary><textarea class="inp en" id="wd-sum" dir="ltr" lang="en" rows="4" maxlength="800" aria-label="${L('ملخصك بالإنجليزي', 'Your summary in English', 'ইংরেজিতে আপনার সারাংশ', 'अंग्रेज़ी में आपका सारांश')}" placeholder="This episode is about…">${esc(M.sum[e.id] || '')}</textarea><div class="row mt"><button type="button" class="btn" data-wd="readsum">▶ ${L('اسمع اللي كتبته', 'Hear what I wrote', 'যা লিখেছি শুনুন', 'जो लिखा वह सुनें')}</button>${e.info ? `<button type="button" class="btn" data-wd="check">${L('قارن بالأصل', 'Compare with the original', 'মূলের সঙ্গে তুলনা', 'मूल से तुलना')}</button>` : ''}</div></details><div id="wd-cmp"></div></section>
+<details class="wd-w" ${M.sum[e.id] ? 'open' : ''}><summary>${L('أو اكتبه، ونقراه لك بصوت إنجليزي', 'Or write it, and hear it read in English', 'অথবা লিখুন, ইংরেজি কণ্ঠে শুনুন', 'या लिखें और अंग्रेज़ी आवाज़ में सुनें')}</summary><textarea class="inp en" id="wd-sum" dir="ltr" lang="en" rows="4" maxlength="800" aria-label="${L('ملخصك بالإنجليزي', 'Your summary in English', 'ইংরেজিতে আপনার সারাংশ', 'अंग्रेज़ी में आपका सारांश')}" placeholder="This episode is about…">${esc(M.sum[e.id] || '')}</textarea><div class="row mt"><button type="button" class="btn pri" data-wai="sum">✨ ${L('صحّح ملخصي', 'Correct my summary', 'সারাংশ ঠিক করুন', 'सारांश सुधारें')}</button> <button type="button" class="btn" data-wd="readsum">▶ ${L('اسمع اللي كتبته', 'Hear what I wrote', 'যা লিখেছি শুনুন', 'जो लिखा वह सुनें')}</button>${e.info ? `<button type="button" class="btn" data-wd="check">${L('قارن بالأصل', 'Compare with the original', 'মূলের সঙ্গে তুলনা', 'मूल से तुलना')}</button>` : ''}</div></details><div id="wd-cmp"></div></section>
 <p class="sm">${e.page ? `<a href="${esc(e.page)}" target="_blank" rel="noopener">${L('الحلقة في Apple Podcasts', 'This episode on Apple Podcasts', 'Apple Podcasts-এ এই পর্ব', 'Apple Podcasts पर यह एपिसोड')} ↗</a> · ` : ''}<a href="${sh.site}" target="_blank" rel="noopener">${L('النص والمزيد في الموقع الرسمي', 'Transcript and more on the official site', 'মূল সাইটে লেখা ও আরও', 'आधिकारिक साइट पर टेक्स्ट और अधिक')} ↗</a></p></div>`);
     document.getElementById('wd-seek').addEventListener('input', (x) => { shadowOff(); stopAt = 0; au.currentTime = +x.target.value; });
     document.getElementById('wd-sum').addEventListener('input', (x) => { const v = x.target.value; if (v.trim()) M.sum[e.id] = v; else delete M.sum[e.id]; const k = Object.keys(M.sum); if (k.length > 80) delete M.sum[k[0]]; save(); });
@@ -459,11 +467,11 @@ ${APPLE && e.page ? `<p class="sm">📱 ${L('على الآيفون: افتح ا�
     catch { temp.push({ ...rec, k: -Date.now() }); }
     if (E?.id !== ep) return; await drawRecs();
     const tip = document.getElementById('wd-tip'); if (tip) tip.innerHTML = `<p><b>${L(`اتكلمت ${Math.round(f.sec)} ثانية. أطول سكتة ${f.pause.toFixed(1)} ثانية.`, `You spoke for ${Math.round(f.sec)} seconds. Longest pause: ${f.pause.toFixed(1)} s.`, `আপনি ${Math.round(f.sec)} সেকেন্ড বলেছেন। দীর্ঘতম বিরতি ${f.pause.toFixed(1)} সে.।`, `आप ${Math.round(f.sec)} सेकंड बोले। सबसे लंबा विराम ${f.pause.toFixed(1)} से.।`)}</b><br>${f.sec < 12 ? L('المرة الجاية زوّد جملة تبدأ بـ I liked the part where.', 'Next time add a sentence starting “I liked the part where”.', 'পরের বার “I liked the part where” দিয়ে আরেকটি বাক্য যোগ করুন।', 'अगली बार “I liked the part where” से एक वाक्य और जोड़ें।') : f.pause > 2.5 ? L('لما تقف، قول well أو let me think بدل السكوت.', 'When you get stuck, say “well” or “let me think” instead of going silent.', 'আটকে গেলে চুপ না থেকে “well” বা “let me think” বলুন।', 'अटकें तो चुप रहने की जगह “well” या “let me think” कहें।') : L('كلامك ماشي من غير سكتات طويلة. سجّل تاني بعد يومين وقارن.', 'You kept going without long gaps. Record again in two days and compare.', 'লম্বা বিরতি ছাড়াই বলেছেন। দুই দিন পর আবার রেকর্ড করে তুলনা করুন।', 'आप बिना लंबे विराम के बोले। दो दिन बाद फिर रिकॉर्ड करके तुलना करें।')}</p>`;
-    compare(null);
+    compare(null); window.rbWorldAI?.spoken(wav);
   }
   async function drawRecs() {
     if (!E) return; const ep = E.id, l = await allRecs(), box = document.getElementById('wd-recs'); if (!box || E?.id !== ep) return;
-    box.innerHTML = l.length ? `<ul class="wd-l wd-v2">${l.map((x, i) => `<li><button type="button" class="btn sm" data-wd="recplay" data-k="${x.k}" aria-label="${L('اسمع تسجيلك', 'Play your recording', 'আপনার রেকর্ডিং চালান', 'अपनी रिकॉर्डिंग चलाएँ')} ${i + 1}">▶</button><span>${i === 0 && l.length > 1 ? L('أول مرة', 'First time', 'প্রথমবার', 'पहली बार') : i === l.length - 1 ? L('آخر تسجيل', 'Latest', 'সর্বশেষ', 'ताज़ा') : ''} <bdi>${new Date(x.at).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' })}</bdi> · <bdi>${mmss(x.sec)}</bdi></span><button type="button" class="btn sm ghost" data-wd="recdel" data-k="${x.k}" aria-label="${L('احذف التسجيل', 'Delete recording', 'রেকর্ডিং মুছুন', 'रिकॉर्डिंग हटाएँ')} ${i + 1}">✕</button></li>`).join('')}</ul><p class="mut xs">${L('تسجيلاتك على جهازك بس. محدش غيرك بيسمعها.', 'Your recordings stay on this device. Nobody else hears them.', 'রেকর্ডিং শুধু আপনার ডিভাইসে থাকে। আর কেউ শোনে না।', 'रिकॉर्डिंग सिर्फ़ आपके डिवाइस पर रहती है। कोई और नहीं सुनता।')}</p>` : '';
+    box.innerHTML = l.length ? `<ul class="wd-l wd-v2">${l.map((x, i) => `<li><button type="button" class="btn sm" data-wd="recplay" data-k="${x.k}" aria-label="${L('اسمع تسجيلك', 'Play your recording', 'আপনার রেকর্ডিং চালান', 'अपनी रिकॉर्डिंग चलाएँ')} ${i + 1}">▶</button><span>${i === 0 && l.length > 1 ? L('أول مرة', 'First time', 'প্রথমবার', 'पहली बार') : i === l.length - 1 ? L('آخر تسجيل', 'Latest', 'সর্বশেষ', 'ताज़ा') : ''} <bdi>${new Date(x.at).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' })}</bdi> · <bdi>${mmss(x.sec)}</bdi></span><button type="button" class="btn sm ghost" data-wd="recdel" data-k="${x.k}" aria-label="${L('احذف التسجيل', 'Delete recording', 'রেকর্ডিং মুছুন', 'रिकॉर्डिंग हटाएँ')} ${i + 1}">✕</button></li>`).join('')}</ul><p class="mut xs">${L('تسجيلاتك محفوظة على جهازك بس. بتتبعت للسيرفر لحظة الكتابة والتصحيح، ومش بنحفظها هناك.', 'Your recordings are kept on this device only. They go to our server just to be written down and corrected, and are not kept there.', 'আপনার রেকর্ডিং শুধু এই ডিভাইসে থাকে। লেখা ও সংশোধনের জন্য সার্ভারে যায়, সেখানে রাখা হয় না।', 'आपकी रिकॉर्डिंग सिर्फ़ इस डिवाइस पर रहती है। लिखने और सुधारने के लिए सर्वर पर जाती है, वहाँ रखी नहीं जाती।')}</p>` : '';
   }
   function recPlay(k, b) {
     if (meBtn === b) return selfStop(); selfStop(); shadowOff(); au.pause();
@@ -489,6 +497,7 @@ ${APPLE && e.page ? `<p class="sm">📱 ${L('على الآيفون: افتح ا�
     box.innerHTML = `<div class="wd-o"><h3>${L('قارن نفسك باللي كتبه صاحب الحلقة', 'Compare with the owner’s own words', 'মালিকের নিজের কথার সঙ্গে তুলনা করুন', 'मालिक के अपने शब्दों से तुलना करें')}</h3><p class="en" dir="ltr">${esc(E.info)}</p><p class="xs mut"><bdi>${esc(E.sh.by)}</bdi></p>${words}</div>`;
   }
 
+  window.rbWorld = { get E() { return E; }, get time() { return au.currentTime; }, M, quiet() { shadowOff(); au.pause(); selfStop(); } };
   V.world = (s, id, at) => {
     if (!s) { halt(); E = null; return hub(); }
     if (s === 'bank') { halt(); E = null; return bank(); }
