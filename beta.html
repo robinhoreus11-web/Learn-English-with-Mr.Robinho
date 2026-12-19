@@ -2695,7 +2695,7 @@ V.speak=async(kind,id)=>{const D=await needLib();
  ${S.liveOn?`<div class="livebox"><button class="bigmic ${S.liveState==='rec'?'rec':''}" data-livemic aria-label="mic">🎙️</button><div class="mut sm" id="liveStat">${liveLabel()}</div><div class="xs mut">${pick('اضغط وتكلّم؛ لما تسكت ثانيتين هبعت كلامك لوحدي (أو اضغط تاني، أو زر المسافة)','Tap and speak; when you pause for two seconds I send it by myself (or tap again, or Space)','চেপে কথা বলুন; দুই সেকেন্ড থামলে আমি নিজেই পাঠিয়ে দেব (বা আবার চাপুন, বা Space)')}</div></div>`:''}
  <form id="rpf" class="row mt"><input class="inp" name="m" style="flex:1" autocomplete="off" placeholder="${pick('اكتب أو اضغط 🎙️ وتكلّم','Type or press 🎙️')}"><button class="btn pri">➤</button><button type="button" class="btn acc" data-rpmic>🎙️</button></form>
  <div class="row mt"><label class="sm mut row"><input type="checkbox" data-autosay ${ls.get('rb_autosay',true)?'checked':''}> ${pick('اقرأ الردود بصوت مسموع','Read replies aloud')}</label><label class="sm mut row"><input type="checkbox" data-liveon ${S.liveOn?'checked':''}> ${pick('الوضع الصوتي الكامل','Voice-only mode')}</label><span class="sp"></span>${H.length>2?`<button class="btn" data-rpend="${key}">🏁 ${pick('إنهاء وتقرير الأداء','Finish & get report')}</button>`:''}</div>
- ${S.rpReport&&S.rpReport[key]?`<div class="ai mt">${esc(S.rpReport[key])}</div>`:''}</div></div>`);
+ ${S.rpReport&&S.rpReport[key]?`<div class="ai mt md">${md(S.rpReport[key])}</div>`:''}</div></div>`);
  $('#rpf').onsubmit=e=>{e.preventDefault();const m=String(new FormData(e.target).get('m')).trim();if(m)rpSend(key,sp,m)};
  if(!H.length&&S.rpBusy!==key)rpSend(key,sp,null)};
 function rpSys(sp){return `Role-play for an ${LLN()}-speaking English learner (level ${startLevel()}). You are ${sp.ai}. The learner is ${sp.user}. Goal: ${sp.goal}
@@ -4053,7 +4053,7 @@ V.path=async(...args)=>{
  main.append(panel);
 };
 
-</script><p style="text-align:center;margin:16px 0 96px"></p><script defer src="rb-natural-voice.js?v=1"></script><script defer src="rb-coach.js?v=5"></script><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
+</script><p style="text-align:center;margin:16px 0 96px"></p><script defer src="rb-natural-voice.js?v=1"></script><script defer src="rb-coach.js?v=6"></script><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=17" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=1"></script><link rel="stylesheet" href="story-listening/library-card.css">
 <script defer src="rb-learning-library.v32.js?v=3"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.js?v=9"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
