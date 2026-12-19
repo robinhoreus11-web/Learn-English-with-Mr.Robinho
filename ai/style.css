@@ -80,3 +80,4 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .nat{border:1px solid var(--gold);border-radius:16px;padding:13px 16px;margin:0 0 16px}.nat .sub{margin:2px 0 0;font-size:14.5px}.nat .end{margin-top:10px}
+.goal{margin:0 0 18px}.goal p{margin:0 0 7px;font-size:15px}.bar{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}.goal .btn{margin-top:12px;width:100%}

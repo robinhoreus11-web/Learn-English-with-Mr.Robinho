@@ -20,8 +20,20 @@ const MODES = {
 /* ---------- saved state ---------- */
 const KEY = 'rb-ai-v1';
 const DEF = { level: 'b', speed: 1, auto: true, say: 'd:', code: '' };
-let st = { set: { ...DEF }, chats: [] };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats }; } catch (e) {}
+let st = { set: { ...DEF }, chats: [], fixes: [], day: null };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.chats)) st = { set: { ...DEF, ...s.set }, chats: s.chats, fixes: s.fixes || s.chats.flatMap(c => c.msgs.filter(m => m.fix).map(m => ({ ...m.fix, ok: 0, due: 0 }))), day: s.day || null }; } catch (e) {}
+/* my mistakes: a corrected sentence comes back after 1, 3 and 7 days, until it was said right three times */
+const DAY = 864e5, GOAL = 10, GAP = [1, 3, 7];
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
+function addFix(f) {
+  const old = st.fixes.find(x => x.better === f.better);
+  if (old) { old.ok = 0; old.due = 0; if (f.said) old.said = f.said; } else st.fixes.unshift({ ...f, ok: 0, due: 0 });
+  st.fixes = st.fixes.slice(0, 150);
+}
+const dueFixes = () => st.fixes.filter(f => f.due <= today());
+/* sentences spoken aloud today, and days in a row on which the goal was reached */
+function dayNow() { const t = today(); if (!st.day || st.day.d !== t) st.day = { d: t, n: 0, run: st.day && st.day.d === t - 1 && st.day.n >= GOAL ? st.day.run : 0 }; return st.day; }
+function spoke() { const d = dayNow(); d.n++; if (d.n === GOAL) { d.run++; toast('برافو! قلت ' + GOAL + ' جمل النهارده.'); } save(); }
 function save() {
   st.chats = st.chats.slice(0, 40);
   for (;;) {
@@ -340,7 +352,7 @@ async function reply() {
     const r = await brain({ mode: c.mode, level: c.level, messages: c.msgs.map(x => ({ role: x.role === 'me' ? 'me' : 'ai', text: x.text })) });
     if (my !== turn) return;
     if (!r || !r.text) throw new ApiError('busy');
-    const last = c.msgs[c.msgs.length - 1]; if (r.fix && last && last.role === 'me') last.fix = r.fix;
+    const last = c.msgs[c.msgs.length - 1]; if (r.fix && last && last.role === 'me') { last.fix = r.fix; addFix(r.fix); }
     m = { role: 'ai', text: r.text }; c.msgs.push(m);
     if (c.msgs.length > 1) keep();
   } catch (e) {
@@ -357,6 +369,7 @@ async function talk() {
   let t; try { t = await listen($('bMic'), micLang); } catch (e) { setLive(false); toast(errText(e)); return; }
   if (t === null || my !== turn || c !== chat) return;
   if (!t) { toast(live ? 'ما سمعتش حاجة، فوقفت المتواصلة. اضغطها تاني لما تبقى جاهز.' : 'ما سمعتش صوتك. قرّب الموبايل واتكلم بوضوح.'); setLive(false); return; }
+  if (c.mode !== 'assist' && micLang === 'en') spoke();
   await send(t);
 }
 
@@ -369,7 +382,7 @@ function compare(target, said) {
   const ok = a.map(() => false); let i = 0, j = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok[i++] = true; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
   return T.map((w, k) => ({ w, ok: ok[k] }));
 }
-function fixCard(fix) {
+function fixCard(fix, done) {
   const f = el('div', 'fix');
   if (fix.said) f.append(el('span', 'en no', fix.said));
   f.append(el('span', 'en yes', fix.better)); if (fix.why) f.append(el('p', '', fix.why));
@@ -382,12 +395,29 @@ function fixCard(fix) {
     if (t === null) return; if (!t) return toast('ما سمعتش صوتك. جرّب تاني.');
     const r = compare(fix.better, t); res.textContent = '';
     r.forEach(x => { res.append(el('span', x.ok ? 'g' : 'w', x.w), ' '); });
-    const n = r.filter(x => !x.ok).length, p = el('p', '', n ? 'الكلام الأحمر ما اتسمعش صح. اسمعها وعيدها.' : 'ممتاز، قلتها صح!'); p.dir = 'rtl'; res.append(p);
+    const n = r.filter(x => !x.ok).length; spoke(); done && done(n / r.length <= .15); const p = el('p', '', n ? 'الكلام الأحمر ما اتسمعش صح. اسمعها وعيدها.' : 'ممتاز، قلتها صح!'); p.dir = 'rtl'; res.append(p);
   });
   const hear = btn('اسمعها', () => { unlock(); speak(fix.better); });
   const row = el('div'); row.append(b, ' ', hear); f.append(row, res); return f;
 }
 
+/* one mistake at a time: hear it, say it right, go on */
+function review() {
+  const list = dueFixes(); let i = 0, good = 0;
+  const show = () => sheet('راجع أخطاءك', B => {
+    if (i >= list.length) {
+      B.append(el('h3', '', good ? `قلت ${good} من ${list.length} صح` : 'خلصت المراجعة'), el('p', 'sub', 'اللي قلته صح هيرجعلك بعد كام يوم عشان يثبت، واللي لسه هيرجعلك المرة الجاية.'), btn('يلا محادثة', () => { $('dlg').close(); start('talk'); }, 'btn pri')); return;
+    }
+    const f = list[i]; let told = false;
+    B.append(el('p', 'sub', `${i + 1} من ${list.length}`));
+    B.append(fixCard(f, ok => {
+      if (!ok || told) return; told = true; good++; next.textContent = 'اللي بعدها'; next.className = 'btn pri';
+      f.ok++; if (f.ok > GAP.length - 1) st.fixes = st.fixes.filter(x => x !== f); else f.due = today() + GAP[f.ok - 1]; save();
+    }));
+    const next = btn('عدّيها', () => { stopVoice(); if (rec) rec.stop('cancel'); i++; show(); }, 'btn'), e = el('div', 'end'); e.append(next); B.append(e);
+  });
+  show();
+}
 /* ---------- screens ---------- */
 function rich(text, into) {   // small, safe markdown: builds elements, never HTML from the model
   const inline = (s, p) => s.split(/(\*\*[^*]+\*\*)/).forEach(x => p.append(/^\*\*.+\*\*$/.test(x) ? el('b', '', x.slice(2, -2)) : x));
@@ -432,8 +462,13 @@ function render(err) {
 }
 function seg(val, opts, on) { const s = el('div', 'seg'); opts.forEach(([v, t]) => { const b = btn(t, () => { [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); on(v); }); b.setAttribute('aria-pressed', v === val); s.append(b); }); return s; }
 const LV = [['a', 'مبتدئ A1–A2'], ['b', 'متوسط B1–B2'], ['c', 'متقدم C1']];
+function today_() {
+  const d = dayNow(), n = Math.min(d.n, GOAL), w = el('div', 'goal'), bar = el('div', 'bar'), fill = el('i'); fill.style.width = n / GOAL * 100 + '%'; bar.append(fill);
+  w.append(el('p', '', d.n >= GOAL ? `هدف النهارده تم: ${d.n} جملة بصوتك` + (d.run > 1 ? ` · ${d.run} أيام ورا بعض` : '') : `هدف النهارده: ${d.n} من ${GOAL} جمل بصوتك`), bar);
+  const k = dueFixes().length; if (k) w.append(btn(`راجع أخطاءك (${k})`, review, 'btn')); return w;
+}
 function home(M) {
-  M.append(el('h1', '', 'يلا نتكلم إنجليزي'), el('p', 'sub', 'اتكلم بصوتك، وهو يرد عليك ويصلّح أهم غلطة.'), el('p', 'lbl', 'مستواك في الكلام'), seg(st.set.level, LV, v => { st.set.level = v; save(); }));
+  M.append(el('h1', '', 'يلا نتكلم إنجليزي'), el('p', 'sub', 'اتكلم بصوتك، وهو يرد عليك ويصلّح أهم غلطة.'), today_(), el('p', 'lbl', 'مستواك في الكلام'), seg(st.set.level, LV, v => { st.set.level = v; save(); }));
   const g = el('div', 'modes');
   Object.entries(MODES).forEach(([k, [t, d]]) => { const b = btn('', () => { unlock(); start(k); }, 'mode' + (k === 'talk' ? ' main' : '')); b.append(el('b', '', t), el('span', '', d)); g.append(b); });
   if (st.set.say[0] !== 'p' && !st.set.seen) {
@@ -477,7 +512,7 @@ function settings() {
     B.append(el('p', 'sub', 'محادثاتك محفوظة على الجهاز ده بس. كلامك بيتبعت لسيرفر الذكاء الاصطناعي عشان يرد، فما تكتبش كلمات سر أو بيانات بنوك.'));
     const e = el('div', 'end');
     e.append(btn('نزّل محادثاتي', () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(st.chats, null, 1)], { type: 'application/json' })); a.download = 'robinho-ai-chats.json'; a.click(); }, 'btn'));
-    const del = btn('امسح كل المحادثات', () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'متأكد؟ اضغط تاني للمسح'; return; } leave(); st.chats = []; chat = null; save(); render(); $('dlg').close(); toast('المحادثات اتمسحت'); }, 'btn del'); e.append(del);
+    const del = btn('امسح محادثاتي وأخطائي', () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'متأكد؟ اضغط تاني للمسح'; return; } leave(); st.chats = []; st.fixes = []; chat = null; save(); render(); $('dlg').close(); toast('المحادثات والأخطاء اتمسحت'); }, 'btn del'); e.append(del);
     const a = el('a', '', 'موقع تعلم الإنجليزية مع Mr. Robinho'); a.href = '../'; a.style.cssText = 'color:var(--gold);display:block;margin-top:18px'; B.append(e, a);
   });
 }
@@ -500,7 +535,7 @@ async function report() {
   if (busy) return; leave(); const c = chat;
   if (!c.report) {
     sheet('تقرير المحادثة', B => B.append(el('p', 'sub', 'بيراجع كلامك… ثواني.')));
-    try { c.report = (await brain({ task: 'report', mode: c.mode, messages: c.msgs })).report; keep(); } catch (e) { $('dlg').close(); return toast(errText(e)); }
+    try { c.report = (await brain({ task: 'report', mode: c.mode, messages: c.msgs })).report; c.report.mistakes.forEach(addFix); keep(); } catch (e) { $('dlg').close(); return toast(errText(e)); }
   }
   if (!$('dlg').open || c !== chat) return; const r = c.report;
   sheet('تقرير المحادثة', B => {
@@ -529,7 +564,7 @@ $('bLive').onclick = () => { unlock(); audioCtx(); if (live) { setLive(false); i
 $('bLang').onclick = () => setLang(micLang === 'en' ? 'ar' : 'en');
 $('bReport').onclick = report; $('bSet').onclick = settings; $('bHist').onclick = history;
 $('dClose').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
-$('dlg').addEventListener('close', () => { if (rec && !$('bMic').classList.contains('rec')) rec.stop('cancel'); });
+$('dlg').addEventListener('close', () => { if (rec && !$('bMic').classList.contains('rec')) rec.stop('cancel'); if (!chat) render(); });
 const inp = $('inp'); const grow = () => { inp.style.height = 'auto'; inp.style.height = inp.scrollHeight + 2 + 'px'; };
 inp.oninput = grow;
 inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('form').requestSubmit(); } };

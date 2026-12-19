@@ -1,7 +1,7 @@
 # robinho-ai (Cloudflare Worker)
 
 - `POST /chat` — the AI tutor (Google Gemini, with a free Workers AI backup model when Gemini is busy).
-- `POST /partner` — Mr. Robinho AI, the standalone speaking partner at `/ai/` (Workers AI open models, no Google; code in `partner.js`). Optional secrets: `GROQ_API_KEY` and `OPENROUTER_API_KEY` (automatic backups when the daily allowance is used up; Groq also backs up `/stt`) and `PARTNER_CODE` (makes the page private).
+- `POST /partner` — Mr. Robinho AI, the standalone speaking partner at `/ai/` (Workers AI open models, no Google; code in `partner.js`). Optional secrets: `GROQ_API_KEY` (used first when it exists, to save the shared Cloudflare allowance; also backs up `/stt`), `OPENROUTER_API_KEY` (last backup) and `PARTNER_CODE` (makes the page private).
 - `POST /tts` — natural English voice (Workers AI, Deepgram Aura), cached.
 - Daily at 03:17 UTC — keeps the free Supabase database awake.
 

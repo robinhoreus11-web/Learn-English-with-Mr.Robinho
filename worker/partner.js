@@ -1,13 +1,14 @@
 /*
   Mr. Robinho AI — the standalone speaking partner (/ai/ page). POST /partner
   No Google service is used here. The answer comes from the first of these that works:
-    1. Cloudflare Workers AI open models (free daily allowance, no key)
-    2. Groq, then OpenRouter, each only if the owner added its secret (GROQ_API_KEY, OPENROUTER_API_KEY) in Cloudflare
+    1. Groq, only if the owner added the secret GROQ_API_KEY in Cloudflare
+    2. Cloudflare Workers AI open models (free daily allowance, no key)
+    3. OpenRouter, only if the owner added the secret OPENROUTER_API_KEY
   Optional: a PARTNER_CODE secret makes the page private (the page then asks for the code).
   The instructions for the AI live here, so the page only sends the conversation.
 */
 const CF_MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-20b'];
-// Backups, tried in this order. Each one is used only if its secret exists in Cloudflare; to add another
+// Outside providers: the first goes before Cloudflare, the others after it. Each one is used only if its secret exists in Cloudflare; to add another
 // OpenAI-compatible provider, add a line here.
 const BACKUPS = [
   { name: 'groq', secret: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions', models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] },
@@ -113,6 +114,23 @@ const timeout = (p, ms) => { let t; return Promise.race([p, new Promise((_, j) =
 async function ask(env, messages, max, temperature, shape) {
   let quota = false, weak = null;
   const use = (t, model) => { const o = shape(t); if (o && o.weak) { weak = weak || { text: o.text, fix: null, model }; return null; } return o && { ...o, model }; };
+  const outside = async p => {
+    if (!env[p.secret]) return null;
+    for (const model of p.models) {
+    try {
+      const r = await timeout(fetch(p.url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env[p.secret] },
+        body: JSON.stringify({ model, messages, max_tokens: max, temperature }),
+      }), BACKUP_TIMEOUT);
+      if (!r.ok) { console.log('partner', p.name, model, r.status); continue; }
+      const out = use(textOf(await r.json()), p.name + '/' + model);
+      if (out) return out;
+    } catch (e) { console.log('partner', p.name, model, String(e && e.message || e).slice(0, 200)); }
+  }
+    return null;
+  };
+  // the Cloudflare allowance is shared with the learners of the main site, so Groq goes first once its key is added
+  const first = await outside(BACKUPS[0]); if (first) return first;
   if (env.AI) for (const model of CF_MODELS) {
     try {
       const opt = { messages, max_tokens: max, temperature };
@@ -125,17 +143,7 @@ async function ask(env, messages, max, temperature, shape) {
       if (/4006|neuron|daily free|allocation|quota/i.test(m)) { quota = true; break; }   // the allowance is shared by all models
     }
   }
-  for (const p of BACKUPS) if (env[p.secret]) for (const model of p.models) {
-    try {
-      const r = await timeout(fetch(p.url, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env[p.secret] },
-        body: JSON.stringify({ model, messages, max_tokens: max, temperature }),
-      }), BACKUP_TIMEOUT);
-      if (!r.ok) { console.log('partner', p.name, model, r.status); continue; }
-      const out = use(textOf(await r.json()), p.name + '/' + model);
-      if (out) return out;
-    } catch (e) { console.log('partner', p.name, model, String(e && e.message || e).slice(0, 200)); }
-  }
+  for (const p of BACKUPS.slice(1)) { const out = await outside(p); if (out) return out; }
   return weak || { quota, failed: true };
 }
 
