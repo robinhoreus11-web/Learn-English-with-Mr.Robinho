@@ -3,7 +3,7 @@
 <h1>Which model corrects best?</h1><p>Each sentence goes to every model. "Needs" is what a good correction must contain; "none" means the sentence is right and must not be corrected. Uses the daily allowance.</p>
 <button id="go">Run</button> <b id="st"></b><div id="sum"></div><table id="t"></table>
 <script>
-const M=['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b','@cf/zai-org/glm-4.7-flash','@cf/qwen/qwen3-30b-a3b-fp8'];
+const M=['@cf/openai/gpt-oss-120b','@cf/openai/gpt-oss-20b','@cf/zai-org/glm-4.7-flash','auto (what learners get)'];
 const S=[['talk','Yesterday I go to the market with my brother',/went/i],['talk','She don\'t like coffee',/doesn't|does not/i],['talk','I am work in hotel since five years',/(have|'ve) (been working|worked).*for five/i],['hotel','How I can help you sir',/how can i/i],
 ['talk','I have 30 years old',/(am|'m) (30|thirty)/i],['talk','He explained me the problem',/explained the problem to me/i],['hotel','The breakfast it starts at seven',/^(?!.*breakfast it).*breakfast starts/i],['talk','I finished my work early today so I went for a walk.',null],['hotel','Of course, sir. Let me check that for you.',null],['hotel','عايز اقوله ان الاوضة هتبقى جاهزة بعد عشر دقايق',/room will be ready in ten/i]];
 const $=i=>document.getElementById(i),sh=m=>m.split('/').pop();

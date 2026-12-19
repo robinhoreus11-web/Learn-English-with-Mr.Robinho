@@ -8,8 +8,10 @@
   The instructions for the AI live here, so the page only sends the conversation.
 */
 // only these may be asked for by name, by the comparison page ai/brain-test.html
-const TRIALS = ['@cf/openai/gpt-oss-120b', '@cf/openai/gpt-oss-20b', '@cf/zai-org/glm-4.7-flash', '@cf/qwen/qwen3-30b-a3b-fp8'];
+const TRIALS = ['@cf/openai/gpt-oss-120b', '@cf/openai/gpt-oss-20b', '@cf/zai-org/glm-4.7-flash'];
 const CF_MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-20b'];
+// everyday conversation: as good at finding mistakes (10/10 on ai/brain-test.html, 19 Dec 2026), three times faster, half the allowance
+const CF_LIGHT = ['@cf/openai/gpt-oss-20b', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 // Outside providers: the first goes before Cloudflare, the others after it. Each one is used only if its secret exists in Cloudflare; to add another
 // OpenAI-compatible provider, add a line here.
 const BACKUPS = [
@@ -49,13 +51,13 @@ Rules:
 - First check the learner's LAST message carefully, word by word: verb tense, question word order, missing words, wrong words, prepositions, articles.
 - Put in "fix" only the single most important real mistake in the learner's LAST message (grammar, wrong word, or very unnatural phrasing). If it was fine, "fix" is null. Never invent a mistake.
 - If the learner's last message is in Arabic, "fix" must give the English way to say it in "better". Then continue the scene as if they had said it in English.
-- "better" is always English. "why" is always Egyptian Arabic, at most 15 words.
+- "better" is always English. "why" is always Egyptian Arabic, at most 12 words, in this pattern: نقول «right words» مش «wrong words»، عشان + one simple reason. No grammar terms unless you are sure of them.
 - If they ask about something dangerous or are in serious distress, answer kindly and suggest real help.
 Answer with one JSON object and nothing else:
 {"fix":null,"reply":"what you say"}
 or
 {"fix":{"said":"the learner's wrong phrase","better":"the full corrected English sentence","why":"السبب بالعامية المصرية"},"reply":"what you say"}
-Example: the learner says "where you go yesterday" → {"fix":{"said":"where you go yesterday","better":"Where did you go yesterday?","why":"في سؤال الماضي بنستخدم did قبل الفاعل."},"reply":"..."}`;
+Example: the learner says "where you go yesterday" → {"fix":{"said":"where you go yesterday","better":"Where did you go yesterday?","why":"نقول «did you go» مش «you go»، عشان ده سؤال عن إمبارح."},"reply":"..."}`;
 
 const ASSIST = `You are "Mr. Robinho AI", a smart, honest personal assistant. The user is Egyptian, works in a hotel in Oman, and runs a free English-learning website. Answer in the language the user writes in (simple Egyptian Arabic for Arabic). Lead with the answer, be practical and concise, and use short lists only when they help. When asked for a text in English (email, message, notice), write it ready to send. You cannot browse the internet, so for news, prices and anything that changes, say that you may be out of date. If you are not sure, say so.`;
 
@@ -158,11 +160,11 @@ export async function partner(raw, env, secsToReset) {
   if (env.PARTNER_CODE && b.code !== env.PARTNER_CODE) return { status: 401, body: { error: 'code' } };
   const mode = b.mode === 'assist' || SCENES[b.mode] ? b.mode : 'talk';
   const cap = mode === 'assist' ? 6000 : 1500;
-  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-MAX_MSGS)
+  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(b.task === 'report' || mode === 'assist' ? -MAX_MSGS : -12)
     .filter(m => m && typeof m.text === 'string' && m.text.trim())
     .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.trim().slice(0, cap) }));
 
-  let messages, max, temp, shape, arabic = false;
+  let messages, max, temp, shape, arabic = false, light = false;
   const plain = t => (t ? { text: t } : null);
   if (b.task === 'translate') {
     const text = S(b.text, 3000); if (!text) return { status: 400, body: { error: 'bad' } };
@@ -183,12 +185,13 @@ export async function partner(raw, env, secsToReset) {
       else if (last.role === 'user') last.content = 'The learner said: ' + JSON.stringify(last.content) + '\n(Check this sentence for a mistake first, then reply in your role. JSON only.)';
       if (msgs[0].role === 'assistant') msgs.unshift({ role: 'user', content: '(' + OPENING[mode] + ')' });
     }
+    light = mode !== 'assist' && !arabic;   // a learner who writes Arabic needs the stronger model
     const sys = mode === 'assist' ? ASSIST : talkPrompt(mode, b.level);
     messages = [{ role: 'system', content: sys }, ...msgs]; max = mode === 'assist' ? 3000 : 900; temp = mode === 'assist' ? 0.5 : 0.7;
     shape = mode === 'assist' ? plain : t => { const o = shapeTalk(t); if (o && arabic) { if (o.fix) o.fix.said = ''; else o.weak = true; } return o; };
   }
   const trial = TRIALS.includes(b.model) ? b.model : null;
-  const r = await ask(env, messages, max, temp, shape, trial ? [trial] : CF_MODELS, !!trial);
+  const r = await ask(env, messages, max, temp, shape, trial ? [trial] : light ? CF_LIGHT : CF_MODELS, !!trial);
   if (r.failed) return r.quota ? { status: 429, body: { error: 'quota', retry: secsToReset() } } : { status: 502, body: { error: 'busy' } };
   return { status: 200, body: r };
 }
