@@ -2,18 +2,19 @@
 <style>body{font:16px/1.6 system-ui;margin:16px;background:#0d1f22;color:#f3ece0}button,select{font:inherit;padding:10px 14px;margin:4px 0;max-width:100%}p.r{direction:ltr;text-align:left;border-bottom:1px solid #2a4a50;margin:0;padding:8px 0}.bad{color:#f0776c}.ok{color:#6fcf97}</style>
 <h1>المخ على الموبايل نفسه</h1><p>بينزّل الموديل مرة واحدة ويشتغل من غير سيرفر. استخدم الواي فاي.</p>
 <select id="m" aria-label="الموديل"><option value="unsloth/Qwen3.5-0.8B-GGUF|Qwen3.5-0.8B-Q4_0.gguf">Qwen3.5 0.8B · 507 MB</option><option value="LiquidAI/LFM2.5-1.2B-Instruct-GGUF|LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf">LFM2.5 1.2B · 696 MB</option><option value="unsloth/Qwen3.5-2B-GGUF|Qwen3.5-2B-Q4_0.gguf">Qwen3.5 2B · 1.2 GB</option></select><br>
-<button id="go">نزّل واختبر</button><p id="st" role="status"></p><div id="out" dir="ltr"></div>
+<p id="last"></p><button id="go">نزّل واختبر</button><p id="st" role="status"></p><div id="out" dir="ltr"></div>
 <script type="module">
 import { Wllama } from './local/wllama.js';
-const $=i=>document.getElementById(i),st=t=>$('st').textContent=t;
+const $=i=>document.getElementById(i),mem=v=>{try{if(v===undefined)return localStorage.getItem('rb-offline-test');localStorage.setItem('rb-offline-test',v)}catch(e){return null}},st=t=>{$('st').textContent=t;mem(t)};
+if(mem()&&!/خلص|ما اشتغلش/.test(mem()))$('last').textContent='المرة اللي فاتت الصفحة قفلت وهي عند: '+mem();
 const S=[['Yesterday I go to the market with my brother',/went/i],["She don't like coffee",/doesn't|does not/i],['I am work in hotel since five years',/(have|'ve) (been working|worked).*for five/i],['How I can help you sir',/how can i/i],['I have 30 years old',/(am|'m) (30|thirty)/i],['He explained me the problem',/explained the problem to me/i],['The breakfast it starts at seven',/^(?!.*breakfast it).*breakfast starts/i],['I finished my work early today so I went for a walk.',null],['Of course, sir. Let me check that for you.',null],['Can you tell me where is the bank',/where the bank is/i]];
 const bare=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
-const FIX=[{role:'system',content:'You correct the grammar of English sentences spoken by a learner. Return only the corrected sentence. If the sentence is already correct, return it unchanged. Ignore punctuation.'},{role:'user',content:'where you go last week'},{role:'assistant',content:'Where did you go last week?'},{role:'user',content:'I am very happy today'},{role:'assistant',content:'I am very happy today.'}];
+const FIX=[{role:'system',content:'You correct the grammar of English sentences spoken by a learner. Return only the corrected sentence. If the sentence is already correct, return it unchanged. Ignore punctuation.'},{role:'user',content:'where you go last week'},{role:'assistant',content:'Where did you go last week?'},...[['my sister has 12 years','My sister is 12 years old.'],['I am live here since two years','I have lived here for two years.'],['she explained me the lesson','She explained the lesson to me.'],['do you know where is my key','Do you know where my key is?'],['the manager he is busy','The manager is busy.']].flatMap(([a,b])=>[{role:'user',content:a},{role:'assistant',content:b}]),{role:'user',content:'I am very happy today'},{role:'assistant',content:'I am very happy today.'}];
 let w;
 const chat=async(messages,max,temp)=>{const r=await w.createChatCompletion({messages,max_tokens:max,temperature:temp,chat_template_kwargs:{enable_thinking:false}});return String(r.choices[0].message.content||'').replace(/<think>[\s\S]*?<\/think>/g,'').trim()};
 $('go').onclick=async()=>{$('go').disabled=true;$('out').textContent='';const[repo,file]=$('m').value.split('|');
  try{if(w)await w.exit();w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});const t=Date.now();
-  const opt={n_ctx:1536},pc=({loaded,total})=>st('بينزّل… '+Math.round(loaded/total*100)+'%');
+  const opt={n_ctx:1024},pc=({loaded,total})=>st('بينزّل… '+Math.round(loaded/total*100)+'%');
   try{await w.loadModelFromHF({repo,file},{...opt,progressCallback:pc})}
   catch(e){if(!/space|quota/i.test(String(e&&e.message||e)))throw e;   // no room to keep it: run from memory this time
    try{await w.modelManager.clear()}catch(_){}
@@ -22,7 +23,7 @@ $('go').onclick=async()=>{$('go').disabled=true;$('out').textContent='';const[re
    await w.exit().catch(()=>{});w=new Wllama({default:new URL('./local/wasm/wllama.wasm',location.href).href});await w.loadModel([new Blob(parts)],opt)}
 st('اشتغل بعد '+Math.round((Date.now()-t)/1000)+' ثانية. بيختبر…');
   let ok=0,msF=0,msR=0;for(const[i,[s,need]]of S.entries()){let t=Date.now();const f=(await chat([...FIX,{role:'user',content:s}],60,0)).split('\n')[0];msF+=Date.now()-t;t=Date.now();
-   const a=await chat([{role:'system',content:'You are a friendly English speaking partner. Answer in 1 or 2 short simple sentences and end with one easy question.'},{role:'user',content:s}],70,.5);msR+=Date.now()-t;
+   const a=await chat([{role:'system',content:'You are a friendly English speaking partner. Answer in 1 or 2 short simple sentences and end with one easy question. No emoji.'},{role:'user',content:s}],70,.5);msR+=Date.now()-t;
    const good=need?need.test(f):bare(f)===bare(s);ok+=good;const p=document.createElement('p');p.className='r '+(good?'ok':'bad');p.textContent=s+'  →  '+f+'  |  '+a;$('out').append(p);st((i+1)+'/'+S.length)}
   st('خلص: التصحيح '+ok+' من '+S.length+' · وقت التصحيح '+(msF/S.length/1000).toFixed(1)+' ث · وقت الرد '+(msR/S.length/1000).toFixed(1)+' ث · WebGPU: '+(navigator.gpu?'موجود':'لأ'));
  }catch(e){st('ما اشتغلش: '+String(e&&e.message||e).slice(0,200))}$('go').disabled=false};
