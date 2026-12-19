@@ -798,6 +798,7 @@ function bnLesson(L,code){const b=BN_C.L[code];const AR=/[؀-ۿ]/;const x={...L}
 const DATA=window.RB_DATA,PLACE=window.RB_PLACE;
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const AI_PROXY='';
+const AI_SITE='https://robinho-ai.robinhoreus11.workers.dev';   // hearing (/stt) and answers (/partner); AI_PROXY stays empty: no server voice here
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1104,7 +1105,16 @@ function kara(el,f){if(!el)return;if(!el._ws&&el.querySelector('[data-rb-cut]'))
 let ws=el._ws;if(!ws){ws=[...el.querySelectorAll('.wd')];const L=ws.map(w=>w.textContent.length+(/[.,!?;:]$/.test(w.textContent)?3:0)+1);const tot=L.reduce((a,b)=>a+b,0)||1;let c=0;el._cut=L.map(l=>(c+=l)/tot);el._ws=ws}
  const cut=el._cut;let k=cut.findIndex(c=>c>f+1e-6);if(k<0)k=ws.length;for(let i=0;i<ws.length;i++){ws[i].classList.toggle('said',i<k);ws[i].classList.toggle('now',i===k&&f<1)}}
 /* ---------- AI (through the site's own proxy; no key in the page) ---------- */
-async function ai(){throw new Error(pick('التصحيح الذكي المباشر مش متاح في النسخة المفتوحة.','Live AI feedback is not available in this open edition.'))}
+const AI_SHARE=30;
+function aiShare(add){let o={};try{o=JSON.parse(localStorage.getItem('rb-ai-v1'))||{}}catch{}const d=new Date(),day=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);
+ if(!o.used||o.used.d!==day)o.used={d:day,n:0};if(add){o.used.n++;o.chats=o.chats||[];try{localStorage.setItem('rb-ai-v1',JSON.stringify(o))}catch{}}return o.set&&o.set.owner?0:o.used.n}
+async function ai(contents){
+ if(aiShare()>=AI_SHARE)throw new Error(pick('خلصت ردود الذكاء الاصطناعي بتاعتك النهارده. كمّل تدريب، والردود بترجع بكرة.','You have used today\'s AI answers. Keep practising; they come back tomorrow.','আজকের AI উত্তর শেষ। অনুশীলন চালিয়ে যান, কাল আবার পাবেন।'));
+ const messages=contents.map(c=>({role:c.role==='model'?'ai':'me',text:(c.parts||[]).map(x=>x.text||'').join('\n')})).filter(m=>m.text.trim());
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),60000);let q=null;
+ try{q=await fetch(AI_SITE+'/partner',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'site',lang:LLN(),messages})})}catch(e){}finally{clearTimeout(tm)}
+ if(q&&q.ok){const j=await q.json();if(j.text){aiShare(true);return j.text}}
+ throw new Error(q&&q.status===429?pick('الرصيد المجاني للذكاء الاصطناعي خلص دلوقتي. جرّب بعد شوية.','The free AI allowance is used up for now. Try again later.','বিনামূল্যের AI সীমা এখন শেষ। পরে চেষ্টা করুন।'):pick('الذكاء الاصطناعي ما ردّش. جرّب تاني.','The AI did not answer. Try again.','AI উত্তর দেয়নি। আবার চেষ্টা করুন।'))}
 /* recording, recognition and word matching live in voice.js */
 
 /* ---------- tiny markdown (escaped first) ---------- */
@@ -1169,7 +1179,7 @@ async function render(){
    const sourceHash=location.hash;S.route=h;const [r,...a]=h.split('/');const main=$('#main');
    stopSpeech();saveUserCache();shell();scrollTo(0,0);
    main.setAttribute('aria-busy','true');
-   const unsupported=new Set(['auth','community','events','call','ch','member','verify','cert','teams','join','newpass','tutor','talk']);
+   const unsupported=new Set(['auth','community','events','ch','member','verify','cert','teams','join','newpass']);
    try{const fn=unsupported.has(r)?(['auth','newpass'].includes(r)?V.home:V.openUnavailable):(V[r||'home']||V.home);await fn(...a);if(location.hash===sourceHash){freeDecorate(r,a);if(r==='read'||r==='episode')window.rbStorySound?.view()}}
    catch(e){if(location.hash===sourceHash){console.error(e);set('<div class="card err" role="alert">'+esc(pick('الصفحة ما حمّلتش. ارجع للمكتبة وحاول تاني.','This page could not load. Return to the library and try again.'))+'</div>')}}
    finally{main.removeAttribute('aria-busy')}
@@ -1286,7 +1296,7 @@ V.lesson=(code)=>{const L=contentFor(code);const meta=BYCODE.get(code);
    </div>`}}
  if(k==='task'){const tk=L.task;body=`<p><b>${esc(pick(tk.ar,tk.en))}</b></p><p class="en mut sm">${esc(tk.en)}</p>
   ${tk.type==='speak'?`<button class="btn acc" data-mic>🎙️ ${t('record')}</button><p class="mut xs">${pick('سجّل صوتك واسمعه عشان تراجع نفسك.','Record and replay your answer for self-review.')} ${pick('الحد الأقصى','Maximum')}: <b dir="ltr">${Math.floor(taskRecordingLimit(L,code)/60)}:${String(taskRecordingLimit(L,code)%60).padStart(2,'0')}</b> · ${pick('التسجيل على جهازك فقط. اضغط إيقاف لما تخلص.','The recording stays on this device. Tap Stop when finished.')}</p><div id="taskReplay"></div>`:''}
-  <textarea class="inp en mt" id="taskTx" placeholder="${tk.type==='speak'?'…':'Write here…'}">${esc(P.text||'')}</textarea>${AI_PROXY?`<button class="btn pri mt" data-aifix>🤖 ${t('aiFix')}</button>`:''}<div id="aiout" class="mt">${P.fb?`<div class="ai">${esc(P.fb)}</div>`:''}</div>`}
+  <textarea class="inp en mt" id="taskTx" placeholder="${tk.type==='speak'?'…':'Write here…'}">${esc(P.text||'')}</textarea>${AI_SITE?`<button class="btn pri mt" data-aifix>🤖 ${t('aiFix')}</button>`:''}<div id="aiout" class="mt">${P.fb?`<div class="ai">${esc(P.fb)}</div>`:''}</div>`}
  const last=P.i>=steps.length-1;
  set(`<div style="max-width:760px;margin:0 auto"><div class="row"><a href="#path" class="sm">← ${t('path')}</a><span class="sp"></span>${meta?`<span class="pill lv lv-${meta.level}">${meta.level}</span><span class="en mut sm">${code}</span>`:`<span class="pill">${esc(L.level||'')}</span>`}</div>
  <h1 class="mt ${meta?'en':''}">${esc(meta?fixT(meta.en):pick(L.title,L.title_en))}</h1><div class="mut">${esc(meta?goalOf(meta):L.title_en)}</div>
@@ -1437,7 +1447,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,[d
    const good=Object.values(P.say).filter(x=>x.score>=60).length;const cnt=$('.sayit .cnt');if(cnt)cnt.textContent=good+'/'+sayItems(contentFor(P.code)).length;
    if(good>=2&&S.user&&!P.sayDone){P.sayDone=true;const p=await API.award('speaking','say:'+P.code);if(p)bump(p)}},{keep:true,auto:true,max:20,onState:st=>{el.textContent=st==='rec'?'⏹':st==='busy'?'…':'🎤'}})}
  if(d.gap!=null){const L=contentFor(S.player.code);const x=lessonExs(L,S.player.code)[d.gap];const v=$(`[data-gapin="${d.gap}"]`).value;if(!v.trim())return;S.player.ans[d.gap]=v;S.player.ok[d.gap]=x.a.some(a=>normAns(a)===normAns(v));const y=scrollY;V.lesson(S.player.code);scrollTo(0,y);return}
- if('mic' in d){const code=S.player.code;return micToggle(el,(_tx,wav)=>localReplay($('#taskReplay'),wav),{max:taskRecordingLimit(contentFor(code),code),localOnly:true})}
+ if('mic' in d){const code=S.player.code;return micToggle(el,(tx,wav)=>{localReplay($('#taskReplay'),wav);const n=$('#taskReplay [role=status]');if(tx){const bx=$('#taskTx');bx.value=(bx.value.trim()+' '+tx).trim();bx.dispatchEvent(new Event('input',{bubbles:true}));if(n)n.textContent=pick('كتبنا كلامك تحت. راجعه، وبعدين دوس تصحيح.','Your words are in the box below. Check them, then ask for a correction.','আপনার কথা নিচে লেখা হয়েছে। দেখে নিয়ে সংশোধন চান।')}},{max:taskRecordingLimit(contentFor(code),code)})}
  if('chatmic' in d){return micToggle(el,tx=>{const f=$('#cf');if(!tx||!f)return;f.m.value=tx;f.requestSubmit()},{auto:true,silence:2000,max:45})}
  if('aifix' in d){const L=contentFor(S.player.code);const tx=$('#taskTx').value.trim();S.player.text=tx;if(!tx)return;el.disabled=true;$('#aiout').innerHTML='<div class="mut">…</div>';
   const prompt=`You are an English teacher for an ${LLN()}-speaking learner at level ${taskLevel(L,S.player.code)}. Task: "${L.task.en}". Learner's answer:\n"""${tx}"""\nGive feedback in this format:\n1) Corrected version (English).\n2) The main mistakes, each with a very short explanation in ${LLN()}.\n3) One tip to sound more natural.\n4) A score out of 10.\nBe kind and concise.`;
@@ -1561,7 +1571,13 @@ function voxWav(pcm,sr){const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(
 const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
 const STT={off:false,until:0,last:null};
 /* recognition: free Whisper on the academy server first, Gemini as a backup; both write exactly what was said */
-async function transcribe(){STT.last=null;return ''}
+async function transcribe(blob){STT.last=null;if(!blob||Date.now()<STT.until)return '';const audio=await blobB64(blob);
+ for(let i=0;i<2;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  try{const q=await fetch(AI_SITE+'/stt',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({audio})});
+   if(q.ok){const j=await q.json();if(typeof j.text==='string'){STT.last=j;return cleanHeard(j.text)}return ''}
+   if(q.status===429){let w=120;try{const j=await q.json();if(+j.retry>0)w=Math.min(+j.retry,21600)}catch{}STT.until=Date.now()+w*1000;return ''}
+   if(q.status<500)return ''}catch(e){}finally{clearTimeout(tm)}}
+ return ''}   // '' = the learner replays the recording himself, as before
 // Whisper sometimes "hears" a stock phrase in near-silence; drop those
 const cleanHeard=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return /^(thank you\.?|thanks for watching!?|you\.?|bye\.?|\[.*\]|\(.*\))$/i.test(t)?'':t};
 
@@ -1572,7 +1588,7 @@ function localReplay(box,wav,onDone){
  if(!box?.isConnected||!wav)return;
  const old=box.querySelector('[data-playme]')?.dataset.playme;if(old?.startsWith('blob:'))URL.revokeObjectURL(old);
  const u=URL.createObjectURL(wav);
- box.innerHTML=`<p role="status">${pick('التسجيل موجود على الجهاز ده فقط. اسمعه وقارن بالنموذج؛ التصحيح التلقائي مش متاح هنا.','Your recording stays on this device. Listen and compare; automatic scoring is not available here.')}</p><button type="button" class="btn" data-playme="${esc(u)}">▶ ${pick('اسمع تسجيلك','Play your recording')}</button>`;
+ box.innerHTML=`<p role="status">${pick('ما قدرناش نكتب كلامك المرة دي. اسمع تسجيلك وقارنه بالنموذج.','We could not write down your words this time. Listen to your recording and compare it with the model.')}</p><button type="button" class="btn" data-playme="${esc(u)}">▶ ${pick('اسمع تسجيلك','Play your recording')}</button>`;
  if(onDone){const done=document.createElement('button');done.type='button';done.className='btn ghost';done.textContent=pick('تم التدريب','Mark practice done');done.onclick=()=>{onDone();done.disabled=true};box.append(done)}
  addEventListener('hashchange',()=>URL.revokeObjectURL(u),{once:true});
 }
@@ -2053,8 +2069,14 @@ async function msRun(s,mode){if(S.msRun&&!S.msRun.stop&&S.msRun.active)return;co
   else await say(b.x);
   if(!current())break;
   if(b.t!=='q'){if(mini)await msShortDelay(run,250);else await new Promise(r=>setTimeout(r,250));continue}
-  if(mode==='speak')msLine('me',`<span class="who">🎤</span><span class="tx mut">${pick('جاوب بصوتك وبعدين قارن بالإجابة. مفيش تقييم آلي.','Answer aloud, then compare. There is no automatic score.')}</span>`);
-  const delay=mode==='speak'?5000:2200;if(mini)await msShortDelay(run,delay,true);else await new Promise(r=>setTimeout(r,delay));if(!current())break;
+  if(mode==='speak')msLine('me',`<span class="who">🎤</span><span class="tx mut">${pick('جاوب بصوتك دلوقتي… بنسمعك.','Answer aloud now… we are listening.')}</span>`);
+  let heard=false;if(mode==='speak'&&Date.now()>=STT.until&&!run.noMic){const row=$('#msLog')?.lastElementChild;try{
+    const rr=await voxStart({auto:true,max:15,silence:1200,wait:5000,active:current});const iv=setInterval(()=>{if(!current())rr.stop('route')},200);const rs=await rr.done;clearInterval(iv);if(!current())break;
+    const vc=rs.started?voxClean(rs.pcm,rs.sr):null,said=vc&&vc.speechMs>250?await transcribe(voxWav(vc.pcm,vc.sr)):'';if(!current())break;heard=true;
+    if(row){const good=said&&(pronCompare(b.a,said).score>=50||spokenWords(said).filter(w=>w.length>3).some(w=>spokenWords(b.a).includes(w)));
+     row.innerHTML=`<span class="who">🎤</span><span class="en tx">${said?esc(said)+(good?' ✓':''):'<span class="mut">'+pick('ما سمعناش إجابتك. اسمع النموذج وقولها.','We did not hear an answer. Listen to the model and say it.','উত্তর শোনা যায়নি। নমুনা শুনে বলুন।')+'</span>'}</span>`}}
+   catch(e){run.noMic=true}}
+  const delay=heard?300:mode==='speak'?5000:2200;if(mini)await msShortDelay(run,delay,!heard);else await new Promise(r=>setTimeout(r,delay));if(!current())break;
   const answer=msLine('an',`<span class="who">💬</span><span class="en tx">${mini?wrapWords(b.a):esc(b.a)}</span>`);
   if(mini){if(!await msShortSpeak(s,b.a,run,answer?.querySelector('.tx')))break;await msShortDelay(run,300)}
   else{await say(b.a);await new Promise(r=>setTimeout(r,300))}}
@@ -2505,7 +2527,7 @@ V.tsub=async(sid,tab)=>{const [T,s]=tpSub(sid);if(!T)return go('topics');tab=tab
   <div class="vgrid">${[...s.videos].sort((a,b)=>a.lv.localeCompare(b.lv)||a.dur-b.dur).map(v=>`<a class="vcard" href="#tvid/${sid}/${v.id}"><div class="vthumb" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')"><span class="vdur en">${vidDur(v.dur)}</span>${seen[v.id]?'<span class="vdone">✓</span>':''}</div>
    <div class="vmeta"><div class="row" style="gap:6px"><span class="pill lv lv-${esc(v.lv)}">${esc(v.lv)}</span><span class="xs mut">${v.ex.length} ${pick('تعبير','expressions','অভিব্যক্তি')}</span></div><b class="en vt">${esc(v.title)}</b><span class="xs mut en">${esc(v.ch)}</span></div></a>`).join('')}</div>`}
  else if(tab==='story'){const st=MS.find(x=>x.id===s.story);body=st?`<div class="card"><b class="en">${esc(st.title)}</b><p class="sm">${esc(pick(st.ar,st.title,st.bn))}</p><p class="xs mut">${pick('قصة قصيرة، وبعد كل جملة سؤال سهل جاوب عليه بصوتك بسرعة.','A short story with quick easy questions: answer out loud, fast.','ছোট গল্প, দ্রুত উত্তর দিন।')}</p><a class="btn pri" href="#ms/${st.id}" data-tpdone="${sid}:story">▶ ${pick('ابدأ القصة','Start the story','গল্প শুরু')}</a></div>`:''}
- else if(tab==='talk'){body=`<div class="card"><p>${pick('اسمع السؤال، جاوب بصوتك، وبعدين اسمع تسجيلك. المحادثة الآلية مش متاحة في النسخة المجانية.','Listen to the prompt, record your answer, then replay it. Automated conversation is unavailable in this edition.')}</p><p class="en">${esc(s.task)}</p><div class="row"><button class="btn" data-say="${esc(s.task)}">🔊 ${pick('اسمع السؤال','Listen to the prompt')}</button><button class="btn pri mic" data-tpsay="${sid}" data-tpmode="talk">🎤 ${pick('سجّل ردك','Record your answer')}</button><div class="tpsayout mt"></div></div></div>`}
+ else if(tab==='talk'){body=`<div class="card"><p>${pick('اسمع السؤال، جاوب بصوتك، وبعدين اسمع تسجيلك. لو عايز محادثة كاملة، افتح حصة المحادثة.','Listen to the prompt, record your answer, then replay it. For a full conversation, open the conversation lesson.')}</p><p class="en">${esc(s.task)}</p><div class="row"><button class="btn" data-say="${esc(s.task)}">🔊 ${pick('اسمع السؤال','Listen to the prompt')}</button><button class="btn pri mic" data-tpsay="${sid}" data-tpmode="talk">🎤 ${pick('سجّل ردك','Record your answer')}</button><div class="tpsayout mt"></div></div></div>`}
  else if(tab==='say'){body=`<div class="card say-it"><div class="row" style="flex-wrap:nowrap;gap:8px"><button class="ib" data-say="${esc(s.task)}">🔊</button><b class="en">${esc(s.task)}</b></div>
   <p class="xs mut mt">${pick('اتكلم 60 ثانية وحاول تستخدم 3 تعبيرات من الموضوع. اسمع تسجيلك وقارنه بالأمثلة.','Speak for 60 seconds, use at least 3 expressions, then listen back to your recording.','৬০ সেকেন্ড বলুন, অন্তত ৩টি অভিব্যক্তি ব্যবহার করুন।')}</p>
   <button class="btn pri mic" data-tpsay="${sid}">🎤 ${pick('اتكلم','Speak','বলুন')}</button><div class="tpsayout mt"></div></div>`}
@@ -3696,7 +3718,7 @@ function freeDecorate(r,a){
  const topic=r==='topic'?a[0]:r==='tsub'?tpSub(a[0])[0]?.id:null;
  const art=(topic&&shelfCover('topic',topic))||(thumbs[r]&&freeAsset(thumbs[r])), h=m.querySelector('h1');
  if(art&&h&&!(r==='read'&&a[0])&&!m.querySelector('.free-section-art'))h.insertAdjacentHTML('beforebegin',`<div class="free-section-art" aria-hidden="true"><img src="${art}" alt="" onerror="this.parentElement.remove()"></div>`);
- m.querySelectorAll('a[href="#talk"],a[href^="#call"],a[href="#events"],a[href="#tutor"],a[href^="#teams"],a[href^="#community"],[data-wshare],[data-wcheck],[data-wmic]').forEach(el=>el.remove());
+ m.querySelectorAll('a[href="#events"],a[href^="#teams"],a[href^="#community"],[data-wshare]').forEach(el=>el.remove());
  if(r==='write'&&m.querySelector('#wtx')&&!m.querySelector('.free-writing-note'))m.querySelector('#wtx').insertAdjacentHTML('beforebegin',`<p class="free-writing-note muted">${pick('استخدم الكلمات اللي فوق في قصة قصيرة. تقدر تحفظ النص على الجهاز ده.','Use the words above in a short story and save it on this device.')}</p>`);
  for(const el of document.querySelectorAll('#tabs a[href="#me"],#bnav a[href="#me"]')){const icon=el.querySelector('i');el.replaceChildren(...(icon?[icon]:[]),pick('تقدّمي','My progress'))}
 }
@@ -3770,16 +3792,16 @@ V.library=async()=>{
  title?.insertAdjacentHTML('afterend',`<p class="store-intro">${pick('اسحب يمين وشمال عشان تتصفّح الأقسام، واضغط على أي كارت عشان تعاينه. المحتوى مجاني والتقدّم محفوظ على الجهاز ده.','Swipe each shelf to explore, then tap any card to preview it. Content is free, and progress stays on this device.')}</p>`);
  const start=freeLearning.map(([r,art,ar,en,sub,other])=>({href:'#'+r,img:freeAsset(art),title:pick(ar,en),desc:pick(sub,other)}));
  (m.querySelector('.lhero')||title)?.insertAdjacentHTML('afterend',shRow('',pick('ابدأ من هنا','Start here'),'',start));
- m.querySelectorAll('a[href="#talk"],a[href^="#call"],a[href="#events"],a[href="#tutor"],a[href^="#teams"],a[href^="#community"]').forEach(x=>x.remove());
+ m.querySelectorAll('a[href="#events"],a[href^="#teams"],a[href^="#community"]').forEach(x=>x.remove());
  m.querySelectorAll('.shrow').forEach(s=>{const h=s.querySelector('h2');if(h&&/كورسات ومحاضرات|Courses & live classes/.test(h.textContent))h.textContent=pick('كورسات إضافية','Extra courses')});
  railArrows(m);
 };
 V.openUnavailable=()=>set(`<section class="card"><h1>${pick('النسخة المفتوحة للتعلّم','Open learning edition')}</h1><p>${pick('المجتمع والمكالمات والميزات اللي تحتاج حساب مش مربوطة بالنسخة دي. الدروس والقصص والفيديوهات والتمارين تقدر تستخدمها مباشرة.','Account-based community, calls and similar features are not connected to this edition. Lessons, stories, videos and exercises are open.')}</p><a class="btn pri" href="#library">${pick('افتح المكتبة الحرة','Open the library')}</a></section>`);
 V.me=()=>set(`<section class="card"><h1>${pick('تقدّمي على الجهاز ده','My progress on this device')}</h1><p>${pick('مش محتاج حساب. اختار المستوى المناسب ليك. لو مسحت بيانات المتصفح، تقدّمك المحلي هيتشال.','No account is needed. Choose your level. Clearing browser data removes local progress.')}</p><p>${pick('دروس مكتملة','Completed lessons')}: <b>${doneCount()}</b></p><div class="seg">${LEVELS.map(l=>`<button class="${l===startLevel()?'on':''}" data-free-level="${l}">${l}</button>`).join('')}</div><div class="row mt"><a class="btn pri" href="#path">${pick('افتح مساري','Open my path')}</a><a class="btn" href="#words">${pick('كلماتي المحفوظة','My saved words')}</a></div></section>`);
-V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('في Mr. Robinho AI: تسجيل صوتك وكلامك بيتبعتوا عن طريق Cloudflare لخدمات ذكاء اصطناعي (Cloudflare وGroq) عشان تسمعك وترد عليك، والمحادثة بتتحفظ على جهازك بس. ما تقولش فيها كلمات سر ولا بيانات شخصية ليك أو لحد غيرك.','In Mr. Robinho AI, your recording and your words are sent through Cloudflare to AI services (Cloudflare and Groq) so that it can hear you and answer. The conversation is kept on your device only. Do not share passwords or personal details, yours or anyone else\'s.')}</p><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند طلب التصحيح في «يومي بالإنجليزي» أو تشغيل التصحيح التلقائي، يُرسل النص الحالي لخدمة التصحيح عبر Cloudflare. تسجيل التدريب من الصفحة بيبقى على جهازك. لو اخترت تسجّل باختصار الآيفون المربوط بالموقع، بيتنقل التسجيل مؤقتًا عن طريق Cloudflare عشان تسمعه على الصفحة. الفيديوهات والبودكاست الخارجية بتيجي من أصحابها مباشرة، وكل مزوّد بيطبّق سياسته. بنعدّ الزيارات وأكتر حاجة بتتسمع برقم عشوائي للجهاز، من غير أسماء ولا إيميلات ولا عناوين IP.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. If you request or enable automatic My Day feedback, the current text is sent to the feedback service through Cloudflare. Practice recorded on the page stays on your device. If you choose the linked iPhone shortcut, Cloudflare briefly relays its audio to the page for playback. External videos and podcasts come straight from their providers and follow the providers’ policies. We count visits and what is listened to with a random number for this device, without names, e-mails or IP addresses.')}</p></section>`);
+V.privacy=()=>set(`<section class="card"><h1>${pick('الخصوصية','Privacy')}</h1><p>${pick('في Mr. Robinho AI وفي تمارين الكلام والكتابة اللي فيها تصحيح أو رد: تسجيل صوتك وكلامك بيتبعتوا عن طريق Cloudflare لخدمات ذكاء اصطناعي (Cloudflare وGroq) عشان تسمعك وترد عليك، والمحادثة بتتحفظ على جهازك بس. ما تقولش فيها كلمات سر ولا بيانات شخصية ليك أو لحد غيرك.','In Mr. Robinho AI, and in speaking and writing exercises that answer or correct you, your recording and your words are sent through Cloudflare to AI services (Cloudflare and Groq) so that it can hear you and answer. The conversation is kept on your device only. Do not share passwords or personal details, yours or anyone else\'s.')}</p><p>${pick('لا يوجد تسجيل ولا دفع. المنصة تحفظ المستوى والتقدّم والكلمات في متصفحك، ولا تزامنها بين الأجهزة. عند طلب التصحيح في «يومي بالإنجليزي» أو تشغيل التصحيح التلقائي، يُرسل النص الحالي لخدمة التصحيح عبر Cloudflare. مش بنحفظ تسجيلات صوتك على السيرفر. لو اخترت تسجّل باختصار الآيفون المربوط بالموقع، بيتنقل التسجيل مؤقتًا عن طريق Cloudflare عشان تسمعه على الصفحة. الفيديوهات والبودكاست الخارجية بتيجي من أصحابها مباشرة، وكل مزوّد بيطبّق سياسته. بنعدّ الزيارات وأكتر حاجة بتتسمع برقم عشوائي للجهاز، من غير أسماء ولا إيميلات ولا عناوين IP.','There is no sign-up or payment. Level, progress and saved words stay in this browser and do not sync. If you request or enable automatic My Day feedback, the current text is sent to the feedback service through Cloudflare. We do not keep your voice recordings on our server. If you choose the linked iPhone shortcut, Cloudflare briefly relays its audio to the page for playback. External videos and podcasts come straight from their providers and follow the providers’ policies. We count visits and what is listened to with a random number for this device, without names, e-mails or IP addresses.')}</p></section>`);
 const rbTutor=small=>LANG==='ar'?`<a class="btn big rb-tutor" href="ai/">🎙️ اتكلم مع Mr. Robinho AI<small>${small}</small></a>`:'';
 const oldSpeak=V.speak;
-V.speak=async(kind,id)=>{if(!kind){await oldSpeak();$('#main h1')?.nextElementSibling?.replaceChildren(pick('اختار موقفًا واتدرّب على الجمل بصوتك أو بالكتابة. ده تدريب ذاتي، مش محادثة ذكاء اصطناعي.','Choose a situation and practise the phrases aloud or in writing. This is self-guided, not a live AI conversation.'));$('#main h1')?.nextElementSibling?.insertAdjacentHTML('afterend',rbTutor('عايز حد يرد عليك بجد؟ ابدأ محادثة بصوتك'));return}if(kind==='m')return oldSpeak(kind,id);
+V.speak=async(kind,id)=>{if(!kind){await oldSpeak();$('#main h1')?.nextElementSibling?.replaceChildren(pick('اختار موقفًا واتدرّب على الجمل بصوتك أو بالكتابة. الذكاء الاصطناعي بيلعب الدور التاني، وبيديك تقرير في الآخر.','Choose a situation and practise the phrases aloud or in writing. The AI plays the other person and gives you a report at the end.'));$('#main h1')?.nextElementSibling?.insertAdjacentHTML('afterend',rbTutor('عايز حد يرد عليك بجد؟ ابدأ محادثة بصوتك'));return}return oldSpeak(kind,id);
 const D=await needLib(),sp=rpSpec(D,kind,id);if(!sp)return go('speak');
 set(`<section class="card"><a href="#speak">${pick('مواقف المحادثة','Speaking situations')}</a><h1>${esc(sp.title)}</h1><p>${pick('موقف للتدريب الذاتي','Self-guided practice')}</p><p class="en">${esc(sp.goal||'')}</p><h2>${pick('اسمع وكرّر','Listen and repeat')}</h2>${(sp.phrases||[]).map(t=>`<p class="row"><button class="ib" data-say="${esc(t)}" aria-label="${pick('اسمع','Listen')}">🔊</button><span class="en">${esc(t)}</span></p>`).join('')}<label>${pick('جرّب تكتب ردّك','Write your response')}<textarea class="inp" id="fr-response" rows="4" dir="auto"></textarea></label><button class="btn pri mt" data-free-practice>${pick('احفظ المحاولة على الجهاز','Save practice on this device')}</button><p id="fr-status" role="status"></p></section>`);
 $('#fr-response').value=ls.get('rb_free_speak:'+kind+':'+id,'');$('#fr-response').dataset.key=kind+':'+id;};
