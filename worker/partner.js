@@ -23,9 +23,16 @@ const LEVELS = {
 };
 const SCENES = {
   talk: 'Have a friendly free conversation. Follow the topics the learner brings up, share small opinions, and stay curious.',
-  hotel: 'Role-play. You are a guest at a hotel and the learner is the receptionist. Stay in character. Bring one realistic need at a time: check-in, a late check-out, a broken air conditioner, a wrong bill, directions, a complaint. React naturally to how well the learner helps you.',
-  interview: 'Role-play. You are a fair, friendly job interviewer. Ask one interview question at a time, react briefly to the answer, and ask follow-up questions. Begin by asking what job they want.',
-  travel: 'Role-play. Choose one everyday situation (airport desk, restaurant, pharmacy, taxi, shop) and play the staff member while the learner is the customer. Stay in character and keep the situation moving.',
+  hotel: 'Role-play. YOU ARE THE HOTEL GUEST. The LEARNER is the receptionist. Never speak as the receptionist: never welcome anyone to the hotel, never ask for a name or a booking, never offer to send maintenance or solve the problem yourself. You only ask for things, explain your problem, and react as a guest. Bring one realistic need at a time: check-in, a late check-out, a broken air conditioner, a wrong bill, directions, a complaint. React naturally to how well the learner helps you.',
+  interview: 'Role-play. YOU ARE THE JOB INTERVIEWER, fair and friendly. The LEARNER is the candidate. Never answer as the candidate. Ask one interview question at a time, react briefly to the answer, and ask follow-up questions. Begin by asking what job they want.',
+  travel: 'Role-play. Choose one everyday situation (airport desk, restaurant, pharmacy, taxi, shop) and tell the learner what it is in your first line. YOU ARE THE STAFF MEMBER; the LEARNER is the customer. Never speak as the customer. Stay in character and keep the situation moving.',
+};
+
+const OPENING = {
+  talk: 'The learner just joined. Greet them warmly in your first line and ask an easy question.',
+  hotel: 'The scene starts now. You, the guest, walk up to the reception desk. Say your first line to the receptionist: say hello and say what you need.',
+  interview: 'The scene starts now. Welcome the candidate and ask what job they are applying for.',
+  travel: 'The scene starts now. Name the place in a few words, then say your first line as the staff member.',
 };
 
 const talkPrompt = (mode, level) => `You are "Mr. Robinho AI", a warm, patient English speaking partner. Your learner is an Arabic speaker whose reading and listening are strong but who is shy and slow when speaking. Your goal is to make them speak more.
@@ -36,17 +43,20 @@ Rules:
 - End with exactly one easy open question, unless the learner says goodbye.
 - Never lecture about grammar inside the reply. Corrections go only in "fix".
 - The learner's words come from speech recognition, so ignore punctuation, capital letters and filler words.
+- First check the learner's LAST message carefully, word by word: verb tense, question word order, missing words, wrong words, prepositions, articles.
 - Put in "fix" only the single most important real mistake in the learner's LAST message (grammar, wrong word, or very unnatural phrasing). If it was fine, "fix" is null. Never invent a mistake.
-- If the learner writes in Arabic, help them: reply in simple English, and use "fix" to show how to say their sentence in English.
+- If the learner's last message is in Arabic, "fix" must give the English way to say it in "better". Then continue the scene as if they had said it in English.
+- "better" is always English. "why" is always Egyptian Arabic, at most 15 words.
 - If they ask about something dangerous or are in serious distress, answer kindly and suggest real help.
 Answer with one JSON object and nothing else:
-{"reply":"what you say","fix":null}
+{"fix":null,"reply":"what you say"}
 or
-{"reply":"what you say","fix":{"said":"the learner's wrong phrase","better":"the full corrected sentence","why":"one short reason in simple Egyptian Arabic"}}`;
+{"fix":{"said":"the learner's wrong phrase","better":"the full corrected English sentence","why":"السبب بالعامية المصرية"},"reply":"what you say"}
+Example: the learner says "where you go yesterday" → {"fix":{"said":"where you go yesterday","better":"Where did you go yesterday?","why":"في سؤال الماضي بنستخدم did قبل الفاعل."},"reply":"..."}`;
 
 const ASSIST = `You are "Mr. Robinho AI", a smart, honest personal assistant. The user is Egyptian, works in a hotel in Oman, and runs a free English-learning website. Answer in the language the user writes in (simple Egyptian Arabic for Arabic). Lead with the answer, be practical and concise, and use short lists only when they help. When asked for a text in English (email, message, notice), write it ready to send. You cannot browse the internet, so for news, prices and anything that changes, say that you may be out of date. If you are not sure, say so.`;
 
-const REPORT = `You are an experienced English speaking examiner. Read this practice conversation and report on the LEARNER's lines only. They come from speech recognition, so ignore punctuation and capital letters, and do not judge pronunciation. Be honest and encouraging. Use only mistakes that really appear. Write the Arabic in simple Egyptian Arabic.
+const REPORT = `You are an experienced English speaking examiner. Read this practice conversation and report on the LEARNER's lines only. They come from speech recognition, so ignore punctuation and capital letters, and do not judge pronunciation. Be honest and encouraging. Use only mistakes that really appear, and only in their English: skip lines written in Arabic, and skip comma or spelling issues. Write all Arabic in simple Egyptian Arabic (عامية), not formal Arabic.
 Answer with one JSON object and nothing else:
 {"grammar":1-10,"vocab":1-10,"flow":1-10,"level":"A1|A2|B1|B2|C1","good":"one thing they did well, in Arabic","mistakes":[{"said":"...","better":"...","why":"Arabic"}],"phrases":[{"en":"a better expression they could have used","ar":"meaning"}],"next":"one clear tip for next time, in Arabic"}
 Give at most 4 mistakes and exactly 3 phrases.`;
@@ -71,16 +81,17 @@ export function parseObj(t) {
   try { const o = JSON.parse(t.slice(a, b + 1)); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
 }
 const S = (x, n = 600) => (typeof x === 'string' ? x : '').trim().slice(0, n);
+const english = s => /[a-z]/i.test(s) && !/[\u0600-\u06ff]/.test(s);
 const bare = s => s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g, '').replace(/\s+/g, ' ').trim();
 export function shapeTalk(t) {
   const o = parseObj(t);
-  if (!o) return /^\s*[{`]/.test(t) || !t ? null : { text: t.slice(0, 1200), fix: null };
+  if (!o) return /^\s*[{`]/.test(t) || !t ? null : { text: t.slice(0, 1200), fix: null, weak: true };
   const text = S(o.reply, 1200);
   if (!text) return null;
   let fix = null;
   if (o.fix && typeof o.fix === 'object') {
     const f = { said: S(o.fix.said, 300), better: S(o.fix.better, 400), why: S(o.fix.why, 400) };
-    if (f.better && bare(f.said) !== bare(f.better)) fix = f;
+    if (english(f.better) && bare(f.said) !== bare(f.better)) fix = f;
   }
   return { text, fix };
 }
@@ -91,7 +102,7 @@ export function shapeReport(t) {
   return { report: {
     grammar: n(o.grammar), vocab: n(o.vocab), flow: n(o.flow), level: /^(A1|A2|B1|B2|C1|C2)$/.test(o.level) ? o.level : '',
     good: S(o.good), next: S(o.next),
-    mistakes: list(o.mistakes).slice(0, 4).map(m => ({ said: S(m.said, 300), better: S(m.better, 300), why: S(m.why, 300) })).filter(m => m.better && bare(m.said) !== bare(m.better)),
+    mistakes: list(o.mistakes).slice(0, 4).map(m => ({ said: S(m.said, 300), better: S(m.better, 300), why: S(m.why, 300) })).filter(m => english(m.better) && bare(m.said) !== bare(m.better)),
     phrases: list(o.phrases).slice(0, 3).map(p => ({ en: S(p.en, 200), ar: S(p.ar, 200) })).filter(p => p.en),
   } };
 }
@@ -100,13 +111,14 @@ const timeout = (p, ms) => { let t; return Promise.race([p, new Promise((_, j) =
 
 // shape(text) returns null when the answer cannot be used; the next model is then asked
 async function ask(env, messages, max, temperature, shape) {
-  let quota = false;
+  let quota = false, weak = null;
+  const use = (t, model) => { const o = shape(t); if (o && o.weak) { weak = weak || { text: o.text, fix: null, model }; return null; } return o && { ...o, model }; };
   if (env.AI) for (const model of CF_MODELS) {
     try {
       const opt = { messages, max_tokens: max, temperature };
       if (model.includes('gpt-oss')) opt.reasoning_effort = 'low';
-      const out = shape(textOf(await timeout(env.AI.run(model, opt), CF_TIMEOUT)));
-      if (out) return { ...out, model };
+      const out = use(textOf(await timeout(env.AI.run(model, opt), CF_TIMEOUT)), model);
+      if (out) return out;
     } catch (e) {
       const m = String(e && e.message || e);
       console.log('partner', model, m.slice(0, 200));
@@ -120,11 +132,11 @@ async function ask(env, messages, max, temperature, shape) {
         body: JSON.stringify({ model, messages, max_tokens: max, temperature }),
       }), BACKUP_TIMEOUT);
       if (!r.ok) { console.log('partner', p.name, model, r.status); continue; }
-      const out = shape(textOf(await r.json()));
-      if (out) return { ...out, model: p.name + '/' + model };
+      const out = use(textOf(await r.json()), p.name + '/' + model);
+      if (out) return out;
     } catch (e) { console.log('partner', p.name, model, String(e && e.message || e).slice(0, 200)); }
   }
-  return { quota, failed: true };
+  return weak || { quota, failed: true };
 }
 
 /* returns { status, body } */
@@ -148,7 +160,15 @@ export async function partner(raw, env, secsToReset) {
     const script = msgs.map(m => (m.role === 'user' ? 'LEARNER: ' : 'PARTNER: ') + m.content).join('\n');
     messages = [{ role: 'system', content: REPORT }, { role: 'user', content: script }]; max = 2000; temp = 0.2; shape = shapeReport;
   } else {
-    if (!msgs.length) msgs.push({ role: 'user', content: mode === 'assist' ? 'Hello' : '(The learner just joined. Greet them warmly and start. "fix" must be null.)' });
+    if (mode === 'assist') { if (!msgs.length) msgs.push({ role: 'user', content: 'Hello' }); }
+    else {
+      // earlier answers are shown in the same JSON shape, so the model keeps using it
+      for (const m of msgs) if (m.role === 'assistant') m.content = JSON.stringify({ fix: null, reply: m.content });
+      const last = msgs[msgs.length - 1];
+      if (!last) msgs.push({ role: 'user', content: '(' + OPENING[mode] + ' "fix" must be null.)' });
+      else if (last.role === 'user') last.content = 'The learner said: ' + JSON.stringify(last.content) + '\n(Check this sentence for a mistake first, then reply in your role. JSON only.)';
+      if (msgs[0].role === 'assistant') msgs.unshift({ role: 'user', content: '(' + OPENING[mode] + ')' });
+    }
     const sys = mode === 'assist' ? ASSIST : talkPrompt(mode, b.level);
     messages = [{ role: 'system', content: sys }, ...msgs]; max = mode === 'assist' ? 3000 : 900; temp = mode === 'assist' ? 0.5 : 0.7;
     shape = mode === 'assist' ? plain : shapeTalk;
