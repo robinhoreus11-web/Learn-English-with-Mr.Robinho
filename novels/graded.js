@@ -206,8 +206,7 @@ function renderOnlineMeanings(body,result,raw,query,anchor,epoch){
  const guessed=around.includes(query+' ones')?'adjective':words.some((w,i)=>w===query&&['a','an','the','another','this','that'].includes(words[i-1]))?'noun':'';
  const ordered=[...result.meanings].sort((a,b)=>Number(b.pos===guessed)-Number(a.pos===guessed));
  const distinct=ordered.filter((m,i)=>ordered.findIndex(x=>x.pos===m.pos)===i).slice(0,3);
- const main=make('div'), credit=make('a','Free Dictionary API','dict-source');
- credit.href='https://dictionaryapi.dev/';credit.target='_blank';credit.rel='noopener noreferrer';
+ const main=make('div'), credit=langEn(make('small','Source: Free Dictionary API','dict-source'));
  if(distinct.length>1){
   const label=make('label','معنى القاموس: '), choices=make('select');
   choices.className='dict-sense';
