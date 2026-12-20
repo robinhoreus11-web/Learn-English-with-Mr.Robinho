@@ -614,30 +614,62 @@ function previousGuided(){
  const value=g.rows.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean).join('\n');
  return value&&value!==g.applied?value:'';
 }
-function savedMarkup(today){
+function savedMarkup(today,open=false){
  const l=w(),old=Object.values(legacyDays),dates=Object.keys(state.entries).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse();
- return '<details class="ds-history"><summary>'+l.history+' <span>'+new Intl.NumberFormat(LOC()).format(dates.length)+' / 30</span></summary><div class="ds-dates">'+((dates.length||old.length)?dates.map(d=>'<button type="button" data-ds-day="'+d+'">'+esc(localDate(d))+(d===today?' · '+l.day:'')+'</button>').join('')+old.map(e=>'<button type="button" data-ds-day="legacy-'+e.slot+'">'+esc(legacyLabel(e))+'</button>').join(''):'<p>'+l.notYet+'</p>')+'</div></details>';
+ return '<details class="ds-history"'+(open?' open':'')+'><summary>'+l.history+' <span>'+new Intl.NumberFormat(LOC()).format(dates.length)+' / 30</span></summary><div class="ds-dates">'+((dates.length||old.length)?dates.map(d=>'<button type="button" data-ds-day="'+d+'">'+esc(localDate(d))+(d===today?' · '+l.day:'')+'</button>').join('')+old.map(e=>'<button type="button" data-ds-day="legacy-'+e.slot+'">'+esc(legacyLabel(e))+'</button>').join(''):'<p>'+l.notYet+'</p>')+'</div></details>';
 }
+const journalDesign={
+ ar:['يومك النهارده يبقى تدريب الكلام بكرة.','يومي','بروفة بكرة','مذكراتي','احكي عن يومك','أمثلة للتدريب','جرّب توصف يومك في جملتين، وبعد التصحيح اختار تعبيرًا للبروفة.','مكالمة شغل','موقف يومي','لغة الشرح','المذكرة اليومية','تحميل البروفة…','البروفة ما فتحتش. جرّب تعيد فتح القسم.'],
+ en:['Turn today’s journal into tomorrow’s speaking practice.','My day','Tomorrow’s rehearsal','My journal','Tell me about your day','Practice examples','Try describing your day in two sentences, then choose a phrase for rehearsal after feedback.','A call at work','An everyday moment','Explanation language','Daily journal','Loading rehearsal…','Could not open rehearsal. Try reopening the journal.'],
+ bn:['আজকের ডায়েরি হোক আগামীকালের বলার অনুশীলন।','আমার দিন','আগামীকালের অনুশীলন','আমার ডায়েরি','আপনার দিনের কথা বলুন','অনুশীলনের উদাহরণ','দুই বাক্যে আপনার দিনের কথা বলুন, তারপর সংশোধন দেখে অনুশীলনের জন্য একটি বাক্যাংশ বাছুন।','কাজের ফোনকল','দৈনন্দিন ঘটনা','ব্যাখ্যার ভাষা','দৈনিক ডায়েরি','অনুশীলন লোড হচ্ছে…','অনুশীলন খোলেনি। আবার ডায়েরি খুলে দেখুন।'],
+ hi:['आज की डायरी से कल बोलने का अभ्यास करें।','मेरा दिन','कल का अभ्यास','मेरी डायरी','अपने दिन के बारे में बताइए','अभ्यास के उदाहरण','दो वाक्यों में अपने दिन के बारे में बताइए, फिर सुधार देखकर अभ्यास के लिए एक वाक्यांश चुनिए।','काम की फ़ोन कॉल','रोज़मर्रा का एक पल','समझाने की भाषा','दैनिक डायरी','अभ्यास लोड हो रहा है…','अभ्यास नहीं खुला। डायरी दोबारा खोलें।']
+};
 function render(day=dateKey()){
  releaseRehearsal?.();releaseRehearsal=null;
  releaseMixedMic?.();releaseMixedMic=null;mountCurrentMixed=null;
  clearWork();pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);composing=false;
  const today=dateKey(), l=w(), past=day!==today, old=legacyDays[day];
  viewDay=day;
- const found=initial(day), number=new Intl.NumberFormat(LOC());
+ const found=initial(day), number=new Intl.NumberFormat(LOC()), ui=journalDesign[LANG]||journalDesign.en;
  const badge=(i)=>'<span class="ds-step" aria-hidden="true">'+number.format(i)+'</span>';
  const head=(i,key,id='')=>'<div class="ds-label">'+badge(i)+'<h2'+(id?' id="'+id+'"':'')+'>'+l[key]+'</h2></div>';
  const status='<span role="status" class="ds-status" id="ds-status"></span>';
- set('<article class="ds"><div class="ds-top"><a class="btn ghost" href="#library">'+l.back+'</a>'+savedMarkup(today)+'</div><header class="card ds-hero"><div class="ds-hero-copy"><div class="ds-date"><time datetime="'+day+'">'+esc(old?legacyLabel(old):localDate(day))+'</time>'+(past?'':'<span>'+l.day+'</span>')+'</div><h1>'+l.name+'</h1><p>'+l.lead+'</p></div><img src="rb-journal-cover.webp" class="ds-cover" alt="" width="1050" height="700"></header>'
-  +'<section class="card ds-panel" aria-labelledby="ds-title-src">'+head(1,'src','ds-title-src')
+ const tabs=['day','review','archive'];
+ const opts=[['ar','العربية'],['en','English'],['bn','বাংলা'],['hi','हिन्दी']].map(([code,label])=>'<option value="'+code+'"'+(LANG===code?' selected':'')+'>'+label+'</option>').join('');
+ set('<article class="ds ds-journal" dir="'+(LANG==='ar'?'rtl':'ltr')+'"><div class="ds-journal-top"><div class="ds-journal-logo" dir="ltr"><span aria-hidden="true">R</span><b>Mr. Robinho<small>MY ENGLISH JOURNAL</small></b></div><select id="ds-lang" aria-label="'+ui[9]+'">'+opts+'</select></div>'
+  +'<header class="card ds-hero"><div class="ds-hero-copy"><div class="ds-date"><time datetime="'+(old?.date||(past&&!old?day:today))+'">'+esc(old?legacyLabel(old):localDate(day))+'</time></div><h1>'+l.name+'</h1><p>'+ui[0]+'</p></div><img src="rb-journal-cover.webp" class="ds-cover" alt="" width="1050" height="700"></header>'
+  +'<details class="ds-examples"><summary>'+ui[5]+'</summary><p>'+ui[6]+'</p><small>'+ui[7]+'</small><p lang="en" dir="ltr">I called a guest about their room. I said I would check and call back.</p><small>'+ui[8]+'</small><p lang="en" dir="ltr">I missed the bus. I told my friend I was running late.</p></details>'
+  +'<nav class="ds-journal-tabs" aria-label="'+ui[10]+'">'+tabs.map((tab,i)=>'<button type="button" id="ds-tab-'+tab+'" aria-controls="ds-'+tab+'-pane" aria-pressed="'+String(i===0)+'">'+ui[i+1]+'</button>').join('')+'</nav>'
+  +'<div class="ds-journal-pane" id="ds-day-pane"><section class="card ds-panel" aria-labelledby="ds-title-src">'+(past?head(1,'src','ds-title-src'):'<h2 id="ds-title-src">'+ui[4]+'</h2>')
   +(past?'':guideMarkup())
   +'<textarea id="ds-source" dir="auto" aria-labelledby="ds-title-src"'+(past?' readonly':' aria-describedby="ds-hint" placeholder="'+esc(l.placeholder)+'"')+' rows="4"></textarea>'
   +(past?'':'<div class="ds-actions"><button class="btn pri ds-primary" type="button" id="ds-go">'+l.go+'</button><label class="ds-toggle"><input type="checkbox" id="ds-auto"> '+l.automatic+'</label></div><p class="ds-privacy">'+l.privacy+'</p>'+status+(previousGuided()?'<button class="ds-text-button" type="button" id="ds-resume">'+l.resume+'</button>':''))
   +'</section><section class="card ds-panel ds-answer">'+head(2,'fix')+'<p id="ds-limited" class="ds-hint" hidden></p><div id="ds-corrected" aria-live="polite"></div><div id="ds-chunks" class="ds-chunks" hidden></div></section>'
   +'<section class="card ds-panel">'+head(3,'edits')+'<div id="ds-changes"></div></section>'
-  +'<footer class="ds-foot">'+(past?'<button class="btn pri ds-primary" id="ds-today" type="button">'+l.previous+'</button>':'<span id="ds-save-note">'+l.local+'</span><button class="btn pri ds-primary" id="ds-save" type="button">'+l.save+'</button>')+'</footer>'+(past?'':practiceHTML()+'<section id="ds-rehearsal" class="card ds-panel" hidden></section>')+'</article>');
+  +'<footer class="ds-foot">'+(past?'<button class="btn pri ds-primary" id="ds-today" type="button">'+l.previous+'</button>':'<span id="ds-save-note">'+l.local+'</span><button class="btn pri ds-primary" id="ds-save" type="button">'+l.save+'</button>')+'</footer>'+(past?'':practiceHTML())
+  +'</div><div class="ds-journal-pane" id="ds-review-pane" hidden><section id="ds-rehearsal" class="card ds-panel"><h2>'+ui[2]+'</h2><p role="status" id="ds-review-status">'+ui[11]+'</p></section></div>'
+  +'<div class="ds-journal-pane" id="ds-archive-pane" hidden><section class="card ds-panel"><h2>'+ui[3]+'</h2><p class="ds-hint">'+l.local+'</p>'+savedMarkup(today,true)+'</section></div>'
+  +'<div class="ds-journal-back"><a href="#library">'+l.back+'</a></div></article>');
+ el('lang').onchange=({target})=>{
+   if(!['ar','en','bn','hi'].includes(target.value)||target.value===LANG)return;
+   const url=new URL(location.href);url.searchParams.set('lang',target.value);location.assign(url.href);
+ };
+ let activeTab='day';
+ for(const tab of tabs)el('tab-'+tab).onclick=()=>{
+   if(activeTab===tab)return;
+   if(activeTab==='day'){
+     releaseMixedMic?.pause?.();pauseHuman();stopGuideVoice();
+     if(practice.capture)stopCapture(!practice.capture.capture);
+     el('day-pane').querySelectorAll('audio').forEach(audio=>audio.pause());
+   }
+   activeTab=tab;
+   for(const name of tabs){
+     el(name+'-pane').hidden=name!==tab;
+     el('tab-'+name).setAttribute('aria-pressed',String(name===tab));
+   }
+ };
  const field=el('source');field.value=found.text;
- const mountMixed=()=>{if(past||document.hidden||releaseMixedMic)return;import(new URL('myday-voice/bridge.mjs',document.baseURI).href).then(({attachDiaryMic})=>{
+ const mountMixed=()=>{if(past||document.hidden||releaseMixedMic)return;import(new URL('myday-voice/bridge.mjs?v=journal-ui1',document.baseURI).href).then(({attachDiaryMic})=>{
    if(!isDiary()||document.hidden||releaseMixedMic||!field.isConnected||field!==el('source')||viewDay!==day)return;
    releaseMixedMic?.();releaseMixedMic=attachDiaryMic({field,locale:LANG,
    addLocal(text){
@@ -656,8 +688,8 @@ function render(day=dateKey()){
  const rehearsal=el('rehearsal');
  if(rehearsal)import(new URL('myday-voice/rehearsal.mjs',document.baseURI).href).then(({attachRehearsal})=>{
    if(!isDiary()||!rehearsal.isConnected||rehearsal!==el('rehearsal'))return;
-   releaseRehearsal=attachRehearsal(rehearsal,LANG);rehearsal.hidden=false;
- }).catch(()=>{});
+   releaseRehearsal=attachRehearsal(rehearsal,LANG);
+ }).catch(()=>{const notice=el('review-status');if(notice&&rehearsal.isConnected)notice.textContent=ui[12];});
  document.querySelectorAll('[data-ds-day]').forEach(b=>b.onclick=()=>render(b.dataset.dsDay));
  if(past){el('today').onclick=()=>render();return;}
  if(field.value.trim()&&field.value.trim()===state.entries[today]?.text)el('save-note').textContent=l.saved+' '+localDate(today);
@@ -684,7 +716,7 @@ function render(day=dateKey()){
    state.draft={date:today,value:field.value,feedback};
    if(!persist()){announce(l.error);return;}
    const pane=document.querySelector('.ds-history');if(pane){
-      pane.outerHTML=savedMarkup(today);
+      pane.outerHTML=savedMarkup(today,true);
       document.querySelectorAll('[data-ds-day]').forEach(b=>b.onclick=()=>render(b.dataset.dsDay));
    }
    el('save-note').textContent=l.saved+' '+localDate(today);
@@ -708,6 +740,28 @@ style.textContent+='.ds{--ds-accent:var(--pri);--ds-ink:var(--ink);--ds-border:v
 style.textContent+='.ds-human{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ds-human summary{cursor:pointer;font-weight:700;font-size:.9rem}.ds-human-list{display:grid;gap:6px;margin:8px 0}.ds-human-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ds-human-row span{text-align:left}.ds-human small{font-size:.72rem}';
 style.textContent+='.ds .ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;padding:0;overflow:hidden}.ds .ds-hero-copy{min-width:0;padding:clamp(17px,4vw,30px)}.ds .ds-hero h1{letter-spacing:normal;font-size:clamp(1.85rem,4.7vw,2.7rem)}.ds .ds-cover{width:100%;height:100%;min-height:190px;max-height:255px;object-fit:cover;display:block}.robinho-store .md-entry-art{width:118px;height:78px;object-fit:cover;border-radius:12px}.robinho-store .md-entry>div{flex:1 1 130px}.robinho-store .md-entry a{flex:none}@media(max-width:500px){.ds .ds-hero{grid-template-columns:1fr}.ds .ds-cover{min-height:0;height:144px;object-position:50% 44%}.robinho-store .md-entry-art{width:88px;height:64px}}';
 style.textContent+='.ds #ds-mic-help{margin:.55rem 0}.ds #ds-mic-help summary{cursor:pointer}.ds #ds-load-take{display:block;max-width:100%;margin-top:.35rem}.ds-narrator{display:grid;gap:6px;margin-top:8px}.ds-narrator label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem}.ds-narrator select{width:auto;min-height:42px;font-size:16px}.ds-narrator small{font-size:.76rem}.ds-narrator .btn{justify-self:start}';
+style.textContent+=`.ds.ds-journal{--d-bg:#102725;--d-paper:#193632;--d-text:#f8f1e2;--d-muted:#bed4cc;--d-gold:#ffd29a;--d-edge:#52766d;--d-deep:#122c27;--ds-accent:var(--d-gold);--ds-ink:var(--d-deep);--ds-border:var(--d-edge);--ds-calm:var(--d-gold);max-width:940px;background:var(--d-bg);color:var(--d-text);color-scheme:dark;padding:clamp(12px,3.5vw,22px);border-radius:24px;gap:10px;line-height:1.65}
+.ds-journal .ds-journal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 5px;min-width:0}
+.ds-journal .ds-journal-logo{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0}
+.ds-journal-logo span{display:grid;place-items:center;inline-size:39px;block-size:39px;border-radius:50%;background:var(--d-gold);color:var(--d-deep);font:700 25px Georgia}
+.ds-journal-logo b{font-size:16px;line-height:1.18}.ds-journal-logo small{display:block;font-size:10px;letter-spacing:.13em;color:var(--d-muted)}
+.ds-journal .ds-hero{grid-template-columns:1.3fr 1fr;gap:22px;padding:24px;background:linear-gradient(135deg,#21504a,#142c2b);color:var(--d-text);border:1px solid var(--d-edge);border-radius:24px;box-shadow:none;margin:0}
+.ds-journal .ds-hero-copy{padding:0}
+.ds-journal .ds-hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.18;margin:.24em 0;letter-spacing:normal}
+.ds-journal .ds-hero p{opacity:1;font-size:1rem}.ds-journal .ds-date{display:inline-flex;background:#122e28;color:#ffe0b5;border-radius:2em;padding:5px 11px;font-size:.83rem;opacity:1}
+.ds-journal .ds-cover{display:block;width:100%;height:auto;min-height:0;max-height:245px;object-fit:cover;object-position:center 44%;border-radius:15px}
+.ds-journal .ds-panel,.ds-journal .ds-examples,.ds-journal .ds-practice.card.daily{border:1px solid var(--d-edge);background:var(--d-paper);color:var(--d-text);border-radius:17px;box-shadow:none;padding:17px;margin:0;min-width:0}
+.ds-journal .ds-examples{padding-block:5px}.ds-journal summary{cursor:pointer;color:var(--d-muted);padding-block:5px;font-weight:700}
+.ds-journal .ds-examples p{margin:.35rem 0 .6rem}.ds-journal .ds-examples p[lang=en]{background:#102825;border-radius:10px;padding:8px 11px}
+.ds-journal .ds-journal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-journal .ds-journal-pane{display:grid;gap:10px;min-width:0}.ds-journal .ds-journal-pane h2{font-size:1.35rem;margin:0 0 .45rem;color:inherit}
+.ds-journal .ds-journal-tabs button,.ds-journal #ds-lang,.ds-journal .btn.ghost,.ds-journal .ds-dates button{min-height:44px;font:inherit;color:var(--d-text);background:var(--d-deep);border:1px solid var(--d-edge);border-radius:11px;padding:7px 11px;white-space:normal;line-height:1.4}
+.ds-journal .ds-journal-tabs button[aria-pressed=true],.ds-journal .btn.pri{background:var(--d-gold);color:var(--d-deep);border-color:var(--d-gold);font-weight:740;border-radius:11px}
+.ds-journal .ds-hint,.ds-journal .ds-privacy,.ds-journal small{color:var(--d-muted)}.ds-journal textarea{background:#102825;color:var(--d-text);border-color:var(--d-edge);font-size:16px}
+.ds-journal .ds-mixed-mic h3{color:var(--d-gold);margin:0 0 .16rem;font-size:1.08rem}.ds-journal .ds-mixed-mic button{justify-self:start}.ds-journal audio{max-width:100%}
+.ds-journal .ds-history{margin:0}.ds-journal .ds-history summary{white-space:normal}.ds-journal .ds-journal-back a{color:var(--d-gold);text-decoration:underline;text-underline-offset:.2rem}
+.ds-journal :focus-visible{outline:2px solid var(--d-gold);outline-offset:3px}
+@media(max-width:595px){.ds.ds-journal{padding:12px 0 24px}.ds-journal .ds-hero{grid-template-columns:1fr;gap:11px;padding:15px}.ds-journal .ds-cover{height:clamp(132px,39vw,205px);max-height:205px}.ds-journal .ds-panel,.ds-journal .ds-practice.card.daily{padding:13px}.ds-journal .ds-journal-tabs button{padding-inline:6px}.ds-journal .ds-journal-logo b{font-size:15px}.ds-journal-logo small{font-size:9px}}`;
 document.head.append(style);
 V.diary=V.myday=()=>render();
 const lib=V.library;

@@ -5,16 +5,18 @@ import {englishParts,narrationCopy} from './narration.mjs';
 export function attachDiaryMic({field,locale,addLocal}) {
  const s=voiceStrings[locale]??voiceStrings.en,v=narrationCopy[locale]??narrationCopy.en, e=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
  const panel=e('section');panel.className='ds-mixed-mic'; panel.style.cssText='margin:.6rem 0;display:grid;gap:.4rem';
- const record=e('button',locale==='ar'?'احكي بالمايك':'Record with microphone'), convert=e('button',s.convert), stop=e('button',locale==='ar'?'وقّف التسجيل':'Stop recording');
+ const labels={ar:['احكي بالمايك','وقّف التسجيل','اسمع الإنجليزي من التفريغ بصوت Santa'],en:['Record with microphone','Stop recording','Hear the English transcript with Santa'],bn:['মাইক্রোফোনে বলুন','রেকর্ডিং বন্ধ করুন','ইংরেজি লেখা Santa-র কণ্ঠে শুনুন'],hi:['माइक में बोलें','रिकॉर्डिंग रोकें','अंग्रेज़ी पाठ Santa की आवाज़ में सुनें']}[locale]||['Record with microphone','Stop recording','Hear the English transcript with Santa'];
+ const record=e('button',labels[0]), convert=e('button',s.convert), stop=e('button',labels[1]);
+ panel.append(e('h3',labels[0]));
  for(const b of [record,convert,stop]){b.type='button';b.className='btn ghost';}
  const status=e('p');status.setAttribute('role','status');
  const replay=e('audio');replay.controls=true;replay.hidden=true;stop.hidden=true;convert.hidden=true;
  const edit=e('textarea');edit.dir='auto';edit.rows=4;edit.maxLength=5500;edit.hidden=true;edit.setAttribute('aria-label',s.update);
  const apply=e('button',s.use);apply.type='button';apply.className='btn pri';apply.hidden=true;
- const narrate=e('button',locale==='ar'?'اسمع الإنجليزي من التفريغ بصوت Santa':'Hear the English transcript with Santa');narrate.type='button';narrate.className='btn ghost';narrate.hidden=true;
+ const narrate=e('button',labels[2]);narrate.type='button';narrate.className='btn ghost';narrate.hidden=true;
  const natural=e('audio');natural.controls=true;natural.hidden=true;let santa,spokenUrl='',deadline;
  const stopSanta=()=>{clearTimeout(deadline);santa?.terminate();santa=null;natural.pause();if(spokenUrl)URL.revokeObjectURL(spokenUrl);spokenUrl='';natural.removeAttribute('src');natural.hidden=true;narrate.disabled=false;};
- let generation=0,stream,rec,blob,src,clock,disposed=false,asr=false;
+ let generation=0,stream,rec,blob,src,clock,disposed=false,asr=false,opening=false;
  const context=()=>window.AudioContext||window.webkitAudioContext;
  const release=()=>{clearTimeout(clock);stream?.getTracks().forEach(t=>t.stop());stream=null;};
  const revoke=()=>{if(src)URL.revokeObjectURL(src);src='';replay.pause();replay.removeAttribute('src');replay.hidden=true;};
@@ -23,14 +25,20 @@ export function attachDiaryMic({field,locale,addLocal}) {
   if(disposed)return;
   disposed=true;generation++;try{if(rec?.state==='recording')rec.stop();}catch{}release();revoke();stopSanta();if(asr)cancelTranscription();panel.remove();
  };
+ close.pause=()=>{
+  if(opening){opening=false;generation++;record.disabled=false;convert.disabled=false;}
+  try{if(rec?.state==='recording'){rec.stop();release();}}catch{}
+  stopSanta();replay.pause();
+ };
  record.onclick=async()=>{
-  const id=++generation;stopSanta();
+  const id=++generation;opening=true;stopSanta();
   record.disabled=true;convert.disabled=true;
   panel.closest('.ds')?.querySelectorAll('audio').forEach(a=>a.pause());
   try{
    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('mic');
    const fresh=await navigator.mediaDevices.getUserMedia({audio:true});
-   if(disposed||id!==generation||document.hidden||!field.isConnected){fresh.getTracks().forEach(t=>t.stop());record.disabled=false;return;}
+   if(id===generation)opening=false;
+   if(disposed||id!==generation||document.hidden||!field.isConnected){fresh.getTracks().forEach(t=>t.stop());if(id===generation)record.disabled=false;return;}
    stream=fresh;rec=new MediaRecorder(stream);let parts=[];
    rec.ondataavailable=ev=>{if(ev.data?.size)parts.push(ev.data)};
    rec.onerror=()=>{release();st(s.failed);record.disabled=false;convert.disabled=false;stop.hidden=true;};
@@ -41,7 +49,7 @@ export function attachDiaryMic({field,locale,addLocal}) {
     blob=new Blob(parts,{type:rec.mimeType||parts[0].type});src=URL.createObjectURL(blob);replay.src=src;replay.hidden=false;convert.hidden=false;st('');
    };
    rec.start();stop.hidden=false;clock=setTimeout(()=>{if(rec?.state==='recording')rec.stop();},40000);
-  }catch{release();record.disabled=false;convert.disabled=false;st(s.failed);}
+  }catch{if(id!==generation||disposed)return;opening=false;release();record.disabled=false;convert.disabled=false;st(s.failed);}
  };
  stop.onclick=()=>{if(rec?.state==='recording')rec.stop();};
  convert.onclick=async()=>{
@@ -80,6 +88,6 @@ export function attachDiaryMic({field,locale,addLocal}) {
   if(!edit.value.trim()||disposed||!field.isConnected)return;
   const ok=addLocal(edit.value.trim());if(ok==='saved'){apply.disabled=true;st(s.copied);field.focus()}else if(ok==='limit')st(s.overload);else st(locale==='ar'?'المسودة ما اتحفظتش. خُد نسخة من النص أو افتح يوم جديد.':'Draft not saved. Copy the text or reopen the current day.');
  };
- panel.append(e('small',s.note),record,stop,replay,convert,status,edit,apply,narrate,natural);field.before(panel);return close;
+ panel.append(e('small',s.note),record,stop,replay,convert,status,edit,apply,narrate,natural);const hint=field.parentElement?.querySelector('#ds-hint');(hint||field).before(panel);return close;
 }
 export {englishParts};
