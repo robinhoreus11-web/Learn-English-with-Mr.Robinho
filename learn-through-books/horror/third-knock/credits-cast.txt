@@ -1,0 +1,6 @@
+The Third Knock – original story, dry vocal cast edition.
+Speech: locally generated with Kokoro-82M v1.0 (Apache 2.0), via kokoro-onnx (MIT).
+https://huggingface.co/hexgrad/Kokoro-82M
+https://github.com/thewh1teagle/kokoro-onnx
+Narrator: George; Salma: Bella; Mariam: Nicole; Youssef: Puck; father: Daniel; Uncle Nabil: Michael; Jinn: Fenrir (uses Puck when imitating Youssef).
+Only dialogue/narration, designed silences, and a few quiet simulated actor inhales. No music, scene effects, recording of a real person, or recitation rendered by the speech model.

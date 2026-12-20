@@ -1,0 +1,9 @@
+The Third Knock · إصدار معتز | Mr. Robinho
+Original fictional story inspired by Arabic folklore. This preview uses no imported story text.
+English narration: Piper Joe (model dataset CC0) and LJ Speech (model dataset public domain):
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+Original cover illustration. Optional backgrounds and page-turn sound are original synthesis; separate from all narration and off by default. The dramatic cast uses Kokoro-82M v1.0 with George as narrator; full credits: credits-cast.txt.
+Ayat al-Kursi (Al-Baqarah 2:255): separate user-initiated playback of Mishary Rashid Alafasy via EveryAyah. Not bundled or mixed into the book.
+https://everyayah.com/data/Alafasy_128kbps/002255.mp3
+https://quran.com/2/255
