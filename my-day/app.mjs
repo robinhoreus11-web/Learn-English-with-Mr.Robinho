@@ -1,7 +1,7 @@
 import {startWavCapture} from './wav-capture.mjs?v=mic2';
 import {correct,normalize} from './live-feedback.mjs';
 import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startAudioRecorder} from './capture-safety.mjs?v=mic2';
-import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validFeedback} from './data.mjs';
+import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validDate,validFeedback} from './data.mjs?v=audit1';
 import {voiceStrings} from './voice-copy.mjs';
 import {toMono,transcribe,cancelTranscription} from './voice.mjs?v=stt2';
 import {narrationCopy,narrators,englishParts} from './narration.mjs';
@@ -33,14 +33,20 @@ function migrateHint(){
  if(active())return;
  const draft=stored.draft?.date===today?stored.draft:null;
  const text=draft?.value||stored.entries?.[today]?.text;
- if(typeof text==='string'&&text.trim()&&text.length<=5500)ensure().text=text;
+ if(typeof text==='string'&&text.trim()&&text.length<=5500){ensure().text=text;persist();}
 }
 const active=()=>db.entries.find(e=>e.date===now()&&!e.conflict);
 function ensure(){let e=active();if(!e){e={id:crypto.randomUUID(),date:now(),text:'',sample:null,review:null,follow:'',followDone:false};db.entries.push(e)}return e}
 function el(tag,text,classes){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(classes)n.className=classes;return n}
 function textEn(tag,text){const n=el(tag,text,'english');n.lang='en';n.dir='ltr';return n}
 function note(str){$('status').textContent=str;clearTimeout(statusTimer);statusTimer=setTimeout(()=>$('status').textContent='',4500)}
-function persist(){try{if(practiceDemo)return true;const payload=JSON.stringify(db);if(new Blob([payload]).size>4000000)throw Error('storage cap');localStorage.setItem(K,payload);return true}catch{note(storageMessage[lang]);return false}}
+function persistJournal(state){try{const payload=JSON.stringify(state);if(new Blob([payload]).size>4000000)throw Error('storage cap');localStorage.setItem(K,payload);return true}catch{note(storageMessage[lang]);return false}}
+function persist(){return practiceDemo||persistJournal(db)}
+function backupState(){
+ const source=practiceDemo?journalDB:db;
+ const rows=Object.entries(oldState().entries||{}).filter(([date,value])=>validDate(date)&&typeof value?.text==='string'&&value.text.trim()&&value.text.length<=5500&&!source.entries.some(e=>e.date===date&&e.text===value.text)).map(([date,value])=>({id:'classic-'+date,date,text:value.text,sample:null,review:null,conflict:source.entries.some(e=>e.date===date)}));
+ return {schemaVersion:1,entries:[...source.entries,...rows]};
+}
 const storageMessage={ar:'الحفظ على الجهاز مش متاح أو الذاكرة ممتلئة. صدّر نسخة قبل ما تقفل.',en:'Device storage is unavailable or full. Export a backup before closing.',bn:'ডিভাইসে জায়গা নেই বা সংরক্ষণ বন্ধ। বন্ধ করার আগে ব্যাকআপ নিন।',hi:'डिवाइस पर जगह नहीं है या सहेजना उपलब्ध नहीं है। बंद करने से पहले बैकअप लें।'};
 function button(label,action,primary=false){const b=el('button',T(label),primary?'primary':null);b.type='button';b.onclick=action;return b}
 function select(v){request?.abort();stopVoice();stopRecording();view=v;render()}
@@ -106,6 +112,11 @@ function narrateControl(parent,getText,section=false,kind='audioFix'){
  bar.append(lab,act);wrap.append(bar,status,player);parent.append(wrap);
 }
 const recordings=new Map();
+const dayRecorderKey=()=>`day-${practiceDemo?'demo':'personal'}-${now()}`;
+function recordingFilename(blob){
+ const ext=({'audio/wav':'wav','audio/x-wav':'wav','audio/mp4':'m4a','audio/x-m4a':'m4a','video/mp4':'mp4','audio/webm':'webm','video/webm':'webm','audio/ogg':'ogg','application/ogg':'ogg','audio/mpeg':'mp3','audio/aac':'aac','audio/flac':'flac'})[blob.type?.split(';')[0]]||/\.(m4a|aac|mp3|wav|ogg|webm|mp4|flac)$/i.exec(blob.name||'')?.[1]?.toLowerCase()||'audio';
+ return 'robinho-myday-'+dayKey()+'.'+ext;
+}
 let voiceBusy=false;
 const stageKey=K+'-audio-stage';
 let interrupted='';
@@ -157,7 +168,7 @@ function recorder(parent,key,voiceAttempt){
   if(voiceBusy||o.converting||o.busy||o.rec||!blob)return;
   let ctx;
   try{ctx=new Ctx();ctx.resume().catch(()=>{});}catch{o.sttNotice='badAudio';refresh();return;}
-  const ctrl=new AbortController();o.conversion=ctrl;o.message='';
+  const ctrl=new AbortController();o.conversion=ctrl;o.message='';o.transcriptStale=!!o.transcript?.trim();
   stopVoice();narration.worker?.terminate();narration.worker=null;
   audioStage('conversion');voiceBusy=true;o.converting=true;o.sttNotice='';o.progress=copySTT.decode;refresh();
   let decoded=false;
@@ -171,7 +182,8 @@ function recorder(parent,key,voiceAttempt){
       o.paintSTT?.();
     },ctrl.signal);
     if(ctrl.signal.aborted)return;
-    if(result.text)o.transcript=result.text;
+    if(result.text){o.transcript=result.text;o.transcriptStale=false;}
+    else o.transcriptStale=!!o.transcript?.trim();
     o.message=result.text?'update':'noWords';o.incomplete=result.incomplete;
    }catch(err){
     if(ctrl.signal.aborted)o.sttNotice='cancelled';
@@ -248,7 +260,7 @@ function recorder(parent,key,voiceAttempt){
     o.rec=null;o.busy=false;o.finishing=false;o.stopTake=null;o.abortTake=null;return true;
    };
    rec.onerror=()=>{if(clean()&&!o.drop){o.error='record';redraw();}};
-   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{o.error='record';}redraw();};
+   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.sampleClip=false;o.url=URL.createObjectURL(o.blob);o.transcript='';o.transcriptStale=false;o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{o.error='record';}redraw();};
   };
   const r=fallback?startWavCapture(o.ctx,stream,configure):startAudioRecorder(stream,MediaRecorder,mobileApple,configure);
   o.rec=r;audioStage('recording');o.busy=false;
@@ -273,24 +285,28 @@ function recorder(parent,key,voiceAttempt){
   const alternate=el('button',({ar:'جرّب طريقة تسجيل تانية',en:'Try another way to record',bn:'অন্য পদ্ধতিতে রেকর্ড করুন',hi:'दूसरे तरीके से रिकॉर्ड करें'})[lang],'btn');
   alternate.type='button';alternate.onclick=()=>startOrStop(true);status.append(alternate);
  }
- if(primary&&!o.rec&&!o.busy&&!o.converting&&!o.samplePending){
+ if(primary&&(!o.blob||o.sampleClip)&&!o.rec&&!o.busy&&!o.converting&&!o.samplePending){
   const sample=el('button',testLabel,'btn');sample.type='button';
   sample.onclick=async()=>{
-   if(voiceBusy||o.busy||o.rec)return;
+   if(voiceBusy||o.busy||o.rec||(o.blob&&!o.sampleClip))return;
    o.samplePending=true;refresh();
    try{
     const r=await fetch(new URL('./mixed-example.wav',import.meta.url));
     if(!r.ok)throw Error('Unavailable');
     const blob=await r.blob();
-    if(!box.isConnected||document.hidden||o.rec||o.busy||voiceBusy)return;
+    if(!box.isConnected||document.hidden||o.rec||o.busy||voiceBusy||(o.blob&&!o.sampleClip))return;
     if(o.url)URL.revokeObjectURL(o.url);
-    o.blob=blob;o.url=URL.createObjectURL(blob);o.language='mixed';o.lastInserted='';o.transcript='';o.incomplete=false;o.sttNotice='';processBlob(blob,'mixed');
+    o.blob=blob;o.sampleClip=true;o.url=URL.createObjectURL(blob);o.language='mixed';o.lastInserted='';o.transcript='';o.transcriptStale=false;o.incomplete=false;o.sttNotice='';processBlob(blob,'mixed');
    }catch{note(T('failed'))}finally{o.samplePending=false;refresh();}
   };
   status.append(sample);
  }
  if(o.rec?.state==='recording')status.append(el('p',T('recording')));
  if(o.url){const a=el('audio');a.addEventListener('play',()=>{stopVoice();document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()})});a.controls=true;a.src=o.url;a.preload='none';a.setAttribute('aria-label',T('listenBack'));status.append(el('p',T('captured')),a);if(voiceAttempt)status.append(button('voiceTry',voiceAttempt,true));}
+ if(primary&&o.blob&&o.url&&!o.sampleClip){
+  const download=el('a',({ar:'نزّل التسجيل على جهازك',en:'Download the recording',bn:'রেকর্ডটি ডাউনলোড করুন',hi:'रिकॉर्डिंग डाउनलोड करें'})[lang],'button');
+  download.href=o.url;download.download=recordingFilename(o.blob);status.append(download);
+ }
  if(primary&&!o.rec&&!o.busy&&!o.converting){
   const picker=el('input');picker.type='file';picker.accept='audio/*,.m4a,.aac,.mp3,.wav,.ogg,.webm,.mp4';picker.id='voice-test-file';picker.hidden=true;
   const load=el('button',extra[0]);load.type='button';load.onclick=()=>picker.click();
@@ -298,7 +314,7 @@ function recorder(parent,key,voiceAttempt){
    const file=picker.files?.[0];if(!file)return;
    if(!audioFileAllowed(file)){note(extra[5]);return;}
    if(o.url)URL.revokeObjectURL(o.url);
-   o.blob=file;o.url=URL.createObjectURL(file);o.transcript='';o.lastInserted='';o.message='';o.incomplete=false;interrupted='';
+   o.blob=file;o.sampleClip=false;o.sttNotice='';o.url=URL.createObjectURL(file);o.transcript='';o.transcriptStale=false;o.lastInserted='';o.message='';o.incomplete=false;interrupted='';
    refresh(); // Let the learner tap Convert explicitly; keeps the iOS audio gesture valid.
   };
   status.append(load,picker);
@@ -324,13 +340,19 @@ function recorder(parent,key,voiceAttempt){
   if(o.sttNotice)status.append(el('p',copySTT[o.sttNotice]));
   if(o.message)status.append(el('p',T(o.message)+(o.progress?' '+o.progress:'')));if(o.incomplete)status.append(el('p',T('incomplete'),'note'));
   if(o.transcript){
-   const edit=el('textarea');const editLabel=el('label',T('update'),'note');edit.id='voice-transcript';editLabel.htmlFor=edit.id;edit.dir='auto';edit.maxLength=5500;edit.setAttribute('aria-label',T('update'));edit.value=o.transcript;edit.oninput=()=>{o.transcript=edit.value;use.disabled=edit.value.trim()===o.lastInserted;};
+   if(o.transcriptStale&&!o.converting)status.append(el('p',({
+    ar:'ده آخر نص من محاولة سابقة، وممكن تعدّله أو تنسخه. مفيش نتيجة جديدة من آخر محاولة، فالإضافة لليوميات متوقفة لحد ما ينجح تحويل جديد.',
+    en:'This draft is from an earlier attempt. You can edit or copy it. The latest attempt did not return a new transcript, so adding it to your journal is disabled until a new transcription succeeds.',
+    bn:'এই খসড়াটি আগের চেষ্টার। আপনি এটি সম্পাদনা বা কপি করতে পারেন। নতুন লেখা তৈরি না হওয়া পর্যন্ত এটি ডায়েরিতে যোগ করা যাবে না।',
+    hi:'यह मसौदा पिछली कोशिश का है। आप इसे संपादित या कॉपी कर सकते हैं। नया पाठ बनने तक इसे डायरी में नहीं जोड़ सकते।'
+   })[lang],'note'));
+   const edit=el('textarea');const editLabel=el('label',T('update'),'note');edit.id='voice-transcript';editLabel.htmlFor=edit.id;edit.dir='auto';edit.maxLength=5500;edit.setAttribute('aria-label',T('update'));edit.value=o.transcript;edit.oninput=()=>{o.transcript=edit.value;use.disabled=o.converting||o.transcriptStale||edit.value.trim()===o.lastInserted;};
    const use=button('use',()=>{
-    if(!o.transcript.trim()||o.lastInserted===o.transcript.trim()||key!=='day-'+now()||view!=='day')return;
+    if(o.converting||o.transcriptStale||!o.transcript.trim()||o.lastInserted===o.transcript.trim()||key!==dayRecorderKey()||view!=='day')return;
     const next=[$('entry').value.trim(),o.transcript.trim()].filter(Boolean).join('\n');
     if(next.length>5500){note(T('overload'));return}
     $('entry').value=next;const e=ensure();e.text=next;e.sample=null;feedback();if(persist()){o.lastInserted=o.transcript.trim();use.disabled=true;note(T('copied'));}$('entry').focus();
-   });use.disabled=o.lastInserted===o.transcript.trim();status.append(editLabel,edit,use);
+   });use.disabled=o.converting||o.transcriptStale||o.lastInserted===o.transcript.trim();status.append(editLabel,edit,use);
    narrateControl(status,()=>edit.value,false,'audioDraft');
   }
  }
@@ -363,7 +385,7 @@ function feedback(){
    if(r.changes.length){const list=el('ul');for(const c of r.changes)list.append(el('li',c.from+' → '+c.to+(c.why?' · '+c.why:'')));a.append(el('h3',T('why')),list);}
    if(r.phrases.length){const g=el('details');g.open=true;g.append(el('summary',T('chunks')));
     r.phrases.forEach((c,i)=>{const n=el('div',undefined,'chunk');n.append(textEn('strong',c.phrase));if(c.meaning)n.append(el('p',c.meaning));if(c.example)n.append(textEn('p',c.example));
-    const save=button('pick',()=>{if(e.review)return;e.review={due:dayAfter(e.date),attempt:'',chunk:i,sample:null,done:false,model:c.example||r.corrected};if(persist())note(T('savedChunk'));feedback()});
+    const save=button('pick',()=>{if(e.review)return;e.review={due:dayAfter(e.date),attempt:'',chunk:i,sample:null,done:false,phrase:c.phrase,model:c.example||r.corrected};if(persist())note(T('savedChunk'));feedback()});
     if(e.review){save.disabled=true;if(e.review.chunk===i)save.textContent=T('savedChunk');}n.append(save);g.append(n);});a.append(g);}
    a.append(el('p',T('prompt'),'muted'));surface.append(a);return;
  }
@@ -394,7 +416,11 @@ function review(){
  for(const [i,e] of dates.entries()){
  const r=e.review, pair=reviews[r.sample]?.[r.chunk]||(r.sample==null&&r.model?[T('prompt'),r.model]:null);if(!pair)continue;
  const row=el('article',undefined,'inset');
- row.append(el('small',e.date),r.sample==null?el('p',pair[0]):textEn('p',pair[0]));
+ const transfer=({ar:'اختار شخص أو مكان غير اللي حكيت عنه امبارح. قول أو اكتب جملة للموقف الجديد بالتعبير المحفوظ.',en:'Choose a different person or place from yesterday. Say or write a sentence for that new situation using the saved phrase.',bn:'গতকালের থেকে অন্য একজন বা অন্য একটি জায়গা বেছে নাও। শেখা বাক্যাংশটি দিয়ে নতুন পরিস্থিতির জন্য একটি বাক্য বলো বা লেখো।',hi:'कल से अलग किसी व्यक्ति या जगह को चुनो। सहेजे गए वाक्यांश से नए संदर्भ में एक वाक्य बोलो या लिखो।'})[lang];
+ row.append(el('small',e.date),r.sample==null?el('p',r.phrase?transfer:pair[0]):textEn('p',pair[0]));
+ if(r.sample==null&&r.phrase){
+  const hint=el('details');hint.append(el('summary',({ar:'محتاج تفتكر التعبير؟',en:'Need the phrase as a hint?',bn:'বাক্যাংশটি মনে করিয়ে দেব?',hi:'वाक्यांश का संकेत चाहिए?'})[lang]),textEn('p',r.phrase));row.append(hint);
+ }
  const input=el('textarea');input.dir='auto';input.placeholder=T('attempt');input.setAttribute('aria-label',T('attempt'));input.maxLength=2000;input.value=r.attempt;
  const btn=button('check',()=>{if(!input.value.trim())return;r.attempt=input.value;r.done=true;if(persist())note(T('saved'));review()},true);
  btn.disabled=!input.value.trim()||r.done;
@@ -421,7 +447,7 @@ function render(){
  $('clock').textContent=offset?{ar:'ارجع لليوم الحقيقي',en:'Back to actual day',bn:'আসল দিনে ফিরুন',hi:'वर्तमान दिन पर वापस जाएँ'}[lang]:T('tomorrow');
  $('today').textContent=new Intl.DateTimeFormat(lang,{dateStyle:'long'}).format(new Date(now()+'T12:00:00'));
  for(const k of ['day','review','archive']){$(k).hidden=view!==k;$('tab-'+k).setAttribute('aria-pressed',String(view===k));}
- if(view==='day'){$('entry').value=active()?.text||'';$('record-day').replaceChildren();recorder($('record-day'),'day-'+now());$('narrate-day').replaceChildren();narrateControl($('narrate-day'),()=>$('entry').value,true,'audioRoot');feedback();}
+ if(view==='day'){$('entry').value=active()?.text||'';$('record-day').replaceChildren();recorder($('record-day'),dayRecorderKey());$('narrate-day').replaceChildren();narrateControl($('narrate-day'),()=>$('entry').value,true,'audioRoot');feedback();}
  if(view==='review')review();if(view==='archive')archive();
 }
 $('entry').addEventListener('input',()=>{request?.abort();stopVoice();const e=ensure();e.text=$('entry').value;e.sample=samples[e.sample]?.source===e.text.trim()?e.sample:null;persist();feedback()});
@@ -434,30 +460,30 @@ $('analyse').onclick=async()=>{
  e.sample=null;persist();
  const ctrl=new AbortController(), locale=lang;request=ctrl;
  $('analyse').disabled=true;note(T('loadingAI'));
- const timeout=setTimeout(()=>ctrl.abort(),50000);
+ const timeout=setTimeout(()=>ctrl.abort('timeout'),50000);
  try{
    const result=await correct(val.trim(),locale,ctrl.signal);
-   if(!ctrl.signal.aborted&&view==='day'&&active()===e&&e.text===val&&locale===lang&&!practiceDemo){e.ai={locale,source:val.trim(),result};persist();feedback();note(T('loaded'));}
- }catch{if(view==='day'&&active()===e&&e.text===val&&!practiceDemo)note(T('failedAI'));}
+   if(!ctrl.signal.aborted&&view==='day'&&active()===e&&e.text===val&&locale===lang&&!practiceDemo){e.ai={locale,source:val.trim(),result};if(persist())note(T('loaded'));feedback();}
+ }catch{if((!ctrl.signal.aborted||ctrl.signal.reason==='timeout')&&view==='day'&&active()===e&&e.text===val&&locale===lang&&!practiceDemo)note(T('failedAI'));}
  finally{clearTimeout(timeout);if(request===ctrl){request=null;$('analyse').disabled=false;}}
 };
 $('seed').onclick=()=>{
  const sample=samples[$('sample').value];if(!sample)return;
- if(!practiceDemo){journalDB=db;db=exampleDB;practiceDemo=true;}offset=0;
+ if(!practiceDemo){for(const o of recordings.values())o.conversion?.abort();journalDB=db;db=exampleDB;practiceDemo=true;}offset=0;
  const e=ensure();e.text=sample.source;e.sample=$('sample').value;e.review=null;e.follow='';e.followDone=false;
  select('day');$('entry').focus();
 };
-$('demoExit').onclick=()=>{if(practiceDemo){exampleDB=db;db=journalDB;practiceDemo=false;}offset=0;select('day');};
+$('demoExit').onclick=()=>{if(practiceDemo){for(const o of recordings.values())o.conversion?.abort();exampleDB=db;db=journalDB;practiceDemo=false;}offset=0;select('day');};
 $('clock').onclick=()=>{if(!practiceDemo){note(T('demoOnly'));return;}offset=offset?0:1;select(offset?'review':'day')};
 $('lang').onchange=()=>{request?.abort();lang=$('lang').value;try{localStorage.setItem(K+'-lang',lang)}catch{}stopVoice();stopRecording();render()};
 for(const k of ['day','review','archive'])$('tab-'+k).onclick=()=>select(k);
 $('export').onclick=()=>{
- const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(practiceDemo?journalDB:db)],{type:'application/json'}));a.download='robinho-myday.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+ const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backupState())],{type:'application/json'}));a.download='robinho-myday.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 };
 $('importButton').onclick=()=>{if(practiceDemo)$('demoExit').click();$('importFile').click()};
 $('importFile').onchange=async()=>{
  const f=$('importFile').files[0];$('importFile').value='';if(!f)return;
- try{if(f.size>4000000)throw Error('size');const result=merge(db,JSON.parse(await f.text()));const previous=db;db=result.state;if(!persist()){db=previous;return}archive();
+ try{if(f.size>4000000)throw Error('size');const incoming=JSON.parse(await f.text());const result=merge(practiceDemo?journalDB:db,incoming);if(!persistJournal(result.state))return;journalDB=result.state;if(!practiceDemo){request?.abort();db=journalDB;render();}
  const {added,duplicates,conflicts}=result;
  note({ar:'اتضاف: '+added+' · مكرر: '+duplicates+' · تعارض محفوظ: '+conflicts,en:'Added: '+added+' · Duplicate: '+duplicates+' · Conflict kept: '+conflicts,bn:'যোগ: '+added+' · পুনরাবৃত্তি: '+duplicates+' · ভিন্ন সংস্করণ রাখা: '+conflicts,hi:'जोड़े: '+added+' · दोहराए: '+duplicates+' · अलग संस्करण रखे: '+conflicts}[lang]);
  }catch{note(T('invalid'))}

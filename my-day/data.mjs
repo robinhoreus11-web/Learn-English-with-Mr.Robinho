@@ -21,10 +21,10 @@ export function merge(state, payload){
  if(payload?.schemaVersion!==1||!Array.isArray(payload.entries)||payload.entries.length>40000||!payload.entries.every(e=>e&&str(e.id,100)&&e.id.length&&validDate(e.date)&&str(e.text,5500)&&['work','daily',null].includes(e.sample??null)&&(!e.review||(validDate(e.review.due)&&str(e.review.attempt??'',2000)&&Number.isInteger(e.review.chunk)&&e.review.chunk>=0&&((['work','daily'].includes(e.review.sample)&&e.review.chunk<reviews[e.review.sample].length)||(e.review.sample==null&&e.review.chunk<3&&str(e.review.model,8500)&&e.review.model.trim()))&&typeof e.review.done==='boolean'))))throw Error('file');
  const entries=structuredClone(state.entries);let added=0,duplicates=0,conflicts=0;
  for(const raw of payload.entries){
- const r=raw.review;const e={id:raw.id,date:raw.date,text:raw.text,sample:raw.sample??null,review:r?{due:r.due,attempt:r.attempt??'',chunk:r.chunk,sample:r.sample,done:r.done,voiceAttempt:r.voiceAttempt===true,...(r.sample==null?{model:r.model}:{})}:null,conflict:raw.conflict===true,follow:str(raw.follow,2000)?raw.follow:'',followDone:raw.followDone===true};
+ const r=raw.review;const e={id:raw.id,date:raw.date,text:raw.text,sample:raw.sample??null,review:r?{due:r.due,attempt:r.attempt??'',chunk:r.chunk,sample:r.sample,done:r.done,voiceAttempt:r.voiceAttempt===true,...(r.sample==null?{model:r.model,...(str(r.phrase,250)&&r.phrase.trim()?{phrase:r.phrase}:{})}:{})}:null,conflict:raw.conflict===true,follow:str(raw.follow,2000)?raw.follow:'',followDone:raw.followDone===true};
  const ai=raw.ai;if(ai&&ai.source===e.text.trim()&&['ar','en','bn','hi'].includes(ai.locale)){const result=normalize(ai.result);if(result)e.ai={locale:ai.locale,source:ai.source,result};}
  const group=entries.filter(x=>x.id===e.id);
- const signature=x=>JSON.stringify([x.date,x.text,x.sample??null,x.review?[x.review.due,x.review.attempt??'',x.review.chunk,x.review.sample,x.review.done,x.review.voiceAttempt===true,x.review.model??null]:null,x.follow??'',x.followDone===true,x.ai??null]);
+ const signature=x=>JSON.stringify([x.date,x.text,x.sample??null,x.review?[x.review.due,x.review.attempt??'',x.review.chunk,x.review.sample,x.review.done,x.review.voiceAttempt===true,x.review.model??null,x.review.phrase??null]:null,x.follow??'',x.followDone===true,x.ai??null]);
  if(group.some(x=>signature(x)===signature(e))){duplicates++;continue}
  if(group.length){e.conflict=true;conflicts++}
  entries.push(e);added++;
