@@ -183,10 +183,13 @@
     launch.append(worldCard);
     const diaryCard=link('#myday','',false,'rbpl-course-feature rbpl-journal-feature');
     const diaryArt=node('div','rbpl-course-art'), diaryCover=node('img','');
-    diaryCard.setAttribute('aria-label',words('افتح يومي بالإنجليزي','Open My Day in English','ইংরেজিতে আমার দিন খুলুন','मेरा दिन अंग्रेज़ी में खोलें'));
     diaryCover.src='rb-myday-journal.webp'; diaryCover.alt='';
     diaryCover.width=1200; diaryCover.height=675; diaryCover.loading='lazy'; diaryCover.decoding='async';
-    diaryArt.append(diaryCover); diaryCard.append(diaryArt); launch.append(diaryCard);
+    diaryArt.append(diaryCover);
+    const diaryDetails=node('div','rbpl-course-details');
+    diaryDetails.append(node('strong','rbpl-course-title',words('يومي بالإنجليزي','My Day in English','ইংরেজিতে আমার দিন','अंग्रेज़ी में मेरा दिन')),
+      node('p','rbpl-course-summary',words('سجّل يومك بالعربي أو الإنجليزي، حوّل كلامك لنص وراجعه، واتدرّب عليه تاني يوم.','Record your day in Arabic or English, turn it into text to review, and practise again the next day.','আরবি বা ইংরেজিতে তোমার দিনের কথা রেকর্ড করো, লেখায় বদলে দেখে নাও, আর পরের দিন অনুশীলন করো।','अपना दिन अरबी या अंग्रेज़ी में रिकॉर्ड करो, उसे लिखित रूप में देखकर जाँचो और अगले दिन फिर अभ्यास करो।')));
+    diaryCard.append(diaryArt,diaryDetails); launch.append(diaryCard);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
