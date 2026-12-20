@@ -22,14 +22,14 @@ export async function detectLanguage(run,pcm){
  if(!Number.isFinite(score))throw Error('Language detection unavailable');
  return score;
 }
-export async function languageSpans(samples, detect, progress=()=>{}){
+export async function languageSpans(samples, detect, progress=()=>{},fast=false){
  const out=[];
  let count=0;
  for(const raw of phraseSegments(samples)){
   const portions=Math.max(1,Math.ceil(raw.length/(6*RATE)));
   for(let part=0;part<portions;part++){
    const a=raw.subarray(Math.floor(raw.length*part/portions),Math.floor(raw.length*(part+1)/portions));
-   const size=Math.max(1,Math.ceil(a.length/(RATE*.65))), marks=[];
+   const size=Math.max(1,Math.ceil(a.length/(RATE*(fast?1.3:.65)))), marks=[];
    for(let i=0;i<size;i++){
     const p=Math.floor((i+.5)*a.length/size), radius=Math.min(Math.ceil(a.length/2),8000);
     const clip=a.subarray(Math.max(0,p-radius),Math.min(a.length,p+radius));
