@@ -1,4 +1,4 @@
-import {detectLanguage,languageSpans} from './language-spans.mjs';
+import {detectLanguage,languageSpans} from './language-spans.mjs?v=stt2';
 // Multilingual Whisper. Audio and its text stay in this worker on the device.
 const runtime = new URL('../myday-voice/vendor/', import.meta.url).href;
 const model='Xenova/whisper-base',revision='64da57285918e20ea79ea5c88eed7197933abaa8';
@@ -35,13 +35,15 @@ function repetitive(text){
 self.onmessage=async({data})=>{
  try{
   if(!(data.samples instanceof Float32Array)||!data.samples.length||data.samples.length>45*16000)throw Error('invalid audio');
+  postMessage({status:'loading'});
   const run=await ready();postMessage({status:'running'});
   const options={task:'transcribe',max_new_tokens:72,chunk_length_s:14,stride_length_s:2};
-  const parts=data.language==='mixed'
-   ?await languageSpans(data.samples,a=>detectLanguage(run,a),count=>postMessage({status:'detecting',count}))
+  const parts=(data.language==='mixed'||data.language==='mixed-fast')
+   ?await languageSpans(data.samples,a=>detectLanguage(run,a),count=>postMessage({status:'detecting',count}),data.language==='mixed-fast')
    :[{samples:data.samples,language:data.language==='arabic'?'arabic':'english'}];
   const transcribed=[];let incomplete=false;
   for(const part of parts){
+    postMessage({status:'writing',count:transcribed.length+1});
     const r=await run(part.samples,{...options,language:part.language});
     const text=String(r?.text||'').trim();
     const expected=part.language==='arabic'?/\p{Script=Arabic}/u:/\p{Script=Latin}/u;
