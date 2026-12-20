@@ -1,5 +1,6 @@
+import {startWavCapture} from './wav-capture.mjs?v=mic2';
 import {correct,normalize} from './live-feedback.mjs';
-import {createAudioRecorder,captureUsable,audioFileAllowed} from './capture-safety.mjs';
+import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startAudioRecorder} from './capture-safety.mjs?v=mic2';
 import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validFeedback} from './data.mjs';
 import {voiceStrings} from './voice-copy.mjs';
 import {toMono,transcribe,cancelTranscription} from './voice.mjs';
@@ -113,7 +114,8 @@ function audioStage(next){try{if(next)sessionStorage.setItem(stageKey,next);else
 function stopRecording(remove=false,visibilityOnly=false){
  for(const o of recordings.values()){
   if(visibilityOnly&&o.busy&&!o.rec)continue; // A temporary iOS permission sheet can hide the page.
-  o.ticket=(o.ticket||0)+1;o.busy=false;clearTimeout(o.timer);
+  o.ticket=(o.ticket||0)+1;o.busy=false;clearTimeout(o.permissionTimer);clearTimeout(o.timer);clearTimeout(o.finishTimer);
+  if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}
   if(o.rec?.state==='recording'){try{o.rec.stop()}catch{}}
   o.stream?.getTracks().forEach(t=>t.stop());
   if(remove){o.drop=true;if(o.url)URL.revokeObjectURL(o.url);o.url='';o.blob=null;}
@@ -122,6 +124,7 @@ function stopRecording(remove=false,visibilityOnly=false){
 }
 window.addEventListener('pagehide',()=>{request?.abort();stopRecording(true);stopVoice();narration.worker?.terminate();narration.worker=null;if(narration.url)URL.revokeObjectURL(narration.url);narration.url=null;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopRecording(false,true);stopVoice();}});
+window.addEventListener('pageshow',event=>{if(event.persisted)render();});
 function recorder(parent,key,voiceAttempt){
  let o=recordings.get(key);if(!o){o={busy:false,rec:null,url:'',stream:null,error:false};recordings.set(key,o)}
  const box=el('div',undefined,'record');
@@ -131,8 +134,8 @@ function recorder(parent,key,voiceAttempt){
  const Ctx=window.AudioContext||window.webkitAudioContext;
  const mobileApple=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
  const extra=({
-  ar:['افتح تسجيل من الملفات','لو المايك قفل الصفحة، افتح المعاينة في Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا. التسجيل ما بيتبعتش.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
-  en:['Open a recording from Files','If the microphone closes the preview, open it directly in Safari, or record in Voice Memos and pick the file here. Audio is not uploaded.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
+  ar:['افتح تسجيل من الملفات','لو المايك ما فتحش، افتح الصفحة في تطبيق Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا. التسجيل ما بيتبعتش.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
+  en:['Open a recording from Files','If the microphone doesn’t open, open this page directly in Safari, or record in Voice Memos and pick the file here. Audio is not uploaded.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
   bn:['ফাইল থেকে অডিও খুলুন','মাইক্রোফোনে সমস্যা হলে সরাসরি Safari-তে খুলুন বা Voice Memos থেকে অডিও বাছুন। অডিও পাঠানো হয় না।','রেকর্ডিং থেমে গেছে। আবার চেষ্টা করুন বা একটি অডিও ফাইল বাছুন।','লেখা তৈরির সময় পাতা আবার খুলেছে। ছোট অডিও চেষ্টা করুন।','মাইক্রোফোনের অনুমতির অপেক্ষায়…','২০ এমবির কম অডিও ফাইল বাছুন।'],
   hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें। ऑडियो अपलोड नहीं होता।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
  })[lang];
@@ -157,30 +160,71 @@ function recorder(parent,key,voiceAttempt){
  const status=el('div');status.setAttribute('role','status');box.append(status);
  const refresh=()=>{
  status.replaceChildren();
- if(o.error)status.append(el('p',T('micfail')));
+ if(o.error){
+  const help={
+   ar:{browser:'المتصفح ده ما فتحش المايك. افتح الصفحة في تطبيق Safari نفسه وجرب تاني.',permission:'المايك ماخدش إذن. في Safari: قائمة الصفحة ← إعدادات الموقع ← الميكروفون ← سماح، وحدّث الصفحة.',busy:'المايك ما قدرش يفتح دلوقتي. اقفل أي مكالمة أو تسجيل شغّال وجرب تاني.',device:'المتصفح مش لاقي مايك. جرّب تاني من Safari.',record:'التسجيل ما بدأش أو ما حفظش صوت. جرّب تاني من Safari.',timeout:'طلب إذن المايك ما اكتملش. ارجع للصفحة وجرب تاني.'},
+   en:{browser:'This browser did not open the microphone. Open this page in Safari and try again.',permission:'Microphone permission was not granted. In Safari, open the Page Menu → Website Settings → Microphone → Allow, then reload.',busy:'The microphone could not start. End other calls or recordings and try again.',device:'No microphone was found. Try in Safari.',record:'Recording did not start or no audio was captured. Try again in Safari.',timeout:'The microphone request did not finish. Return to the page and try again.'}
+  };
+  status.append(el('p',help[lang]?.[o.error]||T('micfail')));
+ }
  if(o.busy&&!o.rec)status.append(el('p',extra[4]));
  if(primary&&interrupted)status.append(el('p',interrupted==='conversion'?extra[3]:extra[2],'note'));
  if(primary&&mobileApple&&!o.rec&&!o.busy&&!o.converting)status.append(el('p',extra[1],'note'));
+ const stopTake=()=>{
+  const rec=o.rec;if(!rec||rec.state!=='recording')return;
+  clearTimeout(o.finishTimer);
+  o.finishTimer=setTimeout(()=>{if(o.rec===rec)rec.onerror?.();},3000);
+  try{rec.stop();}catch{rec.onerror?.();}
+ };
  const toggle=button(o.rec?.state==='recording'?'stop':'record', async()=>{
- if(o.rec?.state==='recording'){o.rec.stop();return}
+ if(o.rec?.state==='recording'){stopTake();return}
  if(o.busy)return;
  if([...recordings.values()].some(x=>x!==o&&(x.busy||x.rec?.state==='recording'))||voiceBusy){note(T('busyMic'));return;}
  const ticket=o.ticket=(o.ticket||0)+1;o.error=false;o.busy=true;interrupted='';audioStage('permission');refresh();
+ const current=()=>ticket===o.ticket&&box.isConnected;
+ const fallback=!!Ctx&&(!globalThis.MediaRecorder||o.nextWav);
+ let stage='support';
+ const release=stream=>stream?.getTracks().forEach(t=>t.stop());
+ const closeContext=()=>{if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}};
  try{
- if(!navigator.mediaDevices?.getUserMedia||!globalThis.MediaRecorder)throw Error('Recorder');
- stopVoice();
- cancelTranscription(); // Drop the idle recognition model before asking iOS to open the microphone.
- const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!captureUsable({ticket,current:o.ticket,connected:box.isConnected,hidden:document.hidden})){
-  stream.getTracks().forEach(t=>t.stop());if(ticket===o.ticket){audioStage('');o.busy=false;o.error=true;refresh();}return;
+  if(!navigator.mediaDevices?.getUserMedia||(!globalThis.MediaRecorder&&!fallback))throw Error('Recorder unavailable');
+  stopVoice();
+  cancelTranscription();
+  if(fallback){o.ctx=new Ctx();o.ctx.resume().catch(()=>{});}
+  stage='permission';
+  o.permissionTimer=setTimeout(()=>{
+   if(!current()||!o.busy)return;
+   o.ticket++;o.busy=false;release(o.stream);o.stream=null;closeContext();
+   audioStage('');o.error='timeout';refresh();
+  },30000);
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(!current()){release(stream);return;}
+  o.stream=stream;
+  await waitCaptureVisible(document,current);
+  if(!captureUsable({ticket,current:o.ticket,connected:box.isConnected,hidden:document.hidden})){
+   release(stream);
+   if(current()){clearTimeout(o.permissionTimer);o.stream=null;o.busy=false;closeContext();audioStage('');o.error='timeout';refresh();}
+   return;
+  }
+  clearTimeout(o.permissionTimer);
+  stage='record';
+  const configure=rec=>{
+   const parts=[];
+   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+   const clean=()=>{if(o.rec!==rec)return false;audioStage('');clearTimeout(o.timer);clearTimeout(o.finishTimer);release(o.stream);o.stream=null;closeContext();o.rec=null;o.busy=false;return true;};
+   rec.onerror=()=>{if(clean()){if(!fallback&&Ctx)o.nextWav=true;o.error='record';refresh();}};
+   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.lastInserted='';o.incomplete=false;}else{if(!fallback&&Ctx)o.nextWav=true;o.error='record';}refresh();};
+  };
+  const r=fallback?startWavCapture(o.ctx,stream,configure):startAudioRecorder(stream,MediaRecorder,mobileApple,configure);
+  o.rec=r;audioStage('recording');o.busy=false;
+  o.timer=setTimeout(stopTake,40000);
+ }catch(error){
+  if(!current())return;
+  clearTimeout(o.permissionTimer);audioStage('');release(o.stream);o.stream=null;o.rec=null;o.busy=false;closeContext();if(stage==='record'&&!fallback&&Ctx)o.nextWav=true;o.error=microphoneIssue(error,stage);
  }
- o.stream=stream;const r=createAudioRecorder(stream,MediaRecorder,mobileApple);
- const parts=[];o.rec=r;r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
- const clean=()=>{audioStage('');clearTimeout(o.timer);o.stream?.getTracks().forEach(t=>t.stop());o.stream=null;o.rec=null;o.busy=false;};
- r.onerror=()=>{clean();o.error=true;refresh()};
- r.onstop=()=>{clean();if(o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:r.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.lastInserted='';o.incomplete=false;}else o.error=true;refresh()};
- r.start();audioStage('recording');o.busy=false;o.timer=setTimeout(()=>{if(r.state==='recording')r.stop()},40000);
- }catch{audioStage('');o.stream?.getTracks().forEach(t=>t.stop());o.stream=null;o.rec=null;o.busy=false;o.error=true}refresh();
+ refresh();
  });
+ if(o.nextWav&&!o.rec&&!o.busy)toggle.textContent={ar:'جرّب التسجيل البديل',en:'Try alternate recording',bn:'অন্যভাবে রেকর্ড করুন',hi:'दूसरे तरीके से रिकॉर्ड करें'}[lang];
  toggle.disabled=o.busy||o.converting;status.append(toggle);
  if(primary&&!o.rec&&!o.busy&&!o.converting&&!o.samplePending){
   const sample=el('button',testLabel,'btn');sample.type='button';
