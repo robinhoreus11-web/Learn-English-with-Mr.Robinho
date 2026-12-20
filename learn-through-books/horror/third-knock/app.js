@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const pages=window.PAGES,cues=window.CUES||{};
 const n=$('narration'),q=$('quran'), ambient=$('ambient-audio');
 const ar=x=>Number(x).toLocaleString('ar-EG');
-let page=0,sentence=-1,cueList=[],view='cover',currentWord=null;
+let page=0,sentence=-1,cueList=[],view='cover',currentWord=null,paintFrame=0;
 let saved=0;
 try{saved=Number(localStorage.getItem('third-knock-page-v1'))||0;}catch{}
 saved=Math.max(0,Math.min(14,saved));
@@ -15,7 +15,19 @@ function pauseScene(full=false){
  n.pause();q.pause();ambient.pause();
  if(full){for(const a of [q]){try{a.currentTime=0}catch{}}}
 }
-function clearHighlight(){currentWord?.classList.remove('spoken');currentWord=null;if(sentence>=0)$('story').querySelector('.now')?.classList.remove('now');sentence=-1}
+function clearHighlight(){
+ if(currentWord){currentWord.removeAttribute('data-speaking');currentWord=null}
+ if(sentence>=0)$('story').querySelector('[data-speaking-line]')?.removeAttribute('data-speaking-line');
+ sentence=-1;
+}
+function stopPaint(){if(paintFrame)cancelAnimationFrame(paintFrame);paintFrame=0}
+function animatePaint(){
+ paintFrame=0;
+ if(n.paused||n.ended||view!=='reader')return;
+ paintWords();if(!document.hidden)paintFrame=requestAnimationFrame(animatePaint);
+}
+function runPaint(){if(!paintFrame&&!document.hidden)paintFrame=requestAnimationFrame(animatePaint)}
+
 function layout(){
  const p=pages[page];
  $('folio-number').textContent=ar(page+1);
@@ -30,7 +42,7 @@ function layout(){
  loadVoice();
 }
 function loadVoice(){
- pauseScene(true);clearHighlight();
+ closeWord();stopPaint();pauseScene(true);clearHighlight();
  const voice=$('voice').value;
  cueList=cues[voice]?.[page]||[];
  const story=$('story');
@@ -53,7 +65,7 @@ function show(i,focus=true){
  if(focus){$('page-title').focus({preventScroll:true}); $('reader').scrollIntoView({block:'start',behavior:'instant'});}
 }
 function cover(){
- view='cover';pauseScene(true);window.dispatchEvent(new Event('foliocover'));$('reader').hidden=true;$('cover').hidden=false;
+ view='cover';closeWord();stopPaint();clearHighlight();pauseScene(true);window.dispatchEvent(new Event('foliocover'));$('reader').hidden=true;$('cover').hidden=false;
  $('start').textContent=page>0?'كمّل من صفحة '+ar(page+1):'افتح الكتاب';
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -72,9 +84,9 @@ $('read').onclick=async()=>{
  n.playbackRate=Number($('rate').value);
  try{const started=n.play();startAmbient();await started;}catch{$('status').textContent='الصوت ما اشتغلش دلوقتي. جرّب تاني أو كمّل قراءة.';}
 };
-n.onplay=()=>{$('read').textContent='وقّف';startAmbient()};
-n.onpause=()=>{$('read').textContent=n.currentTime>0&&!n.ended?'كمّل':'تشغيل';ambient.pause()};
-n.onended=()=>{$('read').textContent='إعادة';clearHighlight();updateTime();ambient.pause()};
+n.onplay=()=>{$('read').textContent='وقّف';paintWords();runPaint();startAmbient()};
+n.onpause=()=>{stopPaint();$('read').textContent=n.currentTime>0&&!n.ended?'كمّل':'تشغيل';ambient.pause()};
+n.onended=()=>{stopPaint();$('read').textContent='إعادة';clearHighlight();updateTime();ambient.pause()};
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function updateTime(){
  if(!Number.isFinite(n.duration)||n.duration<=0)return;
@@ -83,21 +95,25 @@ function updateTime(){
 }
 n.onloadedmetadata=updateTime;
 $('seek').oninput=e=>{if(Number.isFinite(n.duration))n.currentTime=Number(e.target.value)};
-n.ontimeupdate=()=>{
- updateTime();
- if(!cueList.length||n.ended||n.currentTime<cueList[0][0]){clearHighlight();return}
- let i=cueList.length-1;while(i>=0&&cueList[i][0]>n.currentTime)i--;
- if(i!==sentence){clearHighlight();sentence=i;if(i>=0)$('story').children[i]?.classList.add('now');}
- const tokens=$('story').children[i]?.children;
- if(tokens?.length){
-  const start=cueList[i][0],end=cueList[i+1]?.[0]??n.duration;
-  const progress=(n.currentTime-start)/(end-start);
-  if(Number.isFinite(progress)&&progress>=0){
-   const word=tokens[Math.min(tokens.length-1,Math.floor(progress*tokens.length))];
-   if(currentWord!==word){currentWord?.classList.remove('spoken');currentWord=word;word.classList.add('spoken')}
-  }
- }
-};
+function paintWords(){
+ if(!cueList.length||n.ended||view!=='reader'){clearHighlight();return}
+ const time=n.currentTime||0;
+ let i=cueList.length-1;while(i>0&&cueList[i][0]>time)i--;
+ const row=$('story').children[i];if(!row)return;
+ if(i!==sentence){clearHighlight();sentence=i;row.setAttribute('data-speaking-line','')}
+ const parts=row.children;if(!parts.length)return;
+ const start=cueList[i][0],end=cueList[i+1]?.[0]??n.duration;
+ const progress=end>start?Math.max(0,Math.min(.999,(time-start)/(end-start))):0;
+ const limit=Number(row.dataset.weight)||parts.length;
+ const position=progress*limit;
+ let index=0;while(index<parts.length-1&&Number(parts[index].dataset.end)<position)index++;
+ const word=parts[index];
+ if(currentWord!==word){currentWord?.removeAttribute('data-speaking');currentWord=word;word.setAttribute('data-speaking','');}
+}
+n.ontimeupdate=()=>{updateTime();if(!n.paused||n.seeking)paintWords()};
+n.onseeked=()=>{if(n.currentTime>0)paintWords();else clearHighlight()};
+n.addEventListener('playing',runPaint);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPaint();else if(!n.paused)runPaint()});
 $('recite').onclick=async()=>{
  pauseScene(false);clearHighlight();q.hidden=false;
  if(!q.getAttribute('src'))q.src='https://everyayah.com/data/Alafasy_128kbps/002255.mp3';
@@ -115,6 +131,8 @@ for(const exp of window.StudyPack?.expressions||[]){
  glossary.set(id,{id,phrase:exp.phrase,meaning:exp.ar,page:exp.page-1});
 }
 for(const [word,[meaning,ipa]] of Object.entries(window.BookWordGlossary||{})){glossary.set(word,{id:word,phrase:word,meaning,ipa})}
+for(const [word,meaning] of Object.entries(window.HorrorWordArabic||{})){const existing=glossary.get(word);glossary.set(word,{id:word,phrase:word,meaning,ipa:existing?.ipa})}
+
 
 let words=[];
 try{const a=JSON.parse(localStorage.getItem('third-knock-words-v1'));if(Array.isArray(a)) words=a.filter(v=>glossary.has(v))}catch{}
@@ -164,25 +182,62 @@ function gloss(parent,i,withSave=false){
  }
  parent.append(row);
 }
+let wordAnchor=null;
+function closeWord(restore=false){
+ $('word-tip').hidden=true;
+ if(wordAnchor){
+  wordAnchor.setAttribute('aria-expanded','false');
+  if(restore&&wordAnchor.isConnected)wordAnchor.focus({preventScroll:true});
+ }
+ wordAnchor=null;
+}
+function positionWord(){
+ const panel=$('word-tip');if(panel.hidden||!wordAnchor)return;
+ const word=wordAnchor.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=window.visualViewport?.height||window.innerHeight;
+ if(word.bottom<4||word.top>vh-4){closeWord();return}
+ const w=panel.offsetWidth,h=panel.offsetHeight, player=$('player').getBoundingClientRect();
+ const bottom=Math.max(120,Math.min(vh-8,player.top>word.bottom?player.top-8:vh-8));
+ panel.style.left=Math.round(Math.max(8,Math.min(vw-w-8,(word.left+word.right-w)/2)))+'px';
+ panel.style.top=Math.round(Math.max(8,Math.min(vh-h-8,word.bottom+h+8<=bottom?word.bottom+7:word.top-h-7)))+'px';
+}
+function openWord(anchor,key,related,keyboard){
+ if(wordAnchor===anchor){closeWord(keyboard);return}
+ closeWord();const panel=$('word-tip'), body=$('word-tip-body');
+ const value=glossary.get(key)||related;
+ $('word-tip-title').textContent=anchor.textContent;body.replaceChildren();
+ wordAnchor=anchor;anchor.setAttribute('aria-expanded','true');
+ if(value)gloss(body,value.id,true);
+ else body.textContent='المعنى مش متاح هنا. افتح ترجمة الصفحة علشان تشوف سياق الكلمة.';
+ if(related&&related.id!==value?.id){
+  const context=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p');
+  summary.textContent='معناها جوّه التعبير';note.textContent=related.phrase+' · '+related.meaning;note.dir='auto';
+  context.append(summary,note);context.addEventListener('toggle',positionWord);body.append(context);
+ }
+ panel.hidden=false;positionWord();if(keyboard)$('word-tip-close').focus({preventScroll:true});
+}
+$('word-tip-close').onclick=()=>closeWord(true);
+document.addEventListener('pointerdown',e=>{if(wordAnchor&&!e.target.closest('#word-tip')&&!e.target.closest('#story .word'))closeWord()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wordAnchor){e.preventDefault();closeWord(true)}});
+window.addEventListener('scroll',positionWord,{passive:true});
+window.addEventListener('resize',positionWord);
+window.visualViewport?.addEventListener('resize',positionWord);
 function markPhrase(story,p){
- const parts=story.children.length?[...story.children]:[], subset=vocabulary.filter(w=>pages[w.page]===p).sort((a,b)=>b.phrase.length-a.phrase.length);
- const pattern=new RegExp('\\b(?:'+subset.map(w=>w.phrase.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')).join('|')+'|[a-z]+(?:[’\'][a-z]+)?)\\b','gi');
+ const parts=[...story.children], selected=vocabulary.filter(w=>pages[w.page]===p);
  for(const part of parts){
-  const text=part.textContent, matches=[...text.matchAll(pattern)];
+  const text=part.textContent, lower=text.toLowerCase().replaceAll('’',"'");
+  const phrases=selected.flatMap(w=>{const i=lower.indexOf(w.phrase.toLowerCase().replaceAll('’',"'"));return i<0?[]:[{i,end:i+w.phrase.length,value:w}]});
+  const matches=[...text.matchAll(/[a-z]+(?:[’'][a-z]+)*/gi)];
   if(!matches.length)continue;
-  part.replaceChildren();let start=0;
+  part.replaceChildren();let start=0,weight=0;
   for(const m of matches){
-   const key=m[0].toLowerCase().replaceAll('’',"'");
-   const v=subset.find(w=>w.phrase.toLowerCase()===key)??glossary.get(key);
-   const term=document.createElement('button');term.type='button';term.className='word'+(v&&typeof v.id==='number'?' key-word':'');term.textContent=m[0];
-   term.onclick=()=>{
-    const b=openStudy('معنى التعبير');
-    if(v)gloss(b,v.id,true);
-    else b.textContent='المعنى مش متاح للكلمة دي. تقدر تستخدم «ترجم» عشان تشوفها في سياق الصفحة.';
-   };
+   const key=m[0].toLowerCase().replaceAll('’',"'"), rel=phrases.find(x=>m.index>=x.i&&m.index<x.end)?.value;
+   const term=document.createElement('button');term.type='button';term.className='word'+(rel?' key-word':'');term.textContent=m[0];
+   weight+=Math.max(2,Math.pow(m[0].length,.8));term.dataset.end=weight;
+   term.setAttribute('aria-haspopup','dialog');term.setAttribute('aria-expanded','false');
+   term.onclick=e=>openWord(term,key,rel,e.detail===0);
    part.append(text.slice(start,m.index),term);start=m.index+m[0].length;
   }
-  part.append(text.slice(start));
+  part.append(text.slice(start));part.dataset.weight=weight;
  }
 }
 $('review').onclick=()=>{const b=openStudy('مراجعتي'); if(!words.length)b.textContent='لسه ما حفظتش تعبيرات من الكتاب ده.';else words.forEach(i=>gloss(b,i,true))};
