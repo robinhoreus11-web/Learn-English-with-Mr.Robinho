@@ -181,6 +181,12 @@
       node('p','rbpl-course-summary',words('٩ بودكاست حقيقية من BBC وغيرها. تمرين لودنك على الإنجليزي الطبيعي.','9 real podcasts from the BBC and more. Practice for your ear on natural English.','BBC সহ ৯টি আসল পডকাস্ট। স্বাভাবিক ইংরেজির জন্য কানের অনুশীলন।','BBC समेत 9 असली पॉडकास्ट। स्वाभाविक अंग्रेज़ी के लिए कान का अभ्यास।')));
     worldCard.append(worldArt,worldDetails);
     launch.append(worldCard);
+    const diaryCard=link('#myday','',false,'rbpl-course-feature rbpl-journal-feature');
+    const diaryArt=node('div','rbpl-course-art'), diaryCover=node('img','');
+    diaryCard.setAttribute('aria-label',words('افتح يومي بالإنجليزي','Open My Day in English','ইংরেজিতে আমার দিন খুলুন','मेरा दिन अंग्रेज़ी में खोलें'));
+    diaryCover.src='rb-myday-journal.webp'; diaryCover.alt='';
+    diaryCover.width=1200; diaryCover.height=675; diaryCover.loading='lazy'; diaryCover.decoding='async';
+    diaryArt.append(diaryCover); diaryCard.append(diaryArt); launch.append(diaryCard);
     const actions=node('div','rbpl-actions');
     actions.append(jump('rbpl-all',words('كل المواد','All materials','সব উপকরণ','सारी सामग्री'),'btn'),link('#action',words('تحديات الإنجليزي B1–C2','English challenges B1–C2','ইংরেজি চ্যালেঞ্জ B1–C2','अंग्रेज़ी चुनौतियाँ B1–C2'),false,'btn'));
     actions.append(link('#tone',words('مختبر النبرة B1–C2','English Tone Lab B1–C2','ইংরেজি টোন ল্যাব B1–C2','इंग्लिश टोन लैब B1–C2'),false,'btn'));
