@@ -33,6 +33,7 @@ function guideMarkup(){
  return '<p id="ds-hint" class="ds-hint">'+t.intro+'</p><details class="ds-win"><summary>'+t.title+'</summary><ol><li>'+t.start+' <kbd dir="ltr">Win + H</kbd>. '+t.shortcut+'</li><li>'+t.switcher+' <kbd dir="ltr">Win + Space</kbd>.</li><li>'+t.arabic+'</li></ol></details>';
 }
 const key='rb_my_day_journal_v1', limit=5500, delay=3200, gap=12500;
+let releaseMixedMic=null,mountCurrentMixed=null,releaseRehearsal=null;
 let state={}, automatic=false, composing=false, active=null, timer=0, lastSent=0, viewDay=null;
 const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
 try { const stored=JSON.parse(localStorage.getItem(key)||'{}');if(isRecord(stored))state=stored; } catch (_) {}
@@ -101,8 +102,8 @@ const narrCopy={
  hi:{listen:'सुधरा पाठ सुनें',voice:'वाचक',note:'पॉडकास्ट वाली कृत्रिम आवाज़ें। पहली बार आवाज़ की फ़ाइलें डाउनलोड होंगी; पाठ डिवाइस पर रहेगा।',loading:'आवाज़ लोड हो रही है…',working:'पाठ की आवाज़ तैयार हो रही है…',play:'पाठ की आवाज़ चलाएँ',failed:'आवाज़ लोड नहीं हुई। फिर कोशिश करें या डिवाइस की आवाज़ चुनें।',fallback:'डिवाइस की आवाज़ सुनें',long:'पाठ के छोटे हिस्से चलाएँ।'}
 };
 const nw=()=>narrCopy[LANG]||narrCopy.en;
-const narration={voice:'af_heart',worker:null,id:0,pending:false,clip:null,failed:false,warmed:false};
-try{if(localStorage.getItem('rb_diary_narrator')==='am_michael')narration.voice='am_michael';}catch(_){}
+const narration={voice:'am_santa',worker:null,id:0,pending:false,clip:null,failed:false,warmed:false};
+try{const savedVoice=localStorage.getItem('rb_diary_narrator');if(['af_heart','am_michael','am_santa'].includes(savedVoice))narration.voice=savedVoice;}catch(_){}
 function pauseHuman(reset=false){
  const player=el('narration-player');player?.pause();
  if(narration.pending){
@@ -131,7 +132,7 @@ function runNarration(){
  const renew=()=>{clearTimeout(narration.deadline);narration.deadline=setTimeout(fail,narration.warmed?120000:300000);};
  renew();
  try{
-   if(!narration.worker)narration.worker=new Worker(new URL('diary-narrator.mjs?v=13',document.baseURI),{type:'module'});
+   if(!narration.worker)narration.worker=new Worker(new URL('diary-narrator.mjs?v=14',document.baseURI),{type:'module'});
    narration.worker.onerror=fail;
    narration.worker.onmessage=({data:d})=>{
     if(d?.id!==id||id!==narration.id||!narration.pending||practice.target!==text)return;
@@ -156,7 +157,7 @@ function practiceHTML(){
  +'<div class="row"><h3 id="ds-practice-title">'+practiceIcon('mic')+l.title+'</h3></div>'
  +'<div class="row ds-practice-line"><button class="ib" type="button" id="ds-hear-final" aria-label="'+nw().listen+'" title="'+nw().listen+'" hidden>'+practiceIcon('sound')+'</button>'
  +'<div class="en ds-practice-prompt" id="ds-practice-prompt" lang="en" dir="ltr">'+practicePrompt+'</div></div>'
- +'<div id="ds-voice-kind" class="ds-narrator" hidden><label>'+nw().voice+' <select class="inp" id="ds-narration-voice" dir="ltr"><option value="af_heart">Heart</option><option value="am_michael">Michael</option></select></label><small class="mut">'+nw().note+'</small><div role="status" id="ds-read-status" class="ds-practice-status"></div><button type="button" class="btn ghost" id="ds-play-ready" hidden>'+nw().play+'</button><button type="button" class="btn ghost" id="ds-narration-fallback">'+nw().fallback+'</button><audio id="ds-narration-player" controls preload="none" hidden></audio></div>'
+ +'<div id="ds-voice-kind" class="ds-narrator" hidden><label>'+nw().voice+' <select class="inp" id="ds-narration-voice" dir="ltr"><option value="am_santa">Santa</option><option value="af_heart">Heart</option><option value="am_michael">Michael</option></select></label><small class="mut">'+nw().note+'</small><div role="status" id="ds-read-status" class="ds-practice-status"></div><button type="button" class="btn ghost" id="ds-play-ready" hidden>'+nw().play+'</button><button type="button" class="btn ghost" id="ds-narration-fallback">'+nw().fallback+'</button><audio id="ds-narration-player" controls preload="none" hidden></audio></div>'
  +'<div role="status" id="ds-practice-status" class="ds-practice-status"></div>'
  +'<div class="row ds-practice-buttons">'
  +'<button class="btn pri" type="button" id="ds-start-rec">'+practiceIcon('mic')+l.record+'</button>'
@@ -484,13 +485,19 @@ function cleanResult(raw){
    const from=str(c?.from),to=str(c?.to);
    return ['grammar','translation','style'].includes(c?.kind)&&from&&to?[{kind:c.kind,from,to}]:[];
  });
- return {corrected,natural:corrected,changes,phrases:compactPhrases(raw.phrases)};
+ return {corrected,natural:str(raw.natural,8500)||corrected,changes,phrases:compactPhrases(raw.phrases)};
 }
 function display(f){
  const p=el('corrected'), list=el('changes'), l=w();if(!p||!list)return;
  const corrected=typeof f?.corrected==='string'?f.corrected:typeof f?.natural==='string'?f.natural:'';
  const changes=Array.isArray(f?.changes)?f.changes.filter(x=>x&&typeof x.from==='string'&&typeof x.to==='string'):[];
  p.textContent=corrected||l.waiting;p.classList.toggle('ds-placeholder',!corrected);
+ el('natural')?.remove();
+ if(corrected&&typeof f?.natural==='string'&&f.natural.trim()&&f.natural.trim()!==corrected.trim()){
+  const detail=document.createElement('details'),heading=document.createElement('summary'),value=document.createElement('p');
+  detail.id='ds-natural';heading.textContent=({ar:'طريقة طبيعية تقولها',en:'A natural way to say it',bn:'স্বাভাবিকভাবে বলার একটি উপায়',hi:'कहने का एक स्वाभाविक तरीका'}[LANG]||'A natural way to say it');
+  value.textContent=f.natural;value.dir='ltr';value.lang='en';detail.append(heading,value);p.after(detail);
+ }
  const note=el('limited');if(note){note.hidden=!f?.offline;note.textContent=f?.offline?offlineCopy():'';}
  p.dir=corrected&&!f?.offline?'ltr':'auto';
  if(corrected)p.lang='en';else p.removeAttribute('lang');updatePractice(f?.offline?'':corrected);
@@ -612,6 +619,8 @@ function savedMarkup(today){
  return '<details class="ds-history"><summary>'+l.history+' <span>'+new Intl.NumberFormat(LOC()).format(dates.length)+' / 30</span></summary><div class="ds-dates">'+((dates.length||old.length)?dates.map(d=>'<button type="button" data-ds-day="'+d+'">'+esc(localDate(d))+(d===today?' · '+l.day:'')+'</button>').join('')+old.map(e=>'<button type="button" data-ds-day="legacy-'+e.slot+'">'+esc(legacyLabel(e))+'</button>').join(''):'<p>'+l.notYet+'</p>')+'</div></details>';
 }
 function render(day=dateKey()){
+ releaseRehearsal?.();releaseRehearsal=null;
+ releaseMixedMic?.();releaseMixedMic=null;mountCurrentMixed=null;
  clearWork();pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);composing=false;
  const today=dateKey(), l=w(), past=day!==today, old=legacyDays[day];
  viewDay=day;
@@ -626,9 +635,29 @@ function render(day=dateKey()){
   +(past?'':'<div class="ds-actions"><button class="btn pri ds-primary" type="button" id="ds-go">'+l.go+'</button><label class="ds-toggle"><input type="checkbox" id="ds-auto"> '+l.automatic+'</label></div><p class="ds-privacy">'+l.privacy+'</p>'+status+(previousGuided()?'<button class="ds-text-button" type="button" id="ds-resume">'+l.resume+'</button>':''))
   +'</section><section class="card ds-panel ds-answer">'+head(2,'fix')+'<p id="ds-limited" class="ds-hint" hidden></p><div id="ds-corrected" aria-live="polite"></div><div id="ds-chunks" class="ds-chunks" hidden></div></section>'
   +'<section class="card ds-panel">'+head(3,'edits')+'<div id="ds-changes"></div></section>'
-  +'<footer class="ds-foot">'+(past?'<button class="btn pri ds-primary" id="ds-today" type="button">'+l.previous+'</button>':'<span id="ds-save-note">'+l.local+'</span><button class="btn pri ds-primary" id="ds-save" type="button">'+l.save+'</button>')+'</footer>'+(past?'':practiceHTML())+'</article>');
+  +'<footer class="ds-foot">'+(past?'<button class="btn pri ds-primary" id="ds-today" type="button">'+l.previous+'</button>':'<span id="ds-save-note">'+l.local+'</span><button class="btn pri ds-primary" id="ds-save" type="button">'+l.save+'</button>')+'</footer>'+(past?'':practiceHTML()+'<section id="ds-rehearsal" class="card ds-panel" hidden></section>')+'</article>');
  const field=el('source');field.value=found.text;
+ const mountMixed=()=>{if(past||document.hidden||releaseMixedMic)return;import(new URL('myday-voice/bridge.mjs',document.baseURI).href).then(({attachDiaryMic})=>{
+   if(!isDiary()||document.hidden||releaseMixedMic||!field.isConnected||field!==el('source')||viewDay!==day)return;
+   releaseMixedMic?.();releaseMixedMic=attachDiaryMic({field,locale:LANG,
+   addLocal(text){
+     const value=[field.value.trim(),text].filter(Boolean).join('\n');
+     if(viewDay!==dateKey()||!field.isConnected)return 'day';
+     if(value.length>limit)return 'limit';
+     // The existing Input listener schedules network correction. A voice insert is local-only.
+     field.value=value;automatic=false;el('auto').checked=false;clearWork();busy(false);
+     const feedback=currentFeedback(value.trim());
+     state.draft={value,date:dateKey(),feedback};
+     display(feedback);return persist()?'saved':'storage';
+   }});
+ }).catch(()=>{});};
+ mountCurrentMixed=past?null:mountMixed;mountCurrentMixed?.();
  wirePractice();display(found.feedback);
+ const rehearsal=el('rehearsal');
+ if(rehearsal)import(new URL('myday-voice/rehearsal.mjs',document.baseURI).href).then(({attachRehearsal})=>{
+   if(!isDiary()||!rehearsal.isConnected||rehearsal!==el('rehearsal'))return;
+   releaseRehearsal=attachRehearsal(rehearsal,LANG);rehearsal.hidden=false;
+ }).catch(()=>{});
  document.querySelectorAll('[data-ds-day]').forEach(b=>b.onclick=()=>render(b.dataset.dsDay));
  if(past){el('today').onclick=()=>render();return;}
  if(field.value.trim()&&field.value.trim()===state.entries[today]?.text)el('save-note').textContent=l.saved+' '+localDate(today);
@@ -688,9 +717,10 @@ V.library=async(...args)=>{
  if(!location.hash.startsWith('#library')||!title||document.querySelector('.md-entry'))return;
  const l=w();title.insertAdjacentHTML('afterend','<section class="card md-entry"><img src="rb-journal-cover.webp" class="md-entry-art" alt="" loading="lazy" width="1050" height="700"><div><h2>'+l.name+'</h2><p class="mut">'+l.lead+'</p></div><a class="btn pri" href="#myday">'+({ar:'افتح المذكرة',en:'Open journal',bn:'ডায়েরি খুলুন',hi:'डायरी खोलें'}[LANG]||'Open journal')+'</a></section>');
 };
-window.addEventListener('hashchange',()=>{if(!isDiary()){clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();practice.target='';}});
-window.addEventListener('pagehide',()=>{clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}});
+window.addEventListener('hashchange',()=>{if(!isDiary()){releaseRehearsal?.();releaseRehearsal=null;releaseMixedMic?.();releaseMixedMic=null;mountCurrentMixed=null;clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();practice.target='';}});
+window.addEventListener('pagehide',()=>{releaseMixedMic?.();releaseMixedMic=null;clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseMixedMic?.();releaseMixedMic=null;clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}else if(isDiary())mountCurrentMixed?.();});
+window.addEventListener('pageshow',()=>{if(isDiary())mountCurrentMixed?.();});
 if(isDiary()||location.hash.startsWith('#library'))window.setTimeout(()=>{if(isDiary()||location.hash.startsWith('#library')){const route=isDiary()?V.diary:V.library;route();}},0);
 })();
 

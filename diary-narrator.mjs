@@ -1,4 +1,4 @@
-const voices = new Set(['af_heart', 'am_michael']);
+const voices = new Set(['af_heart', 'am_michael', 'am_santa']);
 let enginePromise;
 function engine(){
   if (!enginePromise) enginePromise=import('./rb-diary-kokoro.mjs')
@@ -23,7 +23,7 @@ self.onmessage=async ({data})=>{
     const tts=await engine(), audio=[];let rate=24000;
     postMessage({id,current:0,total:parts.length});
     for(let i=0;i<parts.length;i++){
-      const out=await tts.generate(parts[i],{voice,speed:.94});
+      const out=await tts.generate(parts[i],{voice,speed:voice==='am_santa'?.91:.94});
       if(!out?.audio?.length)throw Error('Empty recording');
       rate=out.sampling_rate||rate;
       if(i)audio.push(new Float32Array(Math.round(rate*.13)));
