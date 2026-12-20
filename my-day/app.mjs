@@ -3,7 +3,7 @@ import {correct,normalize} from './live-feedback.mjs';
 import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startAudioRecorder} from './capture-safety.mjs?v=mic2';
 import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validFeedback} from './data.mjs';
 import {voiceStrings} from './voice-copy.mjs';
-import {toMono,transcribe,cancelTranscription} from './voice.mjs';
+import {toMono,transcribe,cancelTranscription} from './voice.mjs?v=stt2';
 import {narrationCopy,narrators,englishParts} from './narration.mjs';
 const $=id=>document.getElementById(id), K='rb-myday-journal-standalone-v1';
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -118,7 +118,7 @@ function stopRecording(remove=false,visibilityOnly=false){
   if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}
   if(o.rec?.state==='recording'){try{o.rec.stop()}catch{}}
   o.stream?.getTracks().forEach(t=>t.stop());
-  if(remove){o.drop=true;if(o.url)URL.revokeObjectURL(o.url);o.url='';o.blob=null;}
+  if(remove){o.conversion?.abort();o.drop=true;if(o.url)URL.revokeObjectURL(o.url);o.url='';o.blob=null;}
  }
  if(remove){cancelTranscription();recordings.clear();}
 }
@@ -140,26 +140,47 @@ function recorder(parent,key,voiceAttempt){
   hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें। ऑडियो अपलोड नहीं होता।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
  })[lang];
  const testLabel={ar:'جرّب التسجيل المختلط الجاهز',en:'Try the mixed-language audio sample',bn:'মিশ্র ভাষার অডিও নমুনাটি চেষ্টা করুন',hi:'मिश्र भाषा वाला ऑडियो नमूना आज़माएँ'}[lang];
+ const copySTT=({
+  ar:{decode:'بيفتح ملف الصوت…',loading:'بيجهّز نموذج التحويل. أول مرة بتحتاج تنزيل…',detect:'بيميّز العربي من الإنجليزي…',writing:'بيكتب الكلام دلوقتي…',cancel:'أوقف التحويل',fast:'حوّل بطريقة أسرع',timeout:'التحويل وقف لأن مفيش تقدّم. التسجيل لسه موجود، وتقدر تجرّب الطريقة الأسرع.',badAudio:'الصفحة ما قدرتش تفتح الصوت للتحويل. التسجيل الأصلي لسه موجود.',cancelled:'التحويل اتوقف. التسجيل لسه موجود.'},
+  en:{decode:'Opening the audio…',loading:'Preparing speech recognition. First use needs a download…',detect:'Detecting Arabic and English…',writing:'Transcribing speech…',cancel:'Cancel transcription',fast:'Try faster transcription',timeout:'Transcription stopped after a stall. Your recording is still here; try the faster mode.',badAudio:'This audio could not be decoded for transcription. The recording remains available.',cancelled:'Transcription stopped. Your recording is still here.'},
+  bn:{decode:'অডিও খোলা হচ্ছে…',loading:'কথা শনাক্ত করার মডেল প্রস্তুত হচ্ছে…',detect:'আরবি ও ইংরেজি শনাক্ত করা হচ্ছে…',writing:'কথা লেখা হচ্ছে…',cancel:'লেখা তৈরি বন্ধ করুন',fast:'দ্রুত লেখা তৈরি করুন',timeout:'লেখা তৈরি থেমেছে। রেকর্ড রাখা আছে।',badAudio:'লেখা তৈরির জন্য অডিও খোলা যায়নি।',cancelled:'বন্ধ হয়েছে। রেকর্ড রাখা আছে।'},
+  hi:{decode:'ऑडियो खोला जा रहा है…',loading:'बोल पहचानने का मॉडल तैयार हो रहा है…',detect:'अरबी और अंग्रेज़ी पहचानी जा रही हैं…',writing:'बोली लिखी जा रही है…',cancel:'लिखना रोकें',fast:'तेज़ तरीके से लिखें',timeout:'लिखना रुक गया। रिकॉर्डिंग अभी भी है।',badAudio:'लिखने के लिए ऑडियो नहीं खुला।',cancelled:'रोक दिया गया। रिकॉर्डिंग अभी भी है।'}
+ })[lang];
+ const status=el('div');box.append(status);
+ let progressNode;
+ function paintProgress(){if(progressNode)progressNode.textContent=o.progress||'';}
  function processBlob(blob,mode){
-  if(voiceBusy||o.converting||!blob)return;
+  if(voiceBusy||o.converting||o.busy||o.rec||!blob)return;
   let ctx;
-  try{ctx=new Ctx();ctx.resume().catch(()=>{});}catch{o.message='failed';refresh();return;}
-  stopVoice();audioStage('conversion');voiceBusy=true;o.converting=true;o.message='sending';o.progress='';refresh();
+  try{ctx=new Ctx();ctx.resume().catch(()=>{});}catch{o.sttNotice='badAudio';refresh();return;}
+  const ctrl=new AbortController();o.conversion=ctrl;o.message='';
+  stopVoice();narration.worker?.terminate();narration.worker=null;
+  audioStage('conversion');voiceBusy=true;o.converting=true;o.sttNotice='';o.progress=copySTT.decode;refresh();
+  let decoded=false;
   void (async()=>{
    try {
-    const pcm=await toMono(blob,ctx);
+    const pcm=await toMono(blob,ctx,ctrl.signal);decoded=true;
     const result=await transcribe(pcm,mode||o.language||'mixed',d=>{
-      o.progress=d.status==='download'&&d.file? `${d.file.endsWith('.onnx') ? d.percent+'%' : ''}` : d.status==='detecting' ? '· '+d.count : '';
-      refresh();
-    });
-    o.transcript=result.text;o.message=result.text?'update':'noWords';o.incomplete=result.incomplete;
-   }catch(err){console.warn('Local transcription:',err?.message);o.message='failed';}
-   finally{audioStage('');voiceBusy=false;o.converting=false;o.progress='';refresh();}
+      const phase=d.status==='download'||d.status==='loading'?'loading':d.status==='detecting'?'detect':'writing';
+      const detail=phase==='loading'&&d.file?.endsWith('.onnx')?' '+d.percent+'%':phase==='detect'?' · '+d.count:'';
+      o.progress=copySTT[phase]+detail;
+      o.paintSTT?.();
+    },ctrl.signal);
+    if(ctrl.signal.aborted)return;
+    if(result.text)o.transcript=result.text;
+    o.message=result.text?'update':'noWords';o.incomplete=result.incomplete;
+   }catch(err){
+    if(ctrl.signal.aborted)o.sttNotice='cancelled';
+    else if(!decoded)o.sttNotice='badAudio';
+    else if(/No progress|Took too long/.test(err?.message||''))o.sttNotice='timeout';
+    else {console.warn('Local transcription:',err?.message);o.message='failed';}
+   }finally{
+    audioStage('');voiceBusy=false;o.converting=false;o.conversion=null;o.progress='';o.refreshSTT?.();
+   }
   })();
  }
- const status=el('div');status.setAttribute('role','status');box.append(status);
  const refresh=()=>{
- status.replaceChildren();
+ status.replaceChildren();progressNode=null;
  if(o.error){
   const help={
    ar:{browser:'المتصفح ده ما فتحش المايك. افتح الصفحة في تطبيق Safari نفسه وجرب تاني.',permission:'المايك ماخدش إذن. في Safari: قائمة الصفحة ← إعدادات الموقع ← الميكروفون ← سماح، وحدّث الصفحة.',busy:'المايك ما قدرش يفتح دلوقتي. اقفل أي مكالمة أو تسجيل شغّال وجرب تاني.',device:'المتصفح مش لاقي مايك. جرّب تاني من Safari.',record:'التسجيل ما بدأش أو ما حفظش صوت. جرّب تاني من Safari.',timeout:'طلب إذن المايك ما اكتملش. ارجع للصفحة وجرب تاني.'},
@@ -213,7 +234,7 @@ function recorder(parent,key,voiceAttempt){
    rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
    const clean=()=>{if(o.rec!==rec)return false;audioStage('');clearTimeout(o.timer);clearTimeout(o.finishTimer);release(o.stream);o.stream=null;closeContext();o.rec=null;o.busy=false;return true;};
    rec.onerror=()=>{if(clean()){if(!fallback&&Ctx)o.nextWav=true;o.error='record';refresh();}};
-   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.lastInserted='';o.incomplete=false;}else{if(!fallback&&Ctx)o.nextWav=true;o.error='record';}refresh();};
+   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{if(!fallback&&Ctx)o.nextWav=true;o.error='record';}refresh();};
   };
   const r=fallback?startWavCapture(o.ctx,stream,configure):startAudioRecorder(stream,MediaRecorder,mobileApple,configure);
   o.rec=r;audioStage('recording');o.busy=false;
@@ -237,7 +258,7 @@ function recorder(parent,key,voiceAttempt){
     const blob=await r.blob();
     if(!box.isConnected||document.hidden||o.rec||o.busy||voiceBusy)return;
     if(o.url)URL.revokeObjectURL(o.url);
-    o.blob=blob;o.url=URL.createObjectURL(blob);o.language='mixed';o.lastInserted='';processBlob(blob,'mixed');
+    o.blob=blob;o.url=URL.createObjectURL(blob);o.language='mixed';o.lastInserted='';o.transcript='';o.incomplete=false;o.sttNotice='';processBlob(blob,'mixed');
    }catch{note(T('failed'))}finally{o.samplePending=false;refresh();}
   };
   status.append(sample);
@@ -262,9 +283,19 @@ function recorder(parent,key,voiceAttempt){
   for(const [id,msg] of [['mixed','mix'],['arabic','ar'],['english','en']]){
    const op=el('option',T(msg));op.value=id;modes.append(op);
   }
-  modes.value=o.language||'mixed';modes.onchange=()=>{o.language=modes.value};label.append(modes);
+  let fastButton;
+  modes.value=o.language||'mixed';modes.onchange=()=>{o.language=modes.value;if(fastButton)fastButton.hidden=modes.value!=='mixed'};label.append(modes);
   const convert=button('convert',()=>processBlob(o.blob),true);convert.disabled=!o.blob||o.converting||o.rec?.state==='recording';
   status.append(label,convert);
+  if(o.converting){
+   progressNode=el('p',o.progress);progressNode.setAttribute('role','status');
+   const cancel=el('button',copySTT.cancel,'btn');cancel.type='button';cancel.onclick=()=>o.conversion?.abort();
+   status.append(progressNode,cancel);
+  }else if(!o.rec&&!o.busy){
+   fastButton=el('button',copySTT.fast,'btn');fastButton.type='button';fastButton.hidden=modes.value!=='mixed';
+   fastButton.onclick=()=>{if((o.language||'mixed')==='mixed')processBlob(o.blob,'mixed-fast')};status.append(fastButton);
+  }
+  if(o.sttNotice)status.append(el('p',copySTT[o.sttNotice]));
   if(o.message)status.append(el('p',T(o.message)+(o.progress?' '+o.progress:'')));if(o.incomplete)status.append(el('p',T('incomplete'),'note'));
   if(o.transcript){
    const edit=el('textarea');const editLabel=el('label',T('update'),'note');edit.id='voice-transcript';editLabel.htmlFor=edit.id;edit.dir='auto';edit.maxLength=5500;edit.setAttribute('aria-label',T('update'));edit.value=o.transcript;edit.oninput=()=>{o.transcript=edit.value;use.disabled=edit.value.trim()===o.lastInserted;};
@@ -278,7 +309,7 @@ function recorder(parent,key,voiceAttempt){
   }
  }
 
- };refresh();parent.append(box);
+ };o.paintSTT=()=>{if(box.isConnected)paintProgress()};o.refreshSTT=()=>{if(box.isConnected)refresh()};refresh();parent.append(box);
 }
 function coach(){
  const box=$('coach');box.replaceChildren();
