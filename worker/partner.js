@@ -234,7 +234,7 @@ async function groqHear(b64, lang, env, model) {
   try {
     const f = new FormData();
     f.append('file', new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: 'audio/wav' }), 'a.wav');
-    f.append('model', model); f.append('language', lang); f.append('response_format', 'json');
+    f.append('model', model); if (lang) f.append('language', lang); f.append('response_format', 'json');
     const r = await timeout(fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: f }), 9000);
     if (!r.ok) { rest(model, r); return null; }
     const j = await r.json(); return typeof j.text === 'string' ? j.text.replace(/\s+/g, ' ').trim() : null;

@@ -1,8 +1,9 @@
+import {cloudTranscript} from './cloud-stt.mjs?v=cloud-stt1';
 import {startWavCapture} from './wav-capture.mjs?v=mic2';
 import {correct,normalize} from './live-feedback.mjs';
 import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startAudioRecorder} from './capture-safety.mjs?v=mic2';
 import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validDate,validFeedback} from './data.mjs?v=audit1';
-import {voiceStrings} from './voice-copy.mjs';
+import {voiceStrings} from './voice-copy.mjs?v=cloud-stt1';
 import {toMono,transcribe,cancelTranscription} from './voice.mjs?v=stt2';
 import {narrationCopy,narrators,englishParts} from './narration.mjs';
 const $=id=>document.getElementById(id), K='rb-myday-journal-standalone-v1';
@@ -149,10 +150,10 @@ function recorder(parent,key,voiceAttempt){
  const Ctx=window.AudioContext||window.webkitAudioContext;
  const mobileApple=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
  const extra=({
-  ar:['افتح تسجيل من الملفات','لو المايك ما فتحش، افتح الصفحة في تطبيق Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا. التسجيل ما بيتبعتش.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
-  en:['Open a recording from Files','If the microphone doesn’t open, open this page directly in Safari, or record in Voice Memos and pick the file here. Audio is not uploaded.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
-  bn:['ফাইল থেকে অডিও খুলুন','মাইক্রোফোনে সমস্যা হলে সরাসরি Safari-তে খুলুন বা Voice Memos থেকে অডিও বাছুন। অডিও পাঠানো হয় না।','রেকর্ডিং থেমে গেছে। আবার চেষ্টা করুন বা একটি অডিও ফাইল বাছুন।','লেখা তৈরির সময় পাতা আবার খুলেছে। ছোট অডিও চেষ্টা করুন।','মাইক্রোফোনের অনুমতির অপেক্ষায়…','২০ এমবির কম অডিও ফাইল বাছুন।'],
-  hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें। ऑडियो अपलोड नहीं होता।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
+  ar:['افتح تسجيل من الملفات','لو المايك ما فتحش، افتح الصفحة في تطبيق Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا. المايك أو فتح ملف ما بيبعتش حاجة لوحده.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
+  en:['Open a recording from Files','If the microphone doesn’t open, open this page directly in Safari, or record in Voice Memos and pick the file here. Recording or choosing a file alone does not send it.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
+  bn:['ফাইল থেকে অডিও খুলুন','মাইক্রোফোনে সমস্যা হলে সরাসরি Safari-তে খুলুন বা Voice Memos থেকে অডিও বাছুন। শুধু রেকর্ড করলে বা ফাইল বাছলে তা পাঠানো হয় না।','রেকর্ডিং থেমে গেছে। আবার চেষ্টা করুন বা একটি অডিও ফাইল বাছুন।','লেখা তৈরির সময় পাতা আবার খুলেছে। ছোট অডিও চেষ্টা করুন।','মাইক্রোফোনের অনুমতির অপেক্ষায়…','২০ এমবির কম অডিও ফাইল বাছুন।'],
+  hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें। सिर्फ़ रिकॉर्ड करने या फ़ाइल चुनने से ऑडियो नहीं भेजा जाता।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
  })[lang];
  const testLabel={ar:'جرّب التسجيل المختلط الجاهز',en:'Try the mixed-language audio sample',bn:'মিশ্র ভাষার অডিও নমুনাটি চেষ্টা করুন',hi:'मिश्र भाषा वाला ऑडियो नमूना आज़माएँ'}[lang];
  const copySTT=({
@@ -164,7 +165,13 @@ function recorder(parent,key,voiceAttempt){
  const status=el('div');box.append(status);
  let progressNode;
  function paintProgress(){if(progressNode)progressNode.textContent=o.progress||'';}
- function processBlob(blob,mode){
+ const cloudCopy=({
+  ar:['حوّل التسجيل لنص بالذكاء','تحويل على جهازك من غير إرسال','الزر الأول هيبعت التسجيل الحالي بس لـ Groq أو Cloudflare للتفريغ. المذكرات القديمة مش بتتبعت. التحويل على جهازك ممكن يحتاج تنزيل أول مرة.','بيحوّل التسجيل بالذكاء…','التحويل أونلاين مش متاح دلوقتي. التسجيل موجود؛ جرّب على جهازك.','التحويل أونلاين مشغول أو الرصيد خلص. التسجيل موجود؛ جرّب على جهازك.'],
+  en:['Transcribe with platform AI','Transcribe on this device instead','The first button sends only this recording to Groq or Cloudflare for transcription. Past journal entries are not sent. On-device transcription may need a first-time download.','Transcribing with platform AI…','Online transcription is unavailable. Your recording is still here; try on-device transcription.','Online transcription is busy or out of quota. Your recording is still here; try on-device transcription.'],
+  bn:['প্ল্যাটফর্ম AI দিয়ে লিখুন','ডিভাইসেই লিখুন','প্রথম বোতামে শুধু এই রেকর্ডিং Groq বা Cloudflare-এ যাবে। আগের ডায়েরি পাঠানো হবে না। ডিভাইসে প্রথমবার ডাউনলোড লাগতে পারে।','প্ল্যাটফর্ম AI দিয়ে লেখা হচ্ছে…','অনলাইন রূপান্তর এখন চলছে না। রেকর্ড আছে; ডিভাইসে চেষ্টা করুন।','সেবা ব্যস্ত বা কোটা শেষ। রেকর্ড আছে; ডিভাইসে চেষ্টা করুন।'],
+  hi:['प्लैटफ़ॉर्म AI से लिखें','डिवाइस पर ही लिखें','पहला बटन केवल यह रिकॉर्डिंग Groq या Cloudflare को भेजता है। पुरानी डायरी नहीं भेजी जाती। डिवाइस पर पहली बार डाउनलोड लग सकता है।','प्लैटफ़ॉर्म AI से लिखा जा रहा है…','ऑनलाइन सेवा अभी उपलब्ध नहीं। रिकॉर्डिंग मौजूद है; डिवाइस पर कोशिश करें।','सेवा व्यस्त है या कोटा खत्म है। रिकॉर्डिंग मौजूद है; डिवाइस पर कोशिश करें।']
+ })[lang];
+ function processBlob(blob,mode,cloud=false){
   if(voiceBusy||o.converting||o.busy||o.rec||!blob)return;
   let ctx;
   try{ctx=new Ctx();ctx.resume().catch(()=>{});}catch{o.sttNotice='badAudio';refresh();return;}
@@ -175,12 +182,14 @@ function recorder(parent,key,voiceAttempt){
   void (async()=>{
    try {
     const pcm=await toMono(blob,ctx,ctrl.signal);decoded=true;
-    const result=await transcribe(pcm,mode||o.language||'mixed',d=>{
+    const language=mode||o.language||'mixed';
+    if(cloud){o.progress=cloudCopy[3];o.paintSTT?.();}
+    const result=await (cloud ? cloudTranscript(pcm,language,ctrl.signal) : transcribe(pcm,language,d=>{
       const phase=d.status==='download'||d.status==='loading'?'loading':d.status==='detecting'?'detect':'writing';
       const detail=phase==='loading'&&d.file?.endsWith('.onnx')?' '+d.percent+'%':phase==='detect'?' · '+d.count:'';
       o.progress=copySTT[phase]+detail;
       o.paintSTT?.();
-    },ctrl.signal);
+    },ctrl.signal));
     if(ctrl.signal.aborted)return;
     if(result.text){o.transcript=result.text;o.transcriptStale=false;}
     else o.transcriptStale=!!o.transcript?.trim();
@@ -188,6 +197,7 @@ function recorder(parent,key,voiceAttempt){
    }catch(err){
     if(ctrl.signal.aborted)o.sttNotice='cancelled';
     else if(!decoded)o.sttNotice='badAudio';
+    else if(cloud)o.sttNotice=err?.status===429?'cloudQuota':'cloudFailed';
     else if(/No progress|Took too long/.test(err?.message||''))o.sttNotice='timeout';
     else {console.warn('Local transcription:',err?.message);o.message='failed';}
    }finally{
@@ -327,8 +337,17 @@ function recorder(parent,key,voiceAttempt){
   }
   let fastButton;
   modes.value=o.language||'mixed';modes.onchange=()=>{o.language=modes.value;if(fastButton)fastButton.hidden=modes.value!=='mixed'};label.append(modes);
-  const convert=button('convert',()=>processBlob(o.blob),true);convert.disabled=!o.blob||o.converting||o.rec?.state==='recording';
-  status.append(label,convert);
+  status.append(label);
+  if(!practiceDemo&&!o.sampleClip){
+   const disclosure=el('p',cloudCopy[2],'note');disclosure.id='cloud-stt-disclosure';
+   const convert=el('button',cloudCopy[0],'btn primary');convert.type='button';
+   convert.setAttribute('aria-describedby',disclosure.id);
+   convert.disabled=o.converting||!!o.rec||o.busy;convert.onclick=()=>processBlob(o.blob,undefined,true);
+   const local=el('button',cloudCopy[1],'btn');local.type='button';local.disabled=convert.disabled;
+   local.onclick=()=>processBlob(o.blob);status.append(disclosure,convert,local);
+  }else{
+   const convert=button('convert',()=>processBlob(o.blob),true);convert.disabled=o.converting||!!o.rec||o.busy;status.append(convert);
+  }
   if(o.converting){
    progressNode=el('p',o.progress);progressNode.setAttribute('role','status');
    const cancel=el('button',copySTT.cancel,'btn');cancel.type='button';cancel.onclick=()=>o.conversion?.abort();
@@ -337,7 +356,7 @@ function recorder(parent,key,voiceAttempt){
    fastButton=el('button',copySTT.fast,'btn');fastButton.type='button';fastButton.hidden=modes.value!=='mixed';
    fastButton.onclick=()=>{if((o.language||'mixed')==='mixed')processBlob(o.blob,'mixed-fast')};status.append(fastButton);
   }
-  if(o.sttNotice)status.append(el('p',copySTT[o.sttNotice]));
+  if(o.sttNotice)status.append(el('p',o.sttNotice==='cloudQuota'?cloudCopy[5]:o.sttNotice==='cloudFailed'?cloudCopy[4]:copySTT[o.sttNotice]));
   if(o.message)status.append(el('p',T(o.message)+(o.progress?' '+o.progress:'')));if(o.incomplete)status.append(el('p',T('incomplete'),'note'));
   if(o.transcript){
    if(o.transcriptStale&&!o.converting)status.append(el('p',({
