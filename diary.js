@@ -773,7 +773,13 @@ style.textContent+=`.ds.ds-journal{--d-bg:#102725;--d-paper:#193632;--d-text:#f8
 @media(max-width:595px){.ds.ds-journal{padding:12px 0 24px}.ds-journal .ds-hero{grid-template-columns:1fr;gap:11px;padding:15px}.ds-journal .ds-cover{height:clamp(132px,39vw,205px);max-height:205px}.ds-journal .ds-panel,.ds-journal .ds-practice.card.daily{padding:13px}.ds-journal .ds-journal-tabs button{padding-inline:6px}.ds-journal .ds-journal-logo b{font-size:15px}.ds-journal-logo small{font-size:9px}}`;
 style.textContent+='.ds-journal .ds-voice-language{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.ds-journal .ds-voice-language select{font:inherit;color:inherit;background:var(--d-deep);border:1px solid var(--d-edge);border-radius:8px;padding:.35rem;min-height:44px}.ds-journal .ds-why,.ds-journal .ds-phrase-example{color:var(--d-muted);margin:0;font-size:.86rem;overflow-wrap:anywhere}.ds-journal .ds-why{grid-column:1/-1}.ds-journal .ds-phrase-example{flex:1 0 100%;text-align:left}';
 document.head.append(style);
-V.diary=V.myday=()=>render();
+V.diary=V.myday=()=>{
+ const params=new URL(location.href).searchParams;
+ if(params.get('journalLayout')==='classic'){render();return;}
+ const journal=new URL('my-day/',document.baseURI);
+ if(['ar','en','bn','hi'].includes(LANG))journal.searchParams.set('lang',LANG);
+ location.replace(journal.href);
+};
 const lib=V.library;
 V.library=async(...args)=>{
  await lib(...args);
