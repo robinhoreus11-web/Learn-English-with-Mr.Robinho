@@ -114,10 +114,14 @@ function audioStage(next){try{if(next)sessionStorage.setItem(stageKey,next);else
 function stopRecording(remove=false,visibilityOnly=false){
  for(const o of recordings.values()){
   if(visibilityOnly&&o.busy&&!o.rec)continue; // A temporary iOS permission sheet can hide the page.
-  o.ticket=(o.ticket||0)+1;o.busy=false;clearTimeout(o.permissionTimer);clearTimeout(o.timer);clearTimeout(o.finishTimer);
-  if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}
-  if(o.rec?.state==='recording'){try{o.rec.stop()}catch{}}
-  o.stream?.getTracks().forEach(t=>t.stop());
+  if(remove)o.drop=true;
+  if(remove&&o.abortTake)o.abortTake();
+  else if(o.stopTake)o.stopTake();
+  else{
+   o.ticket=(o.ticket||0)+1;o.busy=false;clearTimeout(o.permissionTimer);
+   if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}
+   o.stream?.getTracks().forEach(t=>t.stop());o.stream=null;
+  }
   if(remove){o.conversion?.abort();o.drop=true;if(o.url)URL.revokeObjectURL(o.url);o.url='';o.blob=null;}
  }
  if(remove){cancelTranscription();recordings.clear();}
@@ -179,6 +183,7 @@ function recorder(parent,key,voiceAttempt){
    }
   })();
  }
+ const redraw=()=>o.refreshSTT?.();
  const refresh=()=>{
  status.replaceChildren();progressNode=null;
  if(o.error){
@@ -191,19 +196,14 @@ function recorder(parent,key,voiceAttempt){
  if(o.busy&&!o.rec)status.append(el('p',extra[4]));
  if(primary&&interrupted)status.append(el('p',interrupted==='conversion'?extra[3]:extra[2],'note'));
  if(primary&&mobileApple&&!o.rec&&!o.busy&&!o.converting)status.append(el('p',extra[1],'note'));
- const stopTake=()=>{
-  const rec=o.rec;if(!rec||rec.state!=='recording')return;
-  clearTimeout(o.finishTimer);
-  o.finishTimer=setTimeout(()=>{if(o.rec===rec)rec.onerror?.();},3000);
-  try{rec.stop();}catch{rec.onerror?.();}
- };
- const toggle=button(o.rec?.state==='recording'?'stop':'record', async()=>{
- if(o.rec?.state==='recording'){stopTake();return}
- if(o.busy)return;
- if([...recordings.values()].some(x=>x!==o&&(x.busy||x.rec?.state==='recording'))||voiceBusy){note(T('busyMic'));return;}
+ if(o.finishing)status.append(el('p',({ar:'بيحفظ التسجيل…',en:'Saving recording…',bn:'রেকর্ডিং সংরক্ষণ হচ্ছে…',hi:'रिकॉर्डिंग सहेजी जा रही है…'})[lang]));
+ const startOrStop=async(useWav=false)=>{
+ if(o.finishing||o.busy||o.converting)return;
+ if(o.rec?.state==='recording'){if(!useWav)o.stopTake?.();return}
+ if(o.rec||[...recordings.values()].some(x=>x!==o&&(x.busy||x.rec||x.finishing))||voiceBusy){note(T('busyMic'));return;}
  const ticket=o.ticket=(o.ticket||0)+1;o.error=false;o.busy=true;interrupted='';audioStage('permission');refresh();
- const current=()=>ticket===o.ticket&&box.isConnected;
- const fallback=!!Ctx&&(!globalThis.MediaRecorder||o.nextWav);
+ const current=()=>ticket===o.ticket;
+ const fallback=!!Ctx&&(!globalThis.MediaRecorder||useWav);
  let stage='support';
  const release=stream=>stream?.getTracks().forEach(t=>t.stop());
  const closeContext=()=>{if(o.ctx){o.ctx.close().catch(()=>{});o.ctx=null;}};
@@ -216,37 +216,63 @@ function recorder(parent,key,voiceAttempt){
   o.permissionTimer=setTimeout(()=>{
    if(!current()||!o.busy)return;
    o.ticket++;o.busy=false;release(o.stream);o.stream=null;closeContext();
-   audioStage('');o.error='timeout';refresh();
+   audioStage('');o.error='timeout';redraw();
   },30000);
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   if(!current()){release(stream);return;}
   o.stream=stream;
   await waitCaptureVisible(document,current);
-  if(!captureUsable({ticket,current:o.ticket,connected:box.isConnected,hidden:document.hidden})){
+  if(!captureUsable({ticket,current:o.ticket,connected:o.mounted?.()===true,hidden:document.hidden})){
    release(stream);
-   if(current()){clearTimeout(o.permissionTimer);o.stream=null;o.busy=false;closeContext();audioStage('');o.error='timeout';refresh();}
+   if(current()){clearTimeout(o.permissionTimer);o.stream=null;o.busy=false;closeContext();audioStage('');o.error='timeout';redraw();}
    return;
   }
   clearTimeout(o.permissionTimer);
   stage='record';
+  if(fallback&&o.ctx.state!=='running'){
+   const ctx=o.ctx;let resumeTimer;
+   try{
+    await Promise.race([ctx.resume(),new Promise((_,reject)=>{resumeTimer=setTimeout(()=>reject(Error('Audio is suspended')),2000);})]);
+   }finally{clearTimeout(resumeTimer);}
+   if(!current()){release(stream);return;}
+   if(ctx.state!=='running'||document.hidden||!o.mounted?.())throw Error('Audio is suspended');
+  }
   const configure=rec=>{
-   const parts=[];
-   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-   const clean=()=>{if(o.rec!==rec)return false;audioStage('');clearTimeout(o.timer);clearTimeout(o.finishTimer);release(o.stream);o.stream=null;closeContext();o.rec=null;o.busy=false;return true;};
-   rec.onerror=()=>{if(clean()){if(!fallback&&Ctx)o.nextWav=true;o.error='record';refresh();}};
-   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{if(!fallback&&Ctx)o.nextWav=true;o.error='record';}refresh();};
+   const parts=[],ownedContext=o.ctx;let cleaned=false;
+   rec.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+   const clean=()=>{
+    if(cleaned)return false;cleaned=true;release(stream);
+    if(ownedContext&&ownedContext.state!=='closed')ownedContext.close().catch(()=>{});
+    if(o.rec!==rec)return false;
+    audioStage('');clearTimeout(o.timer);clearTimeout(o.finishTimer);o.stream=null;o.ctx=null;
+    o.rec=null;o.busy=false;o.finishing=false;o.stopTake=null;o.abortTake=null;return true;
+   };
+   rec.onerror=()=>{if(clean()&&!o.drop){o.error='record';redraw();}};
+   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.url=URL.createObjectURL(o.blob);o.transcript='';o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{o.error='record';}redraw();};
   };
   const r=fallback?startWavCapture(o.ctx,stream,configure):startAudioRecorder(stream,MediaRecorder,mobileApple,configure);
   o.rec=r;audioStage('recording');o.busy=false;
-  o.timer=setTimeout(stopTake,40000);
+  o.stopTake=()=>{
+   if(o.rec!==r||o.finishing||r.state!=='recording')return;
+   o.finishing=true;clearTimeout(o.timer);
+   o.finishTimer=setTimeout(()=>{if(o.rec===r)r.onerror?.();},3000);
+   try{r.stop();}catch{r.onerror?.();}
+   redraw();
+  };
+  o.abortTake=()=>{if(r.state==='recording'){try{r.stop()}catch{}}r.onerror?.();};
+  o.timer=setTimeout(o.stopTake,40000);
  }catch(error){
   if(!current())return;
-  clearTimeout(o.permissionTimer);audioStage('');release(o.stream);o.stream=null;o.rec=null;o.busy=false;closeContext();if(stage==='record'&&!fallback&&Ctx)o.nextWav=true;o.error=microphoneIssue(error,stage);
+  clearTimeout(o.permissionTimer);audioStage('');release(o.stream);o.stream=null;o.rec=null;o.busy=false;closeContext();o.error=microphoneIssue(error,stage);
  }
- refresh();
- });
- if(o.nextWav&&!o.rec&&!o.busy)toggle.textContent={ar:'جرّب التسجيل البديل',en:'Try alternate recording',bn:'অন্যভাবে রেকর্ড করুন',hi:'दूसरे तरीके से रिकॉर्ड करें'}[lang];
- toggle.disabled=o.busy||o.converting;status.append(toggle);
+ redraw();
+ };
+ const toggle=button(o.rec?.state==='recording'?'stop':'record',()=>startOrStop(false));
+ toggle.disabled=o.busy||o.converting||o.finishing;status.append(toggle);
+ if(primary&&Ctx&&globalThis.MediaRecorder&&!o.rec&&!o.busy&&!o.converting){
+  const alternate=el('button',({ar:'جرّب طريقة تسجيل تانية',en:'Try another way to record',bn:'অন্য পদ্ধতিতে রেকর্ড করুন',hi:'दूसरे तरीके से रिकॉर्ड करें'})[lang],'btn');
+  alternate.type='button';alternate.onclick=()=>startOrStop(true);status.append(alternate);
+ }
  if(primary&&!o.rec&&!o.busy&&!o.converting&&!o.samplePending){
   const sample=el('button',testLabel,'btn');sample.type='button';
   sample.onclick=async()=>{
@@ -309,7 +335,7 @@ function recorder(parent,key,voiceAttempt){
   }
  }
 
- };o.paintSTT=()=>{if(box.isConnected)paintProgress()};o.refreshSTT=()=>{if(box.isConnected)refresh()};refresh();parent.append(box);
+ };o.mounted=()=>box.isConnected;o.paintSTT=()=>{if(box.isConnected)paintProgress()};o.refreshSTT=()=>{if(box.isConnected)refresh()};refresh();parent.append(box);
 }
 function coach(){
  const box=$('coach');box.replaceChildren();
