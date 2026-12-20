@@ -12,7 +12,7 @@ export function phraseSegments(a){
  const cuts=[0]; let gap=-1;
  for(let i=0;i<n;i++){
    if(levels[i]<=threshold){if(gap<0)gap=i;continue;}
-   if(gap>=0&&i-gap>=17&&cuts.length<9){
+   if(gap>=0&&i-gap>=12&&cuts.length<9){
      const mid=((i+gap)>>1)*hop;
      if(mid-cuts.at(-1)>=.95*16000&&a.length-mid>=.95*16000)cuts.push(mid);
    }

@@ -21,12 +21,12 @@ export async function toMono(blob,context){
 export function transcribe(samples,language,progress){
  if(running)return Promise.reject(Error('Busy'));
  clearTimeout(idle);
- worker??=new Worker(new URL('./voice-worker.mjs',import.meta.url),{type:'module'});
+ worker??=new Worker(new URL('./voice-worker.mjs?v=flow1',import.meta.url),{type:'module'});
  const w=worker;
  return new Promise((resolve,reject)=>{
  const finish=(error,text)=>{running=null;clearTimeout(timer);w.onmessage=null;w.onerror=null;if(error){release();reject(error)}else{idle=setTimeout(release,120000);resolve(text)}};
  running=()=>finish(Error('Cancelled'));
- const timer=setTimeout(()=>finish(Error('Took too long')),150000);
+ const timer=setTimeout(()=>finish(Error('Took too long')),210000);
  w.onmessage=({data})=>{if(data.status==='done')finish(null,{text:data.text,incomplete:data.incomplete===true});else if(data.status==='error')finish(Error(data.detail));else progress(data)};
  w.onerror=e=>finish(Error(e.message||'Model failed'));
  w.postMessage({samples,language},[samples.buffer]);

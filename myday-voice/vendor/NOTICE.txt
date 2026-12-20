@@ -1,4 +1,5 @@
 Transformers.js 3.7.6, Hugging Face, Apache 2.0.
 ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4, Microsoft and contributors, MIT.
-Whisper tiny ML model: OpenAI (MIT); compiled weights Xenova/whisper-tiny.
+Whisper base ML model: OpenAI (MIT); compiled weights Xenova/whisper-base.
+The pinned ONNX Runtime Web binary is loaded from jsDelivr and checked against its SHA-256 before use.
 Model files download directly from huggingface.co at a pinned revision; user audio is not uploaded.
