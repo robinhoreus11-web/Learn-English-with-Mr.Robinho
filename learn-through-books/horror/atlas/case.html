@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181317">
+<title>ملف العرس | The Fifth Guest</title>
+<link rel="stylesheet" href="case.css">
+<script defer src="story-data.js"></script>
+<script defer src="case.js"></script>
+</head>
+<body>
+<main>
+  <a href="./index.html">ارجع للكتاب</a>
+  <header>
+    <p class="eyebrow" lang="en" dir="ltr">MR. ROBINHO · THE FIFTH GUEST · B1–B2</p>
+    <h1>ملف العرس</h1>
+    <p>إنت المحقّق. اختار الدليل اللي في المشهد، وبعدين استخدم التعبير في موقف جديد. افتح كل صفحة بعد ما تقراها أو تسمعها عشان ما تحرقش القصة.</p>
+    <p id="progress" class="muted" aria-live="polite"></p>
+  </header>
+  <noscript><p>ملف العرس محتاج JavaScript. تقدر ترجع للكتاب من الرابط فوق.</p></noscript>
+  <nav id="checkpoints" aria-label="محطات التحقيق" hidden></nav>
+  <section id="locked" class="card" aria-labelledby="locked-title" hidden>
+    <h2 id="locked-title">المشهد مقفول</h2>
+    <p id="locked-detail"></p>
+    <button type="button" id="unlock">قريت الصفحة. افتح المشهد</button>
+  </section>
+  <section id="scene" class="card" aria-labelledby="scene-title" hidden>
+    <p id="page-label" class="eyebrow"></p>
+    <h2 id="scene-title" lang="en" dir="ltr"></h2>
+    <div id="audio-wrap" hidden>
+      <p>اسمع الصفحة بالمؤثرات (اختياري):</p>
+      <audio id="replay" controls preload="none" aria-label="استمع للمشهد بالمؤثرات"></audio>
+      <p id="audio-status" class="muted" aria-live="polite"></p>
+    </div>
+    <details>
+      <summary>اعرض نص الصفحة بالإنجليزي</summary>
+      <div id="passage" lang="en" dir="ltr" class="english"></div>
+    </details>
+    <form id="evidence-form">
+      <fieldset class="english" lang="en" dir="ltr">
+        <legend id="question"></legend>
+        <div id="choices"></div>
+      </fieldset>
+      <details id="help">
+        <summary>مساعدة بالمصري من غير الإجابة</summary>
+        <p id="hint"></p>
+      </details>
+      <button id="check" type="submit">راجع الدليل</button>
+    </form>
+    <div id="feedback" class="answer english" lang="en" dir="ltr" aria-live="polite" hidden></div>
+    <section id="practice" aria-labelledby="practice-title" hidden>
+      <h3 id="practice-title">استخدمها برّه القصة</h3>
+      <p id="task" class="english" lang="en" dir="ltr"></p>
+      <label for="response">اكتب رد قصير بالإنجليزي</label>
+      <textarea id="response" lang="en" dir="ltr" maxlength="900" rows="4" placeholder="Write 1–2 lines…"></textarea>
+      <p id="save-note" class="muted" aria-live="polite"></p>
+      <button type="button" id="example-btn">قارن برد نموذجي</button>
+      <p id="example" class="answer english" lang="en" dir="ltr" hidden></p>
+      <details id="coach">
+        <summary>تدريب إضافي مع Mr. Robinho AI (اختياري)</summary>
+        <p>الطلب الجاهز فيه الصفحة دي بس، من غير إجابتك أو أي بيانات شخصية. مفيش إرسال تلقائي.</p>
+        <textarea id="prompt" lang="en" dir="ltr" readonly rows="6" aria-label="طلب التدريب الجاهز للنسخ"></textarea>
+        <button type="button" id="copy">انسخ الطلب</button>
+        <span id="copy-status" aria-live="polite"></span>
+      </details>
+    </section>
+  </section>
+  <p id="missing" role="alert" hidden>نص الكتاب مش متاح دلوقتي. جرّب تحديث الصفحة أو ارجع للكتاب.</p>
+  <footer><p>التدريب اختياري. إجاباتك بتفضل في المتصفح ده؛ مش محتاج حساب.</p></footer>
+</main>
+</body>
+</html>

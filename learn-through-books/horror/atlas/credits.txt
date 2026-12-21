@@ -1,0 +1,8 @@
+© 2026 Mr. Robinho · The Fifth Guest / عرس الضيف الخامس
+Original fiction, educational material and approved recordings. Third-party model licences remain unchanged. No ownership is claimed of Moroccan folkloric traditions. The wedding, characters and supernatural rules are invented.
+Setting reference: Moroccan National Tourist Office, Nature in Azilal — https://www.visitmorocco.com/en/travel/azilal/nature
+Folklore motif reference (not a source for the story): https://link.springer.com/article/10.1186/s13002-021-00466-9
+Synthetic narration and characters:
+Nicole (af_nicole), Bashir/Santa (am_santa), Salma/Isabella (bf_isabella), Hiba/Heart (af_heart), Ilyas/Sky (af_sky), the Bride/Bella (af_bella), the Hostess/Emma (bf_emma): Kokoro-82M, Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M
+Ryan: Qwen3-TTS-12Hz-1.7B-CustomVoice, built-in Ryan preset, locally rendered using speech.cpp and Q6_K conversion. Apache 2.0 model — https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+All storm, water, fabric, footsteps, drums, tent details and cover art are original/generated for this edition. No external audio samples used. Cinematic voices are synthetic, not human performance recordings.

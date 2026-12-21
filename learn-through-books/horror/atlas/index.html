@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b191a">
+<title>عرس الضيف الخامس | Mr. Robinho</title>
+<link rel="stylesheet" href="style.css?v=folio4">
+<script defer src="story-data.js"></script>
+<script defer src="cinema-fx.js?v=1"></script><script defer src="reader.js?v=folio4"></script>
+</head>
+<body>
+<a class="skip" href="#main">اذهب إلى الكتاب</a>
+<header class="mast">
+  <div class="brand"><span aria-hidden="true">R</span><b lang="en" dir="ltr">MR. ROBINHO</b></div>
+  <button id="home" type="button" hidden>الغلاف</button>
+</header>
+<main id="main">
+  <section id="cover" class="cover" aria-labelledby="cover-title">
+    <img src="cover.webp" width="800" height="1200" alt="أربعة أصدقاء قدام خيمة منوّرة في الجبل، وفي الطين أثر حافر جنب أثر جزمة" fetchpriority="high">
+    <div>
+      <p class="eyebrow">كتب الرعب • قصة أصلية</p>
+      <h1 id="cover-title">عرس الضيف الخامس</h1>
+      <p id="cover-en" class="english book-title" lang="en" dir="ltr"></p>
+      <p id="cover-hook">الحكاية بتبدأ على طريق جبلي في الأطلس الكبير.</p>
+      <p class="details"><bdi>B1–B2</bdi> · ١٥ صفحة · وضع سينمائي مع إمكانية إيقاف المؤثرات</p>
+      <p id="cover-narrator" class="details" hidden></p><p id="audio-coverage" class="status">الصفحة الأولى متاحة بصوت الشخصيات، ومعاها عينة لرايان وسانتا.</p>
+      <button class="primary" type="button" id="start" disabled>افتح الكتاب</button>
+      <nav class="cover-links" aria-label="روابط الكتاب"><a href="../../#horror-books">رجوع لرف الرعب</a><a href="case.html">النسخة المطوّرة: ملف العرس</a></nav>
+      <p id="boot-status" class="status" role="status"></p>
+    </div>
+  </section>
+  <section id="reader" aria-labelledby="page-title" hidden>
+    <div class="reader-tools">
+      <label for="contents">فهرس الصفحات</label>
+      <select id="contents"></select>
+      <span id="folio" class="folio"></span>
+    </div>
+    <nav class="modes" aria-label="أدوات القراءة">
+      <button id="mode-read" type="button" aria-pressed="true"><span aria-hidden="true">▤</span> اقرأ</button>
+      <button id="mode-listen" type="button" aria-pressed="false" aria-controls="narration"><span aria-hidden="true">♫</span> استمع</button>
+      <button id="translate" type="button" aria-expanded="false" aria-controls="translation"><span aria-hidden="true">Aa</span> ترجم</button>
+      <button id="review" type="button" aria-haspopup="dialog" aria-controls="review-panel">مراجعتي <b id="review-count">٠</b></button>
+    </nav>
+    <div class="language-picker">
+      <label for="translation-language">لغة النص</label>
+      <select id="translation-language">
+        <option value="ar" lang="ar" selected>العربية</option>
+        <option value="en" lang="en">English · Original</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+        <option value="bn" lang="bn">বাংলা</option>
+      </select>
+    </div>
+    <article class="paper">
+      <div class="scene">
+        <p class="paper-brand" lang="en" dir="ltr">Mr. Robinho</p>
+        <p class="paper-book" id="paper-book">خيمة الفرح</p>
+        <h2 id="page-title" class="english" dir="ltr" lang="en" tabindex="-1"></h2>
+        <p id="title-ar" class="title-ar"></p>
+      </div>
+      <div id="text" class="english" lang="en" dir="ltr"></div>
+      <aside id="cue-card" class="cue-card" aria-labelledby="cue-label" hidden>
+        <h3 id="cue-label">تعبير من الصفحة</h3>
+        <p><bdi lang="en" dir="ltr" id="phrase"></bdi></p>
+        <p id="gloss"></p><button id="save-phrase" type="button" aria-pressed="false">احفظ في مراجعتي</button>
+      </aside>
+      <section id="translation" aria-labelledby="translation-title" hidden>
+        <h3 id="translation-title">الترجمة العربية</h3>
+        <div id="arabic"></div>
+      </section>
+    </article>
+  <section id="narration" class="effects narration" aria-labelledby="narration-title" hidden>
+      <h3 id="narration-title">صوت الراوي · <span id="narrator-label">القراءة الإنجليزية</span></h3>
+      <div class="fx-controls" role="group" aria-label="نسخة الصوت">
+        <button id="voice-mixed" type="button" aria-pressed="true">سينمائي</button>
+        <button id="voice-dry" type="button" aria-pressed="false">صوت بس</button>
+        <label id="auto-voice-row" hidden><input id="auto-voice" type="checkbox" checked> كمّل للصفحة التالية تلقائيًا</label>
+      </div>
+      <div id="cinema-controls" class="fx-controls" hidden>
+        <label for="cinema-level">علوّ مؤثرات القراءة <output id="cinema-meter" for="cinema-level">٥٠٪</output></label>
+        <input id="cinema-level" type="range" min="0" max="100" value="50" aria-describedby="cinema-note">
+        <small id="cinema-note">صوت الراوي ثابت.</small>
+      </div>
+      <p id="cinema-status" class="status" role="status"></p>
+      <audio id="voice" preload="metadata" controls aria-label="مشغّل القراءة"></audio>
+      <p id="voice-status" class="status" role="status"></p>
+      <p id="voice-cue" class="english" dir="ltr" lang="en" hidden></p>
+    </section>
+    <section class="effects" aria-labelledby="effects-title">
+      <h3 id="effects-title">استمع للمؤثرات</h3>
+      <p id="fx-description">أصوات المشهد فقط، من غير راوٍ أو قراءة للنص.</p>
+      <div class="fx-controls">
+        <button class="primary" id="fx-play" type="button" aria-describedby="fx-description">شغّل المؤثرات</button>
+        <label for="volume">الصوت <output id="level" for="volume">٥٠٪</output></label>
+        <input id="volume" type="range" min="0" max="100" value="50" aria-describedby="fx-description">
+      </div>
+      <p id="fx-status" class="status" role="status"></p>
+      <audio id="fx" preload="none"></audio>
+    </section>
+    <nav class="pages" aria-label="التنقل بين الصفحات">
+      <button id="prev" type="button">الصفحة السابقة</button>
+      <button id="next" type="button">الصفحة التالية</button>
+    </nav>
+  </section>
+  <dialog id="review-panel" aria-labelledby="review-title">
+    <div class="review-head"><h2 id="review-title">مراجعتي</h2><button id="review-close" type="button" aria-label="اقفل مراجعتي">إغلاق</button></div>
+    <p>تعبيرات القصة. اضغط على التعبير عشان ترجع لصفحته.</p>
+    <p id="review-storage" class="status" role="status"></p>
+    <ol id="review-list"></ol>
+  </dialog>
+  <section id="demo" class="effects" aria-labelledby="demo-title" hidden>
+    <h2 id="demo-title">عينة أداء: رايان وبشير</h2>
+    <p>جملتين من مكانين مختلفين في القصة بصوت رايان وسانتا، مع مؤثرات. دي مش قراءة الكتاب كامل.</p>
+    <audio id="demo-audio" preload="none" controls></audio>
+  </section>
+  <details class="credits">
+    <summary>عن القصة والمصادر</summary>
+    <p>قصة خيالية. المكان مستوحى من الأطلس الكبير في المغرب.</p>
+    <div id="credits-extra"></div>
+    <p>© 2026 Mr. Robinho · إصدارات معتز. القواعد، العرس الخيالي والشخصيات خاصة بالقصة. الأداء بأصوات اصطناعية، مش ممثلين بشريين.</p>
+    <p>خلفية المكان: <a href="https://www.visitmorocco.com/en/travel/azilal/nature" target="_blank" rel="noopener noreferrer">جبال الأطلس الكبير في زيارة المغرب</a>. والحافر تفصيلة مستوحاة عن بُعد من <a href="https://link.springer.com/article/10.1186/s13002-021-00466-9" target="_blank" rel="noopener noreferrer">دراسة عن حكايات مغربية</a>؛ مش نقل لحكاية عرس موجودة.</p>
+    <p>الأصوات: <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener noreferrer">Kokoro</a> (نيكول، سانتا، هارت، إيما، بيلا، سكاي وإيزابيلا)، و<a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice" target="_blank" rel="noopener noreferrer">Qwen3-TTS CustomVoice</a> (رايان). المؤثرات أصلية، من غير عينات صوت جاهزة.</p>
+  </details>
+</main>
+</body>
+</html>
