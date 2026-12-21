@@ -69,7 +69,7 @@ function answerBox(ta){
 Exercise on screen: ${context(ta)}
 Learner's answer${spoken?' (spoken, transcribed by speech recognition: ignore spelling and punctuation)':''}: "${a}"
 Reply in ${L}, short, plain text:
-1) Does it answer the exercise and fit the story? One sentence.
+1) Does it answer what the exercise asks? One sentence. If the exercise is a real-life situation outside the story, judge it as real life, not against the story.
 2) Corrected English: rewrite it correctly, keeping the learner's idea. If it is already correct, say so and do not invent mistakes.
 3) Up to 3 short notes on real grammar or word-choice mistakes only.
 4) One more natural sentence they could say.`,L);
