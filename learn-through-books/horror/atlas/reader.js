@@ -19,7 +19,7 @@
   const cache=JSON.parse(localStorage.getItem(reviewKey)||'[]');
   if(Array.isArray(cache))savedPhrases=new Set(cache.filter(i=>Number.isInteger(i)&&pages[i]?.phrase&&pages[i]?.gloss));
  }catch{}
- const voice=by('voice'), mix=by('voice-mixed'), dry=by('voice-dry'), auto=by('auto-voice'), voiceCue=by('voice-cue');
+ const voice=by('voice'), mix=by('voice-mixed'), dry=by('voice-dry'), auto=by('auto-voice');
  const clipPath=v=>typeof v==='string'&&/^audio\/[A-Za-z0-9_-]+\.mp3$/.test(v);
  const voices=pages.map((_,i)=>{
   const a=book.audioPages?.[i+1];
@@ -48,7 +48,17 @@
   else {cinema.reset();cinemaText('المؤثرات المنفصلة مش متاحة. صوت الراوي هيفضل شغال لوحده.');}
  }
  function unlockCinema(){if(!cinemaControls.hidden&&voiceMode==='mixed')cinema?.unlock();}
+ const voiceSettings=by('voice-settings');
  by('narration').addEventListener('pointerdown',unlockCinema,true);
+ document.addEventListener('click',e=>{
+  if(voiceSettings.open&&!by('narration').contains(e.target))voiceSettings.open=false;
+ });
+ voiceSettings.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&voiceSettings.open){
+   e.preventDefault();e.stopPropagation();voiceSettings.open=false;
+   voiceSettings.querySelector('summary').focus();
+  }
+ });
  by('narration').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlockCinema();},true);
  cinemaVolume.addEventListener('input',()=>{
   cinemaLevel=Number(cinemaVolume.value);
@@ -64,14 +74,13 @@
  let voiceMode='mixed', voiceJob=0, voiceConfigured='', voiceReadAlong=[], continuation=false, activeLine=-1;
  try{if(localStorage.getItem(voicePrefKey)==='dry')voiceMode='dry';}catch{}
  function voiceMessage(value=''){by('voice-status').textContent=value;}
- function setVoiceCue(value='',line=-1){
+ function setVoiceCue(line=-1){
   if(line!==activeLine){
    if(activeLine>=0)article.children[activeLine]?.classList.remove('reading-line');
    if(line>=0)article.children[line]?.classList.add('reading-line');
    activeLine=line;
   }
-  if(voiceCue.textContent!==value)voiceCue.textContent=value;
-  voiceCue.hidden=!value;
+
  }
  function stopVoice(reset=false){
   voiceJob++;
@@ -132,7 +141,7 @@
   if(!reading||!voices[index]||document.hidden)return;
   setMode('listen');unlockCinema();
   if(voice.paused)Promise.resolve(voice.play()).catch(()=>voiceMessage('القراءة جاهزة. اضغط تشغيل في المشغّل عشان تكمّل.'));
-  by('narration').scrollIntoView({behavior:'auto',block:'nearest'});
+
  };
  function chooseVoice(mode){
   if(!reading||!voices[index]||mode===voiceMode)return;
@@ -155,7 +164,7 @@
  voice.addEventListener('timeupdate',()=>{
   if(!reading||!voiceConfigured||voice.currentSrc!==voiceConfigured)return;
   let i=voiceReadAlong.length-1;while(i>=0&&voiceReadAlong[i][0]>voice.currentTime)i--;
-  setVoiceCue(voiceReadAlong[i]?.[1],i);
+  setVoiceCue(i);
  });
  voice.addEventListener('ended',()=>{
   if(!reading||document.hidden||!fullyVoiced||!continuation||!auto.checked||index>=pages.length-1||voice.currentSrc!==voiceConfigured||!voice.ended)return;

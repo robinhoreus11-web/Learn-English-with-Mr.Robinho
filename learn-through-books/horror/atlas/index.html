@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b191a">
 <title>عرس الضيف الخامس | Mr. Robinho</title>
-<link rel="stylesheet" href="style.css?v=folio4">
+<link rel="stylesheet" href="style.css?v=atlas-dock1">
 <script defer src="story-data.js"></script>
-<script defer src="cinema-fx.js?v=1"></script><script defer src="reader.js?v=folio4"></script>
+<script defer src="cinema-fx.js?v=1"></script><script defer src="reader.js?v=atlas-dock1"></script>
 </head>
 <body>
 <a class="skip" href="#main">اذهب إلى الكتاب</a>
@@ -70,6 +70,11 @@
       </section>
     </article>
   <section id="narration" class="effects narration" aria-labelledby="narration-title" hidden>
+    <div class="narration-bar">
+      <audio id="voice" preload="metadata" controls aria-label="مشغّل القراءة"></audio>
+      <details id="voice-settings" class="voice-settings">
+        <summary aria-label="إعدادات الصوت" title="إعدادات الصوت"><span aria-hidden="true">⚙</span></summary>
+        <div class="voice-settings-panel">
       <h3 id="narration-title">صوت الراوي · <span id="narrator-label">القراءة الإنجليزية</span></h3>
       <div class="fx-controls" role="group" aria-label="نسخة الصوت">
         <button id="voice-mixed" type="button" aria-pressed="true">سينمائي</button>
@@ -82,9 +87,10 @@
         <small id="cinema-note">صوت الراوي ثابت.</small>
       </div>
       <p id="cinema-status" class="status" role="status"></p>
-      <audio id="voice" preload="metadata" controls aria-label="مشغّل القراءة"></audio>
-      <p id="voice-status" class="status" role="status"></p>
-      <p id="voice-cue" class="english" dir="ltr" lang="en" hidden></p>
+        </div>
+      </details>
+    </div>
+    <p id="voice-status" class="status" role="status"></p>
     </section>
     <section class="effects" aria-labelledby="effects-title">
       <h3 id="effects-title">استمع للمؤثرات</h3>
