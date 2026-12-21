@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121012"><meta name="description" content="الجاثوم: مكان فاضي، كتاب رعب إنجليزي أصلي من ١٥ صفحة من إصدارات معتز | Mr. Robinho."><title>الجاثوم: مكان فاضي | Mr. Robinho</title><link rel="stylesheet" href="style.css?v=ep1"></head>
+<body><header class="top"><a class="mark" href="#cover" aria-label="الرجوع للغلاف">R</a><div><strong>Mr. Robinho</strong><span>كتب الرعب · الإصدار التاني</span></div><a class="private" id="back-to-shelf" href="../../#horror-books" hidden style="text-decoration:none">ارجع لرف كتب الرعب</a><span class="private" id="private-label">النسخة العادية</span></header>
+<main>
+<section id="cover" class="hero"><div class="poster"><img src="cover.webp" alt="شراع معلّق فوق حصيرة فاضية في ورشة مظلمة عند الميناء." fetchpriority="high"></div><div class="intro">
+<span class="series">حكاية أصلية مستوحاة من الفولكلور العربي</span><h1>الجاثوم: مكان فاضي</h1><p class="en-name" lang="en" dir="ltr">The Empty Place</p>
+<p class="hook">ستة احتموا من العاصفة في ورشة شراعية. مين اللي كان مستنّي مكان سابع للنوم؟</p>
+<p class="edition">إصدار معتز <bdi>· Mr. Robinho</bdi></p><ul class="tags"><li><bdi>B1–B2</bdi></li><li>١٥ صفحة</li><li>قراءة واستماع</li></ul>
+<button id="start" class="primary">افتح الكتاب</button><button type="button" data-open-guide>دليل القصة</button><a class="private" style="display:inline-block;margin-inline-start:.5rem" href="case.html?from=shelf">افتح ملف الشراع</a><p class="note">السرد شغّال من غير خلفية افتراضيًا. تقدر تختار الأجواء من مشغّل الصوت.</p></div></section>
+<section id="reader" hidden aria-labelledby="page-title">
+<header class="folio-intro"><p>LEARN THROUGH BOOKS <span>·</span> ROBINHO HORROR</p><h2>تعلّم الإنجليزية مع كتب الرعب</h2><p class="folio-tagline">الجاثوم: مكان فاضي <span>·</span> ١٥ صفحة قراءة واستماع</p></header>
+<nav class="modes" aria-label="أدوات القراءة"><button id="mode-read" aria-pressed="true"><span aria-hidden="true">▤</span> اقرأ</button><button id="mode-listen" aria-pressed="false"><span aria-hidden="true">♫</span> استمع</button><button id="translate" aria-pressed="false"><span aria-hidden="true">Aa</span> ترجم</button><button id="review">مراجعتي <b id="saved-count">٠</b></button></nav>
+<div class="reader-top"><div class="page-position"><button id="coverBtn">الغلاف</button><span id="count"></span></div><div class="type-controls" aria-label="مظهر صفحة الكتاب"><button id="font-smaller" aria-label="تصغير خط القصة"><bdi>A−</bdi></button><button id="font-larger" aria-label="تكبير خط القصة"><bdi>A+</bdi></button><button id="theme" aria-label="ورق فاتح" title="ورق فاتح" aria-pressed="false"><span aria-hidden="true">☀</span></button></div></div>
+<div class="bar" role="progressbar" aria-label="تقدّم القراءة" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1"><i></i></div>
+<div class="book-frame">
+ <article class="paper"><header class="paper-heading"><p class="paper-brand" lang="en">Mr. Robinho</p><p class="paper-book">الجاثوم: مكان فاضي</p><p class="ar-page" id="arabic-title"></p><h2 dir="ltr" lang="en" id="page-title" tabindex="-1"></h2></header>
+ <div id="story" dir="ltr" lang="en"></div>
+ <div id="translation" class="translation" hidden></div>
+ <div id="folio-number" class="folio-number" aria-hidden="true"></div>
+ </article>
+</div>
+<div class="pager"><button type="button" id="prev">الصفحة السابقة</button><button type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">الفهرس</button><button type="button" id="next">الصفحة التالية</button></div>
+<nav id="toc" aria-label="فهرس الصفحات" hidden></nav>
+<div class="listen" id="player" aria-label="مشغّل القراءة">
+ <div class="player-top"><label for="voice">صوت الراوي</label><select id="voice"><option value="nicole">نيكول والشخصيات</option><option value="empty-place">دانيال والشخصيات</option></select></div>
+ <div class="player-play"><button id="read" class="primary">تشغيل</button><div class="track" dir="ltr"><input id="seek" aria-label="موضع التشغيل" type="range" min="0" max="1" step=".05" value="0" disabled><span id="time">0:00 / 0:00</span></div></div>
+</div>
+<p id="status" role="status" class="note"></p>
+<p class="note reading-hint">اضغط على أي كلمة لمعناها بالعربي. الكلمة اللي الراوي بيقرأها بتنور بالذهبي؛ توقيت الكلمة تقريبي.</p>
+<div class="ambient" id="ambient-tools">
+ <fieldset><legend>صوت الخلفية</legend><button type="button" data-background="off" aria-pressed="true">إيقاف</button><button type="button" data-background="horror" aria-pressed="false">الميناء المظلم</button><button type="button" data-background="storm" aria-pressed="false">مطر ورعد وموسيقى حزينة</button></fieldset>
+ <div class="audio-extras"><label for="ambient-volume">علوّ الخلفية</label><input id="ambient-volume" type="range" min="0" max="100" value="62"><output id="volume-text" for="ambient-volume">٦٢٪</output></div>
+ <div class="audio-extras secondary-audio"><button id="paper-sound" type="button" aria-pressed="false">صوت الورق: مقفول</button><label for="rate">سرعة الراوي</label><select id="rate"><option value=".85">٠٫٨٥</option><option value="1" selected>١</option><option value="1.15">١٫١٥</option></select></div>
+ <p id="ambient-status" class="note" role="status"></p>
+</div>
+<section class="coach" aria-labelledby="coach-title">
+ <span class="coach-tag">تدريب ذاتي</span><h2 id="coach-title">احكي اللي فهمته</h2>
+ <p>احكي اللي حصل في الصفحة في جملتين أو تلاتة بالإنجليزي. اكتب، أو سجّل واسمع نفسك.</p>
+ <label class="sr-only" for="retell">ملخّصك بالإنجليزي</label><textarea id="retell" rows="4" maxlength="1500" placeholder="Write your retelling…" dir="auto"></textarea>
+ <div class="coach-actions"><button id="record" type="button">سجّل</button><button id="compare" type="button" class="primary">قارن بالنموذج</button></div>
+ <p id="coach-status" class="note" role="status"></p><audio id="replay" controls hidden></audio>
+ <div class="coach-answer" id="retell-model" lang="en" dir="ltr" hidden></div>
+ <form id="question-form" class="coach-question"><label class="sr-only" for="question">اسأل عن كلمة أو أحداث الصفحة</label><input id="question" placeholder="اسأل عن كلمة أو أحداث الصفحة" maxlength="150" dir="auto" required><button type="submit">اسأل</button></form>
+ <p id="question-answer" class="coach-answer" role="status" hidden></p>
+ <p class="note">النموذج والإجابات الجاهزة من الكتاب. تسجيلك هنا ما بيتبعتش.</p>
+ <details id="ai-prepare" class="ai-prepare">
+  <summary>درّبني مع Mr. Robinho AI</summary>
+  <p>جهّز رسالة فيها نص الصفحة وسؤالك أو ملخّصك. راجعها قبل ما تنسخها. مفيش حاجة بتتبعت تلقائيًا.</p>
+  <div class="ai-actions"><label for="ai-action">التمرين</label><select id="ai-action"><option value="ask">اشرح سؤالي من القصة</option><option value="review">راجع ملخّصي</option><option value="quiz">اختبر فهمي من غير حرق</option><option value="role">اتدرّب على محادثة مع شخصية</option></select> <button type="button" id="ai-build">جهّز الرسالة</button></div>
+  <div id="ai-preview" hidden><label for="ai-draft">الرسالة اللي هتنسخها</label><textarea id="ai-draft" rows="5" lang="en" dir="ltr" readonly></textarea><div class="ai-actions"><button type="button" id="ai-copy" class="primary">انسخ الرسالة</button><a href="https://robinhoreus11-web.github.io/Learn-English-with-Mr.Robinho/ai/" rel="noopener" target="_blank">افتح المدرب في المنصة</a></div></div>
+  <p id="ai-status" class="note" role="status"></p>
+ </details>
+</section>
+<nav class="study" aria-label="شرح الكتاب"><button data-study="summary"><strong lang="en">Story Guide</strong><span>شرح القصة</span></button><button data-study="characters"><strong lang="en">Characters</strong><span>الشخصيات</span></button><button data-study="expressions"><strong lang="en">Expressions</strong><span>التعبيرات</span></button></nav>
+</section>
+</main>
+<footer>حكاية خيالية مستوحاة من حكايات الجاثوم؛ مش تفسير لشلل النوم. <span>·</span> إصدارات معتز | Mr. Robinho <span>·</span> <a href="credits.txt">مصادر الأصوات</a></footer>
+<aside id="word-tip" role="dialog" aria-labelledby="word-tip-title" hidden><div class="word-tip-top"><strong id="word-tip-title" lang="en" dir="ltr"></strong><button id="word-tip-close" type="button" aria-label="اقفل معنى الكلمة">×</button></div><div id="word-tip-body"></div></aside>
+<dialog id="study-dialog" aria-labelledby="study-title"><form method="dialog"><button aria-label="إغلاق">إغلاق</button></form><h2 id="study-title"></h2><div id="study-body"></div></dialog><audio id="narration" preload="metadata"></audio>
+<script src="story.js" defer></script><script src="cast-cues.js" defer></script><script src="quiet-cues.js?v=3" defer></script><audio id="ambient-audio" preload="none" loop></audio><audio id="paper-audio" preload="none"></audio><script src="base-glossary.js" defer></script><script src="translations.js" defer></script><script src="study-data.js?v=1" defer></script><script src="word-ar.js?v=1" defer></script><script src="app.js?v=ep4" defer></script><script src="practice.js?v=public1" defer></script><script src="study.js?v=1" defer></script></body></html>

@@ -1,0 +1,34 @@
+:root{--case-accent:#f4b3a6;--case-card:#2b1d26;--case-stroke:#71444e;--case-text:#f9e3d7}
+body{background:radial-gradient(at 25% 8%,#442833,transparent 33rem),#150f16}
+.case-top{max-width:59rem;margin:auto;padding:.8rem clamp(.85rem,3vw,1.8rem);display:flex;justify-content:space-between;border-bottom:1px solid var(--case-stroke);gap:.7rem}
+.case-top a{min-height:2.5rem;display:inline-flex;align-items:center;text-decoration:none;font-size:.92rem;color:var(--case-accent)}
+.case-main{max-width:59rem;padding-top:1rem}
+.case-hero{display:grid;grid-template-columns:clamp(4.5rem,18vw,9rem) minmax(0,1fr);gap:clamp(.8rem,4vw,2.3rem);align-items:center;padding:.75rem 0 1.05rem}
+.case-hero img{width:100%;height:auto;border-radius:.36rem .6rem .6rem .36rem;border:1px solid var(--case-stroke);box-shadow:0 10px 32px #0401048a}
+.case-hero h1{font-size:clamp(2.15rem,7vw,4rem);margin:.18rem 0;color:#fff2e5}
+.case-kicker{font-size:.72rem;letter-spacing:.12em;color:var(--case-accent);font-weight:800;margin:0}
+.case-hero p:nth-of-type(2){margin:.35rem 0 .65rem;max-width:29rem;font-size:.91rem;color:var(--case-text)}
+.case-badge,.case-pill{display:inline-block;font-size:.77rem;border:1px solid var(--case-stroke);border-radius:100px;padding:.15rem .55rem;color:var(--case-accent)}
+.case-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0;padding:.72rem;border:1px solid var(--case-stroke);border-radius:.78rem;background:#261a22}
+.case-toolbar label{font-weight:700}.case-toolbar select{max-width:100%;min-width:0}.case-toolbar p{margin:0;margin-inline-start:auto;font-size:.81rem;color:var(--case-accent)}
+.case-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.42rem;margin:.75rem 0}
+.case-tabs button{display:flex;gap:.28rem;align-items:center;justify-content:flex-start;text-align:start;line-height:1.25;font-size:.78rem;min-width:0;padding:.36rem .45rem;background:#291b23;border:1px solid var(--case-stroke)}
+.case-tabs button[aria-pressed=true]{background:#723543;border-color:#f0a69e;color:#fff4e8}
+.case-tabs button b{display:grid;place-items:center;flex:none;border-radius:50%;height:1.35rem;width:1.35rem;border:1px solid #ab6770;font-size:.75rem;color:var(--case-accent)}
+.case-panel,.case-ai{border:1px solid var(--case-stroke);border-radius:.85rem;padding:clamp(.8rem,3.3vw,1.5rem);background:var(--case-card);overflow-wrap:anywhere}
+.case-panel h2,.case-ai h2{margin:.1rem 0 .45rem;font-size:clamp(1.2rem,4vw,1.65rem);letter-spacing:-.01em}
+.case-panel h3{font-size:1rem;margin:.65rem 0 .25rem}
+.case-panel p,.case-ai p{margin:.35rem 0 .65rem}.case-muted{color:#e0bfb8;font-size:.85rem}
+.case-en{direction:ltr;text-align:left;color:#fff0e2;background:#20ffffff;border-inline-start:2px solid #b9787c;padding:.5rem .66rem;border-radius:.24rem;background:#21141f;line-height:1.56}
+.case-panel blockquote{margin:.55rem 0}.case-options{display:grid;gap:.36rem}
+.case-options button{width:100%;text-align:left;background:#321f29;white-space:normal}
+.case-options button[aria-pressed=true]{border-color:#f4b3a6;background:#6b3443}
+.case-actions{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:.63rem 0}
+.case-main textarea,.case-main input[type=text]{display:block;width:100%;max-width:100%;font:inherit;border:1px solid var(--case-stroke);border-radius:.5rem;background:#1c1119;color:#fee7d9;padding:.55rem .65rem}
+.case-main textarea{resize:vertical}.case-main label{color:#edc7ba;font-size:.86rem}.case-main label.case-field{display:block;margin:.4rem 0 .26rem}
+.case-panel audio{display:block;width:100%;margin:.55rem 0}.case-panel details{border-top:1px solid var(--case-stroke);margin-top:.6rem;padding:.45rem 0}
+.case-panel summary{cursor:pointer;font-weight:700;color:var(--case-accent)}
+.case-ai{margin-top:.8rem;background:#231820}.case-ai select{max-width:100%;margin:.36rem .25rem}
+.case-feedback{margin-block:.5rem}.case-feedback:not(:empty){padding:.45rem .6rem;background:#492736;border:1px solid #845362;border-radius:.5rem}
+.case-muted:empty,.case-feedback:empty{display:none}
+@media(max-width:650px){.case-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.case-toolbar p{margin-inline-start:0;flex:1 0 100%}}

@@ -1,0 +1,6 @@
+The Empty Place | الجاثوم: مكان فاضي
+إصدار معتز | Mr. Robinho · original manuscript and sound design.
+Narrators: Nicole (default) and Daniel (alternate); Rashid: Lewis; Sami: Santa; Hamad: Michael. Cast is the same with either narrator. Locally synthesized original cast performances using Kokoro-82M v1.0 (Apache-2.0). These are generated voices, not recordings of actors.
+Background options: original harbor and piano-rain arrangements; generated effects and music without external samples; optional and off by default.
+Turn-page effect: original generated sound.
+The fiction is not a medical explanation of sleep paralysis.
