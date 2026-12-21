@@ -3,10 +3,9 @@
 Claude wrote and voiced «القاتل المأجور» (The Hired Killer) and designed its sound effects in code.
 You add **Ryan's voice only**. Do not touch the effects, the story text, or the other voices.
 
-## 1. Which character Ryan plays
-Moataz decides. Use Ryan for **one** character only:
-- **Sayed the baker** (5 lines), recommended: more presence in the story.
-- or **Officer Karim** (3 lines).
+## 1. Which characters Ryan plays
+Moataz's decision: Ryan voices **both Sayed the baker and Officer Karim** (8 lines, the biggest male part).
+They never speak on the same page. Keep Nicole (narrator), Santa (Mansour) and George (Sheikh Hamza) as they are.
 
 ## 2. How to record
 - Model: Qwen3-TTS-12Hz-1.7B-CustomVoice, `speaker=Ryan`, `language=English`. No cloning, no other voice.
