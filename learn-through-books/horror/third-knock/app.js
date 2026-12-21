@@ -65,6 +65,7 @@ function layout(){
  loadVoice();
 }
 const recastTransport=window.RecastTransport({
+ stageMedia:location.hostname==='robinhoreus11-web.github.io'?false:undefined,
  audio:n, root:$('recast-controls'), note:$('recast-note'), buttons:[...document.querySelectorAll('[data-recast-track]')],
  key:'third-knock-cinema-v1', isScene:v=>v==='recast', page:()=>page, voice:()=>$('voice').value, noEffects:()=>page===10,
  active:()=>view==='reader', wasPlaying:()=>continuousStarted?.page===page&&continuousStarted?.url===n.src,
@@ -101,11 +102,12 @@ function cover(){
  continuousStarted=null;
  recastTransport.reset();
  view='cover';closeWord();stopPaint();clearHighlight();pauseScene(true);window.dispatchEvent(new Event('foliocover'));$('reader').hidden=true;$('cover').hidden=false;
- $('start').textContent=page>0?'كمّل من صفحة '+ar(page+1):'افتح الكتاب';
+ $('start').textContent=page>0?'كمّل الاستماع من صفحة '+ar(page+1):'افتح واستمع';
  window.scrollTo({top:0,behavior:'instant'});
 }
-$('start').onclick=()=>show(saved||page);
-if(saved)$('start').textContent='كمّل من صفحة '+ar(saved+1);
+$('start').onclick=()=>{show(saved||page);if(page===10){$('status').textContent='التلاوة بتبدأ بضغطة «اسمع التلاوة». السرد متاح من زر «تشغيل».';return;}playNarration();};
+$('read-only-start').onclick=()=>show(saved||page);
+if(saved)$('start').textContent='كمّل الاستماع من صفحة '+ar(saved+1);
 $('coverBtn').onclick=cover;document.querySelector('.mark').onclick=e=>{e.preventDefault();cover()};
 $('tocBtn').onclick=()=>{toc.hidden=!toc.hidden;$('tocBtn').setAttribute('aria-expanded',String(!toc.hidden));if(!toc.hidden)chapterButtons[page].focus()};
 $('prev').onclick=()=>turnPage(page-1);

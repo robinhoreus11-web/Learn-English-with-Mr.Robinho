@@ -94,11 +94,12 @@ function show(i,focus=true){
 function cover(){
  continuousStarted=null;
  view='cover';closeWord();stopPaint();clearHighlight();pauseScene(true);clearPending();mediaId++;n.removeAttribute('src');n.load();window.dispatchEvent(new Event('foliocover'));$('reader').hidden=true;$('cover').hidden=false;
- $('start').textContent=page>0?'كمّل من صفحة '+ar(page+1):'افتح الكتاب';
+ $('start').textContent=page>0?'كمّل الاستماع من صفحة '+ar(page+1):'افتح واستمع';
  window.scrollTo({top:0,behavior:'instant'});
 }
-$('start').onclick=()=>show(saved||page);
-if(saved)$('start').textContent='كمّل من صفحة '+ar(saved+1);
+$('start').onclick=()=>{show(saved||page);playTrack();};
+$('read-only-start').onclick=()=>show(saved||page);
+if(saved)$('start').textContent='كمّل الاستماع من صفحة '+ar(saved+1);
 $('coverBtn').onclick=cover;document.querySelector('.mark').onclick=e=>{e.preventDefault();cover()};
 $('tocBtn').onclick=()=>{toc.hidden=!toc.hidden;$('tocBtn').setAttribute('aria-expanded',String(!toc.hidden));if(!toc.hidden)chapterButtons[page].focus()};
 $('prev').onclick=()=>turnPage(page-1);
@@ -125,11 +126,11 @@ function playTrack(autoNext=false){
  const id=mediaId;
  setMode(true);n.playbackRate=Number($('rate').value);
  if(n.ended)n.currentTime=0;
- Promise.resolve(n.play()).catch(()=>{
+ Promise.resolve(n.play()).catch(error=>{
   if(id!==mediaId||view!=='reader')return;
   playerLabel();
   continuousStarted=null;
-  $('status').textContent=autoNext?'الصفحة الجديدة مفتوحة. اضغط «تشغيل» عشان تكمل.':n.currentTime>0?'الصوت مستني ضغطة. اضغط «كمّل» عشان تبدأ من نفس المكان.':'الصوت ما اشتغلش دلوقتي. جرّب تاني أو كمّل قراءة.';
+  $('status').textContent=autoNext?'الصفحة الجديدة مفتوحة. اضغط «تشغيل» عشان تكمل.':error?.name==='NotAllowedError'?(n.currentTime>0?'اضغط «كمّل» عشان تبدأ من نفس المكان.':'الصوت جاهز. اضغط «تشغيل» عشان يبدأ.'):n.currentTime>0?'الصوت مستني ضغطة. اضغط «كمّل» عشان تبدأ من نفس المكان.':'الصوت ما اشتغلش دلوقتي. جرّب تاني أو كمّل قراءة.';
  });
 }
 function trackFailure(request){
