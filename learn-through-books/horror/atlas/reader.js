@@ -45,11 +45,14 @@
   const i=cinemaPage;
   cinemaFailed.add(i);
   if(cinemaLevel===50)configureVoice(i,voice.currentTime||0,!voice.paused&&!voice.ended,continuation);
-  else {cinema.reset();cinemaText('المؤثرات المنفصلة مش متاحة. صوت الراوي هيفضل شغال لوحده.');}
+  else {cinemaPage=-1;cinema.reset();cinemaText('التحكّم المنفصل في المؤثرات مش متاح هنا. رجّع المؤشر لـ٥٠٪ لتسمع النسخة السينمائية.');}
  }
- function unlockCinema(){if(!cinemaControls.hidden&&voiceMode==='mixed')cinema?.unlock();}
+ // At the authored 50% setting, play the native pre-mix; do not rely on a second audio engine.
+ function customEffects(){return cinemaLevel!==50&&cinemaLevel>0;}
+ function unlockCinema(){if(!cinemaControls.hidden&&voiceMode==='mixed'&&customEffects()&&usesStems(voices[index],index))cinema?.unlock();}
  const voiceSettings=by('voice-settings');
  by('narration').addEventListener('pointerdown',unlockCinema,true);
+ by('narration').addEventListener('pointerup',unlockCinema,true);
  document.addEventListener('click',e=>{
   if(voiceSettings.open&&!by('narration').contains(e.target))voiceSettings.open=false;
  });
@@ -64,10 +67,16 @@
   cinemaLevel=Number(cinemaVolume.value);
   text('cinema-meter',number(cinemaLevel)+'٪');
   cinema?.setLevel(cinemaLevel);
-  if(voiceMode!=='mixed'||!stemReady(voices[index]))return;
-  if(usesStems(voices[index],index)){unlockCinema();return;}
-  const desired=new URL(cinemaLevel===50?voices[index].mixed:voices[index].dry,document.baseURI).href;
-  if(voiceConfigured!==desired)configureVoice(index,voice.currentTime||0,!voice.paused&&!voice.ended,continuation);
+ });
+ cinemaVolume.addEventListener('change',()=>{
+  const data=voices[index];
+  if(voiceMode!=='mixed'||!stemReady(data))return;
+  const wantSeparate=customEffects()&&usesStems(data,index);
+  const desired=new URL(cinemaLevel===50?data.mixed:data.dry,document.baseURI).href;
+  if(voiceConfigured!==desired||(cinemaPage===index)!==wantSeparate){
+   configureVoice(index,voice.currentTime||0,!voice.paused&&!voice.ended,continuation);
+  }
+  if(wantSeparate)unlockCinema();
  });
  const fullyVoiced=voices.length===15&&voices.every(Boolean);
  by('auto-voice-row').hidden=!fullyVoiced;
@@ -146,11 +155,11 @@
   mix.setAttribute('aria-pressed',String(voiceMode==='mixed'));
   dry.setAttribute('aria-pressed',String(voiceMode==='dry'));
   voiceMessage();setVoiceCue();
-  const hasStem=voiceMode==='mixed'&&stemReady(data), separate=hasStem&&usesStems(data,n);
+  const hasStem=voiceMode==='mixed'&&stemReady(data), separate=hasStem&&customEffects()&&usesStems(data,n);
   cinemaControls.hidden=!hasStem;
   cinemaPage=separate?n:-1;
   if(!separate)cinema?.reset();
-  cinemaText(hasStem&&!separate?(cinemaLevel===50?'المؤثرات من النسخة الجاهزة؛ التحكم المنفصل غير متاح هنا.':'المؤثرات المنفصلة مش متاحة. الصوت شغّال من غيرها.'):'');
+  cinemaText(hasStem&&!separate&&customEffects()?'التحكّم المنفصل في المؤثرات مش متاح هنا. رجّع المؤشر لـ٥٠٪ لتسمع النسخة السينمائية.':'');
   if(!data){stopVoice(true);return;}
   const id=++voiceJob;
   continuation=continueAfter;
