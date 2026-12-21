@@ -780,6 +780,7 @@ V.diary=V.myday=()=>{
  if(['ar','en','bn','hi'].includes(LANG))journal.searchParams.set('lang',LANG);
  location.replace(journal.href);
 };
+if(!document.currentScript?.hasAttribute('data-omit-library-mini')){
 const lib=V.library;
 V.library=async(...args)=>{
  await lib(...args);
@@ -787,6 +788,7 @@ V.library=async(...args)=>{
  if(!location.hash.startsWith('#library')||!title||document.querySelector('.md-entry'))return;
  const l=w();title.insertAdjacentHTML('afterend','<section class="card md-entry"><img src="rb-journal-cover.webp" class="md-entry-art" alt="" loading="lazy" width="1050" height="700"><div><h2>'+l.name+'</h2><p class="mut">'+l.lead+'</p></div><a class="btn pri" href="#myday">'+({ar:'افتح المذكرة',en:'Open journal',bn:'ডায়েরি খুলুন',hi:'डायरी खोलें'}[LANG]||'Open journal')+'</a></section>');
 };
+}
 window.addEventListener('hashchange',()=>{if(!isDiary()){releaseRehearsal?.();releaseRehearsal=null;releaseMixedMic?.();releaseMixedMic=null;mountCurrentMixed=null;clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();practice.target='';}});
 window.addEventListener('pagehide',()=>{releaseRehearsal?.pause?.();releaseMixedMic?.();releaseMixedMic=null;clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseMixedMic?.visibility?.();releaseRehearsal?.visibility?.();clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}else if(isDiary())mountCurrentMixed?.();});
