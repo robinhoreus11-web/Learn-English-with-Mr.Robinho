@@ -71,21 +71,64 @@
  });
  const fullyVoiced=voices.length===15&&voices.every(Boolean);
  by('auto-voice-row').hidden=!fullyVoiced;
- let voiceMode='mixed', voiceJob=0, voiceConfigured='', voiceReadAlong=[], continuation=false, activeLine=-1;
+ let voiceMode='mixed', voiceJob=0, voiceConfigured='', voiceReadAlong=[], continuation=false, activeLine=-1, activeWord=null, wordRuns=[], followFrame=0;
  try{if(localStorage.getItem(voicePrefKey)==='dry')voiceMode='dry';}catch{}
  function voiceMessage(value=''){by('voice-status').textContent=value;}
- function setVoiceCue(line=-1){
+ function setVoiceCue(line=-1,word=null){
   if(line!==activeLine){
    if(activeLine>=0)article.children[activeLine]?.classList.remove('reading-line');
    if(line>=0)article.children[line]?.classList.add('reading-line');
    activeLine=line;
   }
-
+  if(word!==activeWord){
+   activeWord?.classList.remove('reading-word');
+   word?.classList.add('reading-word');
+   activeWord=word;
+  }
+ }
+ function appendReadAlong(p,value){
+  // The recordings ship with paragraph times, not word times.
+  // Estimate word boundaries within each recorded paragraph; leave whitespace intact.
+  const words=[], ends=[];
+  let total=0;
+  for(const part of value.match(/\s+|\S+/gu)||[]){
+   if(!/\w/u.test(part)){p.append(document.createTextNode(part));continue;}
+   const word=make('span',part,'read-word');
+   p.append(word);words.push(word);
+   const letters=part.replace(/[^a-z]/gi,'').length;
+   total+=1+Math.sqrt(letters)*.46+(/[.!?]["'”’)]*$/.test(part)?.85:/[,;:]["'”’)]*$/.test(part)?.32:0);
+   ends.push(total);
+  }
+  wordRuns.push({words,ends,total,text:value});
+ }
+ function followVoice(){
+  if(!reading||!voiceConfigured||voice.currentSrc!==voiceConfigured)return;
+  if(voice.ended){setVoiceCue();return;}
+  const time=voice.currentTime;
+  let line=voiceReadAlong.length-1;
+  while(line>=0&&voiceReadAlong[line][0]>time)line--;
+  const cue=voiceReadAlong[line], run=wordRuns[line];
+  if(!cue||!run||run.text!==cue[1]||!run.total){setVoiceCue(line);return;}
+  const end=voiceReadAlong[line+1]?.[0]??voices[index]?.duration;
+  const span=end-cue[0];
+  if(!(span>0)){setVoiceCue(line);return;}
+  const target=(time-cue[0])/span*run.total;
+  let low=0,high=run.ends.length-1;
+  while(low<high){
+   const mid=(low+high)>>1;
+   if(run.ends[mid]<=target)low=mid+1;else high=mid;
+  }
+  setVoiceCue(line,run.words[low]);
+ }
+ function stopFollowing(){if(followFrame)cancelAnimationFrame(followFrame);followFrame=0;}
+ function followTick(){
+  followFrame=0;followVoice();
+  if(!voice.paused&&!voice.ended&&!document.hidden)followFrame=requestAnimationFrame(followTick);
  }
  function stopVoice(reset=false){
   voiceJob++;
   continuation=false;
-  voice.pause();
+  voice.pause();stopFollowing();
   if(reset){cinemaPage=-1;cinema?.reset();cinemaText();}
   if(reset&&voice.getAttribute('src')){
    voiceConfigured='';
@@ -161,12 +204,11 @@
   if(!voiceConfigured||!voice.error||!reading)return;
   continuation=false;voiceMessage('ملف القراءة ما اشتغلش. جرّب النسخة التانية أو كمّل قراءة.');
  });
- voice.addEventListener('timeupdate',()=>{
-  if(!reading||!voiceConfigured||voice.currentSrc!==voiceConfigured)return;
-  let i=voiceReadAlong.length-1;while(i>=0&&voiceReadAlong[i][0]>voice.currentTime)i--;
-  setVoiceCue(i);
- });
+ for(const event of ['timeupdate','seeked'])voice.addEventListener(event,followVoice);
+ voice.addEventListener('playing',()=>{if(!followFrame)followTick();});
+ for(const event of ['pause','ended','emptied','error'])voice.addEventListener(event,stopFollowing);
  voice.addEventListener('ended',()=>{
+  if(voice.ended&&voice.currentSrc===voiceConfigured)setVoiceCue();
   if(!reading||document.hidden||!fullyVoiced||!continuation||!auto.checked||index>=pages.length-1||voice.currentSrc!==voiceConfigured||!voice.ended)return;
   showPage(index+1,true,true);
  });
@@ -339,14 +381,14 @@
   text('page-title',page.title);
   text('title-ar',page.ar);
   configureVoice(index,0,autoPlay,autoPlay);
-  article.replaceChildren();
+  article.replaceChildren();wordRuns=[];
   for(const item of page.paragraphs){
    const value=typeof item==='string'?item:item?.text;
    if(!value)continue;
    const p=make('p');
    const role=typeof item?.role==='string'?item.role.trim():'';
    if(role)p.append(make('span',role+': ','speaker'));
-   p.append(document.createTextNode(value));
+   appendReadAlong(p,value);
    article.append(p);
   }
   showTranslationPage();

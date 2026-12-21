@@ -97,4 +97,6 @@ html{scroll-padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
 
 .cover-links { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin-top:1rem; }
 .cover-links a { color:var(--accent,#f5ba99); text-underline-offset:.25em; min-height:34px; display:inline-flex; align-items:center; }
-#text p.reading-line { background:#5a2b35; color:#fff5e8; box-shadow:inset .2rem 0 #edae8c; padding-inline:.45rem; border-radius:.2rem; }
+#text p.reading-line { background:#5a2b35; color:#fff5e8; box-shadow:inset .2rem 0 #edae8c; border-radius:.2rem; }
+
+#text .reading-word { background:#ffdf68; color:#271913; border-radius:.16em; box-shadow:0 0 0 .07em #ffdf68; }
