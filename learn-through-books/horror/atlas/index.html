@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b191a">
 <title>عرس الضيف الخامس | Mr. Robinho</title>
-<link rel="stylesheet" href="style.css?v=atlas-word1">
+<link rel="stylesheet" href="style.css?v=atlas-dict1">
 <script defer src="story-data.js?v=atlas-cinema-all1"></script>
-<script defer src="cinema-fx.js?v=1"></script><script defer src="reader.js?v=atlas-mix1"></script>
+<script defer src="atlas-words.js?v=atlas-dict1"></script><script defer src="cinema-fx.js?v=1"></script><script defer src="reader.js?v=atlas-dict1"></script>
 </head>
 <body>
 <a class="skip" href="#main">اذهب إلى الكتاب</a>
@@ -58,6 +58,7 @@
         <h2 id="page-title" class="english" dir="ltr" lang="en" tabindex="-1"></h2>
         <p id="title-ar" class="title-ar"></p>
       </div>
+      <p class="word-hint">اضغط على أي كلمة إنجليزية عشان تعرف معناها بالعربي.</p>
       <div id="text" class="english" lang="en" dir="ltr"></div>
       <aside id="cue-card" class="cue-card" aria-labelledby="cue-label" hidden>
         <h3 id="cue-label">تعبير من الصفحة</h3>
@@ -108,6 +109,12 @@
       <button id="next" type="button">الصفحة التالية</button>
     </nav>
   </section>
+  <dialog id="word-panel" aria-labelledby="word-panel-title">
+    <div class="word-panel-head"><h2 id="word-panel-title">معنى الكلمة</h2><button type="button" id="word-close" aria-label="اقفل معنى الكلمة">إغلاق</button></div>
+    <p id="word-selected" lang="en" dir="ltr"></p>
+    <p id="word-meaning"></p>
+    <div id="word-context" hidden><p><strong>في الجملة</strong> <bdi id="word-expression" lang="en" dir="ltr"></bdi></p><p id="word-context-meaning"></p></div>
+  </dialog>
   <dialog id="review-panel" aria-labelledby="review-title">
     <div class="review-head"><h2 id="review-title">مراجعتي</h2><button id="review-close" type="button" aria-label="اقفل مراجعتي">إغلاق</button></div>
     <p>تعبيرات القصة. اضغط على التعبير عشان ترجع لصفحته.</p>

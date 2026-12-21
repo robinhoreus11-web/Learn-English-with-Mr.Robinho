@@ -100,3 +100,17 @@ html{scroll-padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
 #text p.reading-line { background:#5a2b35; color:#fff5e8; box-shadow:inset .2rem 0 #edae8c; border-radius:.2rem; }
 
 #text .reading-word { background:#ffdf68; color:#271913; border-radius:.16em; box-shadow:0 0 0 .07em #ffdf68; }
+
+/* Inline word targets preserve the book font and the playback highlight. */
+.paper .read-word {appearance:none;display:inline-block;max-inline-size:100%;background:none;border:0;color:inherit;font:inherit;line-height:inherit;min-height:0;padding:0;margin:0;border-radius:.16em;text-align:inherit;vertical-align:baseline;touch-action:manipulation;overflow-wrap:anywhere}
+.paper .read-word:focus-visible {outline:2px solid #ffdf68;outline-offset:2px}
+#text .read-word.reading-word {background:#ffdf68;color:#271913}
+.paper .word-hint {color:#ebc6b7;font-size:.88rem;margin:0 0 .75rem}
+#word-panel {box-sizing:border-box;width:min(28rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:1rem;border:1px solid #b47e78;border-radius:.75rem;background:#2d2026;color:#fff4e6;box-shadow:0 .8rem 3rem #130c10a8}
+#word-panel::backdrop {background:#150c1266}
+.word-panel-head {display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.word-panel-head h2 {margin:0;font-size:1rem;color:#ffda9a}
+#word-selected {font:700 1.4rem Georgia,serif;text-align:left;color:#ffdf68;margin:.55rem 0}
+#word-meaning,#word-context p {margin:.35rem 0}
+#word-context {border-top:1px solid #80575d;padding-top:.4rem;margin-top:.65rem}
+#word-expression {display:inline-block;color:#ffcf91;margin-inline:.35rem}

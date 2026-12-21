@@ -1,6 +1,9 @@
 'use strict';
 (() => {
  const by=id=>document.getElementById(id);
+ const lex=window.AtlasWords||{}, meanings=lex.words||{};
+ const keyOf=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');
+ const expressions=Object.entries(lex.phrases||{}).map(([phrase,meaning])=>({phrase,meaning,keys:phrase.split(' ')})).sort((a,b)=>b.keys.length-a.keys.length);
  const number=n=>Number(n).toLocaleString('ar-EG');
  const book=window.ATLAS || {};
  const pages=Array.isArray(book.pages)?book.pages:[];
@@ -19,6 +22,54 @@
   const cache=JSON.parse(localStorage.getItem(reviewKey)||'[]');
   if(Array.isArray(cache))savedPhrases=new Set(cache.filter(i=>Number.isInteger(i)&&pages[i]?.phrase&&pages[i]?.gloss));
  }catch{}
+ const wordPanel=by('word-panel'), wordClose=by('word-close');
+ let wordButtons=[],tabWord=null,wordReturn=null;
+ function moveWordFocus(next,focus=false){
+  if(!next)return;
+  if(tabWord&&tabWord!==next)tabWord.tabIndex=-1;
+  next.tabIndex=0;tabWord=next;
+  if(focus)next.focus();
+ }
+ function restoreWordFocus(){
+  if(wordPanel.open)return;
+  const prev=wordReturn;wordReturn=null;
+  if(prev?.isConnected)prev.focus({preventScroll:true});
+ }
+ function closeWord(restore=true){
+  if(!restore)wordReturn=null;
+  if(!wordPanel.open)return;
+  if(typeof wordPanel.close==='function')wordPanel.close();
+  else{wordPanel.removeAttribute('open');restoreWordFocus();}
+ }
+ function showWord(button,key,context){
+  wordReturn=button;moveWordFocus(button);
+  by('word-selected').textContent=key;
+  by('word-meaning').textContent=Object.prototype.hasOwnProperty.call(meanings,key)?meanings[key]:'معنى الكلمة دي مش مضاف لسه.';
+  by('word-context').hidden=!context;
+  by('word-expression').textContent=context?.phrase||'';
+  by('word-context-meaning').textContent=context?.meaning||'';
+  if(!wordPanel.open){
+   if(typeof wordPanel.showModal==='function')wordPanel.showModal();
+   else wordPanel.setAttribute('open','');
+  }
+  wordClose.focus({preventScroll:true});
+ }
+ wordClose.onclick=()=>closeWord();
+ wordPanel.addEventListener('close',restoreWordFocus);
+ wordPanel.addEventListener('click',e=>{
+  if(e.target!==wordPanel)return;
+  const r=wordPanel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeWord();
+ });
+ wordPanel.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&typeof wordPanel.showModal!=='function'){e.preventDefault();closeWord();}
+ });
+ by('reader').addEventListener('keydown',e=>{
+  if(!e.target.classList?.contains('read-word')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  const index=wordButtons.indexOf(e.target);if(index<0)return;
+  const i=e.key==='Home'?0:e.key==='End'?wordButtons.length-1:Math.max(0,Math.min(wordButtons.length-1,index+(e.key==='ArrowRight'?1:-1)));
+  e.preventDefault();moveWordFocus(wordButtons[i],true);
+ });
  const voice=by('voice'), mix=by('voice-mixed'), dry=by('voice-dry'), auto=by('auto-voice');
  const clipPath=v=>typeof v==='string'&&/^audio\/[A-Za-z0-9_-]+\.mp3$/.test(v);
  const voices=pages.map((_,i)=>{
@@ -95,20 +146,31 @@
    activeWord=word;
   }
  }
- function appendReadAlong(p,value){
-  // The recordings ship with paragraph times, not word times.
-  // Estimate word boundaries within each recorded paragraph; leave whitespace intact.
-  const words=[], ends=[];
-  let total=0;
-  for(const part of value.match(/\s+|\S+/gu)||[]){
-   if(!/\w/u.test(part)){p.append(document.createTextNode(part));continue;}
-   const word=make('span',part,'read-word');
-   p.append(word);words.push(word);
+ function appendWordTokens(node,value,track=false){
+  const parts=value.match(/\s+|\S+/gu)||[];
+  const keys=parts.map(keyOf).filter(Boolean),contexts=[];
+  for(const exp of expressions){
+   for(let i=0;i+exp.keys.length<=keys.length;i++)if(exp.keys.every((k,j)=>k===keys[i+j])){
+    exp.keys.forEach((_,j)=>{if(!contexts[i+j])contexts[i+j]=exp;});
+   }
+  }
+  const words=[],ends=[];
+  let total=0,i=0;
+  for(const part of parts){
+   const key=keyOf(part);
+   if(!key){node.append(document.createTextNode(part));continue;}
+   const context=contexts[i++];
+   const word=make('button',part,'read-word');
+   word.type='button';word.tabIndex=-1;word.setAttribute('aria-haspopup','dialog');
+   word.onclick=()=>showWord(word,key,context);
+   node.append(word);wordButtons.push(word);
+   if(!track)continue;
+   words.push(word);
    const letters=part.replace(/[^a-z]/gi,'').length;
    total+=1+Math.sqrt(letters)*.46+(/[.!?]["'”’)]*$/.test(part)?.85:/[,;:]["'”’)]*$/.test(part)?.32:0);
    ends.push(total);
   }
-  wordRuns.push({words,ends,total,text:value});
+  if(track)wordRuns.push({words,ends,total,text:value});
  }
  function followVoice(){
   if(!reading||!voiceConfigured||voice.currentSrc!==voiceConfigured)return;
@@ -387,7 +449,8 @@
   const page=pages[index];
   toc.value=String(index);
   text('folio',number(index+1)+' / '+number(pages.length));
-  text('page-title',page.title);
+  closeWord(false);wordButtons=[];tabWord=null;
+  const heading=by('page-title');heading.replaceChildren();appendWordTokens(heading,page.title);
   text('title-ar',page.ar);
   configureVoice(index,0,autoPlay,autoPlay);
   article.replaceChildren();wordRuns=[];
@@ -396,10 +459,13 @@
    if(!value)continue;
    const p=make('p');
    const role=typeof item?.role==='string'?item.role.trim():'';
-   if(role)p.append(make('span',role+': ','speaker'));
-   appendReadAlong(p,value);
-   article.append(p);
+   if(role){
+    const speaker=make('span',undefined,'speaker');appendWordTokens(speaker,role+': ');
+    p.append(speaker);
+   }
+   appendWordTokens(p,value,true);article.append(p);
   }
+  moveWordFocus(wordButtons[0]);
   showTranslationPage();
   setTranslation(false);
   by('cue-card').hidden=!(page.phrase&&page.gloss);
@@ -411,7 +477,7 @@
   }
  }
  function showCover(){
-  stopMedia();stopVoice(true);reading=false;reader.hidden=true;cover.hidden=false;home.hidden=true;
+  closeWord(false);stopMedia();stopVoice(true);reading=false;reader.hidden=true;cover.hidden=false;home.hidden=true;
   start.textContent=index?'كمّل من صفحة '+number(index+1):'افتح الكتاب';
   start.focus({preventScroll:true});window.scrollTo(0,0);
  }
