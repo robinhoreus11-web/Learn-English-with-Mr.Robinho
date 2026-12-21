@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ground:#181014;--card:#281b20;--border:#69404a;--text:#fbede2;--muted:#e2c2b7;--amber:#ffd28e;--ink:#3a181d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:1rem/1.7 system-ui,sans-serif}
+a{color:var(--amber);text-underline-offset:.25rem}
+.top{display:flex;justify-content:space-between;gap:.5rem;max-width:50rem;margin:auto;padding:1rem max(1rem,env(safe-area-inset-right))}
+main{max-width:50rem;margin:auto;padding:0 1rem 2rem}
+.hero,.panel{border-radius:1rem;border:1px solid var(--border);background:var(--card);padding:1rem;margin-bottom:1rem}
+.hero{display:grid;grid-template-columns:minmax(7rem,11rem) minmax(0,1fr);gap:1.15rem;align-items:center;background:linear-gradient(145deg,#41252d,var(--card))}
+.hero img{max-width:100%;height:auto;display:block;border-radius:.65rem}
+h1,h2,h3{line-height:1.3;margin-block:.25rem .75rem}
+.kicker,.hint,footer,label{color:var(--muted)}
+.kicker{font-size:.77rem;letter-spacing:.08em;text-align:right;margin-block:0}
+label{display:block;font-weight:700;margin-top:.8rem}
+.badge{padding:.5rem .8rem;color:var(--amber);border-inline-start:3px solid var(--amber)}
+button,select,textarea{font:inherit;border-radius:.6rem;min-height:44px;padding:.48rem .72rem;background:#34232a;color:var(--text);border:1px solid #94626d;max-width:100%}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:700}
+button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+textarea,select,audio{width:100%;display:block;margin-block:.35rem}
+audio:not([hidden]){height:54px}
+[hidden]{display:none!important}
+.sound{margin:1rem 0;padding:.75rem;border:1px solid var(--border);border-radius:.75rem}
+.choices{display:grid;gap:.55rem}
+.choices button{text-align:left;width:100%}
+.result{color:var(--amber)}
+.result:empty{display:none}
+blockquote{margin:1rem 0;border-left:3px solid #c38981;padding:.55rem .8rem;background:#33232a;text-align:left}
+summary{cursor:pointer;min-height:44px;padding-block:.45rem}
+footer{border-top:1px solid var(--border);padding:1rem 0 0}
+@media(max-width:30rem){.hero{grid-template-columns:minmax(0,6rem) minmax(0,1fr);gap:.75rem}.hero p{margin-block:.3rem}h1{font-size:1.6rem}}

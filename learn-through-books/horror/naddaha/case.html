@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181014">
+<title>ملف النداء | الندّاهة: آخر سِكّة في الغيط</title>
+<link rel="stylesheet" href="case.css?v=1">
+<script src="case.js?v=2" defer></script>
+</head>
+<body>
+<header class="top"><a href="../../#horror-books">رف كتب الرعب</a><a href="./?from=shelf">النسخة العادية</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<img src="cover.webp" width="800" height="1200" alt="غلاف قصة الندّاهة: آخر سِكّة في الغيط">
+<div>
+<p class="kicker" dir="ltr">MR. ROBINHO · B1–B2</p>
+<h1 id="title">ملف النداء</h1>
+<p>صوت معروف بيناديك من الغيط. هل ده كفاية عشان تصدّقه؟ اسمع أربع مشاهد، اختار الدليل، واحكي استنتاجك بالإنجليزي.</p>
+</div>
+</section>
+<p id="progress" class="badge" role="status"></p>
+<section class="panel" aria-labelledby="listen-title">
+<h2 id="listen-title">١. اسمع المشهد</h2>
+<label for="scene">المشهد</label>
+<select id="scene"></select>
+<p id="lock-note" class="hint">المشاهد المتأخرة مقفولة لحد ما تختار تظهرها، عشان ما نحرقش القصة.</p>
+<button id="unlock" type="button">اظهر مشاهد متقدمة · فيها حرق</button>
+<div class="sound">
+<label for="mix"><span>الصوت</span></label>
+<select id="mix"><option value="cinema">نسخة سينمائية بالمؤثرات</option><option value="dry">صوت الحكاية فقط</option></select>
+<audio id="scene-audio" controls preload="metadata" aria-label="استمع إلى المشهد"></audio>
+<p id="sound-notice" class="hint" role="status">تقدر تبدّل النسخة أثناء الاستماع وتحافظ على موضعك.</p>
+</div>
+<h3 id="question" lang="en" dir="ltr"></h3>
+<div id="choices" class="choices"></div>
+<p id="feedback" class="result" role="status"></p>
+<details id="proof" hidden><summary>شوف الدليل من النص</summary><blockquote id="quote" lang="en" dir="ltr"></blockquote><p id="why"></p></details>
+</section>
+<section class="panel" aria-labelledby="report-title">
+<h2 id="report-title">٢. احكي تقرير المحقّق</h2>
+<p lang="en" dir="ltr">What did you hear? What did you see? Give one clue and say what you still can’t be sure of.</p>
+<label for="report">اكتب جملتين أو تلاتة بالإنجليزي</label>
+<textarea id="report" rows="5" maxlength="1200" lang="en" dir="ltr" placeholder="At first, I heard ... My strongest clue is ..."></textarea>
+<p id="draft-note" class="hint" role="status"></p>
+<button id="record" type="button">سجّل تقريرك</button>
+<p id="record-status" class="hint" role="status">التسجيل على الصفحة دي فقط، مش بيتبعت ولا بيتحفظ بعد ما تقفلها. الحد الأقصى دقيقة.</p>
+<audio id="replay" controls preload="none" aria-label="اسمع تسجيلك" hidden></audio>
+</section>
+<section class="panel" aria-labelledby="transfer-title">
+<h2 id="transfer-title">٣. جرّب في مكالمة حقيقية</h2>
+<p lang="en" dir="ltr">Someone calls from an unknown number and says, “It’s me. Can you tell me where you are?” You recognize the voice, but you aren’t sure. What would you say?</p>
+<label for="transfer">جرّب ردّك قبل ما تشوف المثال</label>
+<textarea id="transfer" rows="3" maxlength="500" lang="en" dir="ltr" placeholder="Sorry, ..."></textarea>
+<button id="transfer-reveal" type="button">قارن ردّك بمثال</button>
+<p id="transfer-feedback" class="result" role="status"></p>
+<blockquote id="transfer-example" lang="en" dir="ltr" hidden>Sorry, I can’t be sure it’s you. I’ll call you back on the number I already have.</blockquote>
+</section>
+<footer>تدريب مبني على القصة الخيالية · إصدارات معتز | Mr. Robinho</footer>
+</main>
+<noscript><p class="hint">فعّل جافاسكريبت عشان التمارين تشتغل، أو افتح النسخة العادية.</p></noscript>
+</body>
+</html>

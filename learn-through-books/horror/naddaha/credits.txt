@@ -1,0 +1,6 @@
+The Naddaha: The Last Path Through the Field | الندّاهة: آخر سِكّة في الغيط
+إصدار معتز · Mr. Robinho · original fictional manuscript, staged artwork, and sound design.
+Cast: Nicole (narrator), Santa (Youssef), Heart (Mariam), Emma (Mama), Sky (Hana).
+Voices are generated locally with Kokoro-82M v1.0 (Apache-2.0), not human actors. The imitations use the same original synthetic voice as the character.
+Original scene score, field, soil, position and water effects synthesized for this story; no third-party samples or tracks.
+Research reference, not the source of the narrative: El Naddaha, Egyptian Folklore Thesaurus, Bibliotheca Alexandrina (https://maknaz.cultnat.org/Object?ID=689). The setting underground and the rules of the story are fictional.
