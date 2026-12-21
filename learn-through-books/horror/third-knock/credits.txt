@@ -9,3 +9,15 @@ https://everyayah.com/data/Alafasy_128kbps/002255.mp3
 https://quran.com/2/255
 
 Publisher: Mr. Robinho (2026). Rights in original contributions are reserved to the extent protected by law. Third-party licenses and credits above remain unchanged.
+
+Nicole-led audiobook (synthetic voice performances, not human performers).
+Kokoro-82M v1.0, Apache 2.0 (Nicole and Santa); previous recordings retained separately.
+Father / Santa / Kokoro
+Jinn / Javert / Pocket
+Mariam / Fantine / Pocket
+Nabil / Marius / Pocket
+Narrator / Nicole / Kokoro
+Salma / Bella / Retained
+Youssef / Puck / Retained
+Pocket TTS: Kyutai preset voices. Fantine uses CSTR VCTK p244 (Yamagishi, Veaux, MacDonald), enhanced by Kyutai, CC BY 4.0, https://datashare.ed.ac.uk/handle/10283/3443 . Marius and Javert use the Selfie and Butter CC0 voice references. No model endorsement implied.
+

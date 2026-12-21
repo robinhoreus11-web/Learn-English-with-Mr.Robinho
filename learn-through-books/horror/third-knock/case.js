@@ -128,14 +128,23 @@
   setAI(()=>reportText.value.trim()?'Review my detective report: '+JSON.stringify(reportText.value.trim())+'. Separate my accuracy and English. Check any factual statements only against the provided passage or collected clues. Quote the supporting words, and fix at most one English sentence without changing my intended meaning. Previously collected clues: '+JSON.stringify(collected.map(i=>({page:i+1,clue:data.investigation[i].clue}))):'اكتب التقرير أو تفريغه الأول؛ الصوت نفسه لن يُرسل.');
  }
  function listen(p){
-  const d=caseData();p.append(el('p','اسمع تسجيل المشهد بصوت جورج والشخصيات. النص مخفي لحد أول محاولة.'));
-  const audio=el('audio');audio.controls=true;audio.preload='none';audio.src='audio/cast-'+String(page()+1).padStart(2,'0')+'.mp3';p.append(audio,English(d.listenQuestion));
+  const d=caseData();p.append(el('p','اسمع تسجيل المشهد بصوت نيكول والشخصيات. النص مخفي لحد أول محاولة.'));
+  const audio=el('audio');audio.controls=true;audio.preload='none';
+  const voices=el('select');voices.setAttribute('aria-label','صوت الراوي');
+  for(const [id,label] of [['cinema','نيكول والشخصيات · سينمائي'],['dry','نيكول والشخصيات · صوت بس'],['legacy','جورج والشخصيات · التسجيل السابق']]){
+   const o=el('option',label);o.value=id;voices.append(o);
+  }
+  if(page()===10){voices.querySelector('[value="cinema"]').disabled=true;voices.value='dry';}
+  const audioStatus=el('p','','case-muted');audioStatus.setAttribute('role','status');
+  const retry=el('button','جرّب تاني');retry.type='button';retry.hidden=true;
+  p.append(voices,audio,audioStatus,retry,English(d.listenQuestion));
+  const closeAudio=window.CaseSceneAudio?.(audio,voices,audioStatus,retry,page(),'third')||(()=>audio.pause());
   const res=feedback(el('div')),source=accordion('راجع النص من المشهد',passage(),el('div'));source.hidden=true;
   p.append(choiceBox(-1,d.listenOptions,ix=>{
    if(audio.currentTime<.3&&audio.paused){res.textContent='شغّل المقطع الأول قبل الإجابة.';return}
    source.hidden=false;res.textContent=ix===d.listenCorrect?'صح. تقدر ترجع للنص وتتأكد.':'مش دي التفصيلة المقصودة. اسمع تاني أو ارجع للنص.';if(ix===d.listenCorrect)done();
   }),res,source);
-  cleanup=()=>audio.pause();
+  cleanup=closeAudio;
   setAI(()=>'Use only this page, ask one new B1–B2 listening-detail question. Wait for my answer. If I miss it, give me a short exact line from the page and one hint. Avoid reusing '+JSON.stringify(d.listenQuestion)+'.');
  }
  function decision(p){

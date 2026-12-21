@@ -128,24 +128,22 @@
   setAI(()=>reportText.value.trim()?'Review my detective report: '+JSON.stringify(reportText.value.trim())+'. Separate my accuracy and English. Check any factual statements only against the provided passage or collected clues. Quote the supporting words, and fix at most one English sentence without changing my intended meaning. Previously collected clues: '+JSON.stringify(collected.map(i=>({page:i+1,clue:data.investigation[i].clue}))):'اكتب التقرير أو تفريغه الأول؛ الصوت نفسه لن يُرسل.');
  }
  function listen(p){
-  const d=caseData();p.append(el('p','اسمع تسجيل المشهد. النص مخفي لحد أول محاولة.'));
+  const d=caseData();p.append(el('p','اسمع تسجيل المشهد بصوت نيكول والشخصيات. النص مخفي لحد أول محاولة.'));
   const audio=el('audio');audio.controls=true;audio.preload='none';
   const voices=el('select');voices.setAttribute('aria-label','صوت الراوي');
-  for(const [id,label] of [['nicole','نيكول والشخصيات'],['empty-place','دانيال والشخصيات']]){
+  for(const [id,label] of [['cinema','نيكول والشخصيات · سينمائي'],['dry','نيكول والشخصيات · صوت بس'],['original-nicole','نيكول والشخصيات · التسجيل السابق'],['legacy','دانيال والشخصيات']]){
    const o=el('option',label);o.value=id;voices.append(o);
   }
-  const narratorKey='empty-place-narrator-v1';
-  try{if(localStorage.getItem(narratorKey)==='empty-place')voices.value='empty-place'}catch{}
-  const loadNarrator=()=>{audio.src='audio/'+voices.value+'-'+String(page()+1).padStart(2,'0')+'.mp3?v=cast2'};
-  voices.onchange=()=>{try{localStorage.setItem(narratorKey,voices.value)}catch{};loadNarrator()};
-  loadNarrator();
-  p.append(voices,audio,English(d.listenQuestion));
+  const audioStatus=el('p','','case-muted');audioStatus.setAttribute('role','status');
+  const retry=el('button','جرّب تاني');retry.type='button';retry.hidden=true;
+  p.append(voices,audio,audioStatus,retry,English(d.listenQuestion));
+  const closeAudio=window.CaseSceneAudio?.(audio,voices,audioStatus,retry,page(),'empty')||(()=>audio.pause());
   const res=feedback(el('div')),source=accordion('راجع النص من المشهد',passage(),el('div'));source.hidden=true;
   p.append(choiceBox(-1,d.listenOptions,ix=>{
    if(audio.currentTime<.3&&audio.paused){res.textContent='شغّل المقطع الأول قبل الإجابة.';return}
    source.hidden=false;res.textContent=ix===d.listenCorrect?'صح. تقدر ترجع للنص وتتأكد.':'مش دي التفصيلة المقصودة. اسمع تاني أو ارجع للنص.';if(ix===d.listenCorrect)done();
   }),res,source);
-  cleanup=()=>audio.pause();
+  cleanup=closeAudio;
   setAI(()=>'Use only this page, ask one new B1–B2 listening-detail question. Wait for my answer. If I miss it, give me a short exact line from the page and one hint. Avoid reusing '+JSON.stringify(d.listenQuestion)+'.');
  }
  function decision(p){

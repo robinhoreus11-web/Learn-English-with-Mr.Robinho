@@ -67,7 +67,9 @@
   const resume=keepTime && !player.paused;
   const id=++request, cue = byId('sound-notice');
   player.pause();
-  player.src='audio/'+state.mix+'-'+String(state.page).padStart(2,'0')+'.mp3'+(state.mix==='cinema'&&state.page===3?'?v=steps2':'');
+  const currentCast=new URLSearchParams(location.search).get('cast')!=='old';
+  const stage=currentCast&&[7,8,10,12].includes(state.page);
+  player.src='audio/'+(stage?'fantine-':'')+state.mix+'-'+String(state.page).padStart(2,'0')+'.mp3'+(state.mix==='cinema'&&state.page===3?'?v=steps2':stage?'?v=fantine-1':'');
   // Restore the same timeline position after the replacement file has loaded.
   if (position>0) player.addEventListener('loadedmetadata', () => {
    if (id!==request) return;

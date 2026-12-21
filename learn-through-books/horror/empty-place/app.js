@@ -7,11 +7,34 @@ let page=0,sentence=-1,cueList=[],view='cover',currentWord=null,paintFrame=0;
 let saved=0;
 try{saved=Number(localStorage.getItem('empty-place-page-v1'))||0;}catch{}
 saved=Math.max(0,Math.min(14,saved));
+const autoKey='empty-place-auto-advance-v1', autoBox=$('auto-advance');
+let continuousStarted=null, playRequest=0, waitingPlay=0;
+function cancelReadRequest(){
+ ++playRequest;
+ if(waitingPlay){waitingPlay=0;$('read').textContent=n.currentTime>0?'كمّل':'تشغيل';}
+}
+try{if(localStorage.getItem(autoKey)==='off')autoBox.checked=false;}catch{}
+autoBox.onchange=()=>{
+ try{localStorage.setItem(autoKey,autoBox.checked?'on':'off');}catch{}
+
+};
+n.addEventListener('playing',()=>{
+ if(view==='reader'&&!n.paused&&n.currentSrc===n.src)continuousStarted={page,url:n.currentSrc};
+});
+function advanceAfterNarration(){
+ const ended=continuousStarted;continuousStarted=null;
+ if(!autoBox.checked||document.hidden||view!=='reader'||!n.ended||n.seeking||
+    !ended||ended.page!==page||ended.url!==n.currentSrc||n.currentSrc!==n.src||
+    page+1>=pages.length)return;
+
+ turnPage(page+1,true);
+}
 const toc=$('toc');
 const chapterButtons=pages.map((p,i)=>{
  const b=document.createElement('button');b.type='button';b.textContent=ar(i+1)+' · '+p.ar;b.onclick=()=>{toc.hidden=true;$('tocBtn').setAttribute('aria-expanded','false');turnPage(i)};toc.append(b);return b;
 });
 function pauseScene(full=false){
+ cancelReadRequest();recastTransport.cancelResume();
  n.pause();stopAmbient();
 }
 function clearHighlight(){
@@ -40,7 +63,17 @@ function layout(){
  for(const [i,b] of chapterButtons.entries()){if(i===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  loadVoice();
 }
+const recastTransport=window.RecastTransport({
+ audio:n, root:$('recast-controls'), note:$('recast-note'), buttons:[...document.querySelectorAll('[data-recast-track]')],
+ key:'empty-place-cinema-v1', page:()=>page, voice:()=>$('voice').value, noEffects:()=>false,
+ active:()=>view==='reader', wasPlaying:()=>continuousStarted?.page===page&&continuousStarted?.url===n.src,
+ mediaURL:(idx,voice,cinema)=>'audio/'+(cinema?'cinema':voice)+'-'+String(idx+1).padStart(2,'0')+'.mp3'+(voice==='recast'?'?v=private-cast-02101bf74e2c':'?v=cast2'),
+ beforeSwitch:()=>{cancelReadRequest();continuousStarted=null;$('seek').disabled=true;stopAmbient()},
+ resume:async()=>{n.playbackRate=Number($('rate').value);await n.play()},
+ playRejected:()=>{$('status').textContent='اضغط «تشغيل» عشان تكمل الاستماع.';}
+});
 function loadVoice(){
+ continuousStarted=null;
  closeWord();stopPaint();pauseScene(true);clearHighlight();breathDuck=false;setLevel();
  const voice=$('voice').value;
  cueList=cues[voice]?.[page]||[];
@@ -64,7 +97,7 @@ function loadVoice(){
  }
  markPhrase(story,pages[page]);
  $('seek').value=0;$('seek').disabled=true; $('time').textContent='0:00 / 0:00';
- n.src='audio/'+voice+'-'+String(page+1).padStart(2,'0')+'.mp3?v=cast2';
+ recastTransport.begin();if(recastTransport.metadataReady())updateTime();refreshAmbient();
  n.playbackRate=Number($('rate').value);
  $('read').textContent='تشغيل';
 }
@@ -75,6 +108,8 @@ function show(i,focus=true){
  if(focus){$('page-title').focus({preventScroll:true}); $('reader').scrollIntoView({block:'start',behavior:'instant'});}
 }
 function cover(){
+ continuousStarted=null;
+ recastTransport.reset();
  view='cover';closeWord();stopPaint();clearHighlight();pauseScene(true);window.dispatchEvent(new Event('foliocover'));$('reader').hidden=true;$('cover').hidden=false;
  $('start').textContent=page>0?'كمّل من صفحة '+ar(page+1):'افتح الكتاب';
  window.scrollTo({top:0,behavior:'instant'});
@@ -85,33 +120,51 @@ $('coverBtn').onclick=cover;document.querySelector('.mark').onclick=e=>{e.preven
 $('tocBtn').onclick=()=>{toc.hidden=!toc.hidden;$('tocBtn').setAttribute('aria-expanded',String(!toc.hidden));if(!toc.hidden)chapterButtons[page].focus()};
 $('prev').onclick=()=>turnPage(page-1);
 $('next').onclick=()=>page===14?cover():turnPage(page+1);
-const narratorKey='empty-place-narrator-v1';
-try{if(localStorage.getItem(narratorKey)==='empty-place')$('voice').value='empty-place';}catch{}
+const narratorKey='empty-place-narrator-v2';
+try{const prior=localStorage.getItem(narratorKey);if(['recast','nicole','empty-place'].includes(prior))$('voice').value=prior;}catch{}
 $('voice').onchange=()=>{
  try{localStorage.setItem(narratorKey,$('voice').value)}catch{}
  const playing=!n.paused;loadVoice();
  if(playing)$('read').click();
 };
 $('rate').onchange=()=>{n.playbackRate=Number($('rate').value)};
-$('read').onclick=async()=>{
-
- if(!n.paused){n.pause();return}
- setMode(true);if(selectedBackground!=='off')enableMix();if(n.ended){n.currentTime=0}
+async function playNarration(autoNext=false){
+ const requestedPage=page;
+ if(waitingPlay){cancelReadRequest();recastTransport.cancelResume();return}
+ if(recastTransport.stopPendingPlay()){continuousStarted=null;$('read').textContent='كمّل';return}
+ if(!n.paused){recastTransport.cancelResume();continuousStarted=null;n.pause();return}
+ setMode(true);
+ if(recastTransport.sourcePending()){
+  const request=++playRequest; waitingPlay=request;$('read').textContent='إلغاء التشغيل';
+  const ready=await recastTransport.awaitSource();
+  if(request!==playRequest||waitingPlay!==request)return;
+  waitingPlay=0;$('read').textContent='تشغيل';
+  if(!ready||requestedPage!==page||view!=='reader')return;
+ }
+ if(!n.getAttribute('src'))return;
+ const requestedSource=n.src;
+ if(!recastTransport.recast()&&selectedBackground!=='off')enableMix();if(n.ended){n.currentTime=0}
  n.playbackRate=Number($('rate').value);
- try{await n.play();}catch{$('status').textContent='الصوت ما اشتغلش دلوقتي. جرّب تاني أو كمّل قراءة.';}
-};
+ try{await n.play();}catch(error){if(requestedPage!==page||requestedSource!==n.src||view!=='reader')return;continuousStarted=null;
+  $('status').textContent=autoNext?'الصفحة الجديدة مفتوحة. اضغط «تشغيل» عشان تكمل.':error?.name==='NotAllowedError'?'الصوت جاهز. اضغط «تشغيل» عشان يبدأ.':'الصوت ما اشتغلش دلوقتي. جرّب تاني أو كمّل قراءة.';}
+}
+$('read').onclick=()=>playNarration();
 n.onplay=()=>{$('read').textContent='وقّف';paintWords();runPaint()};
 n.onpause=()=>{stopPaint();$('read').textContent=n.currentTime>0&&!n.ended?'كمّل':'تشغيل';stopAmbient()};
-n.onended=()=>{stopPaint();$('read').textContent='إعادة';clearHighlight();updateTime();stopAmbient()};
+n.onended=()=>{stopPaint();$('read').textContent='إعادة';clearHighlight();updateTime();stopAmbient();advanceAfterNarration()};
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function updateTime(){
  if(!Number.isFinite(n.duration)||n.duration<=0)return;
  const seek=$('seek');seek.disabled=false;seek.max=n.duration;seek.value=n.currentTime;
  $('time').textContent=stamp(n.currentTime)+' / '+stamp(n.duration);
 }
-n.onloadedmetadata=updateTime;
+n.onloadedmetadata=()=>{if(recastTransport.ready())updateTime()};
+n.addEventListener('error',()=>{
+ if(recastTransport.error())return;
+ if(view==='reader'&&n.error&&n.currentSrc===n.src)$('status').textContent='الصوت مش متاح دلوقتي. جرّب صوت تاني أو كمّل قراءة.';
+});
 n.addEventListener('error',stopAmbient);
-$('seek').oninput=e=>{if(Number.isFinite(n.duration))n.currentTime=Number(e.target.value)};
+$('seek').oninput=e=>{if(Number.isFinite(n.duration)){const t=Number(e.target.value);if(t>=n.duration-.30)continuousStarted=null;n.currentTime=t}};
 function paintWords(){
  if(!cueList.length||n.ended||view!=='reader'){clearHighlight();return}
  const time=n.currentTime||0;
@@ -132,9 +185,9 @@ n.ontimeupdate=()=>{updateTime();if(!n.paused||n.seeking)paintWords()};
 n.onseeked=()=>{if(n.currentTime>0)paintWords();else clearHighlight()};
 n.addEventListener('playing',()=>{runPaint();startAmbient()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPaint();else if(!n.paused)runPaint()});
-window.addEventListener('pagehide',()=>pauseScene(false));
+window.addEventListener('pagehide',()=>{continuousStarted=null;pauseScene(false)});
 
-if(new URLSearchParams(location.search).get('from')==='shelf'){document.getElementById('back-to-shelf').hidden=false;document.getElementById('private-label').hidden=true;}
+if(new URLSearchParams(location.search).get('from')==='shelf'){document.getElementById('back-to-shelf').hidden=false;const badge=document.getElementById('private-label');if(badge)badge.hidden=true;}
 
 const vocabulary=pages.flatMap((p,i)=>[{id:i,phrase:p.phrase,meaning:p.meaning,page:i},...window.EXTRA_VOCAB[i].map(([phrase,meaning],j)=>({id:100+i*10+j,phrase,meaning,page:i}))]);
 const glossary=new Map(vocabulary.map(v=>[v.id,v]));
@@ -255,8 +308,10 @@ function markPhrase(story,p){
 }
 $('review').onclick=()=>{const b=openStudy('مراجعتي'); if(!words.length)b.textContent='لسه ما حفظتش تعبيرات من الكتاب ده.';else words.forEach(i=>gloss(b,i,true))};
 let breathDuck=false;
-let selectedBackground='off', paperOn=false, gain=null, mix=null, bed=null, bedChoice='', pending=null, stampMix=0;
+let selectedBackground='horror', paperOn=false, gain=null, mix=null, bed=null, bedChoice='', pending=null, stampMix=0;
 const bufferCache=new Map();
+const backgroundKey='empty-place-background-v1';
+try{const prior=localStorage.getItem(backgroundKey);if(['off','horror','storm'].includes(prior))selectedBackground=prior;}catch{}
 const ambientButtons=[...document.querySelectorAll('[data-background]')],paperAudio=$('paper-audio'), slider=$('ambient-volume');
 const ambientStatus=$('ambient-status');
 function setLevel(){
@@ -279,12 +334,16 @@ function stopAmbient(){
  if(ambientStatus.textContent==='شغّالة مع السرد.'||ambientStatus.textContent==='الخلفية بتتحمّل…')ambientStatus.textContent=selectedBackground==='off'?'':'الخلفية هتبدأ مع السرد.';
 }
 function refreshAmbient(){
+ $('legacy-background').hidden=recastTransport.recast();
+ recastTransport.controls();
+
  ambientButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.background===selectedBackground)));
  slider.disabled=selectedBackground==='off';
- ambientStatus.textContent=selectedBackground==='off'?'':'الخلفية هتبدأ مع السرد.';
+ ambientStatus.textContent=recastTransport.recast()||selectedBackground==='off'?'':'الخلفية هتبدأ مع السرد.';
 }
 async function startAmbient(){
  const choice=selectedBackground;
+ if(recastTransport.recast()){stopAmbient();return}
  if(choice==='off'||view!=='reader'||n.paused||n.ended)return;
  if(bedChoice===choice||pending===choice)return;
  const current=++stampMix;pending=choice;
@@ -318,21 +377,21 @@ async function startAmbient(){
  }finally{if(current===stampMix)pending=null}
 }
 ambientButtons.forEach(btn=>btn.onclick=()=>{
- stopAmbient();selectedBackground=btn.dataset.background;
+ stopAmbient();selectedBackground=btn.dataset.background;try{localStorage.setItem(backgroundKey,selectedBackground)}catch{}
  if(selectedBackground!=='off')enableMix();
  refreshAmbient();startAmbient();
 });
-slider.oninput=setLevel;setLevel();
+slider.oninput=setLevel;setLevel();refreshAmbient();
 $('paper-sound').onclick=()=>{
  paperOn=!paperOn;if(!paperOn)paperAudio.pause();
  $('paper-sound').setAttribute('aria-pressed',String(paperOn));$('paper-sound').textContent='صوت الورق: '+(paperOn?'شغّال':'مقفول');
 };
-function turnPage(i){
- const playing=!n.paused;
+function turnPage(i,autoNext=false){
+ const playing=autoNext||!n.paused;
  show(i);if(paperOn){
   if(!paperAudio.src)paperAudio.src='audio/paper-v2.mp3';
   paperAudio.volume=.6;paperAudio.currentTime=0;paperAudio.play().catch(()=>{});
  }
- if(playing)$('read').click();
+ if(playing)playNarration(autoNext);
 }
 window.addEventListener('pagehide',()=>paperAudio.pause());

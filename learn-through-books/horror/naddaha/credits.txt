@@ -6,3 +6,5 @@ Original scene score, field, soil, position and water effects synthesized for th
 Research reference, not the source of the narrative: El Naddaha, Egyptian Folklore Thesaurus, Bibliotheca Alexandrina (https://maknaz.cultnat.org/Object?ID=689). The setting underground and the rules of the story are fictional.
 
 Publisher: Mr. Robinho (2026). Rights in original contributions are reserved to the extent protected by law. Third-party licenses and credits above remain unchanged.
+
+Private recast of Hana (p7, p8, p10, p12): synthetic speech with Kyutai Pocket TTS english_18m_2026-10, Fantine preset. Reference: CSTR VCTK Corpus v0.92, p244, enhanced by Kyutai (Yamagishi, Veaux & MacDonald, University of Edinburgh), CC BY 4.0: https://huggingface.co/kyutai/tts-voices and https://creativecommons.org/licenses/by/4.0/. Level and placement adapted for the original timing; existing Foley and cast otherwise retained.

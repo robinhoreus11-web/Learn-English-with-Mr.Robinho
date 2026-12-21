@@ -6,3 +6,6 @@ Turn-page effect: original generated sound.
 The fiction is not a medical explanation of sleep paralysis.
 
 Publisher: Mr. Robinho (2026). Rights in original contributions are reserved to the extent protected by law. Third-party licenses and credits above remain unchanged.
+
+Private voice edition (December 2026): the original Nicole narration and original Heart, Emma, Santa and Lewis character tracks remain, including Lewis as Rashid. All Hessa lines use Fantine, Hamad is Marius, and the adult Al-Jathoom is Javert; its childlike whisper is preserved from the original. Synthetic voices, not new human performances.
+Fantine: CSTR VCTK Corpus v0.92 p244, Yamagishi, Veaux and MacDonald (University of Edinburgh), enhanced reference distributed by Kyutai under CC BY 4.0: https://huggingface.co/kyutai/tts-voices ; https://creativecommons.org/licenses/by/4.0/ . Marius and Javert: Kyutai authorized preset pack, volunteer references Selfie and Butter respectively, released CC0: https://huggingface.co/kyutai/tts-voices .
