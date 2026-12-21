@@ -140,3 +140,12 @@ html:not(.light) .paper-heading .paper-book,html:not(.light) .ar-page{color:#f0b
 #translation{white-space:pre-line}
 #story .paragraph-start::before{content:"";display:block;block-size:.52em}
 @media (max-width:400px){.top .private{font-size:.72rem}}
+/* Independent cinematic effects level. */
+.cinema-level{display:grid;grid-template-columns:minmax(7rem,auto) minmax(4rem,1fr) minmax(3rem,auto);align-items:center;gap:.45rem .7rem;margin-block:.6rem .25rem;text-align:start}
+.cinema-level[hidden]{display:none}
+.cinema-level input[type=range]{width:100%;min-width:0;min-height:44px;margin:0}
+.cinema-level input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cinema-level output{text-align:center;white-space:nowrap}
+.cinema-level p{grid-column:1/-1;margin:0}
+.cinema-level p:empty{display:none}
+@media(max-width:350px){.cinema-level{grid-template-columns:1fr auto}.cinema-level input[type=range]{grid-row:2;grid-column:1/-1}.cinema-level p{grid-row:3}}

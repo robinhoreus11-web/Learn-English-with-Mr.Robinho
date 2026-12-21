@@ -63,12 +63,58 @@ function layout(){
  for(const [i,b] of chapterButtons.entries()){if(i===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  loadVoice();
 }
+const fxRow=$('cinema-level-wrap'),fxLevel=$('cinema-level'),fxNumber=$('cinema-level-value'),fxInfo=$('cinema-level-info');
+const canMixFx=typeof window.CinemaFX==='function'&&!!(window.AudioContext||window.webkitAudioContext);
+let fxBinding=null;
+const failedFx=new Set(), fxKey=(idx,voice)=>idx+':'+voice;
+function fxPath(idx){return 'audio/fx-'+String(idx+1).padStart(2,'0')+'.mp3?v=effects1';}
+function hasFxStem(idx,voice){
+ return canMixFx&&voice==='recast'&&true&&!failedFx.has(fxKey(idx,voice));
+}
+function useBakedFx(idx,voice){return !hasFxStem(idx,voice)&&Number(fxLevel.value)===50;}
+function showFxUnavailable(idx,voice){
+ const baked=useBakedFx(idx,voice);
+ fxLevel.disabled=true;fxNumber.textContent=baked?'٥٠٪':'٠٪';
+ fxLevel.setAttribute('aria-valuetext',baked?'٥٠٪':'٠٪');
+ fxInfo.textContent=baked?'المؤثرات على المستوى الوسطي. التحكم المستقل مش متاح هنا دلوقتي.':'المؤثرات ما اتحمّلتش. صوت الراوية لسه شغّال.';
+}
+const fx=canMixFx?new window.CinemaFX(n,{onState:state=>{
+ if(!fxBinding||view!=='reader')return;
+ if(state==='ready'){fxInfo.textContent='';fxLevel.disabled=false;return;}
+ if(state==='loading'){fxInfo.textContent='بيحمّل المؤثرات…';return;}
+ if(state==='unavailable'){
+  const binding=fxBinding;
+  Promise.resolve().then(()=>{
+   if(fxBinding!==binding||view!=='reader'||failedFx.has(binding.key))return;
+   failedFx.add(binding.key);
+   if(useBakedFx(page,$('voice').value))recastTransport.restoreBaked();
+   else{fxBinding=null;fx.reset();showFxUnavailable(page,$('voice').value);}
+  });
+ }
+}}):null;
+function updateFxValue(){
+ const v=Number(fxLevel.value), label=ar(v)+'٪';
+ fxNumber.textContent=label;fxLevel.setAttribute('aria-valuetext',label);fx?.setLevel(v);
+}
+fxLevel.addEventListener('input',()=>{fx?.unlock();updateFxValue();});
+function fxTrack(info){
+ const display=!!info&&info.cinema&&info.voice==='recast';
+ fxBinding=null;fx?.reset();fxRow.hidden=!display;fxInfo.textContent='';
+ if(!display){fxLevel.disabled=true;return;}
+ const available=hasFxStem(info.page,info.voice);
+ fxLevel.disabled=!available;
+ if(!available){showFxUnavailable(info.page,info.voice);return;}
+ fxBinding={key:fxKey(info.page,info.voice)};
+ updateFxValue();
+ fx.setScene(fxPath(info.page),{maxGain:2,expectedSrc:info.url});
+}
 const recastTransport=window.RecastTransport({
+ onTrack:fxTrack,onGesture:()=>{if(hasFxStem(page,$('voice').value))fx?.unlock();},
  stageMedia:location.hostname==='robinhoreus11-web.github.io'?false:undefined,
  audio:n, root:$('recast-controls'), note:$('recast-note'), buttons:[...document.querySelectorAll('[data-recast-track]')],
  key:'empty-place-cinema-v1', page:()=>page, voice:()=>$('voice').value, noEffects:()=>false,
  active:()=>view==='reader', wasPlaying:()=>continuousStarted?.page===page&&continuousStarted?.url===n.src,
- mediaURL:(idx,voice,cinema)=>'audio/'+(cinema?'cinema':voice)+'-'+String(idx+1).padStart(2,'0')+'.mp3'+(voice==='recast'?'?v=private-cast-02101bf74e2c':'?v=cast2'),
+ mediaURL:(idx,voice,cinema)=>'audio/'+(cinema&&useBakedFx(idx,voice)?'cinema':voice)+'-'+String(idx+1).padStart(2,'0')+'.mp3'+(voice==='recast'?'?v=private-cast-02101bf74e2c':'?v=cast2'),
  beforeSwitch:()=>{cancelReadRequest();continuousStarted=null;$('seek').disabled=true;stopAmbient()},
  resume:async()=>{n.playbackRate=Number($('rate').value);await n.play()},
  playRejected:()=>{$('status').textContent='اضغط «تشغيل» عشان تكمل الاستماع.';}
@@ -136,6 +182,7 @@ async function playNarration(autoNext=false){
  if(recastTransport.stopPendingPlay()){continuousStarted=null;$('read').textContent='كمّل';return}
  if(!n.paused){recastTransport.cancelResume();continuousStarted=null;n.pause();return}
  setMode(true);
+ if(recastTransport.cinematic()&&hasFxStem(page,$('voice').value))fx?.unlock();
  if(recastTransport.sourcePending()){
   const request=++playRequest; waitingPlay=request;$('read').textContent='إلغاء التشغيل';
   const ready=await recastTransport.awaitSource();

@@ -26,6 +26,7 @@ window.RecastTransport=function RecastTransport(cfg){
  }
  function resetPending(){clearStage();pending=null;++serial;return serial;}
  function load(time=0,resume=false,skipFx=false){
+  cfg.onTrack?.(null);
   const id=resetPending(), page=cfg.page(), voice=cfg.voice();
   const cinema=voice==='recast'&&desired==='cinema'&&!skipFx&&!prohibited();
   const url=new URL(cfg.mediaURL(page,voice,cinema),document.baseURI).href;
@@ -40,9 +41,9 @@ window.RecastTransport=function RecastTransport(cfg){
     const blob=await response.blob();if(blob.size<1024)throw Error('Audio is empty');
     if(staged!==r||r.id!==serial||!cfg.active())return false;
     objectURL=URL.createObjectURL(blob);staged=null;fetchJob=null;
-    loaded={id,page,voice,url:objectURL,cinema};
+    loaded={id,page,voice,url:objectURL,originURL:url,cinema};
     if(r.time>0||r.resume)pending={...loaded,time:r.time,resume:r.resume};
-    a.src=objectURL;controls();return true;
+    a.src=objectURL;cfg.onTrack?.(loaded);controls();return true;
    }).catch(()=>{
     if(staged!==r||r.id!==serial||!cfg.active())return false;
     staged=null;fetchJob=null;
@@ -55,17 +56,18 @@ window.RecastTransport=function RecastTransport(cfg){
    }).finally(()=>clearTimeout(timeout));
    return url;
   }
-  loaded={id,page,voice,url,cinema};
+  loaded={id,page,voice,url,originURL:url,cinema};
   if(time>0||resume)pending={...loaded,time,resume};
   if(a.src!==url)a.src=url;
   else if(a.src===a.currentSrc&&a.readyState>=1&&!pending){try{a.currentTime=0}catch{}}
+  cfg.onTrack?.(loaded);
   if(a.src===a.currentSrc&&a.readyState>=1&&pending)ready();
   return url;
  }
  function awaitSource(){return fetchJob||Promise.resolve(!!loaded);}
  function cancelResume(){++intentEpoch;if(pending)pending.resume=false;if(staged)staged.resume=false;}
  function stopPendingPlay(){if((matched(pending)&&pending.resume)||staged?.resume){cancelResume();return true}return false}
- function reset(){resetPending();loaded=null;}
+ function reset(){resetPending();loaded=null;cfg.onTrack?.(null);}
  function metadataReady(){
   return matched(loaded)&&a.currentSrc===loaded.url;
  }
@@ -90,13 +92,32 @@ window.RecastTransport=function RecastTransport(cfg){
  }
  function choose(next){
   if(!recast()||prohibited()||!cfg.active()||!['dry','cinema'].includes(next))return;
-  if(next===desired&&(loaded||staged)&&!(unavailable&&next==='cinema'))return;
+  if(next===desired&&(loaded||staged)&&!(unavailable&&next==='cinema')){
+   if(next==='cinema')cfg.onGesture?.();
+   return;
+  }
+  if(!unavailable&&!staged&&!pending&&matched(loaded)&&!a.error){
+   const selectedCinema=next==='cinema';
+   const target=new URL(cfg.mediaURL(loaded.page,loaded.voice,selectedCinema),document.baseURI).href;
+   if(target===loaded.originURL){
+    desired=next;loaded.cinema=selectedCinema;
+    try{localStorage.setItem(cfg.key,next);}catch{}
+    controls();cfg.onTrack?.(loaded);if(selectedCinema)cfg.onGesture?.();return;
+   }
+  }
   const r=staged??(matched(pending)?pending:null);
   const time=r?.time??(Number.isFinite(a.currentTime)?a.currentTime:0);
   const resume=r?.resume??(!a.paused&&!a.ended);
   cfg.beforeSwitch();a.pause();desired=next;unavailable=false;
   try{localStorage.setItem(cfg.key,next);}catch{}
-  controls();load(time,resume);
+  controls();load(time,resume);if(next==='cinema')cfg.onGesture?.();
+ }
+ function restoreBaked(){
+  if(!matched(loaded)||!loaded.cinema||!cfg.active())return;
+  const r=matched(pending)?pending:null;
+  const time=r?.time??(Number.isFinite(a.currentTime)?a.currentTime:0);
+  const resume=r?.resume??(!a.paused&&!a.ended);
+  cfg.beforeSwitch();a.pause();load(time,resume);
  }
  function error(){
   if(!a.error||!matched(loaded)||(a.currentSrc&&a.currentSrc!==loaded.url)||!cfg.active())return false;
@@ -108,5 +129,5 @@ window.RecastTransport=function RecastTransport(cfg){
   return true;
  }
  for(const b of buttons)b.addEventListener('click',()=>choose(b.dataset.recastTrack));
- return {recast, awaitSource, sourcePending:()=>!!fetchJob, metadataReady, cancelResume, stopPendingPlay, reset, ready, error, controls, begin(){unavailable=false;controls();return load()}, choose};
+ return {recast, cinematic:()=>recast()&&desired==='cinema'&&!prohibited(), restoreBaked, awaitSource, sourcePending:()=>!!fetchJob, metadataReady, cancelResume, stopPendingPlay, reset, ready, error, controls, begin(){unavailable=false;controls();return load()}, choose};
 };
