@@ -91,7 +91,7 @@ Reply in ${L}, short, plain text, no markdown tables:
  try{const q=await fetch(AI+'/partner',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'site',lang:L==='English'?'Arabic':L,messages:[{role:'me',text:prompt}]})});
   if(q.status===429){$('aist').textContent='ردود الذكاء الاصطناعي المجانية خلصت دلوقتي. شوف الإجابة النموذجية وجرّب بعدين.';return;}
   const j=q.ok?await q.json():{};if(!j.text){$('aist').textContent='ما وصلش رد. جرّب تاني.';return;}
-  $('fb').textContent=String(j.text).replace(/\*\*/g,'');$('fb').hidden=false;$('fb').dir=L==='English'?'ltr':'auto';$('aist').textContent='';
+  const fb=$('fb');fb.replaceChildren();String(j.text).replace(/\*\*/g,'').replace(/\s+(?=[2-4][).]\s)/g,'\n').split(/\n+/).filter(x=>x.trim()).forEach(line=>{const d=document.createElement('div');d.dir='auto';d.style.margin='4px 0';d.textContent=line.trim();fb.append(d)});fb.style.whiteSpace='normal';fb.hidden=false;$('aist').textContent='';
  }catch{$('aist').textContent='الاتصال اتأخر. جرّب تاني.';}
  finally{clearTimeout(tm);$('check').disabled=false;}
 }
