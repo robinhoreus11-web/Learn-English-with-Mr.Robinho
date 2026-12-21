@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b191a">
+<title>ملف الورشة | القاتل المأجور | Mr. Robinho</title>
+<style>
+:root{--bg:#171415;--card:#241e20;--line:#4a3a3d;--ink:#f3ece6;--soft:#c9b9b2;--gold:#f2c46b;--red:#a8434f;--ok:#7fc59a;--bad:#e58a8a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#3a2228,var(--bg) 55%);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+main{max-width:640px;margin:auto;padding:14px}
+.hero{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.hero img{width:96px;height:144px;object-fit:cover;border-radius:10px;flex:none}
+.hero h1{margin:0;font-size:26px}.hero p{margin:.3em 0;color:var(--soft)}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+h2{font-size:20px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;min-height:44px}
+button,select{font:inherit;color:var(--ink);background:#2f2629;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.primary{background:var(--gold);color:#2a1d12;border-color:var(--gold);font-weight:700}
+button[aria-pressed=true],button.on{background:var(--red);border-color:#d36b77}
+button:disabled{opacity:.45;cursor:not-allowed}
+.locked{opacity:.55}
+.en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{text-align:left;direction:ltr;line-height:1.45;padding:12px}
+.opts button.right{border-color:var(--ok);background:#1f3a2b}.opts button.wrong{border-color:var(--bad);background:#3a1f23}
+.why{margin-top:10px;padding:10px 12px;border-right:3px solid var(--gold);background:#2a2124;border-radius:8px}
+textarea{width:100%;min-height:96px;font:inherit;direction:ltr;text-align:left;color:var(--ink);background:#1b1617;border:1px solid var(--line);border-radius:12px;padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.status{color:var(--soft);font-size:15px;min-height:1.4em}
+.fb{white-space:pre-wrap;margin-top:10px;padding:12px;border-radius:12px;background:#1d2420;border:1px solid #35503f}
+.heard{direction:ltr;text-align:left;font-style:italic;color:var(--gold)}
+audio{width:100%;margin-top:6px}
+details summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.rec{background:#5a1f27;border-color:#d36b77}
+.small{font-size:14px;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="روابط">
+ <a href="../../#horror-books">رف كتب الرعب</a>
+ <a href="./?from=shelf">النسخة العادية</a>
+</nav>
+<main>
+ <section class="hero">
+  <img src="cover.webp" alt="" width="800" height="1200">
+  <div>
+   <div class="eyebrow">THE HIRED KILLER · B1–B2</div>
+   <h1>ملف الورشة</h1>
+   <p>إنت المحقّق. اختار الدليل من الصفحة، وبعدين احكي تقريرك بصوتك بالإنجليزي، والذكاء الاصطناعي يصحّحلك.</p>
+   <p class="status" id="score"></p>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>اختار المشهد</h2>
+  <p class="small">الصفحات اللي لسه ما قريتهاش مقفولة عشان ما تتحرقش القصة.</p>
+  <div class="chips" id="chips"></div>
+  <div class="row"><button type="button" id="unlock">افتح كل المشاهد (فيها حرق)</button></div>
+ </section>
+
+ <section class="card" id="scene">
+  <div class="eyebrow" id="pno"></div>
+  <h2 class="en" id="ptitle"></h2>
+  <audio id="aud" controls preload="none"></audio>
+  <details><summary>اعرض نص الصفحة بالإنجليزي</summary><div class="en" id="ptext"></div></details>
+ </section>
+
+ <section class="card">
+  <h2>١. الدليل</h2>
+  <p class="en" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <div class="why" id="why" hidden></div>
+ </section>
+
+ <section class="card">
+  <h2>٢. تقرير المحقّق بصوتك</h2>
+  <p class="en" id="say"></p>
+  <div class="row">
+   <button type="button" class="primary" id="mic">🎤 سجّل إجابتك</button>
+   <label class="small">لغة الشرح
+    <select id="lang"><option value="Arabic">عربي</option><option value="English">English</option><option value="Bengali">বাংলা</option><option value="Hindi">हिन्दी</option></select>
+   </label>
+  </div>
+  <p class="status" id="micst" role="status"></p>
+  <p class="heard" id="heard" hidden></p>
+  <textarea id="ans" placeholder="Or type your answer here…" aria-label="إجابتك بالإنجليزي"></textarea>
+  <div class="row">
+   <button type="button" id="check">✨ صحّحلي</button>
+   <button type="button" id="showModel">شوف إجابة نموذجية</button>
+  </div>
+  <p class="status" id="aist" role="status"></p>
+  <div class="fb" id="fb" hidden></div>
+  <p class="en why" id="model" hidden></p>
+ </section>
+ <footer>© 2026 Mr. Robinho · إصدارات معتز · <a href="../rights.html">حقوق النشر</a></footer>
+</main>
+<script src="story-data.js?v=hk2"></script>
+<script src="case-data.js?v=1"></script>
+<script src="case.js?v=1"></script>
+</body>
+</html>
