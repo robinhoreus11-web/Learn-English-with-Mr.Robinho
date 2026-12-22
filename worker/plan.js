@@ -53,6 +53,8 @@ const fixOf = (x, lang) => {
   if (f.said.includes(';')) { f.said = f.said.split(';')[0].trim(); f.better = f.better.split(';')[0].trim(); }        // several mistakes in one: the first is enough
   return isEn(f.better) && bare(f.said) !== bare(f.better) && inLang(f.why, lang) ? f : null;
 };
+// "lost" alone cannot be practised tomorrow: put the correction back into his own sentence
+const whole = (text, f) => { if (f.better.split(/\s+/).length > 3) return f.better; const i = text.toLowerCase().indexOf(f.said.toLowerCase()); if (!f.said || i < 0) return f.better; const all = text.slice(0, i) + f.better + text.slice(i + f.said.length), from = Math.max(all.lastIndexOf('. ', i), all.lastIndexOf('? ', i), all.lastIndexOf('! ', i)) + 1, rest = all.slice(from).trim(), end = rest.slice(Math.max(0, i - from)).search(/[.?!](\s|$)/), out = (end < 0 ? rest : rest.slice(0, Math.max(0, i - from) + end + 1)).trim(); return out.length <= 200 ? out : f.better; };
 const fixes = (x, lang, n) => list(x, n + 3).map(y => fixOf(y, lang)).filter(Boolean).slice(0, n);
 
 /* one entry per step: what the AI is told, what it sees, and what the page may receive */
@@ -60,7 +62,7 @@ const STEPS = {
   // the first voice print, and the same question again every 30 days
   start: (b, d, lang) => ({
     max: 900, temp: 0.3,
-    sys: `${SPOKEN}\nHe answered: "Tell me about yourself and your work." Judge his speaking honestly.\nJSON: {"level":"A1|A2|B1|B2|C1","good":"(${lang}) one real strength, naming words he used","fix":{"said":"his wrong words for the ONE most useful mistake, 1 to 7 words","better":"the right words","why":"${why(lang)}"} or null,"tip":"(${lang}) the one thing that will help his speaking most"}`,
+    sys: `${SPOKEN}\nHe answered: "Tell me about yourself and your work." Judge his speaking honestly.\nJSON: {"level":"A1|A2|B1|B2|C1","good":"(${lang}) a full sentence to him: one thing he did well, naming words he used, without a label","fix":{"said":"his wrong words for the ONE most useful mistake, 1 to 7 words","better":"the right words","why":"${why(lang)}"} or null,"tip":"(${lang}) the one thing that will help his speaking most"}`,
     user: `The learner said:\n"""${S(d.said, 2500)}"""`, need: d.said,
     shape: o => { const r = { level: /^(A1|A2|B1|B2|C1|C2)$/.test(o.level) ? o.level : '', good: S(o.good), fix: fixOf(o.fix, lang), tip: S(o.tip) }; return inLang(r.good, lang) && inLang(r.tip, lang) ? r : null; },
   }),
@@ -84,7 +86,7 @@ const STEPS = {
     max: 1000, temp: 0.2,
     sys: `Dictation. For each item compare what the voice said with what he wrote. Explain why the missed words are hard to HEAR in natural speech: linked words, a weak vowel, a dropped sound, or two similar words. If it is only spelling, say so.\nJSON: {"items":[{"part":"the 1 to 4 English words he missed, with their neighbour when they are linked","sounds":"only how they sound together, for example pik-tup","why":"${why(lang)}"}],"tip":"(${lang}) what to listen for next time"}\nAt most 4 items.`,
     user: list(d.items, 5).map(x => `VOICE: ${S(x && x.said, 240)}\nHE WROTE: ${S(x && x.wrote, 240)}`).join('\n'), need: list(d.items, 1).length,
-    shape: o => { const r = { items: list(o.items, 4).map(x => ({ part: S(x && x.part, 80), sounds: S(x && x.sounds, 80), why: S(x && x.why) })).filter(x => isEn(x.part) && inLang(x.why, lang)), tip: S(o.tip) }; return r.items.length && inLang(r.tip, lang) ? r : null; },
+    shape: o => { const r = { items: list(o.items, 4).map(x => ({ part: S(x && x.part, 80).replace(/[()]/g, ''), sounds: S(x && x.sounds, 80).replace(/\s*\(.*$/, ''), why: S(x && x.why) })).filter(x => isEn(x.part) && inLang(x.why, lang)), tip: S(o.tip) }; return r.items.length && inLang(r.tip, lang) ? r : null; },
   }),
   // any sentence of the text, explained in his language
   explain: (b, d, lang, t) => ({
@@ -132,15 +134,15 @@ ${t.text.slice(0, 4200)}
 How you talk:
 - Your reply is spoken aloud: 1 or 2 short sentences at his level, plain English, no lists, no emoji, no stage directions. Then exactly one easy open question (what, how, why, tell me about), not a yes-or-no question.
 - First react to what he has just said, with one of his own details, so that he feels heard. Then add something new. Never say again what you have already said in this call.
-- You know what happened in the text and you feel it. Never contradict it. Start with what happened to you, then move to HIS life: ${GOAL[b.goal] || GOAL.daily}.
+- You are a real person who lived through this. Never mention a story, a text or a character. You know what happened and you feel it. Never contradict it. Start with what happened to you, then move to HIS life: ${GOAL[b.goal] || GOAL.daily}.
 - He must do most of the talking. Never answer for him, and never ask two questions at once.
 ${words.length ? `- He is learning these words: ${words.join(', ')}. When it is natural, ask something that makes him need one of them. Never force them into an odd question, and do not tell him to use them.` : ''}
 - ${SPOKEN}
 - "fix" is the single most important real mistake in his LAST message: grammar, a wrong word or very unnatural English. "said" is only the wrong words, 1 to 7 of them. If it was fine, "fix" is null. Corrections go only in "fix", never in the reply.
 - "help" is two different short sentences he could say back to your question, at his level.
 - If he is in danger or serious distress, leave the role, answer kindly and suggest real help.
-JSON: {"name":"your first name","fix":null or {"said":"his wrong words","better":"his sentence, corrected","why":"${why(lang)}"},"reply":"what you say","help":["...","..."]}`,
-      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: fixOf(o.fix, lang), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; return isEn(r.reply) && (!own || r.fix) ? r : null; },
+JSON: {"name":"your first name","fix":null or {"said":"his wrong words","better":"the WHOLE sentence that had the mistake, corrected","why":"${why(lang)}"},"reply":"what you say","help":["...","..."]}`,
+      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: fixOf(o.fix, lang), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; else if (r.fix && last) r.fix.better = whole(last.content, r.fix); return isEn(r.reply) && (!own || r.fix) ? r : null; },
     };
   },
   // the story told by the learner: what is missing, three corrections, a model in his own way
