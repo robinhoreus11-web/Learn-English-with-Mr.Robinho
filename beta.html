@@ -3796,6 +3796,8 @@ function railArrows(m){
 V.library=async()=>{
  await sourceLibrary(); if(!location.hash.startsWith('#library'))return;
  const m=$('#main'), title=m.querySelector('h1');
+ /* two calls can run at the same time (first draw, then the account check): the second one finds the page already dressed */
+ if(title){if(title.dataset.dressed)return;title.dataset.dressed='1'}
  m.classList.add('robinho-store');
  title?.insertAdjacentHTML('afterend',`<p class="store-intro">${pick('اسحب يمين وشمال عشان تتصفّح الأقسام، واضغط على أي كارت عشان تعاينه. المحتوى مجاني والتقدّم محفوظ على الجهاز ده.','Swipe each shelf to explore, then tap any card to preview it. Content is free, and progress stays on this device.')}</p>`);
  const start=freeLearning.map(([r,art,ar,en,sub,other])=>({href:'#'+r,img:freeAsset(art),title:pick(ar,en),desc:pick(sub,other)}));
@@ -4062,7 +4064,7 @@ V.path=async(...args)=>{
 };
 
 </script><p style="text-align:center;margin:16px 0 96px"></p><script defer src="rb-natural-voice.js?v=1"></script><script defer src="rb-coach-i18n.js?v=2"></script><script defer src="rb-coach.js?v=14"></script><script src="diary-config.js?v=12" defer></script><script src="diary.js?v=21" defer></script><link rel="stylesheet" href="rb-extra.css?v=1"><script defer src="rb-extra-data.js?v=1"></script><script defer src="rb-extra-media.js?v=1"></script><script defer src="rb-extra.v31.js?v=2"></script><link rel="stylesheet" href="story-listening/library-card.css">
-<script defer src="rb-learning-library.v32.js?v=3"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.js?v=9"></script><script defer src="rb-hour.js?v=8"></script>
+<script defer src="rb-learning-library.v32.js?v=4"></script><script defer src="rb-home-music.v31.js?v=1"></script><script defer src="rb-stats.js?v=3"></script><script defer src="rb-world.js?v=9"></script><script defer src="rb-hour.js?v=8"></script>
 <script>/* «الإدارة»: the admin page loads only when it is opened */
 if(TX.bn&&!TX.bn.admin)TX.bn.admin='অ্যাডমিন';if(TX.hi&&!TX.hi.admin)TX.hi.admin='एडमिन';
 V.admin=async()=>{if(!window.RBAdmin){set('<div class="empty">…</div>');await new Promise((ok,no)=>{const x=document.createElement('script');x.src='rb-admin.js?v=8';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}return window.RBAdmin.render()};

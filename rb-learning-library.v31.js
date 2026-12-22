@@ -5,7 +5,7 @@
     '#tsub/h-check/dialogue', '#tsub/h-check/words',
     '#speak/s/hotel-guest', '#speak/s/hotel-staff', '#review'
   ];
-  const expected = new Set(['#read','#videos','#listen','#speak','#topic/hotel','#write','#listen20','#pairs','#lib']);
+  const expected = new Set(['#read','#videos','#listen','#speak','#topic/hotel','#write','#listen20','#pairs','#extra']); // the nine links of freeLearning in index.html
   const words = (ar,en,bn,hi) => ({ar,en,bn,hi})[document.documentElement.lang] || en;
   const steps = () => [
     words('اسمع حوار تسجيل الوصول','Hear the check-in dialogue','চেক-ইন সংলাপ শুনুন','चेक-इन संवाद सुनें'),
