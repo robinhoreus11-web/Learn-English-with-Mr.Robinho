@@ -277,9 +277,14 @@ function toggleSaved(id){
  const next=words.includes(id)?words.filter(k=>k!==id):[...words,id];
  try{localStorage.setItem('naddaha-words-v1',JSON.stringify(next));words=next;counter();return true}catch{return false}
 }
+function localMeaning(item){
+ const L=window.BookLang;if(!L)return item.meaning;
+ const id=String(item.id),ctx=id.startsWith('ctx:')?'naddaha:'+id.slice(4):'';
+ return L.meaning(ctx?id.slice(id.indexOf(':',4)+1):item.phrase,item.meaning,ctx)||item.meaning;
+}
 function gloss(parent,i,withSave=false){
  const p=glossary.get(i),row=document.createElement('section'),name=document.createElement('strong'),definition=document.createElement('p');
- row.className='gloss';name.dir='ltr';name.lang='en';name.textContent=p.phrase;definition.textContent=p.meaning;
+ row.className='gloss';name.dir='ltr';name.lang='en';name.textContent=p.phrase;definition.textContent=localMeaning(p);window.BookLang?.mark(definition);
  row.append(name);
  if(p.ipa){const ipa=document.createElement('small');ipa.dir='ltr';ipa.textContent=' /'+p.ipa+'/';row.append(ipa)}
  row.append(definition);
@@ -325,7 +330,7 @@ function openWord(anchor,key,related,keyboard){
  else body.textContent='المعنى مش متاح هنا. افتح ترجمة الصفحة علشان تشوف سياق الكلمة.';
  if(related&&related.id!==item?.id){
   const context=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p');
-  summary.textContent='معناها جوّه التعبير';note.textContent=related.phrase+' · '+related.meaning;note.dir='auto';
+  summary.textContent='معناها جوّه التعبير';note.textContent=related.phrase+' · '+localMeaning(related);note.dir='auto';
   context.append(summary,note);context.addEventListener('toggle',positionWord);body.append(context);
  }
  panel.hidden=false;positionWord();if(keyboard)$('word-tip-close').focus({preventScroll:true});

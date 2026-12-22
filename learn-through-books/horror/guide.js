@@ -3,7 +3,7 @@
 const data=window.StudyPack;if(!data)return;
 const title=document.body.dataset.guideTitle||'دليل القصة',KEY='rb-guide-lang-'+(document.body.dataset.guideKey||'book');
 const names={en:'English → English',ar:'English → العربية',bn:'English → বাংলা',hi:'English → हिन्दी'};
-let lang='ar';try{const s=localStorage.getItem(KEY);if(names[s])lang=s}catch{}
+let lang='ar';if(window.BookLang)lang=BookLang.load(KEY);
 const css=`#rb-guide{max-width:640px;width:calc(100% - 24px);max-height:88vh;border:1px solid #5a454a;border-radius:20px;background:#1e191a;color:#f3ece6;padding:18px;box-shadow:0 20px 60px #000a}
 #rb-guide::backdrop{background:#000b}#rb-guide h2{margin:.2em 0 .6em;font-size:26px}
 #rb-guide button,#rb-guide select{font:inherit;color:#f3ece6;background:#2a2224;border:1px solid #5a454a;border-radius:14px;min-height:46px;padding:6px 16px;cursor:pointer}
@@ -28,7 +28,7 @@ function render(){
  const h=n('h2',title);h.id='rb-guide-h';
  const bar=n('div',null,'bar'),lab=n('label','لغة الشرح'),sel=n('select');sel.id='rb-guide-lang';lab.htmlFor=sel.id;
  for(const[k,v]of Object.entries(names)){const o=n('option',v);o.value=k;sel.append(o)}sel.value=lang;
- sel.onchange=()=>{lang=sel.value;try{localStorage.setItem(KEY,lang)}catch{};render()};bar.append(lab,sel);
+ sel.onchange=()=>{lang=sel.value;window.BookLang?.save(KEY,lang);render()};bar.append(lab,sel);
  const tabs=n('nav',null,'tabs');tabs.setAttribute('aria-label','أقسام دليل القصة');
  for(const[k,v]of Object.entries({summary:'شرح القصة',characters:'الشخصيات',expressions:'التعبيرات'})){
   const b=n('button',v);b.type='button';if(k===tab)b.setAttribute('aria-current','page');b.onclick=()=>{tab=k;render()};tabs.append(b)}

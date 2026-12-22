@@ -17,7 +17,7 @@ const mk=(t,v,c)=>{const e=document.createElement(t);if(v!=null)e.textContent=v;
 function lang(){
  const s=document.querySelector('#case-language');
  if(s){const v=s.value||'';if(/bengali/i.test(v))return'Bengali';if(/hindi/i.test(v))return'Hindi';if(/english/i.test(v)&&!/arabic/i.test(v))return'English';}
- let l='ar';try{l=localStorage.getItem('rb_lang')||'ar'}catch{}
+ let l=window.BookLang?window.BookLang.site():'ar';
  return{bn:'Bengali',hi:'Hindi',en:'English'}[l]||'Arabic';
 }
 function show(box,text){box.replaceChildren();String(text).replace(/\*\*/g,'').replace(/\s+(?=[2-6][).]\s)/g,'\n').split(/\n+/).filter(x=>x.trim()).forEach(l=>{const d=mk('div',l.trim());d.dir='auto';box.append(d)});box.hidden=false;}

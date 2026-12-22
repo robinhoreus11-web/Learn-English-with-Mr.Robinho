@@ -5,7 +5,7 @@
  const locale={en:'English',ar:'Arabic (Egyptian Arabic)',bn:'Bengali',hi:'Hindi'};
  const names={en:'English → English',ar:'English → العربية',bn:'English → বাংলা',hi:'English → हिन्दी'};
  let lang='ar';
- try{const saved=localStorage.getItem('third-knock-study-lang-v1');if(Object.hasOwn(locale,saved))lang=saved}catch{}
+ if(window.BookLang)lang=BookLang.load('third-knock-study-lang-v1');
  const node=(tag,value,cls='')=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
  const english=e=>{e.lang='en';e.dir='ltr';return e;};
  const translated=(e,value)=>{e.textContent=value;e.lang=lang;e.dir=lang==='ar'?'rtl':'ltr';return e};
@@ -24,7 +24,7 @@
   }
   bar.append(label,select);base.append(bar,tabs);
   const panel=node('div');base.append(panel);
-  select.onchange=()=>{lang=select.value;try{localStorage.setItem('third-knock-study-lang-v1',lang)}catch{};paint()};
+  select.onchange=()=>{lang=select.value;window.BookLang?.save('third-knock-study-lang-v1',lang);paint()};
   function paint(){panel.replaceChildren(); if(section==='expressions')renderExpressions(panel);else renderGuide(panel,section)}
   paint();
  }

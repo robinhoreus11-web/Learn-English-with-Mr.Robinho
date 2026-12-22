@@ -11,7 +11,7 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let done={};try{done=JSON.parse(get(K.done,'{}'))||{}}catch{}
 let max=Math.max(+get(K.max,0)||0,(+get(K.page,0)||0));set(K.max,String(max));
 let allOpen=get(K.open,'')==='1',cur=Math.min(max,14);
-$('lang').value=get(K.lang,'Arabic');$('lang').onchange=()=>set(K.lang,$('lang').value);
+$('lang').value={ar:'Arabic',en:'English',bn:'Bengali',hi:'Hindi'}[window.BookLang?BookLang.load(K.lang):'ar'];$('lang').onchange=()=>window.BookLang?.save(K.lang,{Arabic:'ar',English:'en',Bengali:'bn',Hindi:'hi'}[$('lang').value]);
 function score(){$('score').textContent='لقيت '+ar(Object.keys(done).length)+' من '+ar(C.length)+' دليل · تقدّمك محفوظ على الجهاز ده';}
 function chips(){
  const box=$('chips');box.replaceChildren();

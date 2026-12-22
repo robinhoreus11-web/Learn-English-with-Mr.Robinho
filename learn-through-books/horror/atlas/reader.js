@@ -4,6 +4,7 @@
  const lex=window.AtlasWords||{}, meanings=lex.words||{};
  const keyOf=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');
  const expressions=Object.entries(lex.phrases||{}).map(([phrase,meaning])=>({phrase,meaning,keys:phrase.split(' ')})).sort((a,b)=>b.keys.length-a.keys.length);
+ const book_lang=window.BookLang;
  const number=n=>Number(n).toLocaleString('ar-EG');
  const book=window.ATLAS || {};
  const pages=Array.isArray(book.pages)?book.pages:[];
@@ -44,10 +45,13 @@
  function showWord(button,key,context){
   wordReturn=button;moveWordFocus(button);
   by('word-selected').textContent=key;
-  by('word-meaning').textContent=Object.prototype.hasOwnProperty.call(meanings,key)?meanings[key]:'معنى الكلمة دي مش مضاف لسه.';
-  by('word-context').hidden=!context;
+  const own=Object.prototype.hasOwnProperty.call(meanings,key)?meanings[key]:'';
+  const meaning=book_lang?book_lang.meaning(key,own):own, box=by('word-meaning');
+  box.textContent=meaning||'معنى الكلمة دي مش مضاف لسه.';if(meaning)book_lang?.mark(box);else{box.removeAttribute('lang');box.removeAttribute('dir')}
+  const inPhrase=context?(book_lang?book_lang.meaning(context.phrase,context.meaning):context.meaning):'';
+  by('word-context').hidden=!inPhrase;
   by('word-expression').textContent=context?.phrase||'';
-  by('word-context-meaning').textContent=context?.meaning||'';
+  by('word-context-meaning').textContent=inPhrase;book_lang?.mark(by('word-context-meaning'));
   if(!wordPanel.open){
    if(typeof wordPanel.showModal==='function')wordPanel.showModal();
    else wordPanel.setAttribute('open','');
@@ -391,7 +395,8 @@
   arabic.replaceChildren(...(defs.length?defs.map(t=>make('p',t,'translation-paragraph')):[make('p','النص باللغة دي مش متاح للصفحة دي.','translation-paragraph')]));
   if(!defs.length){arabic.lang='ar';arabic.dir='rtl';}
  }
- translationLanguage.onchange=()=>{if(reading)showTranslationPage();};
+ if(book_lang)translationLanguage.value=book_lang.lang;
+ translationLanguage.onchange=()=>{book_lang?.set(translationLanguage.value);if(reading)showTranslationPage();};
  function setTranslation(expanded){
   translation.hidden=!expanded;
   translate.setAttribute('aria-expanded',String(expanded));

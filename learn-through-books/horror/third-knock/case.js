@@ -213,6 +213,7 @@
   setAI(()=> 'Give one fresh recall exercise for '+JSON.stringify(e.expression)+', in a new everyday situation. No hints or answer until I try. Then give feedback on my usage and one example.');
  }
  select.onchange=()=>setPage(Number(select.value));
+ if(window.BookLang)qs('#case-language').value={ar:'simple Egyptian Arabic',en:'simple English',bn:'Bengali',hi:'Hindi'}[BookLang.site()];
  qs('#case-language').onchange=resetDraft;
  qs('#case-prepare').onclick=()=>{
   if(!promptBuilder)return;
