@@ -6,7 +6,8 @@ One line:
 A whole script (JSON list of {"voice": "...", "text": "...", "out": "file.wav"}):
   python3 tools/voices/speak.py --script lines.json
 
-Voices: nicole, santa, bella (Kokoro-82M) and ryan, aiden (Qwen3-TTS 1.7B CustomVoice).
+Voices (see voices.json): nicole, santa (Kokoro-82M); ryan, aiden (Qwen3-TTS 1.7B CustomVoice);
+night_narrator, warm_fear, arab_english, deep_storyteller, gravel_villain (designed voices pinned with Qwen3-TTS 1.7B Base + refs/).
 Kokoro files: pass --kokoro-dir with kokoro-v1.0.onnx and voices-v1.0.bin, or let the script download them
 from the kokoro-onnx GitHub release. Qwen downloads from Hugging Face the first time (about 4 GB).
 Needs: soundfile numpy; kokoro-onnx for Kokoro; torch + qwen-tts (huggingface-hub<1.0) for Qwen.
@@ -14,9 +15,13 @@ Needs: soundfile numpy; kokoro-onnx for Kokoro; torch + qwen-tts (huggingface-hu
 import argparse, json, os, sys, urllib.request
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAST = json.load(open(os.path.join(HERE, 'voices.json'), encoding='utf8'))['voices']
+_CFG = json.load(open(os.path.join(HERE, 'voices.json'), encoding='utf8'))
+CAST = _CFG['voices']
+REF_TEXT = _CFG['sample_sentence']
 KOKORO_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
-_k = _q = None
+_k = None
+_q = {}
+_prompts = {}
 
 def kokoro(d):
     global _k
@@ -31,13 +36,12 @@ def kokoro(d):
     return _k
 
 def qwen(model):
-    global _q
-    if _q is None:
+    if model not in _q:
         import torch
         from qwen_tts import Qwen3TTSModel
         cuda = torch.cuda.is_available()
-        _q = Qwen3TTSModel.from_pretrained(model, device_map='cuda:0' if cuda else 'cpu', dtype=torch.bfloat16, attn_implementation='sdpa')
-    return _q
+        _q[model] = Qwen3TTSModel.from_pretrained(model, device_map='cuda:0' if cuda else 'cpu', dtype=torch.bfloat16, attn_implementation='sdpa')
+    return _q[model]
 
 def render(voice, text, seed=7, kokoro_dir=None):
     v = CAST[voice]
@@ -45,8 +49,14 @@ def render(voice, text, seed=7, kokoro_dir=None):
         a, sr = kokoro(kokoro_dir).create(text, voice=v['voice_id'], speed=v['speed'], lang=v['lang'])
         return np.asarray(a, dtype='float32'), sr
     import torch
+    m = qwen(v['model'])
     torch.manual_seed(seed)
-    w, sr = qwen(v['model']).generate_custom_voice(text=text, language=v['lang'], speaker=v['voice_id'])
+    if v['engine'] == 'qwen3-tts-clone':   # designed voice pinned by its reference clip (a synthetic voice, not a real person)
+        if voice not in _prompts:
+            _prompts[voice] = m.create_voice_clone_prompt(ref_audio=os.path.join(HERE, v['ref_audio']), ref_text=REF_TEXT, x_vector_only_mode=False)
+        w, sr = m.generate_voice_clone(text=text, language='English', voice_clone_prompt=_prompts[voice])
+    else:
+        w, sr = m.generate_custom_voice(text=text, language=v['lang'], speaker=v['voice_id'])
     return np.asarray(w[0], dtype='float32'), sr
 
 def main():

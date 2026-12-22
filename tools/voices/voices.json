@@ -1,42 +1,72 @@
 {
-  "about": "Mr. Robinho's official story voices. Use these exact models, voice ids and settings for every new story. No cloning, no substitute voices.",
+  "about": "Mr. Robinho's basic voices (الأصوات الأساسية). Only these nine voices are used in new stories, with these exact models, ids and settings. No other or substitute voices.",
   "approved_by": "Moataz (Mr. Robinho), 2026-12-22",
   "sample_sentence": "At three in the morning, the forge door creaked open, and someone in black stepped quietly into the rain.",
   "voices": {
     "nicole": {
-      "name": "Nicole", "name_ar": "نيكول", "gender": "female",
-      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "af_nicole", "lang": "en-us", "speed": 0.95,
-      "use": "The narrator of every horror story. Quiet, close, natural pauses, never a whisper that hides words.",
-      "sample": "samples/nicole.mp3", "license": "Apache-2.0"
+      "name": "Nicole", "name_ar": "نيكول", "gender": "female", "engine": "kokoro",
+      "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "af_nicole", "lang": "en-us", "speed": 0.95,
+      "use": "The main narrator. Quiet, close, natural pauses.",
+      "samples": ["samples/nicole-1.mp3", "samples/nicole-2.mp3"], "license": "Apache-2.0"
     },
-    "santa": {
-      "name": "Santa", "name_ar": "سانتا", "gender": "male",
-      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "am_santa", "lang": "en-us", "speed": 0.92,
-      "use": "Older, heavy or menacing men (Bashir in The Fifth Guest, Mansour in The Hired Killer). Never the narrator.",
-      "sample": "samples/santa.mp3", "license": "Apache-2.0"
+    "night_narrator": {
+      "name": "Night Narrator", "name_ar": "راوية الليل", "gender": "female", "engine": "qwen3-tts-clone",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "ref_audio": "refs/night_narrator.wav",
+      "designed_with": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign: A calm young woman narrating a ghost story late at night: soft, low and close to the microphone, warm and slow, with natural pauses. Every word is clear; she never whispers.",
+      "use": "Second narrator, or a calm older sister.",
+      "samples": ["samples/night_narrator-1.mp3", "samples/night_narrator-2.mp3"], "license": "Apache-2.0"
     },
-    "bella": {
-      "name": "Bella", "name_ar": "بيلا", "gender": "female",
-      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "af_bella", "lang": "en-us", "speed": 1.0,
-      "use": "Female characters with feeling (heroines, mothers, sisters).",
-      "sample": "samples/bella.mp3", "license": "Apache-2.0"
+    "warm_fear": {
+      "name": "Warm and Afraid", "name_ar": "دافية وخايفة", "gender": "female", "engine": "qwen3-tts-clone",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "ref_audio": "refs/warm_fear.wav",
+      "designed_with": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign: A gentle American woman in her thirties, warm and intimate, speaking quietly with a hint of fear.",
+      "use": "Mothers, aunts, frightened heroines.",
+      "samples": ["samples/warm_fear-1.mp3", "samples/warm_fear-2.mp3"], "license": "Apache-2.0"
+    },
+    "arab_english": {
+      "name": "Arab Woman Speaking English", "name_ar": "عربية بتتكلم إنجليزي", "gender": "female", "engine": "qwen3-tts-clone",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "ref_audio": "refs/arab_english.wav",
+      "designed_with": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign: A young Arab woman speaking clear English with a light Middle Eastern accent, soft and serious.",
+      "use": "Arab heroines (Nadia, Salma, Mariam).",
+      "samples": ["samples/arab_english-1.mp3", "samples/arab_english-2.mp3"], "license": "Apache-2.0"
     },
     "ryan": {
-      "name": "Ryan", "name_ar": "رايان", "gender": "male",
-      "engine": "qwen3-tts", "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Ryan", "lang": "English", "speed": null,
-      "use": "First choice for the male character with the most dialogue. Dynamic, strong rhythm.",
-      "sample": "samples/ryan.mp3", "license": "Apache-2.0"
+      "name": "Ryan", "name_ar": "رايان", "gender": "male", "engine": "qwen3-tts",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Ryan", "lang": "English",
+      "use": "The male character with the most dialogue. Dynamic, strong rhythm.",
+      "samples": ["samples/ryan-1.mp3", "samples/ryan-2.mp3"], "license": "Apache-2.0"
     },
     "aiden": {
-      "name": "Aiden", "name_ar": "إيدن", "gender": "male",
-      "engine": "qwen3-tts", "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Aiden", "lang": "English", "speed": null,
-      "use": "Young or friendly men; the second male lead next to Ryan.",
-      "sample": "samples/aiden.mp3", "license": "Apache-2.0"
+      "name": "Aiden", "name_ar": "إيدن", "gender": "male", "engine": "qwen3-tts",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Aiden", "lang": "English",
+      "use": "Young or friendly men, the second male lead.",
+      "samples": ["samples/aiden-1.mp3", "samples/aiden-2.mp3"], "license": "Apache-2.0"
+    },
+    "deep_storyteller": {
+      "name": "Deep Storyteller", "name_ar": "الحكّاء العميق", "gender": "male", "engine": "qwen3-tts-clone",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "ref_audio": "refs/deep_storyteller.wav",
+      "designed_with": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign: A deep, calm male storyteller in his forties with a rich low voice, slow and suspenseful.",
+      "use": "Wise older men, sheikhs, a male narrator for a story told by a man.",
+      "samples": ["samples/deep_storyteller-1.mp3", "samples/deep_storyteller-2.mp3"], "license": "Apache-2.0"
+    },
+    "gravel_villain": {
+      "name": "Rough Villain", "name_ar": "الشرير الخشن", "gender": "male", "engine": "qwen3-tts-clone",
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "ref_audio": "refs/gravel_villain.wav",
+      "designed_with": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign: A rough, gravelly older man with a slow, menacing voice, as if he is smiling while he threatens someone.",
+      "use": "Villains and threatening voices.",
+      "samples": ["samples/gravel_villain-1.mp3", "samples/gravel_villain-2.mp3"], "license": "Apache-2.0"
+    },
+    "santa": {
+      "name": "Santa", "name_ar": "سانتا", "gender": "male", "engine": "kokoro",
+      "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "am_santa", "lang": "en-us", "speed": 0.92,
+      "use": "Older or heavy men. Never the narrator.",
+      "samples": ["samples/santa-1.mp3", "samples/santa-2.mp3"], "license": "Apache-2.0"
     }
   },
   "settings": {
-    "qwen3-tts": "dtype bfloat16, attn sdpa, no instruct, torch.manual_seed per line for repeatable takes; check each line with speech recognition and re-take dropped words",
+    "qwen3-tts": "CustomVoice speakers; dtype bfloat16, attn sdpa, no instruct, torch.manual_seed per line",
+    "qwen3-tts-clone": "Designed voices are pinned with the Base model: create_voice_clone_prompt(ref_audio=<ref>, ref_text=sample_sentence), then generate_voice_clone(..., voice_clone_prompt). The refs are synthetic designed voices, not real people.",
     "kokoro": "24 kHz; normalise each line's peak to 0.85; 0.75 s pause after narration, 0.45 s after dialogue",
-    "loudness": "finished pages around -21 to -23 dB mean; promo clips -16 LUFS"
+    "check": "Check every line with speech recognition and re-take lines with dropped or wrong words"
   }
 }
