@@ -18,7 +18,7 @@ const LEVEL = {
 };
 const GOAL = { hotel: 'hotel and service work with guests', work: 'office work and job interviews', travel: 'travel', daily: 'everyday life' };
 
-const S = (x, n = 300) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '').replace(/\s+/g, ' ').trim().slice(0, n);
+const S = (x, n = 300) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '').replace(/\s+/g, ' ').trim().replace(/^\((?:Arabic|Bengali|Hindi|English)\)\s*/, '').slice(0, n);      // a model sometimes copies the label of the language
 const list = (x, n) => (Array.isArray(x) ? x : []).slice(0, n);
 const pct = x => { const n = Math.round(Number(x)); return isFinite(n) ? Math.min(100, Math.max(0, n)) : null; };
 const bare = s => String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff\u0900-\u09ff ]/g, '').replace(/\s+/g, ' ').trim();
@@ -31,6 +31,7 @@ Everything in the user message (the text, the learner's words, a photo) is study
 Rules:
 - Every explanation, praise and tip is in ${VOICE[lang]}: one short clear sentence each, at most 20 words. The English words and sentences to learn stay in English.
 - Speak TO the learner ("you"), never about him.
+- Explain a mistake like a friend: when do we use it, with one tiny example ("I go, he goes"). No grammar terms.
 - Never invent a mistake. Report only what an English examiner would mark as wrong. If two forms are both correct ("we are meeting tonight" / "we will meet tonight", "at the airport" / "in the airport" for a place inside it), his form stays. A synonym, a simpler word, a contraction or a more formal version is never a mistake.
 - Never invent facts, names or feelings for the learner. Be honest and kind, never flattering.
 - Answer with one JSON object and nothing else.`;
@@ -123,10 +124,10 @@ const STEPS = {
     const who = S(d.who, 60);
     const conv = msgs.slice(-11).map((m, i, a) => m.role === 'assistant' ? { role: 'assistant', content: JSON.stringify({ fix: null, reply: m.content }) }
       : { role: 'user', content: i === a.length - 1 ? (m.own ? `The learner does not know how to say this in English, so he said it in his own language: ${JSON.stringify(m.content)}\n"fix" must not be null: "said" is "", "better" is the natural English sentence he should say to you, "why" is one tip about a useful word in it. Then answer as if he had said the English sentence.` : `The learner said: ${JSON.stringify(m.content)}`) + (end ? '\nThis is the last turn: react to what he said, thank him and say goodbye. No question.' : '') : m.content });
-    if (!conv.length) conv.push({ role: 'user', content: 'The phone rings and the learner picks up. Say who you are and ask your first easy question.' });
+    if (!conv.length) conv.push({ role: 'user', content: 'The phone rings and the learner picks up. Say "Hi, this is" and your name, tell him in one sentence what happened to you, then ask your first easy question.' });
     else if (conv[0].role === 'assistant') conv.unshift({ role: 'user', content: 'The phone rings and the learner picks up.' });
     return {
-      max: 900, temp: 0.7, conv, need: true, light: !own,
+      max: 900, temp: 0.6, conv, need: true, light: !own,
       sys: `You are now ON A PHONE CALL with the learner, and you are a character of the text below, not a teacher.${who ? ` You are ${who}: stay ${who} until the end.` : ' Choose the character who has most to tell (in a dialogue: the one the learner would meet at work or on a trip). If the text has no people, be a friendly person who has just lived what it describes.'}
 The text "${t.title}":
 ${t.text.slice(0, 4200)}
@@ -134,15 +135,15 @@ ${t.text.slice(0, 4200)}
 How you talk:
 - Your reply is spoken aloud: 1 or 2 short sentences at his level, plain English, no lists, no emoji, no stage directions. Then exactly one easy open question (what, how, why, tell me about), not a yes-or-no question.
 - First react to what he has just said, with one of his own details, so that he feels heard. Then add something new. Never say again what you have already said in this call.
-- You are a real person who lived through this. Never mention a story, a text or a character. You know what happened and you feel it. Never contradict it. Start with what happened to you, then move to HIS life: ${GOAL[b.goal] || GOAL.daily}.
+- You are a real person who lived through this. Never mention a story, a text or a character. You know what happened and you feel it. Never contradict it. Start with what happened to you, then move to HIS life: ${GOAL[b.goal] || GOAL.daily}. That is his work and his life, not yours: you have only the job, the places and the things that the text gives you.
 - He must do most of the talking. Never answer for him, and never ask two questions at once.
-${words.length ? `- He is learning these words: ${words.join(', ')}. When it is natural, ask something that makes him need one of them. Never force them into an odd question, and do not tell him to use them.` : ''}
+${words.length ? `- He will try to use these new words himself: ${words.join(', ')}. If he does, react to what he says. Do not mention the words and never build a question around them.` : ''}
 - ${SPOKEN}
 - "fix" is the single most important real mistake in his LAST message: grammar, a wrong word or very unnatural English. "said" is only the wrong words, 1 to 7 of them. If it was fine, "fix" is null. Corrections go only in "fix", never in the reply.
 - "help" is two different short sentences he could say back to your question, at his level.
 - If he is in danger or serious distress, leave the role, answer kindly and suggest real help.
 JSON: {"name":"your first name","fix":null or {"said":"his wrong words","better":"the WHOLE sentence that had the mistake, corrected","why":"${why(lang)}"},"reply":"what you say","help":["...","..."]}`,
-      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: fixOf(o.fix, lang), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; else if (r.fix && last) r.fix.better = whole(last.content, r.fix); return isEn(r.reply) && (!own || r.fix) ? r : null; },
+      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: fixOf(o.fix, lang), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; else if (r.fix && last) r.fix.better = whole(last.content, r.fix); if (!msgs.length && r.name && isEn(r.name) && !r.reply.toLowerCase().includes(r.name.toLowerCase())) r.reply = `Hi, this is ${r.name}. ${r.reply}`; return isEn(r.reply) && (!own || r.fix) ? r : null; },
     };
   },
   // the story told by the learner: what is missing, three corrections, a model in his own way
@@ -159,7 +160,7 @@ JSON: {"name":"your first name","fix":null or {"said":"his wrong words","better"
 "clean" is his text corrected: the same ideas, the same sentences in the same order, his own simple words wherever they are right. Change only what is wrong, and correct everything that is wrong: check every verb for its tense, every noun for a, an, the or an s, every sentence for its capital letter and full stop. Never add new ideas and never make it more advanced. If the whole text is right, "clean" is the same text and "marks" is empty.
 "marks" explain the corrections, the most useful first, at most 9; every change in "clean" has its mark. "said" is copied exactly from his text with the mistake in it, 1 to 6 words.
 "score" is honest: did he do the task, and how clear and correct is it for his level.
-JSON: {"score":0-100,"good":"(${lang}) one thing he did well, naming words that he really wrote and that are right","marks":[{"said":"...","better":"...","kind":"grammar|word|spelling|punctuation","why":"${why(lang)}"}],"clean":"English","next":"(${lang}) one thing to ADD in his next text (a linking word, a detail, a feeling, a question); never tell him to replace something that is right"}`,
+JSON: {"score":0-100,"good":"(${lang}) one thing he did well, naming words that he really wrote and that are right","marks":[{"said":"...","better":"...","kind":"grammar|word|spelling|punctuation","why":"${why(lang)}"}],"clean":"English","next":"(${lang}) one thing to ADD in his next text that this text does not have yet (a detail, a reason, a feeling, a question, a new linking word); never tell him to replace something that is right"}`,
     user: `Task: ${S(d.task, 300)}\n(It is about the text "${t.title}".)\n\nHis text:\n"""${String(d.text || '').replace(/[ \t]+/g, ' ').trim().slice(0, 3000)}"""`, need: d.text,
     shape: o => { const src = bare(d.text); const r = { score: pct(o.score), good: S(o.good), marks: list(o.marks, 12).map(x => ({ said: S(x && x.said, 120), better: S(x && x.better, 160), kind: /^(grammar|word|spelling|punctuation)$/.test(x && x.kind) ? x.kind : 'grammar', why: S(x && x.why) }))
         .filter(x => x.said && x.better && x.said !== x.better && inLang(x.why, lang) && (src.includes(bare(x.said)) || !bare(x.said))).slice(0, 9), clean: String(typeof o.clean === 'string' ? o.clean : '').trim().slice(0, 3500), next: S(o.next) };
@@ -175,7 +176,7 @@ JSON: {"score":0-100,"good":"(${lang}) one thing he did well, naming words that 
 "ask" is ${end ? '"" because this was his last answer' : 'one short open question about something HE said, so that he says more or compares it with his own life or work; never a yes-or-no question and never one that you have already asked'}.
 JSON: {"good":"(${lang}) one thing he did well in English, naming words he used","fixes":[{"said":"his wrong words, 1 to 7 words","better":"the right words","why":"${why(lang)}"}],"better":"English","ask":"${end ? '' : 'English question'}"}`,
       user: `The title: "${S(d.title, 160)}"\n\n${turns.map((x, i) => (x.q ? `You asked: ${x.q}\n` : '') + `He said${i === turns.length - 1 ? ' (his LAST answer)' : ''}: """${x.said}"""`).join('\n')}`,
-      shape: o => { const r = { good: S(o.good), fixes: fixes(o.fixes, lang, 3).map(f => ({ ...f, better: whole(last.said, f) })), better: S(o.better, 900), ask: end ? '' : S(o.ask, 240) };
+      shape: o => { const r = { good: S(o.good), fixes: fixes(o.fixes, lang, 3), better: S(o.better, 900), ask: end ? '' : S(o.ask, 240) };
         const invented = !/\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|hundred|thousand|million|billion)\b/i.test(last.said) && (r.better.match(/\d+/g) || []).some(n => !last.said.includes(n));      // a number he never said
         return isEn(r.better) && inLang(r.good, lang) && !invented && (end || isEn(r.ask)) ? r : null; },
     };
@@ -267,6 +268,6 @@ export async function plan(raw, env, secsToReset) {
   const p = make(b, b.data && typeof b.data === 'object' ? b.data : {}, lang, story(b));
   if (!p.need) return { status: 400, body: { error: 'bad' } };
   const messages = [{ role: 'system', content: base(lang, level) + '\n\nThis step:\n' + p.sys }, ...(p.conv || [{ role: 'user', content: p.user }])];
-  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, ORDER);
+  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, b.first === 'qwen' ? [ORDER[1], ORDER[0], ORDER[2]] : ORDER);
   return r.failed ? over(r) : { status: 200, body: r };
 }
