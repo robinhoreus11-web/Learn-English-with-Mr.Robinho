@@ -1,0 +1,42 @@
+{
+  "about": "Mr. Robinho's official story voices. Use these exact models, voice ids and settings for every new story. No cloning, no substitute voices.",
+  "approved_by": "Moataz (Mr. Robinho), 2026-12-22",
+  "sample_sentence": "At three in the morning, the forge door creaked open, and someone in black stepped quietly into the rain.",
+  "voices": {
+    "nicole": {
+      "name": "Nicole", "name_ar": "نيكول", "gender": "female",
+      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "af_nicole", "lang": "en-us", "speed": 0.95,
+      "use": "The narrator of every horror story. Quiet, close, natural pauses, never a whisper that hides words.",
+      "sample": "samples/nicole.mp3", "license": "Apache-2.0"
+    },
+    "santa": {
+      "name": "Santa", "name_ar": "سانتا", "gender": "male",
+      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "am_santa", "lang": "en-us", "speed": 0.92,
+      "use": "Older, heavy or menacing men (Bashir in The Fifth Guest, Mansour in The Hired Killer). Never the narrator.",
+      "sample": "samples/santa.mp3", "license": "Apache-2.0"
+    },
+    "bella": {
+      "name": "Bella", "name_ar": "بيلا", "gender": "female",
+      "engine": "kokoro", "model": "Kokoro-82M v1.0 (kokoro-onnx)", "voice_id": "af_bella", "lang": "en-us", "speed": 1.0,
+      "use": "Female characters with feeling (heroines, mothers, sisters).",
+      "sample": "samples/bella.mp3", "license": "Apache-2.0"
+    },
+    "ryan": {
+      "name": "Ryan", "name_ar": "رايان", "gender": "male",
+      "engine": "qwen3-tts", "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Ryan", "lang": "English", "speed": null,
+      "use": "First choice for the male character with the most dialogue. Dynamic, strong rhythm.",
+      "sample": "samples/ryan.mp3", "license": "Apache-2.0"
+    },
+    "aiden": {
+      "name": "Aiden", "name_ar": "إيدن", "gender": "male",
+      "engine": "qwen3-tts", "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "voice_id": "Aiden", "lang": "English", "speed": null,
+      "use": "Young or friendly men; the second male lead next to Ryan.",
+      "sample": "samples/aiden.mp3", "license": "Apache-2.0"
+    }
+  },
+  "settings": {
+    "qwen3-tts": "dtype bfloat16, attn sdpa, no instruct, torch.manual_seed per line for repeatable takes; check each line with speech recognition and re-take dropped words",
+    "kokoro": "24 kHz; normalise each line's peak to 0.85; 0.75 s pause after narration, 0.45 s after dialogue",
+    "loudness": "finished pages around -21 to -23 dB mean; promo clips -16 LUFS"
+  }
+}
