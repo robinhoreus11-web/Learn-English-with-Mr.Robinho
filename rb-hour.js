@@ -472,7 +472,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
   const PODS = { A1: ['easy-english', 'spotlight'], A2: ['spotlight', 'easy-english', 'easy-stories'], B1: ['6-minute', 'easy-stories', 'culips'], B2: ['all-ears', 'luke', 'curious-minds'], C1: ['curious-minds', 'american-life'], C2: ['american-life', 'curious-minds'] };
   const PODN = { 'easy-english': ['Learning Easy English', 'BBC Learning English'], spotlight: ['Spotlight English', 'Spotlight'], 'easy-stories': ['Easy Stories in English', 'Ariel Goodbody'], culips: ['Culips', 'Culips English Podcast'], '6-minute': ['6 Minute English', 'BBC Learning English'], 'all-ears': ['All Ears English', 'All Ears English'], luke: ['Luke’s English Podcast', 'Luke Thompson'], 'curious-minds': ['English Learning for Curious Minds', 'Leonardo English'], 'american-life': ['This American Life', 'This American Life'] };
   M.ex = Object.assign({ seen: [], log: [] }, M.ex);
-  const WATCH = () => L('دقيقة واحكيها', 'Watch and tell', 'দেখুন, তারপর বলুন', 'देखिए और सुनाइए'), HEAR = () => L('اسمع حلقة واحكيها', 'Hear an episode and tell it', 'পর্ব শুনে বলুন', 'एपिसोड सुनकर सुनाइए');
+  const WATCH = () => L('شوف فيديو واحكيه', 'Watch and tell', 'দেখুন, তারপর বলুন', 'देखिए और सुनाइए'), HEAR = () => L('اسمع حلقة واحكيها', 'Hear an episode and tell it', 'পর্ব শুনে বলুন', 'एपिसोड सुनकर सुनाइए');
   let X = null;                                                                                               // what he is telling now: { k: 'video' | 'pod', id, t, by, R: [turns] }
   const nextClip = () => CLIPS.map((c, i) => [c, M.ex.seen.lastIndexOf(c[0]) + 1, c[3] === M.cfg.goal ? 0 : 1, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3])[0][0];
 
