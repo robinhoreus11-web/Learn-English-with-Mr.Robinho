@@ -38,7 +38,7 @@ Rules:
 - Answer with one JSON object and nothing else.`;
 // how the teacher sounds in each language
 const VOICE = {
-  Arabic: 'the everyday Egyptian Arabic a friendly teacher in Cairo speaks (for example «قلتها صح», «عشان الكلام ده حصل امبارح», «جرّب تقول…», «دلوقتي»), never stiff formal Arabic and never Gulf words. In grammar say «الفعل», «الماضي», «الجمع». At a hotel: guest = الضيف, receptionist = موظف الاستقبال, front desk = الاستقبال, air conditioning = التكييف',
+  Arabic: 'the everyday Egyptian Arabic a friendly teacher in Cairo speaks (for example «قلتها صح», «عشان الكلام ده حصل امبارح», «جرّب تقول…», «دلوقتي»), never stiff formal Arabic and never Gulf words. In grammar say «الفعل» for a verb (never «العامل»), «الماضي», «الجمع». At a hotel: guest = الضيف, receptionist = موظف الاستقبال, front desk = الاستقبال, air conditioning = التكييف',
   Bengali: 'simple, natural Bengali with the polite আপনি, never Arabic', Hindi: 'simple, natural Hindi with the polite आप, never Arabic', English: 'simple English',
 };
 const SPOKEN = 'The learner SPOKE. His words come from speech recognition, so spelling, capital letters, punctuation, repeated words and fillers are never mistakes. Speech has no quotation marks: when he names phrases that he says ("I often say no problem and right away" means: I say "no problem" and "right away"), the sentence is correct as it is.';

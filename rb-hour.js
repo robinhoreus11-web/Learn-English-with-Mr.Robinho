@@ -600,8 +600,12 @@ ${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حا
   const wait = (host, t) => { host.innerHTML = `<p class="ph-st" role="status">${esc(t || L('المدرّس بيراجع…', 'The teacher is checking…', 'শিক্ষক দেখছেন…', 'शिक्षक देख रहे हैं…'))}</p>`; };
   const hear2 = (t) => `<button type="button" class="ph-ib" data-say="${esc(t)}" aria-label="${L('اسمع', 'Listen', 'শুনুন', 'सुनिए')}">${ic('sound')}</button>`;
   // a wrong word alone ("is") says nothing tomorrow: his own words around it do
-  function around(text, said) {
-    const t = String(text || '').replace(/\s+/g, ' ').trim(), q = String(said || '').trim(), at = q ? new RegExp("(^|[^A-Za-z'’])" + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "(?![A-Za-z'’])", 'i').exec(t) : null, i = at ? at.index + at[1].length : -1; if (i < 0 || q.split(' ').length > 6) return q;
+  function around(text, said, again) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim(), q = String(said || '').trim(), at = q ? new RegExp("(^|[^A-Za-z'’])" + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "(?![A-Za-z'’])", 'i').exec(t) : null, i = at ? at.index + at[1].length : -1; if (q.split(' ').length > 6) return q;
+    if (i < 0) {      // "say and give": words of his that did not stand side by side. Only a sentence that holds them all will do
+      const has = (z, x) => new RegExp("(^|[^A-Za-z'’])" + x + "(?![A-Za-z'’])", 'i').test(z), W = q.split(/[^A-Za-z'’]+/).filter((x) => x.length > 1); if (again || !W.length) return q;
+      return W.filter((x) => has(t, x)).sort((a, b) => b.length - a.length).map((x) => around(t, x, 1)).find((z) => W.every((x) => has(z, x))) || q;
+    }
     const a = Math.max(t.lastIndexOf('. ', i), t.lastIndexOf('? ', i), t.lastIndexOf('! ', i)) + 1, e = t.slice(i + q.length).search(/[.?!](\s|$)/), s = t.slice(a, e < 0 ? undefined : i + q.length + e + 1).trim(), w = s.split(' ');
     if (w.length <= 16) return s; const k = t.slice(a, i).trim().split(' ').filter(Boolean).length, n = q.split(' ').length;
     return (k > 5 ? '… ' : '') + w.slice(Math.max(0, k - 5), k + n + 5).join(' ') + (k + n + 5 < w.length ? ' …' : '');
