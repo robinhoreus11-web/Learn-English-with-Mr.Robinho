@@ -9,8 +9,10 @@ const ui={
 };
 const w=()=>ui[LANG]||ui.en;
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const title=o=>LANG==='ar'&&o.titleAr?o.titleAr:o.title;
-const goal=o=>LANG==='ar'&&o.goalAr?o.goalAr:o.goal;
+/* the Arabic text for Arabic visitors, and for Bengali and Hindi visitors when the page can translate it (rb-i18n-mean.*.js) */
+const own=a=>a&&arX(a)?a:'';
+const title=o=>own(o.titleAr)||o.title;
+const goal=o=>own(o.goalAr)||o.goal;
 const cover=c=>'rb-extra-course-'+c.level.toLowerCase()+'.webp';
 const key='rb_extra_courses_progress_v1';
 const memory={};
@@ -42,10 +44,10 @@ function lessonPage(c,l,isProject){
  q.options.map((o,j)=>'<label class="xc-option" lang="en" dir="ltr"><input type="radio" name="xc-q-'+i+'" value="'+j+'"> <span>'+e(o)+'</span></label>').join('')+
  '<button type="button" class="btn ghost" data-xc-check="'+i+'">'+x[10]+'</button><p role="status" class="xc-q-result" data-xc-result="'+i+'"></p></fieldset>').join('');
  main('<a class="xc-back" href="'+route(c)+'">‹ '+x[16]+'</a><header class="xc-intro"><span class="xc-level">'+e(c.level)+'</span><h1>'+e(heading)+'</h1>'+(!isProject?'<p><b>'+x[6]+':</b> '+e(goal(l))+'</p>':'')+'</header>'+
- (!isProject?'<section class="card xc-stack">'+(media?'<div><h2>'+x[7]+'</h2><button type="button" class="btn ghost" id="xc-start-audio">'+x[7]+'</button><audio id="xc-audio" controls preload="none" src="'+e(media)+'" aria-label="'+x[7]+'"></audio><small class="mut">'+x[29]+'</small><p id="xc-audio-status" role="status"></p></div>':'<p class="mut">'+x[24]+'</p>')+enText(l.text)+(LANG==='ar'&&l.noteAr?'<p class="xc-tip">'+e(l.noteAr)+'</p>':'')+'</section>':'')+
- (l.expressions?.length?'<section class="card xc-stack"><h2>'+x[8]+'</h2><dl class="xc-terms">'+l.expressions.map(a=>'<div><dt dir="ltr" lang="en">'+e(a.term)+'</dt>'+(LANG==='ar'?'<dd>'+e(a.meaning)+'</dd>':'')+'<dd dir="ltr" lang="en">'+e(a.example)+'</dd></div>').join('')+'</dl></section>':'')+
+ (!isProject?'<section class="card xc-stack">'+(media?'<div><h2>'+x[7]+'</h2><button type="button" class="btn ghost" id="xc-start-audio">'+x[7]+'</button><audio id="xc-audio" controls preload="none" src="'+e(media)+'" aria-label="'+x[7]+'"></audio><small class="mut">'+x[29]+'</small><p id="xc-audio-status" role="status"></p></div>':'<p class="mut">'+x[24]+'</p>')+enText(l.text)+(own(l.noteAr)?'<p class="xc-tip">'+e(l.noteAr)+'</p>':'')+'</section>':'')+
+ (l.expressions?.length?'<section class="card xc-stack"><h2>'+x[8]+'</h2><dl class="xc-terms">'+l.expressions.map(a=>'<div><dt dir="ltr" lang="en">'+e(a.term)+'</dt>'+(own(a.meaning)?'<dd>'+e(a.meaning)+'</dd>':'')+'<dd dir="ltr" lang="en">'+e(a.example)+'</dd></div>').join('')+'</dl></section>':'')+
  (quiz?'<section class="card xc-stack"><h2>'+x[9]+'</h2>'+quiz+'</section>':'')+
- '<section class="card xc-stack"><h2>'+x[25]+'</h2>'+enText(l.task)+(LANG==='ar'&&l.taskAr?'<p>'+e(l.taskAr)+'</p>':'')+'<textarea id="xc-draft" class="inp" rows="5" dir="auto" aria-label="'+x[21]+'" placeholder="'+x[21]+'">'+e(saved.draft||'')+'</textarea><div><button id="xc-save" type="button" class="btn ghost">'+x[19]+'</button><p id="xc-status" role="status" class="mut"></p></div><details><summary>'+x[11]+'</summary>'+enText(l.model)+'</details><details><summary>'+x[12]+'</summary><div class="xc-en" dir="ltr" lang="en">'+list(l.rubric)+'</div></details><div class="xc-controls"><button id="xc-complete" class="btn pri" type="button" '+(saved.done?'disabled':'')+'>'+(isProject?saved.done?x[30]:x[31]:saved.done?x[14]:x[13])+'</button>'+(!isProject?'<a class="btn ghost" href="'+route(c,next?.id||'project')+'">'+(next?x[15]:x[5])+'</a>':'')+'</div></section>');
+ '<section class="card xc-stack"><h2>'+x[25]+'</h2>'+enText(l.task)+(own(l.taskAr)?'<p>'+e(l.taskAr)+'</p>':'')+'<textarea id="xc-draft" class="inp" rows="5" dir="auto" aria-label="'+x[21]+'" placeholder="'+x[21]+'">'+e(saved.draft||'')+'</textarea><div><button id="xc-save" type="button" class="btn ghost">'+x[19]+'</button><p id="xc-status" role="status" class="mut"></p></div><details><summary>'+x[11]+'</summary>'+enText(l.model)+'</details><details><summary>'+x[12]+'</summary><div class="xc-en" dir="ltr" lang="en">'+list(l.rubric)+'</div></details><div class="xc-controls"><button id="xc-complete" class="btn pri" type="button" '+(saved.done?'disabled':'')+'>'+(isProject?saved.done?x[30]:x[31]:saved.done?x[14]:x[13])+'</button>'+(!isProject?'<a class="btn ghost" href="'+route(c,next?.id||'project')+'">'+(next?x[15]:x[5])+'</a>':'')+'</div></section>');
  const s=document.querySelector('.xc');
  const msg=s.querySelector('#xc-status');
  const audio=s.querySelector('#xc-audio');
