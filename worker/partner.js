@@ -127,12 +127,12 @@ export function shapeReport(t) {
 const timeout = (p, ms) => { let t; return Promise.race([p, new Promise((_, j) => { t = setTimeout(() => j(new Error('timeout')), ms); })]).finally(() => clearTimeout(t)); };
 
 // shape(text) returns null when the answer cannot be used; the next model is then asked
-export async function ask(env, messages, max, temperature, shape, models = CF_MODELS, only = false) {
+export async function ask(env, messages, max, temperature, shape, models = CF_MODELS, only = false, order = null) {
   let quota = false, weak = null;
   const use = (t, model) => { const o = shape(t); if (o && o.weak) { weak = weak || { text: o.text, fix: null, model }; return null; } return o && { ...o, model }; };
   const outside = async p => {
     if (!env[p.secret]) return null;
-    for (const model of p.models) {
+    for (const model of (order && p.name === 'groq' ? order : p.models)) {
     if (!rested(model)) continue;
     try {
       const r = await timeout(fetch(p.url, {
