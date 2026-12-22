@@ -24,3 +24,18 @@
 .horror-editions .horror-open{margin:0;display:inline-flex;align-items:center;min-height:2.65rem;text-decoration:none;padding-inline:.6rem;font-size:.79rem}
 .horror-editions .horror-open-advanced{background:#f4afa1;color:#271019}
 .horror-editions a:focus-visible{outline:3px solid #fff3dc;outline-offset:2px}
+
+/* Horizontal shelf (like the bookshelf above), same horror colours */
+.horror-row{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem .15rem 1.1rem;scrollbar-width:thin;scrollbar-color:#a0676b transparent;overscroll-behavior-x:contain}
+.horror-row .horror-entry{flex:0 0 clamp(9rem,37vw,11.6rem);width:auto;max-width:none;margin:0;flex-direction:column;align-items:stretch;gap:.5rem;padding:.55rem .55rem .65rem;scroll-snap-align:start;border-radius:.8rem}
+.horror-row .horror-jacket{flex:none;width:100%}
+.horror-row .horror-entry-info{display:flex;flex-direction:column;flex:1;min-width:0}
+.horror-row .series-order{font-size:.68rem;line-height:1.3}
+.horror-row .horror-entry h3{font-size:1.02rem;line-height:1.25;margin:.15rem 0 .05rem}
+.horror-row .horror-title-en{font-size:.76rem;text-align:inherit;margin:0 0 .3rem}
+.horror-row .horror-hook{display:none}
+.horror-row .horror-facts{font-size:.66rem;gap:.2rem}.horror-row .horror-facts>*:nth-child(n+3){display:none}
+.horror-row .horror-editions{flex-direction:column;gap:.32rem;margin-top:auto;padding-top:.5rem}
+.horror-row .horror-editions .horror-open{width:100%;justify-content:center;text-align:center;min-height:2.6rem;font-size:.72rem;line-height:1.25;padding:.25rem .4rem}
+@media(max-width:420px){.horror-row .horror-entry{align-items:stretch}}
+.horror-shelf>p a,.horror-shelf a[href$="rights.html"]{color:#f4afa1}
