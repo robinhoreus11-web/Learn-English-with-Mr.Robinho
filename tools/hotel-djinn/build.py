@@ -9,6 +9,7 @@ BOOK = os.path.join(HERE, '..', '..', 'learn-through-books', 'horror', 'shawamek
 sys.path.insert(0, HERE)
 import sfx2 as F
 from sfx2 import S
+import real_fx; real_fx.patch(F, S)  # real recorded sounds replace the synthesized ones
 from djinn_score import SC
 SR = 24000
 L = {'Moataz': ('Moataz', 'معتز', 'মোতাজ', 'मोताज़'), 'Rubel': ('Rubel', 'روبل', 'রুবেল', 'रुबेल'), 'Mahdi': ('Mahdi', 'مهدي', 'মাহদি', 'महदी'),

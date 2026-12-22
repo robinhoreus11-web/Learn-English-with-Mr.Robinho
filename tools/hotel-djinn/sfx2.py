@@ -58,7 +58,7 @@ def dog_howl():
 def whisper(d=2.0):
     y = np.zeros(int(SR * d), np.float32); i = 0
     while i < len(y) - 4000:
-        n = int(SR * rng().uniform(.08, .22)); seg = bp(noise(n / SR), 1500, 5000); n = len(seg); y[i:i + n] += seg * env(n, .02, .05) * rng().uniform(.4, 1)
+        n = int(SR * rng().uniform(.08, .22)); seg = bp(noise(n / SR), 1500, 5000); e = env(len(seg), .02, .05); m = min(len(seg), len(e), len(y) - i); y[i:i + m] += seg[:m] * e[:m] * rng().uniform(.4, 1); n = max(m, 1)
         i += n + int(SR * rng().uniform(.03, .15))
     return norm(reverb(y, 1.2, .5), 0.35)
 
