@@ -1,7 +1,8 @@
 /* Mr. Robinho — «ساعة روبينيو» / Robinho Hour (#hour): one text of the platform a day, studied with every skill.
    The clock is the plan: 15, 30 or 60 minutes, shared between listening and reading, speaking and writing, words and mistakes, and fluency.
    What the learner misses in one step comes back in the next steps, and again after 1, 3, 7, 16 and 35 days.
-   Texts, voices and pictures are the platform's own (epLibrary, index.json); rb-hour-words.json holds the time of every spoken word.
+   Texts, voices and pictures are the platform's own (epLibrary, index.json), plus the credited VOA episodes of «World podcasts» (rb-hour-voa.json).
+   rb-hour-words.json holds the time of every spoken word. After the plan: a short video or a podcast episode, told back to the teacher (#hour/watch, #hour/pod).
    The AI teacher answers through the Worker (/plan, /stt). Progress and voice recordings stay on this device (rb_hour_v1, IndexedDB rb_hour). */
 (() => {
   'use strict';
@@ -10,7 +11,7 @@
   const AIL = () => ({ ar: 'Arabic', en: 'English', bn: 'Bengali', hi: 'Hindi' })[LANG] || 'English';
   const OWN = () => ({ ar: ['ar', 'عربي'], bn: ['bn', 'বাংলা'], hi: ['hi', 'हिन्दी'] })[LANG] || null;      // the learner's own language for the microphone
   const el = (id) => document.getElementById(id);
-  const VER = '1';
+  const VER = '2';
 
   /* ---------- what is kept on the device ---------- */
   const KEY = 'rb_hour_v1';
@@ -64,7 +65,7 @@
   const TALK_GOAL = { 15: 90, 30: 180, 60: 300 };                                                             // seconds of the learner's own voice
 
   /* ---------- today's text ---------- */
-  let LIB = null, IDX = null, TIMES = null;
+  let LIB = null, IDX = null, TIMES = null, VOA = new Map();
   const GOALS = {
     hotel: /\b(hotel|guests?|rooms?|reception(?:ist)?|book(?:ed|ing)?|check(?:ing|ed)?[- ]?(?:in|out)|bill|breakfast|luggage|suitcase|restaurant|waiter|customers?|complain\w*|housekeeping|menu|front desk|room service|late check)\b/gi,
     work: /\b(job|work\w*|office|boss|managers?|interview|colleagues?|meetings?|e-?mails?|team|company|project|report|customers?|experience)\b/gi,
@@ -74,13 +75,15 @@
   const THEMES = { hotel: ['hotel', 'food', 'work', 'travel'], work: ['work', 'study', 'tech'], travel: ['travel', 'hotel', 'papers', 'emergency'] };
   const ready = async () => {
     [LIB, IDX] = await Promise.all([epLibrary(), nrecLoad()]);
-    if (!TIMES) TIMES = await fetch('rb-hour-words.json?v=' + VER).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    if (!TIMES) [TIMES, VOA] = await Promise.all([fetch('rb-hour-words.json?v=' + VER).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch('rb-hour-voa.json?v=' + VER).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((a) => new Map(a.map((x) => [x.id, { id: x.id, type: 'voa', title: x.title, titleAr: '', level: x.level, art: '', credit: x.credit, w: x.words, s: x.sum, rows: x.rows.map((r) => [r[0], r[1]]), recorded: x.rows.map((r) => [x.file, r[2], r[3]]) }])))]);
   };
+  const item = (id) => VOA.get(id) || LIB.get(id), srcOf = (f) => (typeof f === 'string' ? f : NREC.base + IDX.f[f]);   // a VOA row names its own file
   const built = new Map();
   /* rows with their recording, cut into short spoken pieces ("units") at real silences */
   function build(id) {
     if (built.has(id)) return built.get(id);
-    const p = LIB.get(id); if (!p) return null;
+    const p = item(id); if (!p) return null;
     const rows = [], units = [], qa = [];
     p.rows.forEach(([who, text], i) => {
       const s = p.recorded?.[i] || IDX.m[nrecKey(text)]; if (!s) return;
@@ -96,29 +99,31 @@
         if (next && len(next) + len(x) <= 16) { next.i0 = x.i0; next.t0 = x.t0; parts.splice(k--, 1); } else if (prev && len(prev) + len(x) <= 18) { prev.i1 = x.i1; prev.t1 = x.t1; parts.splice(k--, 1); } }
       for (const x of parts) units.push({ r, ...x, f: s[0], a: s[1] + x.t0, b: s[1] + x.t1, last: x.i1 === tk.length, n: x.i1 - x.i0, text: tk.slice(x.i0, x.i1).join(' ') });
     });
-    const aid = epAids(p), D = window.RB_LIB, own = id.split(':')[1];
+    const V4 = (a) => L(...a), aid = p.type === 'voa' ? { words: [], expressions: [], summary: V4(p.s) } : epAids(p), D = window.RB_LIB, own = id.split(':')[1];
     const quiz = p.type === 'read' ? D?.reading.texts.find((x) => x.id === own)?.q : p.type === 'podcast' ? D?.listening.topics.find((x) => x.id === own)?.podcast.q : p.type === 'conversation' ? D?.listening.convos.find((x) => x.id === own)?.q : null;
     const text = rows.map((x) => x.text).join(' ');
     const inText = (x) => plain(' ' + text + ' ').includes(plain(x));
     const seen = new Set(), pairs = [...aid.words, ...(p.type === 'read' ? p.words || [] : []), ...aid.expressions].filter((x) => x && x[0] && inText(x[0]) && !seen.has(plain(x[0])) && seen.add(plain(x[0])));
     const T0 = p.type === 'read' ? D?.reading.texts.find((x) => x.id === own) : null, def = new Map((T0?.gloss || []).map((g) => [plain(g.w), g.en]));
-    const E = { id, type: p.type, title: p.title, titleAr: p.titleAr, level: p.level || 'B1', art: epSafeArt(p.art), cover: T0 ? CVP() + encodeURIComponent(own) + '.webp?v=' + (CVV[own] || BUILD) : '', rows, units, qa, quiz: (quiz || []).filter((x) => x && x.q && Array.isArray(x.o) && x.o.length >= 2 && Number.isInteger(x.c)), words: pairs.map((x) => [x[0], x[1] || '', def.get(plain(x[0])) || '']), summary: aid.summary, sum: EP_META[id] || p.summary_en ? 1 : 0, talk: rows.some((x) => x.who), sec: Math.round(rows.reduce((n, x) => n + (x.b - x.a) / 1000, 0)), wc: rows.reduce((n, x) => n + x.tk.length, 0), text };
+    const E = { id, type: p.type, title: p.title, titleAr: p.titleAr, level: p.level || 'B1', art: epSafeArt(p.art), credit: p.credit || '', cover: p.type === 'voa' ? 'cover-voa.svg' : T0 ? CVP() + encodeURIComponent(own) + '.webp?v=' + (CVV[own] || BUILD) : '', rows, units, qa, quiz: (quiz || []).filter((x) => x && x.q && Array.isArray(x.o) && x.o.length >= 2 && Number.isInteger(x.c)), words: p.w ? p.w.map((x) => [x[0], x[1], x[4], { ar: x[1], bn: x[2], hi: x[3] }]) : pairs.map((x) => [x[0], x[1] || '', def.get(plain(x[0])) || '']), summary: aid.summary, sum: EP_META[id] || p.summary_en ? 1 : 0, talk: rows.some((x) => x.who), sec: Math.round(rows.reduce((n, x) => n + (x.b - x.a) / 1000, 0)), wc: rows.reduce((n, x) => n + x.tk.length, 0), text };
     built.set(id, E); return E;
   }
-  /* every text that fits: the learner's level first, then his goal, then a change of kind from yesterday */
+  /* every text that fits: the learner's level first, then his goal, then a change of kind from yesterday; every fourth day comes from «World podcasts» */
+  let from = '';                                                                                              // 'world': he asked for a podcast episode today
+  const WORLD = ['voa', 'original'];
   function pool() {
-    const lv = M.cfg.lv || 'B1', at = LEVELS.indexOf(lv), re = GOALS[M.cfg.goal], used = new Set(M.used), last = M.used.length ? String(M.used[M.used.length - 1]).split(':')[0] : '';
+    const world = from === 'world', turn = studied().filter((d) => d !== day()).length % 4 === 3, lv = M.cfg.lv || 'B1', at = LEVELS.indexOf(lv), re = GOALS[M.cfg.goal], used = new Set(M.used), last = M.used.length ? String(M.used[M.used.length - 1]).split(':')[0] : '';
     const near = (x) => { const k = LEVELS.indexOf(x || 'B1'); return k < 0 ? 9 : k === at ? 0 : k < at ? at - k : (k - at) * 1.6; };
     const out = [];
-    for (const p of LIB.values()) {
-      if (!['read', 'story', 'podcast', 'conversation', 'topic-dialogue', 'original'].includes(p.type)) continue;
-      const d = near(p.level); if (d > 2) continue;
+    for (const p of [...LIB.values(), ...VOA.values()]) {
+      if (!(world ? WORLD : ['read', 'story', 'podcast', 'conversation', 'topic-dialogue', 'original', 'voa']).includes(p.type)) continue;
+      const d = near(p.level); if (d > (world ? 3 : 2)) continue;
       if (!p.rows.every((x, i) => p.recorded?.[i] || IDX.m[nrecKey(x[1])])) continue;
       const words = p.rows.filter((x) => p.type !== 'story' || !x[0]).map((x) => x[1]).join(' '), n = words.split(/\s+/).length; if (n < 45) continue;
       // how close it is to his goal: the topic of the platform first, then how much of the text really is about it
       const theme = (THEMES[M.cfg.goal] || []).indexOf(p.topic || ''), hit = re ? Math.min(5, new Set((words.match(re) || []).map((x) => x.toLowerCase())).size) + (theme === 0 ? 4 : theme > 0 ? 1.5 : 0) : 1;
       const h = strH(p.id + '|' + (M.start || '')) % 100 / 100;
-      out.push({ id: p.id, s: d * 10 - hit * 1.9 + (p.id.split(':')[0] === last ? 3 : 0) + h * 3 + (used.has(p.id) ? 60 : 0) });
+      out.push({ id: p.id, s: d * 10 - hit * 1.9 + (p.id.split(':')[0] === last ? 3 : 0) + h * 3 - (turn && WORLD.includes(p.type) ? (p.type === 'voa' ? 16 : 12) : 0) + (used.has(p.id) ? 60 : 0) });
     }
     return out.sort((a, b) => a.s - b.s).map((x) => x.id);
   }
@@ -127,7 +132,7 @@
   let skip = 0;
   // a text needs at least five sentences of a comfortable length for writing, shadowing and retelling
   const textOfDay = () => { const a = pool(); for (let n = 0; n < a.length; n++) { const e = build(a[(skip + n) % a.length]); if (e && e.units.filter((u) => u.n >= 4 && u.n <= 17).length >= 5) { skip += n; return e.id; } } return a[0] || null; };
-  const kindName = (t) => ({ read: L('قصة مصوّرة', 'Illustrated story', 'সচিত্র গল্প', 'सचित्र कहानी'), story: L('قصة قصيرة', 'Short story', 'ছোট গল্প', 'छोटी कहानी'), podcast: L('بودكاست', 'Podcast', 'পডকাস্ট', 'पॉडकास्ट'), conversation: L('محادثة', 'Conversation', 'কথোপকথন', 'बातचीत'), 'topic-dialogue': L('حوار من الحياة', 'Real-life dialogue', 'বাস্তব জীবনের সংলাপ', 'असल ज़िंदगी का संवाद'), original: L('حلقة قصيرة', 'Short episode', 'ছোট পর্ব', 'छोटा एपिसोड') })[t] || '';
+  const kindName = (t) => ({ read: L('قصة مصوّرة', 'Illustrated story', 'সচিত্র গল্প', 'सचित्र कहानी'), story: L('قصة قصيرة', 'Short story', 'ছোট গল্প', 'छोटी कहानी'), podcast: L('بودكاست', 'Podcast', 'পডকাস্ট', 'पॉडकास्ट'), conversation: L('محادثة', 'Conversation', 'কথোপকথন', 'बातचीत'), 'topic-dialogue': L('حوار من الحياة', 'Real-life dialogue', 'বাস্তব জীবনের সংলাপ', 'असल ज़िंदगी का संवाद'), original: L('حلقة من بودكاست العالم', 'Episode from World podcasts', 'বিশ্বের পডকাস্টের পর্ব', 'दुनिया के पॉडकास्ट का एपिसोड'), voa: L('حلقة VOA من بودكاست العالم', 'VOA episode from World podcasts', 'বিশ্বের পডকাস্ট থেকে VOA পর্ব', 'दुनिया के पॉडकास्ट से VOA एपिसोड') })[t] || '';
   // Arabic data of the platform in the learner's language ('' when there is none)
   const tr = (ar) => { if (!ar) return ''; if (LANG === 'ar') return ar; if (!/[\u0600-\u06ff]/.test(ar)) return LANG === 'en' ? '' : ar; if (LANG === 'en') return ''; const x = window.RBI18N?.t ? RBI18N.t(String(ar)) : ''; return x && !/[\u0600-\u06ff]/.test(x) ? x : ''; };
 
@@ -138,14 +143,14 @@
       for (let i = from; i <= to && tok === SP.tok;) {
         const U = E.units; let j = i; while (j < to && U[j + 1].f === U[i].f && U[j + 1].a >= U[j].b - 40 && U[j + 1].a - U[j].b < 1500) j++;
         const seg = U.slice(i, j + 1).map((u) => [u.a / 1000 + (u.i0 ? .03 : 0), u.b / 1000 - (u.last ? 0 : .1)]), first = i;
-        const n = await playRange(NREC.base + IDX.f[U[i].f], seg, tok, { onSeg: (k) => o.onUnit?.(first + k), onProg: (k, f) => o.onTime?.(first + k, (seg[k][0] + f * (seg[k][1] - seg[k][0])) * 1000 - (U[first + k].a - U[first + k].t0)) });
+        const n = await playRange(srcOf(U[i].f), seg, tok, { onSeg: (k) => o.onUnit?.(first + k), onProg: (k, f) => o.onTime?.(first + k, (seg[k][0] + f * (seg[k][1] - seg[k][0])) * 1000 - (U[first + k].a - U[first + k].t0)) });
         if (tok !== SP.tok) return false; if (n < seg.length) { voiceUnavailable(tok); return false; } i = j + 1;
       }
       return tok === SP.tok;
     } finally { SP.slow = old; if (tok === SP.tok) setBusy(-1); }
   }
   // one word exactly where it was said, a little slower
-  async function playWord(E, r, k) { const x = E.rows[r], a = x.a + x.w[k], b = x.a + x.w[k + 1]; stopSpeech(); const tok = SP.tok, old = SP.slow; setBusy(1); SP.slow = true; try { await playRange(NREC.base + IDX.f[x.f], [[Math.max(0, a / 1000 - .02), Math.max(b / 1000 - .06, a / 1000 + .16)]], tok, {}); } finally { SP.slow = old; if (tok === SP.tok) setBusy(-1); } }
+  async function playWord(E, r, k) { const x = E.rows[r], a = x.a + x.w[k], b = x.a + x.w[k + 1]; stopSpeech(); const tok = SP.tok, old = SP.slow; setBusy(1); SP.slow = true; try { await playRange(srcOf(x.f), [[Math.max(0, a / 1000 - .02), Math.max(b / 1000 - .06, a / 1000 + .16)]], tok, {}); } finally { SP.slow = old; if (tok === SP.tok) setBusy(-1); } }
   /* text whose words can be tapped and light up with the voice */
   const wordsHtml = (E, u) => { const x = E.units[u]; return E.rows[x.r].tk.slice(x.i0, x.i1).map((t, k) => `<span class="ph-t" data-r="${x.r}" data-k="${x.i0 + k}">${esc(t)}</span>`).join(' '); };
   function lightUp(root, E, u, ms) { const x = E.units[u], w = E.rows[x.r].w; root.querySelectorAll('.ph-t.on').forEach((n) => n.classList.remove('on')); let k = x.i0; while (k + 1 < x.i1 && w[k + 1] <= ms + 40) k++; root.querySelector(`.ph-t[data-r="${x.r}"][data-k="${k}"]`)?.classList.add('on'); }
@@ -198,7 +203,7 @@
     if (gone || location.hash !== at || !b.isConnected) return null;
     const c = res.started || res.reason === 'user' || res.reason === 'max' ? voxClean(res.pcm, res.sr) : null, m = measure(res.pcm, res.sr);
     if (!c || c.speechMs < 250) { state(''); say2(micSay.silent()); return { err: 'silent' }; }
-    const wav = voxWav(c.pcm, c.sr); if (M.run) { M.run.speech = (M.run.speech || 0) + m.talk; save(); }
+    const wav = voxWav(c.pcm, c.sr); if (M.run && !o.extra) { M.run.speech = (M.run.speech || 0) + m.talk; save(); }
     let text = ''; if (!o.local) { state('busy'); text = await hearText(wav, o.lang || 'en'); if (location.hash !== at || !b.isConnected) return null; }
     state(''); if (!text && !o.local) say2(micSay.text());
     return { text, wav, talk: m.talk, pauses: m.pauses, span: m.span, lat: o.since && m.first != null ? Math.max(0, live - o.since) + m.first : null };
@@ -253,6 +258,8 @@ html[lang=en] .ph,html[lang=hi] .ph{--hand:Kalam,"Hind Siliguri",cursive}html[la
 .ph-link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--pri);font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ph-go{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;background:var(--pri);color:#fff;font-size:19px;font-weight:600;cursor:pointer;text-decoration:none}:root[data-theme=dark] .ph-go{color:#06201f}.ph-go[disabled]{opacity:.45;cursor:default}.ph-go:active{transform:translateY(1px)}
 .ph-steps{list-style:none;padding:0;margin:0}.ph-steps li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}.ph-steps li>span:first-child{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff}.ph-steps b{display:block;font-size:17px}.ph-steps small{color:var(--mut);font-size:14.5px;line-height:1.5;display:block}.ph-steps em{font:600 16px var(--fe);font-style:normal;white-space:nowrap}.ph-steps em small{display:inline;font-size:13px}
+.ph-x2 li{grid-template-columns:40px 1fr}.ph-x2 a b.en{direction:inherit;text-align:start;unicode-bidi:plaintext}[dir=rtl] .ph-x2 a b.en{text-align:right}.ph-x2 a{color:inherit;text-decoration:none;display:block;min-height:44px}.ph-x2 a b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
+.ph-vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d1f22}.ph-vid button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}.ph-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph-vid .ph-play{position:relative}.ph-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph-steps li.done>span:first-child{outline:2px solid var(--k);outline-offset:3px}
 .ph-hand{font-family:var(--hand);font-size:22px;line-height:1.75;color:var(--pen)}html[lang=en] .ph-hand{font-size:21px;line-height:1.55}html[lang=hi] .ph-hand{font-size:20px}html[lang=bn] .ph-hand{font-size:20px;line-height:1.6}
 .ph-note{position:relative;margin:16px 0;padding:14px 18px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:4px 18px 18px 18px}[dir=rtl] .ph-note{border-radius:18px 4px 18px 18px}.ph-note .ph-hand{margin:0}.ph-note .ph-hand+.ph-hand{margin-top:6px}
@@ -308,7 +315,7 @@ body.ph-on .top,body.ph-on .bnav,body.ph-on .rb-beta-tag,body.ph-on footer,body.
     dict: 'M7 10a5 5 0 1 1 9.2 2.7c-1 1.6-2.7 2.2-2.7 4.5A2.8 2.8 0 0 1 8.4 19M9.8 10.4a2.2 2.2 0 1 1 3.7 1.6c-.9.8-1.7 1.3-1.7 2.5', read: 'M4 5c3-1 6-1 8 1v13c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v13c2-2 5-2 8-1z',
     shadow: 'M12 4a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3', talk: 'M6 4h3l2 5-2 1.5a11 11 0 0 0 4.5 4.5L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 6 4z',
     retell: 'M12 9v4.5l3 2M12 5.5a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM10 2.5h4', write: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', report: 'M6 3h9l3 3v15H6zM9 13l2 2 4-4.5', camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 10.3a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z',
-    sound: 'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', star: 'M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z', stop: 'M7 7h10v10H7z',
+    film: 'M4 6h16v12H4zM10 9.5v5l4.5-2.5z', sound: 'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', star: 'M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z', stop: 'M7 7h10v10H7z',
   };
   const ic = (k) => `<svg class="ph-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[k]}"/></svg>`;
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -385,10 +392,11 @@ ${run ? '' : pickRow('min', [[15, mins(15)], [30, mins(30)], [60, mins(60)]], M.
 <div id="ph-dial">${dial(steps, { run })}</div>
 <ul class="ph-key">${['i', 'o', 'w', 'f'].filter((k) => sum[k]).map((k) => `<li data-kind="${k}"><i></i>${KINDS[k]()} <b>${sum[k]}</b></li>`).join('')}</ul>${why ? `<p class="c mut sm">${esc(why)}</p>` : ''}
 ${first && !run ? setup : ''}
-<div class="ph-story">${pic(e) || ic('read')}<div><small class="mut">${L('قصة النهارده', 'Today’s story', 'আজকের গল্প', 'आज की कहानी')}</small><b lang="en">${esc(e.title)}</b><small class="mut">${esc(kindName(e.type))} <bdi>${esc(e.level)}</bdi></small>${run ? '' : `<br><button type="button" class="ph-link" data-h="swap">${L('غيّر القصة', 'Change the story', 'গল্প বদলান', 'कहानी बदलिए')}</button>`}</div></div>
+<div class="ph-story">${pic(e) || ic('read')}<div><small class="mut">${L('قصة النهارده', 'Today’s story', 'আজকের গল্প', 'आज की कहानी')}</small><b lang="en">${esc(e.title)}</b><small class="mut">${esc(kindName(e.type))} <bdi>${esc(e.level)}</bdi></small>${run ? '' : `<br><button type="button" class="ph-link" data-h="swap">${L('غيّر القصة', 'Change the story', 'গল্প বদলান', 'कहानी बदलिए')}</button><br><button type="button" class="ph-link" data-h="world">${from ? L('ارجع لقصص المنصة', 'Back to the site’s stories', 'সাইটের গল্পে ফিরুন', 'साइट की कहानियों पर लौटिए') : L('حلقة من بودكاست العالم', 'An episode from World podcasts', 'বিশ্বের পডকাস্টের একটি পর্ব', 'दुनिया के पॉडकास्ट का एपिसोड')}</button>`}</div></div>
 <button type="button" class="ph-go" data-h="start"${!run && !M.cfg.lv ? ' data-need="1"' : ''}>${esc(startLabel)}</button>${run ? `<p class="c"><button type="button" class="ph-link" data-h="drop">${L('ابدأ من الأول بقصة تانية', 'Start again with another story', 'অন্য গল্প দিয়ে নতুন করে শুরু', 'दूसरी कहानी से नए सिरे से')}</button></p>` : ''}
-${today && !run ? noteHtml(today) : ''}
+${today && !run ? noteHtml(today) + extras() : ''}
 <h2>${L('هتعمل إيه', 'What you will do', 'কী কী করবেন', 'आप क्या-क्या करेंगे')}</h2><ol class="ph-steps">${steps.map(([k, m], i) => `<li data-kind="${KIND[k]}"${run && i < run.i ? ' class="done"' : ''}><span>${ic(k)}</span><div><b>${NAME[k]()}</b><small>${ABOUT[k]()}</small></div><em>${m} <small>${L('د', 'min', 'মি', 'मि')}</small></em></li>`).join('')}</ol>
+${today && !run ? '' : extras()}
 <section id="ph-say" data-kind="o"></section>
 ${n ? `<section id="ph-way"></section>` : ''}
 ${first ? '' : `<details><summary>${L('ظبّط الخطة', 'Change the plan', 'পরিকল্পনা বদলান', 'योजना बदलिए')}</summary>${setup.replace(/^<h2>.*?<\/h2>/, '')}</details>`}
@@ -404,7 +412,7 @@ ${first ? '' : `<details><summary>${L('ظبّط الخطة', 'Change the plan', 
 
   /* thirty clocks, the voice then and now, and two honest numbers */
   async function way(box) {
-    const ds = studied(), list = ds.map((d) => M.days[d]), total = list.reduce((n, x) => n + (x.speech || 0), 0), shown = Math.max(30, Math.ceil(ds.length / 10) * 10);
+    const ds = studied(), list = ds.map((d) => M.days[d]), total = list.reduce((n, x) => n + (x.speech || 0), 0) + M.ex.log.reduce((n, x) => n + (x.s || 0), 0), shown = Math.max(30, Math.ceil(ds.length / 10) * 10);
     box.innerHTML = `<h2>${L('رحلتك', 'Your way so far', 'আপনার পথচলা', 'आपका सफ़र')}</h2><p>${L(`خلصت ${ds.length} من 30 يوم، واتكلمت ${mmss(total / 1000)} بصوتك.`, `You have done ${ds.length} of 30 days and spoken for ${mmss(total / 1000)}.`, `৩০ দিনের মধ্যে ${ds.length} দিন হয়েছে, নিজের কণ্ঠে বলেছেন ${mmss(total / 1000)}।`, `30 में से ${ds.length} दिन पूरे हुए, और आपने ${mmss(total / 1000)} बोला।`)}</p>
 <div class="ph-days">${Array.from({ length: shown }, (_, i) => miniClock(list[i] ? Math.max(6, Math.min(60, Math.round((list[i].sec || 0) / 60))) : 0, i + 1)).join('')}</div>
 ${chart(list.map((x) => x.lat), L('سرعة ردك: ثواني قبل أول كلمة (الأقل أحسن)', 'How fast you answer: seconds before your first word (lower is better)', 'কত দ্রুত উত্তর দেন: প্রথম শব্দের আগের সেকেন্ড (কম মানে ভালো)', 'कितनी जल्दी जवाब देते हैं: पहले शब्द से पहले के सेकंड (कम बेहतर है)'), (v) => (v / 1000).toFixed(1))}
@@ -445,6 +453,100 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
     if (!(e instanceof Off)) console.error(e); const again = retry && !(e instanceof Off && ['mine', 'all'].includes(e.message));
     host.innerHTML = `<div class="ph-err" role="alert"><p>${esc(offText(e))}</p>${again ? `<button type="button" class="ph-b">${L('جرّب تاني', 'Try again', 'আবার চেষ্টা করুন', 'फिर कोशिश कीजिए')}</button>` : ''}</div>`;
     const b = host.querySelector('button'); if (b) b.onclick = () => { host.innerHTML = ''; retry(); };
+  }
+
+  /* ---------- after the plan: something real to watch or hear, then to tell ---------- */
+  /* Nas Daily: short films of its official channel, shown only in YouTube's own player. [id, title, seconds, goal] */
+  const CLIPS = [
+    ['KAWhZL1IgSw', 'How to Kill Time at Airports and Make Friends', 61, 'travel'],
+    ['AOjreE5AivA', 'Is this the shortest language?!', 68, 'daily'],
+    ['dQSUqaRnIBA', 'The Strongest Passport?!', 68, 'travel'],
+    ['PoFn41q-w5M', 'The Million Dollar Spin', 83, 'work'],
+    ['CLXjCJP4oPw', 'He is The Most Amazing Kid.', 68, 'daily'],
+    ['Khca8mYkTUk', 'Where Everything Is Flipped!', 69, 'travel'],
+    ['WtGrY8jjls0', "World's Most Visited City", 224, 'hotel'],
+    ['O6JseTWJCpY', 'How This Guy Cleaned a Lake!', 184, 'daily'],
+    ['SxeVB3gB0NA', 'The Exciting Journey of Trash!', 207, 'daily'],
+  ];
+  /* shows of «World podcasts» whose texts belong to their makers: heard there, told here */
+  const PODS = { A1: ['easy-english', 'spotlight'], A2: ['spotlight', 'easy-english', 'easy-stories'], B1: ['6-minute', 'easy-stories', 'culips'], B2: ['all-ears', 'luke', 'curious-minds'], C1: ['curious-minds', 'american-life'], C2: ['american-life', 'curious-minds'] };
+  const PODN = { 'easy-english': ['Learning Easy English', 'BBC Learning English'], spotlight: ['Spotlight English', 'Spotlight'], 'easy-stories': ['Easy Stories in English', 'Ariel Goodbody'], culips: ['Culips', 'Culips English Podcast'], '6-minute': ['6 Minute English', 'BBC Learning English'], 'all-ears': ['All Ears English', 'All Ears English'], luke: ['Luke’s English Podcast', 'Luke Thompson'], 'curious-minds': ['English Learning for Curious Minds', 'Leonardo English'], 'american-life': ['This American Life', 'This American Life'] };
+  M.ex = Object.assign({ seen: [], log: [] }, M.ex);
+  const WATCH = () => L('دقيقة واحكيها', 'Watch and tell', 'দেখুন, তারপর বলুন', 'देखिए और सुनाइए'), HEAR = () => L('اسمع حلقة واحكيها', 'Hear an episode and tell it', 'পর্ব শুনে বলুন', 'एपिसोड सुनकर सुनाइए');
+  let X = null;                                                                                               // what he is telling now: { k: 'video' | 'pod', id, t, by, R: [turns] }
+  const nextClip = () => CLIPS.map((c, i) => [c, M.ex.seen.lastIndexOf(c[0]) + 1, c[3] === M.cfg.goal ? 0 : 1, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3])[0][0];
+
+  const extras = () => {
+    const p = PODS[M.cfg.lv || 'B1'][0], row = (h, k, t, s) => `<li data-kind="o"><span>${ic(k)}</span><a href="${h}"><b>${t}</b><small>${s}</small></a></li>`;
+    return `<h2>${L('زيادة، لو عندك وقت', 'Extra, if you have time', 'সময় থাকলে আরও কিছু', 'समय हो तो कुछ और')}</h2><ol class="ph-steps ph-x2">${row('#hour/watch', 'film', WATCH(), L('فيديو قصير من <bdi>Nas Daily</bdi>، تحكيه بصوتك والمدرّس يصلّحلك', 'A short <bdi>Nas Daily</bdi> video: tell it in your own voice and get corrected', '<bdi>Nas Daily</bdi>-এর ছোট ভিডিও: নিজের কণ্ঠে বলুন, শিক্ষক ঠিক করে দেবেন', '<bdi>Nas Daily</bdi> का छोटा वीडियो: अपनी आवाज़ में सुनाइए, शिक्षक सुधारेंगे'))}${row('#hour/pod', 'listen', HEAR(), L(`من بودكاست العالم، على مستواك: <bdi>${esc(PODN[p][0])}</bdi>`, `From World podcasts, at your level: <bdi>${esc(PODN[p][0])}</bdi>`, `বিশ্বের পডকাস্ট থেকে, আপনার লেভেলে: <bdi>${esc(PODN[p][0])}</bdi>`, `दुनिया के पॉडकास्ट से, आपके स्तर पर: <bdi>${esc(PODN[p][0])}</bdi>`))}</ol>`;
+  };
+  function shell(title, html) {
+    fonts(); halt(); pop(null); document.body.classList.add('ph-on');
+    set(`<div class="ph" data-ph-page data-kind="o"><header class="ph-top"><div><button type="button" class="ph-x" data-h="exit" aria-label="${L('ارجع للخطة', 'Back to the plan', 'পরিকল্পনায় ফিরুন', 'योजना पर लौटिए')}">✕</button><b id="ph-h" tabindex="-1">${title}</b></div></header><section class="ph-body" id="ph-body">${html}</section></div>`);
+    scrollTo(0, 0); el('ph-h').focus({ preventScroll: true });
+  }
+
+  function watch(id) {
+    const c = CLIPS.find((x) => x[0] === id) || CLIPS.find((x) => x[0] === X?.id && X.k === 'video') || nextClip(); if (X?.id !== c[0]) X = { k: 'video', id: c[0], t: c[1], by: 'Nas Daily', R: [] };
+    shell(WATCH(), `<div class="ph-vid" id="ph-vid" data-id="${c[0]}"><button type="button" id="ph-vb" aria-label="${L('شغّل الفيديو', 'Play the video', 'ভিডিও চালান', 'वीडियो चलाइए')}"><img src="https://i.ytimg.com/vi/${c[0]}/hqdefault.jpg" alt="" decoding="async"><span class="ph-play">${PLAY}</span></button></div>
+<h2 class="en" lang="en" dir="ltr">${esc(c[1])}</h2><p class="mut"><a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><bdi>Nas Daily</bdi> ↗</a> <bdi>${mmss(c[2])}</bdi></p>
+<p>${L('اتفرج مرة من غير ما توقّف. لو سريع عليك، شغّله أبطأ. وبعدها احكيه.', 'Watch it once without stopping. If it is too fast, slow it down. Then tell it.', 'না থামিয়ে একবার দেখুন। খুব দ্রুত মনে হলে ধীরে চালান। তারপর বলুন।', 'बिना रोके एक बार देखिए। तेज़ लगे तो धीमा कीजिए। फिर सुनाइए।')}</p>
+<div class="ph-row"><button type="button" class="ph-b" id="ph-vs" aria-pressed="false" hidden>${L('أبطأ', 'Slower', 'ধীরে', 'धीरे')}</button><button type="button" class="ph-link" data-h="clip">${L('فيديو تاني', 'Another video', 'অন্য ভিডিও', 'दूसरा वीडियो')}</button></div><section id="ph-tell"></section>`);
+    const box = el('ph-vid'), slow = el('ph-vs'); let pl = null;
+    const bad = () => { box.innerHTML = `<p>${L('الفيديو مش بيشتغل هنا. اتفرج عليه على يوتيوب وارجع احكيه.', 'The video does not play here. Watch it on YouTube, then come back and tell it.', 'ভিডিওটি এখানে চলছে না। YouTube-এ দেখে ফিরে এসে বলুন।', 'वीडियो यहाँ नहीं चल रहा। YouTube पर देखकर लौटिए और सुनाइए।')} <a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener">YouTube ↗</a></p>`; box.className = 'ph-err'; slow.hidden = true; };
+    el('ph-vb').onclick = async () => {
+      const at = location.hash; try { await ytApi(); } catch { if (box.isConnected) bad(); return; } if (!box.isConnected || location.hash !== at) return; stopSpeech(); box.innerHTML = '<div id="ph-yt"></div>';
+      pl = YTP = new YT.Player('ph-yt', { videoId: c[0], host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, autoplay: 1, cc_load_policy: 0, hl: LANG }, events: { onReady: (e) => { try { e.target.playVideo(); } catch {} slow.hidden = false; }, onError: bad, onStateChange: (e) => { if (e.data === 0 && !X.R.length) { const s = el('ph-s'); if (s) { s.textContent = L('دورك. احكي شفت إيه.', 'Your turn. Tell what you saw.', 'আপনার পালা। কী দেখলেন বলুন।', 'आपकी बारी। बताइए क्या देखा।'); s.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } } } });
+    };
+    slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); try { pl.setPlaybackRate(on ? .75 : 1); } catch {} };
+    X.stop = () => { try { pl?.pauseVideo(); } catch {} }; tellBox(el('ph-tell'));
+  }
+
+  function hear() {
+    if (X?.k === 'pod' && X.t) { shell(HEAR(), `<h2 class="en" lang="en" dir="ltr">${esc(X.t)}</h2><p class="mut"><bdi>${esc(X.by)}</bdi></p><section id="ph-tell"></section>`); X.stop = null; tellBox(el('ph-tell')); return; }
+    shell(HEAR(), `<p>${L('اختار برنامج، واسمع حلقة. ولما تخلص، دوس «احكيها للمدرّس» تحت في صفحة الحلقة.', 'Choose a show and hear an episode. When you finish, tap “Tell the teacher” further down on the episode’s page.', 'একটি অনুষ্ঠান বেছে একটি পর্ব শুনুন। শেষ হলে পর্বের পাতায় নিচে “শিক্ষককে বলুন” চাপুন।', 'एक शो चुनकर एपिसोड सुनिए। ख़त्म होने पर एपिसोड के पन्ने पर नीचे “शिक्षक को सुनाइए” दबाइए।')}</p>
+<ol class="ph-steps ph-x2">${PODS[M.cfg.lv || 'B1'].map((k) => `<li data-kind="i"><span>${ic('listen')}</span><a href="#world/${k}"><b class="en" lang="en">${esc(PODN[k][0])}</b><small><bdi>${esc(PODN[k][1])}</bdi></small></a></li>`).join('')}</ol>`);
+  }
+
+  /* he tells it, the red pen corrects, and the teacher asks twice about what he said */
+  function tellBox(h) {
+    if (!h) return; const me = X, R = me.R, n = R.length, last = R[n - 1], over = n >= 3 && last.j, ask = n && last.j ? last.j.ask || ['What surprised you most?', 'Would you do the same? Why?'][n - 1] || '' : '', C = 2 * Math.PI * 68, sec = n ? 30 : 45;
+    const starts = me.k === 'video' ? ['This video is about…', 'First… Then…', 'What surprised me was…'] : ['This episode is about…', 'They talked about…', 'I learned that…'];
+    h.innerHTML = `${n ? `<div class="ph-chat" role="log" aria-live="polite">${R.map((x) => `${x.q ? `<div class="m" lang="en">${esc(x.q)}</div>` : ''}<div class="m me" lang="en">${esc(x.t)}</div>${(x.j?.fixes || []).map((f) => `<div class="fx"><span class="en" lang="en"><del>${esc(f.said)}</del>${esc(f.better)}</span><small>${esc(f.why)}</small></div>`).join('')}`).join('')}</div>` : ''}
+${last?.j ? `<div class="ph-note"><p class="ph-hand">${esc(last.j.good)}</p><p><b>${L('كلامك بعد التصليح', 'Your words, corrected', 'সংশোধনের পর আপনার কথা', 'सुधार के बाद आपकी बात')}</b></p><div class="ph-row"><p class="en" dir="ltr" lang="en" style="flex:1">${esc(last.j.better)}</p>${hear2(last.j.better)}</div></div>` : ''}<div id="ph-o"></div>
+${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حاجة حقيقية، وتصحيحاتك هترجعلك في التسخين.`, `You spoke for ${mmss(R.reduce((a, x) => a + x.s, 0))} about something real. Your corrections come back in the warm-up.`, `বাস্তব একটি বিষয় নিয়ে ${mmss(R.reduce((a, x) => a + x.s, 0))} বলেছেন। সংশোধনগুলো প্রস্তুতিতে ফিরে আসবে।`, `आपने एक असली चीज़ पर ${mmss(R.reduce((a, x) => a + x.s, 0))} बोला। सुधार तैयारी में लौटेंगे।`)}</p><div class="ph-row"><a class="ph-b pri" href="#hour">${L('ارجع للخطة', 'Back to the plan', 'পরিকল্পনায় ফিরুন', 'योजना पर लौटिए')}</a></div>`
+      : `${ask ? `<div class="ph-row"><p class="ph-line1" lang="en" style="flex:1">${esc(ask)}</p>${hear2(ask)}</div>` : n ? '' : `<h2>${L(`احكي في ${sec} ثانية`, `Tell it in ${sec} seconds`, `${sec} সেকেন্ডে বলুন`, `${sec} सेकंड में सुनाइए`)}</h2><p class="mut">${L('لو وقفت، ابدأ بواحدة من دول:', 'If you get stuck, start with one of these:', 'আটকে গেলে এগুলোর একটি দিয়ে শুরু করুন:', 'अटकें तो इनमें से एक से शुरू कीजिए:')}</p><div class="ph-chips">${starts.map((x) => `<span>${x}</span>`).join('')}</div>`}
+<div class="ph-mid"><div class="ph-ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="68" fill="none" stroke="var(--track)" stroke-width="9"/><circle id="ph-c" cx="75" cy="75" r="68" fill="none" stroke="var(--o)" stroke-width="9" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg>${micHtml('ph-m')}</div></div><p class="ph-st c" id="ph-s" role="status">${n ? L('ردّ بصوتك', 'Answer with your voice', 'নিজের কণ্ঠে উত্তর দিন', 'अपनी आवाज़ में जवाब दीजिए') : L('دوس وابدأ على طول', 'Tap and start right away', 'চেপেই শুরু করুন', 'दबाते ही शुरू कीजिए')}</p>
+<form class="ph-row" id="ph-f"><input class="ph-in" style="min-height:50px;flex:1;min-width:0" dir="ltr" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="900" aria-label="${L('أو اكتب بالإنجليزي', 'Or type in English', 'অথবা ইংরেজিতে লিখুন', 'या अंग्रेज़ी में लिखिए')}" placeholder="${L('أو اكتب بالإنجليزي', 'Or type in English', 'অথবা ইংরেজিতে লিখুন', 'या अंग्रेज़ी में लिखिए')}"><button class="ph-b">${L('ابعت', 'Send', 'পাঠান', 'भेजिए')}</button></form>`}`;
+    const live = () => X === me && h.isConnected; if (over) return; const m = el('ph-m'), s = el('ph-s'), c = el('ph-c');
+    if (n && !last.j) { correct(); return; }
+    m.onclick = async () => {
+      if (REC) return REC.stop('user'); me.stop?.();
+      const r = await capture(m, { extra: 1, auto: false, silence: 0, max: sec, status: s, onTick: (t) => { s.textContent = String(Math.max(0, Math.ceil(sec - t / 1000))); c.style.strokeDashoffset = C * Math.min(1, t / 1000 / sec); }, onState: (x) => { if (x === 'busy') s.textContent = L('بكتب اللي قلته…', 'Writing down your words…', 'আপনার কথা লেখা হচ্ছে…', 'आपकी बात लिखी जा रही है…'); } });
+      if (!live() || !r) return; c.style.strokeDashoffset = 0; if (r.err || !r.text) return; push(r.text, r.talk);
+    };
+    el('ph-f').onsubmit = (e) => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); if (v.split(/\s+/).length < 3) { s.textContent = L('اكتب جملة كاملة.', 'Write a full sentence.', 'পুরো একটি বাক্য লিখুন।', 'पूरा वाक्य लिखिए।'); return; } halt(); push(v, 0); };
+    function push(t, ms) {
+      if (t.split(/\s+/).length < 3) { s.textContent = L('قول جملة كاملة على الأقل.', 'Say at least one full sentence.', 'অন্তত পুরো একটি বাক্য বলুন।', 'कम से कम एक पूरा वाक्य बोलिए।'); return; }
+      R.push({ q: ask, t, s: ms / 1000 }); if (R.length === 1 && me.k === 'video' && !M.ex.seen.includes(me.id)) M.ex.seen.push(me.id);
+      if (R.length === 1) M.ex.log.push({ d: day(), k: me.k, id: me.id, t: me.t.slice(0, 80), s: 0 }); const g = M.ex.log[M.ex.log.length - 1]; if (g) g.s += Math.round(ms); if (M.ex.log.length > 200) M.ex.log.shift(); save(); tellBox(h);
+    }
+    async function correct() {
+      const o = el('ph-o'); m.disabled = true; wait(o); o.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      try { const j = await teacher('tell', { kind: me.k, title: me.t, turns: R.map((x) => ({ q: x.q, said: x.t })), end: n >= 3 }); if (!live()) return; last.j = j; j.fixes.forEach((f) => keep('fix', f.said, f.better, { why: f.why })); save(); tellBox(h); if (n < 3) { el('ph-m')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (j.ask) say(j.ask); } }
+      catch (e) { if (!live()) return; m.disabled = false; oops(o, e, correct); s.textContent = ''; m.onclick = null; m.closest('.ph-mid').hidden = true; el('ph-f').hidden = true; }
+    }
+  }
+
+  /* on an episode's page of «World podcasts»: the way to the teacher */
+  function worldDoor() {
+    if (!/^#world\/[\w-]+\/./.test(location.hash)) return; const at = location.hash; let n = 0;
+    const t = setInterval(() => {
+      if (location.hash !== at || ++n > 60) return clearInterval(t); const host = document.getElementById('wd-speak'), ep = window.rbWorld?.E; if (!host || !ep) return; clearInterval(t); if (host.querySelector('[data-tellit]')) return;
+      const h2 = host.querySelector('h2'); if (!h2) return;
+      h2.insertAdjacentHTML('afterend', `<p><a class="btn pri" data-tellit href="#hour/pod">${L('احكيها للمدرّس ويصلّحلك', 'Tell the teacher and get corrected', 'শিক্ষককে বলুন, ভুল ঠিক করে দেবেন', 'शिक्षक को सुनाइए, वे सुधारेंगे')}</a></p>`);
+      host.querySelector('[data-tellit]').onclick = () => { try { window.rbWorld.quiet(); } catch {} X = { k: 'pod', id: String(ep.id || ''), t: String(ep.t || '').slice(0, 160), by: ep.sh?.by || ep.sh?.n || '', R: [] }; };
+    }, 200);
   }
 
   /* ---------- the session ---------- */
@@ -501,7 +603,8 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
     const s = E.units.map((u, i) => [i, (R.miss.includes(i) ? 100 : 0) + (T.some((w) => plain(' ' + u.text + ' ').includes(w)) ? 14 : 0) + (u.n >= 5 && u.n <= 13 ? 12 : u.n <= 17 && u.n >= 4 ? 5 : -60) + (strH(E.id + i + R.d) % 7)]);
     return s.sort((a, b) => b[1] - a[1]).slice(0, n).map((x) => x[0]).sort((a, b) => a - b);
   }
-  const meaning = (x) => (LANG === 'en' ? x[2] || '' : tr(x[1]));
+  const meaning = (x) => (LANG === 'en' ? x[2] || '' : x[3]?.[LANG] || tr(x[1]));
+  const credit = () => (E.credit ? `<p class="mut sm">${L('الصوت والنص من', 'Sound and text from', 'কণ্ঠ ও লেখা:', 'आवाज़ और पाठ:')} <a href="${esc(E.credit)}" target="_blank" rel="noopener"><bdi>VOA Learning English</bdi> ↗</a></p>` : '');
 
   /* the little window of a tapped word */
   function pop(html, x, y) { document.querySelector('.ph-pop')?.remove(); if (!html) return null; const d = document.createElement('div'); d.className = 'ph-pop'; d.innerHTML = html; (document.querySelector('.ph') || document.body).appendChild(d); const w = d.offsetWidth, h = d.offsetHeight; d.style.left = Math.max(12, Math.min(x - w / 2, innerWidth - w - 12)) + 'px'; d.style.top = (y + 18 + h < innerHeight - 90 ? y + 18 : Math.max(12, y - h - 18)) + 'px'; return d; }
@@ -593,7 +696,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
     listen(box, R, live) {
       if (R.tell) return tell();
       let pos = R.pos || 0, on = false; const U = E.units, long = Math.max(...U.map((u) => u.b - u.a));
-      box.innerHTML = `${pic(E, 'ph-art')}<h2 class="en" lang="en" dir="ltr">${esc(E.title)}</h2>
+      box.innerHTML = `${pic(E, 'ph-art')}<h2 class="en" lang="en" dir="ltr">${esc(E.title)}</h2>${credit()}
 <div class="ph-bars" role="group" aria-label="${L('جمل القصة', 'Sentences of the story', 'গল্পের বাক্যগুলো', 'कहानी के वाक्य')}">${U.map((u, i) => `<button type="button" data-u="${i}" style="--g:${Math.max(1, u.n)};--h:${Math.round(34 + 66 * (u.b - u.a) / long)}%" aria-label="${L('جملة', 'Sentence', 'বাক্য', 'वाक्य')} ${i + 1}"></button>`).join('')}</div>
 <div class="ph-mid"><button type="button" class="ph-b" data-back>${L('رجّع جملة', 'Back one', 'এক বাক্য পেছনে', 'एक वाक्य पीछे')}</button><button type="button" class="ph-play" id="ph-pl" aria-label="${L('شغّل', 'Play', 'চালান', 'चलाइए')}">${PLAY}</button><button type="button" class="ph-b" data-slow aria-pressed="${!!R.slow}">${L('أبطأ', 'Slower', 'ধীরে', 'धीरे')}</button></div>
 <button type="button" class="ph-miss" id="ph-ms" disabled>${L('فاتتني الجملة دي', 'I missed that sentence', 'এই বাক্যটি ধরতে পারিনি', 'यह वाक्य छूट गया')}</button><p class="ph-st c" id="ph-s" role="status">${L('اسمع من غير نص. أول ما تفوتك جملة دوس الزرار الأحمر.', 'Listen without the text. When you miss a sentence, tap the red button.', 'লেখা ছাড়া শুনুন। কোনো বাক্য ফসকে গেলে লাল বোতামে চাপুন।', 'बिना पाठ के सुनिए। कोई वाक्य छूटे तो लाल बटन दबाइए।')}</p>`;
@@ -658,7 +761,7 @@ ${own ? `<div class="ph-pick" role="group" aria-label="${L('لغة الكلام'
     read(box, R, live) {
       if (R.q) return quiz();
       box.innerHTML = `${M.run.plan[1][0] === 'read' ? pic(E, 'ph-art') : ''}<h2 class="en" lang="en" dir="ltr">${esc(E.title)}</h2>${tr(E.titleAr) ? `<p class="mut">${esc(tr(E.titleAr))}</p>` : ''}<div class="ph-row"><button type="button" class="ph-b" id="ph-pl">▶ ${L('اقرا مع الصوت', 'Read with the voice', 'কণ্ঠের সঙ্গে পড়ুন', 'आवाज़ के साथ पढ़िए')}</button></div><p class="mut">${L('دوس على أي كلمة لمعناها. اللي تحتها خط أحمر جمل فاتتك وإنت بتسمع.', 'Tap any word for its meaning. A red line marks the sentences you missed while listening.', 'যেকোনো শব্দে চাপ দিলে অর্থ দেখাবে। শোনার সময় যেগুলো ফসকে গেছে, তার নিচে লাল দাগ।', 'किसी भी शब्द को दबाकर अर्थ देखिए। सुनते समय छूटे वाक्यों के नीचे लाल रेखा है।')}</p>
-<div class="ph-tx" lang="en">${E.rows.map((r, i) => `<p>${r.who ? `<span class="who">${esc(r.who)}</span>` : ''}${E.units.map((u, k) => (u.r === i ? `<span class="ph-u${M.run.miss.includes(k) ? ' miss' : ''}" data-u="${k}">${wordsHtml(E, k)}</span>` : '')).filter(Boolean).join(' ')}</p>`).join('')}</div><div id="ph-exp"></div>`;
+<div class="ph-tx" lang="en">${E.rows.map((r, i) => `<p>${r.who ? `<span class="who">${esc(r.who)}</span>` : ''}${E.units.map((u, k) => (u.r === i ? `<span class="ph-u${M.run.miss.includes(k) ? ' miss' : ''}" data-u="${k}">${wordsHtml(E, k)}</span>` : '')).filter(Boolean).join(' ')}</p>`).join('')}</div>${credit()}<div id="ph-exp"></div>`;
       epHydrate(box); mineMarks(); const b = el('ph-pl'), tx = box.querySelector('.ph-tx'); let on = false;
       b.onclick = async () => { if (on) { on = false; stopSpeech(); return; } on = true; b.textContent = '⏸ ' + L('وقّف', 'Pause', 'থামান', 'रोकिए'); const from = Number(tx.dataset.at || 0); let lastU = -1; const ok = await play(E, from, E.units.length - 1, { onUnit: (u) => { tx.dataset.at = u; if (u !== lastU) { lastU = u; const n = tx.querySelector(`[data-u="${u}"]`), y = n?.getBoundingClientRect(); if (y && (y.top < 110 || y.bottom > innerHeight - 130)) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, onTime: (u, ms) => lightUp(tx, E, u, ms) }); if (!live()) return; on = false; tx.querySelectorAll('.on').forEach((n) => n.classList.remove('on')); if (ok) tx.dataset.at = 0; b.textContent = '▶ ' + L('اقرا مع الصوت', 'Read with the voice', 'কণ্ঠের সঙ্গে পড়ুন', 'आवाज़ के साथ पढ़िए'); };
       foot(L('خلصت القراءة', 'I have finished reading', 'পড়া শেষ', 'पढ़ लिया'), () => { halt(); R.q = 1; save(); draw(); });
@@ -818,17 +921,18 @@ ${own ? `<div class="ph-pick" role="group" aria-label="${L('لغة الكلام'
       box.innerHTML = `<p class="ph-line1" lang="en">${esc(TASK[0])}</p>${LANG === 'en' ? '' : `<p>${esc(TASK[1])}</p>`}<p class="mut">${L(`حوالي ${sents(n)}`, `About ${n} sentences`, `প্রায় ${n}টি বাক্য`, `लगभग ${n} वाक्य`)}${T.length ? L('، واستخدم:', ', and use:', ', আর ব্যবহার করুন:', ', और इस्तेमाल कीजिए:') : ''}</p>${T.length ? `<div class="ph-chips" id="ph-w">${T.map((w) => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
 <div class="ph-pick" role="group" aria-label="${L('طريقة الكتابة', 'How to write', 'লেখার উপায়', 'लिखने का तरीका')}"><button type="button" data-md="type" aria-pressed="${!paper}">${L('هكتب هنا', 'Type here', 'এখানে লিখব', 'यहाँ लिखूँगा')}</button><button type="button" data-md="paper" aria-pressed="${paper}">${ic('camera')} ${L('على ورقة وأصوّرها', 'On paper, with a photo', 'কাগজে লিখে ছবি তুলব', 'काग़ज़ पर लिखकर फ़ोटो')}</button></div>
 ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح، سطر وسيب سطر، وصوّر الورقة من فوق في نور كويس.', 'Write clearly on every other line, then take the photo from above in good light.', 'স্পষ্ট করে এক লাইন বাদ দিয়ে লিখুন, তারপর ভালো আলোয় ওপর থেকে ছবি তুলুন।', 'साफ़ लिखिए, एक लाइन छोड़कर, फिर अच्छी रोशनी में ऊपर से फ़ोटो लीजिए।')}</p>` : ''}</div><div class="ph-row"><label class="ph-b pri" style="position:relative;overflow:hidden">${ic('camera')} ${R.txt == null ? L('صوّر الورقة أو اختار صورة', 'Take or choose a photo', 'ছবি তুলুন বা বেছে নিন', 'फ़ोटो लीजिए या चुनिए') : L('صورة تانية', 'Another photo', 'অন্য ছবি', 'दूसरी फ़ोटो')}<input type="file" accept="image/*" id="ph-file" style="position:absolute;inset:0;opacity:0;font-size:60px;cursor:pointer" aria-label="${L('صورة الورقة', 'Photo of the page', 'পাতার ছবি', 'पन्ने की फ़ोटो')}"></label></div><p class="ph-st" id="ph-s" role="status"></p><div id="ph-o"></div>` : ''}
-<div id="ph-ed"${paper && R.txt == null ? ' hidden' : ''}>${paper ? `<p><b>${L('ده اللي قريته من ورقتك. صلّح أي كلمة أنا قريتها غلط، وسيب غلطاتك إنت زي ما هي.', 'This is what I read on your page. Fix any word I misread, and leave your own mistakes as they are.', 'আপনার পাতায় আমি এটাই পড়েছি। আমি কোনো শব্দ ভুল পড়লে ঠিক করুন, নিজের ভুলগুলো যেমন আছে রাখুন।', 'आपके पन्ने पर मैंने यह पढ़ा। जो शब्द मैंने ग़लत पढ़ा उसे ठीक कीजिए, अपनी ग़लतियाँ वैसी ही रहने दीजिए।')}</b></p>` : ''}<textarea class="ph-in en" id="ph-t" rows="7" dir="ltr" lang="en" maxlength="2800" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="${L('اكتب هنا', 'Write here', 'এখানে লিখুন', 'यहाँ लिखिए')}" placeholder="${paper ? '' : 'Dear …'}">${esc((paper ? R.txt : R.typed) || '')}</textarea><p class="mut" id="ph-n"></p></div><div id="ph-r"></div>`;
+<div id="ph-ed"${paper && R.txt == null ? ' hidden' : ''}>${paper ? `<p><b>${L('ده اللي قريته من ورقتك. صلّح أي كلمة أنا قريتها غلط، وسيب غلطاتك إنت زي ما هي.', 'This is what I read on your page. Fix any word I misread, and leave your own mistakes as they are.', 'আপনার পাতায় আমি এটাই পড়েছি। আমি কোনো শব্দ ভুল পড়লে ঠিক করুন, নিজের ভুলগুলো যেমন আছে রাখুন।', 'आपके पन्ने पर मैंने यह पढ़ा। जो शब्द मैंने ग़लत पढ़ा उसे ठीक कीजिए, अपनी ग़लतियाँ वैसी ही रहने दीजिए।')}</b></p>${(R.dbt || []).length ? `<p>${L('كتبتها إزاي بالظبط؟ دوس على اللي في ورقتك:', 'How did you spell it? Tap what is on your page:', 'ঠিক কীভাবে লিখেছেন? পাতায় যা আছে তাতে চাপুন:', 'आपने ठीक कैसे लिखा? पन्ने पर जो है उसे दबाइए:')}</p>${R.dbt.map((x, i) => `<div class="ph-row" style="direction:ltr;margin:6px 0">${['a', 'b'].map((k) => `<button type="button" class="ph-tag en" lang="en" data-db="${i}" data-k="${k}" aria-pressed="${x.on === k}">${esc(x[k])}</button>`).join('')}</div>`).join('')}` : ''}` : ''}<textarea class="ph-in en" id="ph-t" rows="7" dir="ltr" lang="en" maxlength="2800" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="${L('اكتب هنا', 'Write here', 'এখানে লিখুন', 'यहाँ लिखिए')}" placeholder="${paper ? '' : 'Dear …'}">${esc((paper ? R.txt : R.typed) || '')}</textarea><p class="mut" id="ph-n"></p></div><div id="ph-r"></div>`;
       const t = el('ph-t'), cnt = () => { const v = t.value.trim(), k = (v.replace(/([^.!?])\s*\n\s*/g, '$1 ').match(/[^.!?\n]+[.!?]*/g) || []).filter((x) => /[a-z]/i.test(x)).length, w = v ? v.split(/\s+/).length : 0; el('ph-n').textContent = v ? L(`${sents(k)}، ${w} كلمة`, `${sents(k)}, ${w} words`, `${k}টি বাক্য, ${w}টি শব্দ`, `${k} वाक्य, ${w} शब्द`) : ''; const mine = ' ' + plain(v) + ' ', W = el('ph-w'); if (W) [...W.children].forEach((x) => x.classList.toggle('ok', used(x.textContent, mine))); el('ph-next') && (el('ph-next').disabled = w < 5); };
       t.oninput = () => { if (paper) R.txt = t.value; else R.typed = t.value; cnt(); clearTimeout(t._s); t._s = setTimeout(save, 400); };
       box.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { if ((R.mode || 'type') !== b.dataset.md) { R.mode = b.dataset.md; save(); draw(); } }; });
       foot(L('صلّح بالقلم الأحمر', 'Correct with the red pen', 'লাল কলমে ঠিক করুন', 'लाल कलम से सुधारिए'), fix, { off: true }); cnt();
+      box.querySelectorAll('[data-db]').forEach((b) => { b.onclick = () => { const x = R.dbt[+b.dataset.db], k = b.dataset.k; if (x.on === k) return; const old = x[x.on], re = new RegExp('(^|[^A-Za-z])' + old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])'); t.value = R.txt = t.value.replace(re, (_, p) => p + x[k]); x.on = k; save(); box.querySelectorAll(`[data-db="${b.dataset.db}"]`).forEach((z) => z.setAttribute('aria-pressed', String(z.dataset.k === k))); cnt(); }; });
       const f = el('ph-file'); if (f) f.onchange = async () => { const file = f.files?.[0]; f.value = ''; if (file) read1(file); };
       async function read1(file) {
         const s = el('ph-s'), o = el('ph-o'); o.innerHTML = ''; s.textContent = L('بجهّز الصورة…', 'Preparing the photo…', 'ছবি তৈরি হচ্ছে…', 'फ़ोटो तैयार हो रही है…'); let img; try { img = await shrink(file); } catch { s.textContent = L('الصورة دي مش بتتفتح. جرّب صورة JPG أو صوّر تاني.', 'This photo does not open. Try a JPG or take it again.', 'ছবিটি খুলছে না। JPG দিন বা আবার তুলুন।', 'यह फ़ोटो नहीं खुल रही। JPG दीजिए या फिर से लीजिए।'); return; }
         if (!live()) return; o.innerHTML = `<img class="ph-photo" src="${img}" alt="${L('ورقتك', 'Your page', 'আপনার পাতা', 'आपका पन्ना')}">`; s.textContent = L('بقرا خطك…', 'Reading your handwriting…', 'আপনার হাতের লেখা পড়া হচ্ছে…', 'आपकी लिखावट पढ़ी जा रही है…');
         try { const j = await teacher('paper', {}, null, { image: img }); if (!live()) return; if (!j.lines.length) { s.textContent = L('ما لقيتش كتابة في الصورة. قرّب أكتر ونوّر الورقة.', 'I found no handwriting in the photo. Move closer and use more light.', 'ছবিতে হাতের লেখা পাওয়া যায়নি। আরও কাছে গিয়ে আলোতে তুলুন।', 'फ़ोटो में लिखावट नहीं मिली। पास जाकर ज़्यादा रोशनी में लीजिए।'); return; }
-          R.txt = j.lines.join('\n'); R.read = R.txt; R.photo = 1; R.uns = j.unsure; save(); draw(); const o2 = el('ph-o'); if (o2) o2.innerHTML = `<img class="ph-photo" src="${img}" alt="${L('ورقتك', 'Your page', 'আপনার পাতা', 'आपका पन्ना')}">${j.unsure.length ? `<p>${L('مش متأكد من:', 'I am not sure about:', 'নিশ্চিত নই:', 'पक्का नहीं:')} <bdi class="en">${esc(j.unsure.join(', '))}</bdi></p>` : ''}`; }
+          R.txt = j.lines.join('\n'); R.read = R.txt; R.photo = 1; R.dbt = (j.doubt || []).map((x) => ({ a: x.read, b: x.or, on: 'a' })); R.uns = j.unsure.filter((w) => !R.dbt.some((x) => plain(x.a) === plain(w) || plain(x.b) === plain(w))); save(); draw(); const o2 = el('ph-o'); if (o2) o2.innerHTML = `<img class="ph-photo" src="${img}" alt="${L('ورقتك', 'Your page', 'আপনার পাতা', 'आपका पन्ना')}">${R.uns.length ? `<p>${L('مش متأكد من:', 'I am not sure about:', 'নিশ্চিত নই:', 'पक्का नहीं:')} <bdi class="en">${esc(R.uns.join(', '))}</bdi></p>` : ''}`; }
         catch (e) { if (live()) { s.textContent = ''; el('ph-o').insertAdjacentHTML('beforeend', '<div data-e></div>'); oops(el('ph-o').querySelector('[data-e]'), e, () => read1(file)); el('ph-ed').hidden = false; } }
       }
       async function fix() {
@@ -898,7 +1002,7 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
   function commit(s) {
     const R = M.run, e = build(R.id); if (!e) return; if (R.base === undefined) {
       R.base = M.days[R.d] || null; if (!M.used.includes(R.id)) M.used.push(R.id); if (M.used.length > 300) M.used.splice(0, 100);
-      for (const w of R.words.slice(0, 8)) { const u = e.units.find((x) => plain(' ' + x.text + ' ').includes(plain(w))); keep('word', tr((e.words.find((x) => plain(x[0]) === plain(w)) || [])[1]) || '', w, { cx: u ? u.text : '' }); }
+      for (const w of R.words.slice(0, 8)) { const u = e.units.find((x) => plain(' ' + x.text + ' ').includes(plain(w))); const x = e.words.find((q) => plain(q[0]) === plain(w)), m = x ? meaning(x) : ''; keep('word', plain(m).split(' ').includes(plain(w)) ? '' : m, w, { cx: u ? u.text : '' }); }
       for (const f of R.fixes.slice(-5)) { const whole = f.w && f.cx && f.cx.split(' ').length <= 16 ? f.cx : f.better; keep('fix', f.said, whole, { why: f.why }); }
       for (const x of (R.s.dict?.r || []).filter((x) => x.sc < 80).slice(0, 2)) keep('line', '', e.units[x.u].text, { ep: R.id, u: x.u });
       for (const x of (R.s.shadow?.r || []).filter((x) => x && x.best < 70).slice(0, 2)) keep('line', '', e.units[x.u].text, { ep: R.id, u: x.u });
@@ -908,12 +1012,14 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
   }
   // a day that was left in the middle still counts for what was done
   function settle() { const R = M.run; if (R && Object.values(R.t).reduce((a, b) => a + b, 0) >= 120) { try { commit(stats()); } catch (e) { console.error(e); } } M.run = null; save(); }
-  function finish() { halt(); commit(stats()); M.run = null; skip = 0; save(); location.hash = 'hour'; scrollTo(0, 0); }
+  function finish() { halt(); commit(stats()); M.run = null; skip = 0; from = ''; save(); location.hash = 'hour'; scrollTo(0, 0); }
 
   /* ---------- buttons, pages and the door on the home page ---------- */
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-h]'); if (!b || !onHour()) return; const h = b.dataset.h;
-    if (h === 'set') { const k = b.dataset.k, v = k === 'min' ? +b.dataset.v : b.dataset.v; if (M.cfg[k] === v && !(k === 'lv')) return; M.cfg[k] = v; if (k === 'lv' || k === 'goal') skip = 0; save(); const y = scrollY, open = [...document.querySelectorAll('.ph details')].map((d) => d.open), key = `[data-h=set][data-k="${k}"][data-v="${b.dataset.v}"]`; drawHome(); document.querySelectorAll('.ph details').forEach((d, i) => { d.open = !!open[i]; }); scrollTo(0, y); document.querySelector(key)?.focus({ preventScroll: true }); }
+    if (h === 'world') { from = from ? '' : 'world'; skip = 0; const y = scrollY; drawHome(); scrollTo(0, y); document.querySelector('[data-h=world]')?.focus({ preventScroll: true }); }
+    else if (h === 'clip') { halt(); X = null; const i = CLIPS.findIndex((c) => c[0] === (location.hash.split('/')[2] || el('ph-vid')?.dataset.id)); location.hash = 'hour/watch/' + CLIPS[(i + 1) % CLIPS.length][0]; }
+    else if (h === 'set') { const k = b.dataset.k, v = k === 'min' ? +b.dataset.v : b.dataset.v; if (M.cfg[k] === v && !(k === 'lv')) return; M.cfg[k] = v; if (k === 'lv' || k === 'goal') skip = 0; save(); const y = scrollY, open = [...document.querySelectorAll('.ph details')].map((d) => d.open), key = `[data-h=set][data-k="${k}"][data-v="${b.dataset.v}"]`; drawHome(); document.querySelectorAll('.ph details').forEach((d, i) => { d.open = !!open[i]; }); scrollTo(0, y); document.querySelector(key)?.focus({ preventScroll: true }); }
     else if (h === 'swap') { skip++; const y = scrollY; drawHome(); scrollTo(0, y); document.querySelector('[data-h=swap]')?.focus({ preventScroll: true }); }
     else if (h === 'start') { if (M.run) location.hash = 'hour/go'; else if (!M.cfg.lv) { el('ph-lvq')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); document.querySelector('[data-k=lv]')?.focus({ preventScroll: true }); } else start(); }
     else if (h === 'drop') { settle(); skip++; drawHome(); scrollTo(0, 0); }
@@ -921,11 +1027,12 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
     else if (h === 'skip') next();
     else if (h === 'forget') voices.clear().then(() => { M.print = null; save(); const w = el('ph-way'); if (w) way(w); });
   });
-  addEventListener('hashchange', () => { pop(null); if (!/^#hour\/go/.test(location.hash)) document.body.classList.remove('ph-on'); });
+  addEventListener('hashchange', () => { pop(null); if (!/^#hour\/(go|watch|pod)/.test(location.hash)) document.body.classList.remove('ph-on'); });
   addEventListener('pagehide', () => { if (M.run) save(); }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && M.run) save(); });
-  V.hour = async (sub) => { try { await (sub === 'go' ? session() : home()); } catch (e) { console.error(e); if (onHour()) set(`<div class="ph" data-ph-page><div class="ph-err" role="alert"><p>${L('الخطة ما فتحتش. اتأكد من النت وجرّب تاني.', 'The plan did not open. Check your connection and try again.', 'পরিকল্পনা খোলেনি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'योजना नहीं खुली। इंटरनेट देखकर फिर कोशिश कीजिए।')}</p><button type="button" class="ph-b" onclick="V.hour()">${L('جرّب تاني', 'Try again', 'আবার চেষ্টা করুন', 'फिर कोशिश कीजिए')}</button></div></div>`); } };
+  V.hour = async (sub, id) => { try { await (sub === 'go' ? session() : sub === 'watch' ? watch(id) : sub === 'pod' ? hear() : home()); } catch (e) { console.error(e); if (onHour()) set(`<div class="ph" data-ph-page><div class="ph-err" role="alert"><p>${L('الخطة ما فتحتش. اتأكد من النت وجرّب تاني.', 'The plan did not open. Check your connection and try again.', 'পরিকল্পনা খোলেনি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'योजना नहीं खुली। इंटरनेट देखकर फिर कोशिश कीजिए।')}</p><button type="button" class="ph-b" onclick="V.hour()">${L('جرّب تاني', 'Try again', 'আবার চেষ্টা করুন', 'फिर कोशिश कीजिए')}</button></div></div>`); } };
   const door = () => { const at = document.querySelector('#main .rb-listen-now'); if (!at || document.querySelector('.ph-home')) return; const r = M.run && M.run.d === day() ? M.run : null; at.insertAdjacentHTML('beforebegin', `<a class="ph-home ph" href="#hour">${dial(r ? r.plan : split(), { small: 1, hand: '#fffaf2', run: r })}<span><strong>${TITLE()}</strong><small>${r ? L('كمّل خطة النهارده من مكانك', 'Continue today’s plan', 'আজকের পরিকল্পনা চালিয়ে যান', 'आज की योजना जारी रखिए') : L('خطة يومك جاهزة: اسمع، واقرا، واتكلم، واكتب مع مدرّس ذكي', 'Your plan for today: listen, read, speak and write with an AI teacher', 'আজকের পরিকল্পনা তৈরি: এআই শিক্ষকের সঙ্গে শুনুন, পড়ুন, বলুন, লিখুন', 'आज की योजना तैयार है: एआई शिक्षक के साथ सुनिए, पढ़िए, बोलिए, लिखिए')}</small></span></a>`); };
   const homeWas = V.home; V.home = (...a) => { const r = homeWas(...a); door(); return r; };
-  window.rbHour = { M, save, build, split, pool, ready, teacher, stats, shrink, redPen, measure, STEP, get E() { return E; } };
-  if (onHour()) render(); else if (/^#?(home)?$/.test(location.hash.split('?')[0]) && document.querySelector('#main .rb-listen-now')) door();
+  const worldWas = V.world; if (worldWas) V.world = (...a) => { const r = worldWas(...a); worldDoor(); return r; };
+  window.rbHour = { M, save, build, split, pool, ready, teacher, stats, shrink, redPen, measure, STEP, CLIPS, srcOf, get E() { return E; }, get X() { return X; } };
+  worldDoor(); if (onHour()) render(); else if (/^#?(home)?$/.test(location.hash.split('?')[0]) && document.querySelector('#main .rb-listen-now')) door();
 })();
