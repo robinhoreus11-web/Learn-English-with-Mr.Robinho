@@ -19,7 +19,7 @@ const LEVEL = {
 };
 const GOAL = { hotel: 'hotel and service work with guests', work: 'office work and job interviews', travel: 'travel', daily: 'everyday life' };
 
-const S = (x, n = 300) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '').replace(/\s+/g, ' ').trim().replace(/^\((?:Arabic|Bengali|Hindi|English)\)\s*/, '').slice(0, n);      // a model sometimes copies the label of the language
+const S = (x, n = 300) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '').replace(/\s+/g, ' ').replace(/\*\*/g, '').trim().replace(/^\((?:Arabic|Bengali|Hindi|English)\)\s*/, '').slice(0, n);      // a model sometimes copies the label of the language
 const list = (x, n) => (Array.isArray(x) ? x : []).slice(0, n);
 const pct = x => { const n = Math.round(Number(x)); return isFinite(n) ? Math.min(100, Math.max(0, n)) : null; };
 const bare = s => String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff\u0900-\u09ff ]/g, '').replace(/\s+/g, ' ').trim();
@@ -33,7 +33,7 @@ Rules:
 - Every explanation, praise and tip is in ${VOICE[lang]}: one short clear sentence each, at most 20 words. The English words and sentences to learn stay in English.
 - Speak TO the learner ("you"), never about him.
 - Explain a mistake like a friend: when do we use it, with one tiny example ("I go, he goes"). No grammar terms.
-- Never invent a mistake. Report only what an English examiner would mark as wrong. If two forms are both correct ("we are meeting tonight" / "we will meet tonight", "at the airport" / "in the airport" for a place inside it), his form stays. If there is one natural way to read his words in which they are correct, they are correct (he may be quoting: "I say no problem and right away"). A synonym, a simpler word, a contraction or a more formal version is never a mistake.
+- Never invent a mistake. Report only what an English examiner would mark as wrong. If two forms are both correct ("we are meeting tonight" / "we will meet tonight", "at the airport" / "in the airport" for a place inside it), his form stays. If there is one natural way to read his words in which they are correct, they are correct. A synonym, a simpler word, a contraction or a more formal version is never a mistake.
 - Never invent facts, names or feelings for the learner. Be honest and kind, never flattering.
 - Answer with one JSON object and nothing else.`;
 // how the teacher sounds in each language
@@ -41,7 +41,7 @@ const VOICE = {
   Arabic: 'the everyday Egyptian Arabic a friendly teacher in Cairo speaks (for example «قلتها صح», «عشان الكلام ده حصل امبارح», «جرّب تقول…», «دلوقتي»), never stiff formal Arabic and never Gulf words. In grammar say «الفعل», «الماضي», «الجمع». At a hotel: guest = الضيف, receptionist = موظف الاستقبال, front desk = الاستقبال, air conditioning = التكييف',
   Bengali: 'simple, natural Bengali with the polite আপনি, never Arabic', Hindi: 'simple, natural Hindi with the polite आप, never Arabic', English: 'simple English',
 };
-const SPOKEN = 'The learner SPOKE. His words come from speech recognition, so spelling, capital letters, punctuation, repeated words and fillers are never mistakes.';
+const SPOKEN = 'The learner SPOKE. His words come from speech recognition, so spelling, capital letters, punctuation, repeated words and fillers are never mistakes. Speech has no quotation marks: when he names phrases that he says ("I often say no problem and right away" means: I say "no problem" and "right away"), the sentence is correct as it is.';
 const why = lang => `(${lang}) why, one short sentence`;
 
 const story = b => {
