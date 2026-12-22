@@ -7,6 +7,7 @@ import { ask, parseObj, resting, CF_LIGHT } from './partner.js';
 
 const LANGS = ['Arabic', 'Bengali', 'Hindi', 'English'];
 const ORDER = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];     // on Groq: the best two at teaching first (checked on ai/plan-check.html)
+const EXACT = ['write', 'retell', 'talk', 'use', 'quiz'];                                    // Qwen explains in better Hindi, but gpt-oss-120b misses fewer mistakes: it keeps these steps in every language
 const SCRIPT = { Arabic: /[\u0600-\u06ff]/, Bengali: /[\u0980-\u09ff]/, Hindi: /[\u0900-\u097f]/, English: /[a-z]/i };
 const LEVEL = {
   A1: 'A1: very common words, sentences of up to 7 words, present tense mostly',
@@ -268,6 +269,6 @@ export async function plan(raw, env, secsToReset) {
   const p = make(b, b.data && typeof b.data === 'object' ? b.data : {}, lang, story(b));
   if (!p.need) return { status: 400, body: { error: 'bad' } };
   const messages = [{ role: 'system', content: base(lang, level) + '\n\nThis step:\n' + p.sys }, ...(p.conv || [{ role: 'user', content: p.user }])];
-  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, b.first === 'qwen' ? [ORDER[1], ORDER[0], ORDER[2]] : ORDER);
+  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, (b.first === 'qwen' || (lang === 'Hindi' && !EXACT.includes(b.step))) ? [ORDER[1], ORDER[0], ORDER[2]] : ORDER);
   return r.failed ? over(r) : { status: 200, body: r };
 }
