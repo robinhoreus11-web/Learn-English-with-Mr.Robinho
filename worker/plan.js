@@ -7,7 +7,7 @@ import { ask, parseObj, resting, CF_LIGHT } from './partner.js';
 
 const LANGS = ['Arabic', 'Bengali', 'Hindi', 'English'];
 const ORDER = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];     // on Groq: the best two at teaching first (checked on ai/plan-check.html)
-const EXACT = ['write', 'retell', 'talk', 'use', 'quiz'];                                    // Qwen explains in better Hindi, but gpt-oss-120b misses fewer mistakes: it keeps these steps in every language
+const HINDI = ['report', 'explain', 'say', 'why'];                                             // Qwen writes better Hindi, but it misses mistakes (it praised "since five years"), so it only goes first where nothing is judged
 const SCRIPT = { Arabic: /[\u0600-\u06ff]/, Bengali: /[\u0980-\u09ff]/, Hindi: /[\u0900-\u097f]/, English: /[a-z]/i };
 const LEVEL = {
   A1: 'A1: very common words, sentences of up to 7 words, present tense mostly',
@@ -38,7 +38,7 @@ Rules:
 - Answer with one JSON object and nothing else.`;
 // how the teacher sounds in each language
 const VOICE = {
-  Arabic: 'the everyday Egyptian Arabic a friendly teacher in Cairo speaks (for example «قلتها صح», «عشان الكلام ده حصل امبارح», «جرّب تقول…», «دلوقتي»), never stiff formal Arabic and never Gulf words',
+  Arabic: 'the everyday Egyptian Arabic a friendly teacher in Cairo speaks (for example «قلتها صح», «عشان الكلام ده حصل امبارح», «جرّب تقول…», «دلوقتي»), never stiff formal Arabic and never Gulf words. In grammar say «الفعل», «الماضي», «الجمع». At a hotel: guest = الضيف, receptionist = موظف الاستقبال, front desk = الاستقبال, air conditioning = التكييف',
   Bengali: 'simple, natural Bengali with the polite আপনি, never Arabic', Hindi: 'simple, natural Hindi with the polite आप, never Arabic', English: 'simple English',
 };
 const SPOKEN = 'The learner SPOKE. His words come from speech recognition, so spelling, capital letters, punctuation, repeated words and fillers are never mistakes.';
@@ -80,8 +80,9 @@ const STEPS = {
     max: 1100, temp: 0.2,
     sys: `He heard the text without seeing it and says what he understood, in English or in his own language. Judge understanding only, never his grammar. Work in this order: which main events of the text he told, which main events he left out or got wrong and the number of the line that tells each one, then the score: the share of the main events that he understood. Check every detail (names, colours, places, who did what) against the text before you write it.\nJSON: {"got":["(${lang}) a main event he understood"],"missed":[{"line":number,"idea":"(${lang}) the main event told in this line"}],"score":0-100,"better":"a model answer in English at his level, 2 or 3 sentences"}\nAt most 3 items in "got" and 3 in "missed". Use an empty list when there is nothing to say.`,
     user: `The text, line by line:\n${t.lines.map((x, i) => (i + 1) + '. ' + x).join('\n').slice(0, 6500)}\n\nWhat he understood:\n"""${S(d.said, 2000)}"""`, need: d.said,
-    shape: o => { const r = { score: pct(o.score), got: list(o.got, 3).map(x => S(x)).filter(x => inLang(x, lang)), missed: list(o.missed, 3).map(x => S(x && x.idea)).filter(x => inLang(x, lang)), lines: list(o.missed, 3).map(x => Number(x && x.line)).filter(n => Number.isInteger(n) && n >= 1 && n <= t.lines.length), better: S(o.better, 600) };
-      return r.score !== null && isEn(r.better) && r.got.length + r.missed.length ? r : null; },
+    shape: o => { const clean = x => S(x).replace(/\s*[(（][^()]{0,14}\d+[^()]{0,6}[)）]/g, '').trim(), r = { score: pct(o.score), got: list(o.got, 3).map(clean).filter(x => inLang(x, lang)), missed: list(o.missed, 3).map(x => clean(x && x.idea)).filter(x => inLang(x, lang)), lines: list(o.missed, 3).map(x => Number(x && x.line)).filter(n => Number.isInteger(n) && n >= 1 && n <= t.lines.length), better: S(o.better, 600) };
+      const n = r.got.length + r.missed.length; if (r.score !== null && n) { const share = 100 * r.got.length / n; r.score = Math.round(Math.min(share + 15, Math.max(share - 15, r.score))); }
+      return r.score !== null && isEn(r.better) && n ? r : null; },
   }),
   // why the ear missed a word: linking, weak forms, dropped sounds
   ear: (b, d, lang) => ({
@@ -269,6 +270,6 @@ export async function plan(raw, env, secsToReset) {
   const p = make(b, b.data && typeof b.data === 'object' ? b.data : {}, lang, story(b));
   if (!p.need) return { status: 400, body: { error: 'bad' } };
   const messages = [{ role: 'system', content: base(lang, level) + '\n\nThis step:\n' + p.sys }, ...(p.conv || [{ role: 'user', content: p.user }])];
-  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, (b.first === 'qwen' || (lang === 'Hindi' && !EXACT.includes(b.step))) ? [ORDER[1], ORDER[0], ORDER[2]] : ORDER);
+  const r = await ask(env, messages, p.max, p.temp, t => { const o = parseObj(t); return o && p.shape(o); }, p.light ? CF_LIGHT : undefined, false, (b.first === 'qwen' || (lang === 'Hindi' && HINDI.includes(b.step))) ? [ORDER[1], ORDER[0], ORDER[2]] : ORDER);
   return r.failed ? over(r) : { status: 200, body: r };
 }
