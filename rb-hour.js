@@ -457,6 +457,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
 
   /* ---------- after the plan: something real to watch or hear, then to tell ---------- */
   /* Nas Daily: nine films of its official channel on everyday topics, shown only in YouTube's own player. [id, title, seconds (0: a short), goal] */
+  const FILMS = /\/beta\.html$/.test(location.pathname);                                                      // the main site shows them only after the owner says yes
   const CLIPS = [
     ['KAWhZL1IgSw', 'How to Kill Time at Airports and Make Friends', 61, 'travel'],
     ['Z2j8Phi5ULc', 'My Favorite Interview Question', 0, 'work'],
@@ -478,7 +479,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
 
   const extras = () => {
     const p = PODS[M.cfg.lv || 'B1'][0], row = (h, k, t, s) => `<li data-kind="o"><span>${ic(k)}</span><a href="${h}"><b>${t}</b><small>${s}</small></a></li>`;
-    return `<h2>${L('زيادة، لو عندك وقت', 'Extra, if you have time', 'সময় থাকলে আরও কিছু', 'समय हो तो कुछ और')}</h2><ol class="ph-steps ph-x2">${row('#hour/watch', 'film', WATCH(), L('فيديو قصير من <bdi>Nas Daily</bdi>، تحكيه بصوتك والمدرّس يصلّحلك', 'A short <bdi>Nas Daily</bdi> video: tell it in your own voice and get corrected', '<bdi>Nas Daily</bdi>-এর ছোট ভিডিও: নিজের কণ্ঠে বলুন, শিক্ষক ঠিক করে দেবেন', '<bdi>Nas Daily</bdi> का छोटा वीडियो: अपनी आवाज़ में सुनाइए, शिक्षक सुधारेंगे'))}${row('#hour/pod', 'listen', HEAR(), L(`من بودكاست العالم، على مستواك: <bdi>${esc(PODN[p][0])}</bdi>`, `From World podcasts, at your level: <bdi>${esc(PODN[p][0])}</bdi>`, `বিশ্বের পডকাস্ট থেকে, আপনার লেভেলে: <bdi>${esc(PODN[p][0])}</bdi>`, `दुनिया के पॉडकास्ट से, आपके स्तर पर: <bdi>${esc(PODN[p][0])}</bdi>`))}</ol>`;
+    return `<h2>${L('زيادة، لو عندك وقت', 'Extra, if you have time', 'সময় থাকলে আরও কিছু', 'समय हो तो कुछ और')}</h2><ol class="ph-steps ph-x2">${!FILMS ? '' : row('#hour/watch', 'film', WATCH(), L('فيديو قصير من <bdi>Nas Daily</bdi>، تحكيه بصوتك والمدرّس يصلّحلك', 'A short <bdi>Nas Daily</bdi> video: tell it in your own voice and get corrected', '<bdi>Nas Daily</bdi>-এর ছোট ভিডিও: নিজের কণ্ঠে বলুন, শিক্ষক ঠিক করে দেবেন', '<bdi>Nas Daily</bdi> का छोटा वीडियो: अपनी आवाज़ में सुनाइए, शिक्षक सुधारेंगे'))}${row('#hour/pod', 'listen', HEAR(), L(`من بودكاست العالم، على مستواك: <bdi>${esc(PODN[p][0])}</bdi>`, `From World podcasts, at your level: <bdi>${esc(PODN[p][0])}</bdi>`, `বিশ্বের পডকাস্ট থেকে, আপনার লেভেলে: <bdi>${esc(PODN[p][0])}</bdi>`, `दुनिया के पॉडकास्ट से, आपके स्तर पर: <bdi>${esc(PODN[p][0])}</bdi>`))}</ol>`;
   };
   function shell(title, html) {
     fonts(); halt(); pop(null); document.body.classList.add('ph-on');
@@ -487,6 +488,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
   }
 
   function watch(id) {
+    if (!FILMS) { location.hash = 'hour'; return; }
     const c = CLIPS.find((x) => x[0] === id) || CLIPS.find((x) => x[0] === X?.id && X.k === 'video') || nextClip(); if (X?.id !== c[0]) X = { k: 'video', id: c[0], t: c[1], by: 'Nas Daily', R: [] };
     shell(WATCH(), `<div class="ph-vid${c[2] ? '' : ' v'}" id="ph-vid" data-id="${c[0]}"></div>
 <h2 class="en" lang="en" dir="ltr">${esc(c[1])}</h2><p class="mut"><a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><bdi>Nas Daily</bdi> ↗</a>${c[2] ? ` <bdi>${mmss(c[2])}</bdi>` : ''}</p>
