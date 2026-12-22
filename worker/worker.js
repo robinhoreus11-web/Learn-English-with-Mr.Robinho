@@ -10,6 +10,7 @@
 */
 
 import { partner, groqStt } from './partner.js';
+import { plan } from './plan.js';
 
 const ALLOWED_ORIGINS = [
   'https://robinhoreus11-web.github.io',
@@ -36,7 +37,8 @@ const globalHits = [];
 const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
 const sttHits = new Map();
-const partnerHits = new Map(), partnerDay = new Map();
+const partnerHits = new Map(), partnerDay = new Map(), paperHits = new Map();
+const PAPER_LIMIT = 10;             // photos of handwriting per visitor every 10 minutes
 const PARTNER_DAY = 200;            // and per day from one address (a whole hotel may share one); the page itself allows 30 per device
 const PARTNER_LIMIT = 60;           // Mr. Robinho AI messages per visitor every 10 minutes
 let MODEL = null;                   // cached working model
@@ -234,6 +236,20 @@ export default {
       if (rawP === null) return json({ error: 'bad' }, 413, origin);
       const r = await partner(rawP, env, secsToUtcMidnight);
       track(ctx, r.body.cached ? '' : r.status === 200 ? kindOf(r.body.model) : r.body.error === 'quota' ? 'quota' : '');
+      return json(r.body, r.status, origin);
+    }
+    if (request.method === 'POST' && url.pathname === '/plan') {   // Robinho Hour (#hour), see plan.js; it shares the limits of /partner
+      const ipP = request.headers.get('CF-Connecting-IP') || 'x';
+      if (globalBusy() || limited(ipP, partnerHits, PARTNER_LIMIT)) return json({ error: 'slow' }, 429, origin);
+      const dayKey = new Date().toISOString().slice(0, 10) + '|' + ipP, dayN = (partnerDay.get(dayKey) || 0) + 1;
+      if (partnerDay.size > 5000) partnerDay.clear();
+      partnerDay.set(dayKey, dayN); if (dayN > PARTNER_DAY) return json({ error: 'quota', retry: secsToUtcMidnight() }, 429, origin);
+      const photo = Number(request.headers.get('Content-Length') || 0) > 120_000;      // the page makes the photo small before it sends it
+      if (photo && limited(ipP, paperHits, PAPER_LIMIT)) return json({ error: 'slow' }, 429, origin);
+      const rawP = await readLimited(request, 2_400_000);
+      if (rawP === null) return json({ error: 'big' }, 413, origin);
+      const r = await plan(rawP, env, secsToUtcMidnight);
+      track(ctx, r.status === 200 ? kindOf(r.body.model) : r.body.error === 'quota' ? 'quota' : '');
       return json(r.body, r.status, origin);
     }
     if (request.method !== 'POST' || url.pathname !== '/chat') return json({ error: 'Not found' }, 404, origin);

@@ -11,7 +11,7 @@
 const TRIALS = ['@cf/openai/gpt-oss-120b', '@cf/openai/gpt-oss-20b', '@cf/zai-org/glm-4.7-flash'];
 const CF_MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/openai/gpt-oss-20b'];
 // everyday conversation: as good at finding mistakes (10/10 on ai/brain-test.html, 19 Dec 2026), three times faster, half the allowance
-const CF_LIGHT = ['@cf/openai/gpt-oss-20b', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+export const CF_LIGHT = ['@cf/openai/gpt-oss-20b', '@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 // Outside providers: the first goes before Cloudflare, the others after it. Each one is used only if its secret exists in Cloudflare; to add another
 // OpenAI-compatible provider, add a line here.
 const BACKUPS = [
@@ -127,7 +127,7 @@ export function shapeReport(t) {
 const timeout = (p, ms) => { let t; return Promise.race([p, new Promise((_, j) => { t = setTimeout(() => j(new Error('timeout')), ms); })]).finally(() => clearTimeout(t)); };
 
 // shape(text) returns null when the answer cannot be used; the next model is then asked
-async function ask(env, messages, max, temperature, shape, models = CF_MODELS, only = false) {
+export async function ask(env, messages, max, temperature, shape, models = CF_MODELS, only = false) {
   let quota = false, weak = null;
   const use = (t, model) => { const o = shape(t); if (o && o.weak) { weak = weak || { text: o.text, fix: null, model }; return null; } return o && { ...o, model }; };
   const outside = async p => {
