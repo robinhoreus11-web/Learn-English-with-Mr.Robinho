@@ -21,6 +21,13 @@ Moataz's decision (2026-12-22): new stories use **only** these nine voices, with
 - Voices 2, 3, 4, 7 and 8 were designed from a written description with Qwen3-TTS-12Hz-1.7B-VoiceDesign (they are not real people's voices). They are pinned with Qwen3-TTS-12Hz-1.7B-Base and the reference clip in `refs/` so every line keeps the same voice. Do not delete or change the refs.
 - Exact settings and descriptions: `voices.json`.
 
+## قواعد التوزيع · Casting rules (Moataz, 2026-12-22)
+1. **نيكول هي الراوية** في كل قصة. Nicole is always the narrator.
+2. **الشرير الخشن هو الشرير** في كل قصة. Rough Villain is always the villain.
+3. **رايان ياخد أكبر دور رجالي**، وبعده الشرير. Ryan gets the biggest male part, then the villain.
+4. الباقي يتوزّع على الشخصيات: الستات (راوية الليل، دافية وخايفة، عربية بتتكلم إنجليزي) والرجالة (إيدن، الحكّاء العميق، سانتا).
+5. مفيش أي صوت من برّه القائمة. No voice from outside this list.
+
 ## Render lines
 ```
 python3 tools/voices/speak.py --voice warm_fear --text "Stay where I can see you." --out line.wav
