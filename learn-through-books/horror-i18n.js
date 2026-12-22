@@ -2,6 +2,12 @@
    Loaded by rb-i18n.v32.js (RB_I18N_OPTS.extra) together with books-i18n.js. Kept separate so books_build.py cannot drop it. */
 (function(){var D=window.RB_I18N_DICT=window.RB_I18N_DICT||{};
 var add={
+"جني فندق الشوامخ · اختار نسختك":["The Djinn of Al Shawamekh Hotel · choose your edition","আল শাওয়ামেখ হোটেলের জিন · আপনার সংস্করণ বেছে নিন","अल शवामेख होटल का जिन्न · अपना संस्करण चुनें"],
+"سطح فندق في الضلمة، وعجوز بعكّاز وعينيه حمرا":["A hotel roof in the dark, and an old man with a cane and red eyes","অন্ধকারে একটি হোটেলের ছাদ, আর লাঠি হাতে লাল চোখের এক বুড়ো","अँधेरे में एक होटल की छत, और छड़ी लिए लाल आँखों वाला एक बूढ़ा"],
+"الإصدار السادس · قصة حقيقية":["Book six · a true story","ষষ্ঠ বই · একটি সত্য ঘটনা","छठी किताब · एक सच्ची कहानी"],
+"جني فندق الشوامخ":["The Djinn of Al Shawamekh Hotel","আল শাওয়ামেখ হোটেলের জিন","अल शवामेख होटल का जिन्न"],
+"الساعة اتنين ونص بالليل، زبون طلب ميكروويف من السطح. ومهدي طلع لوحده.":["At half past two in the morning, a guest asked for a microwave from the roof. And Mahdi went up alone.","রাত আড়াইটায় এক অতিথি ছাদ থেকে একটা মাইক্রোওয়েভ চাইলেন। আর মাহদি একা উঠে গেল।","रात ढाई बजे एक मेहमान ने छत से माइक्रोवेव माँगा। और महदी अकेला ऊपर गया।"],
+"النسخة المطوّرة · ملف الفندق":["Advanced edition · The Hotel File","উন্নত সংস্করণ · হোটেলের ফাইল","उन्नत संस्करण · होटल की फ़ाइल"],
 "إصدارات معتز · Mr. Robinho":["Moataz Editions · Mr. Robinho","মোতাজ সংস্করণ · Mr. Robinho","मोताज़ संस्करण · Mr. Robinho"],
 "كتب الرعب":["Horror books","ভৌতিক বই","डरावनी किताबें"],
 "حكايات أصلية بالإنجليزي. اقرأها أو اسمعها، لو تقدر تكمّل.":["Original stories in English. Read them or listen to them, if you can make it to the end.","ইংরেজিতে মৌলিক গল্প। পড়ুন বা শুনুন, যদি শেষ পর্যন্ত টিকে থাকতে পারেন।","अंग्रेज़ी में मौलिक कहानियाँ। पढ़िए या सुनिए, अगर आख़िर तक टिक सकें।"],
