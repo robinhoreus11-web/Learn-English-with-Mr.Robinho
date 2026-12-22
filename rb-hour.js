@@ -11,7 +11,7 @@
   const AIL = () => ({ ar: 'Arabic', en: 'English', bn: 'Bengali', hi: 'Hindi' })[LANG] || 'English';
   const OWN = () => ({ ar: ['ar', 'عربي'], bn: ['bn', 'বাংলা'], hi: ['hi', 'हिन्दी'] })[LANG] || null;      // the learner's own language for the microphone
   const el = (id) => document.getElementById(id);
-  const VER = '2';
+  const VER = '3';
 
   /* ---------- what is kept on the device ---------- */
   const KEY = 'rb_hour_v1';
@@ -259,7 +259,7 @@ html[lang=en] .ph,html[lang=hi] .ph{--hand:Kalam,"Hind Siliguri",cursive}html[la
 .ph-go{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;background:var(--pri);color:#fff;font-size:19px;font-weight:600;cursor:pointer;text-decoration:none}:root[data-theme=dark] .ph-go{color:#06201f}.ph-go[disabled]{opacity:.45;cursor:default}.ph-go:active{transform:translateY(1px)}
 .ph-steps{list-style:none;padding:0;margin:0}.ph-steps li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}.ph-steps li>span:first-child{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff}.ph-steps b{display:block;font-size:17px}.ph-steps small{color:var(--mut);font-size:14.5px;line-height:1.5;display:block}.ph-steps em{font:600 16px var(--fe);font-style:normal;white-space:nowrap}.ph-steps em small{display:inline;font-size:13px}
 .ph-x2 li{grid-template-columns:40px 1fr}.ph-x2 a b.en{direction:inherit;text-align:start;unicode-bidi:plaintext}[dir=rtl] .ph-x2 a b.en{text-align:right}.ph-x2 a{color:inherit;text-decoration:none;display:block;min-height:44px}.ph-x2 a b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
-.ph-vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d1f22}.ph-vid button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}.ph-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph-vid .ph-play{position:relative}.ph-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph-vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d1f22}.ph-vid.v{aspect-ratio:9/16;width:min(100%,290px);margin:0 auto}.ph-vid button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}.ph-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph-vid .ph-play{position:relative}.ph-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph-steps li.done>span:first-child{outline:2px solid var(--k);outline-offset:3px}
 .ph-hand{font-family:var(--hand);font-size:22px;line-height:1.75;color:var(--pen)}html[lang=en] .ph-hand{font-size:21px;line-height:1.55}html[lang=hi] .ph-hand{font-size:20px}html[lang=bn] .ph-hand{font-size:20px;line-height:1.6}
 .ph-note{position:relative;margin:16px 0;padding:14px 18px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:4px 18px 18px 18px}[dir=rtl] .ph-note{border-radius:18px 4px 18px 18px}.ph-note .ph-hand{margin:0}.ph-note .ph-hand+.ph-hand{margin-top:6px}
@@ -456,16 +456,16 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
   }
 
   /* ---------- after the plan: something real to watch or hear, then to tell ---------- */
-  /* Nas Daily: short films of its official channel, shown only in YouTube's own player. [id, title, seconds, goal] */
+  /* Nas Daily: nine films of its official channel on everyday topics, shown only in YouTube's own player. [id, title, seconds (0: a short), goal] */
   const CLIPS = [
     ['KAWhZL1IgSw', 'How to Kill Time at Airports and Make Friends', 61, 'travel'],
-    ['AOjreE5AivA', 'Is this the shortest language?!', 68, 'daily'],
-    ['dQSUqaRnIBA', 'The Strongest Passport?!', 68, 'travel'],
-    ['PoFn41q-w5M', 'The Million Dollar Spin', 83, 'work'],
-    ['CLXjCJP4oPw', 'He is The Most Amazing Kid.', 68, 'daily'],
-    ['Khca8mYkTUk', 'Where Everything Is Flipped!', 69, 'travel'],
+    ['Z2j8Phi5ULc', 'My Favorite Interview Question', 0, 'work'],
+    ['AOjreE5AivA', 'Is this the shortest language?!', 67, 'daily'],
     ['WtGrY8jjls0', "World's Most Visited City", 224, 'hotel'],
+    ['CLXjCJP4oPw', 'He is The Most Amazing Kid.', 68, 'daily'],
+    ['I_vphgoAPV4', 'Billion dollar company with 0 offices?!', 0, 'work'],
     ['O6JseTWJCpY', 'How This Guy Cleaned a Lake!', 184, 'daily'],
+    ['t4R2oE208qc', 'The Secret Chinese Emoji Language!', 0, 'travel'],
     ['SxeVB3gB0NA', 'The Exciting Journey of Trash!', 207, 'daily'],
   ];
   /* shows of «World podcasts» whose texts belong to their makers: heard there, told here */
@@ -488,18 +488,21 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
 
   function watch(id) {
     const c = CLIPS.find((x) => x[0] === id) || CLIPS.find((x) => x[0] === X?.id && X.k === 'video') || nextClip(); if (X?.id !== c[0]) X = { k: 'video', id: c[0], t: c[1], by: 'Nas Daily', R: [] };
-    shell(WATCH(), `<div class="ph-vid" id="ph-vid" data-id="${c[0]}"><button type="button" id="ph-vb" aria-label="${L('شغّل الفيديو', 'Play the video', 'ভিডিও চালান', 'वीडियो चलाइए')}"><img src="https://i.ytimg.com/vi/${c[0]}/hqdefault.jpg" alt="" decoding="async"><span class="ph-play">${PLAY}</span></button></div>
-<h2 class="en" lang="en" dir="ltr">${esc(c[1])}</h2><p class="mut"><a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><bdi>Nas Daily</bdi> ↗</a> <bdi>${mmss(c[2])}</bdi></p>
+    shell(WATCH(), `<div class="ph-vid${c[2] ? '' : ' v'}" id="ph-vid" data-id="${c[0]}"></div>
+<h2 class="en" lang="en" dir="ltr">${esc(c[1])}</h2><p class="mut"><a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><bdi>Nas Daily</bdi> ↗</a>${c[2] ? ` <bdi>${mmss(c[2])}</bdi>` : ''}</p>
 <p>${L('اتفرج مرة من غير ما توقّف. لو سريع عليك، شغّله أبطأ. وبعدها احكيه.', 'Watch it once without stopping. If it is too fast, slow it down. Then tell it.', 'না থামিয়ে একবার দেখুন। খুব দ্রুত মনে হলে ধীরে চালান। তারপর বলুন।', 'बिना रोके एक बार देखिए। तेज़ लगे तो धीमा कीजिए। फिर सुनाइए।')}</p>
-<div class="ph-row"><button type="button" class="ph-b" id="ph-vs" aria-pressed="false" hidden>${L('أبطأ', 'Slower', 'ধীরে', 'धीरे')}</button><button type="button" class="ph-link" data-h="clip">${L('فيديو تاني', 'Another video', 'অন্য ভিডিও', 'दूसरा वीडियो')}</button></div><section id="ph-tell"></section>`);
-    const box = el('ph-vid'), slow = el('ph-vs'); let pl = null;
-    const bad = () => { box.innerHTML = `<p>${L('الفيديو مش بيشتغل هنا. اتفرج عليه على يوتيوب وارجع احكيه.', 'The video does not play here. Watch it on YouTube, then come back and tell it.', 'ভিডিওটি এখানে চলছে না। YouTube-এ দেখে ফিরে এসে বলুন।', 'वीडियो यहाँ नहीं चल रहा। YouTube पर देखकर लौटिए और सुनाइए।')} <a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener">YouTube ↗</a></p>`; box.className = 'ph-err'; slow.hidden = true; };
-    el('ph-vb').onclick = async () => {
-      const at = location.hash; try { await ytApi(); } catch { if (box.isConnected) bad(); return; } if (!box.isConnected || location.hash !== at) return; stopSpeech(); box.innerHTML = '<div id="ph-yt"></div>';
-      pl = YTP = new YT.Player('ph-yt', { videoId: c[0], host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, autoplay: 1, cc_load_policy: 0, hl: LANG }, events: { onReady: (e) => { try { e.target.playVideo(); } catch {} slow.hidden = false; }, onError: bad, onStateChange: (e) => { if (e.data === 0 && !X.R.length) { const s = el('ph-s'); if (s) { s.textContent = L('دورك. احكي شفت إيه.', 'Your turn. Tell what you saw.', 'আপনার পালা। কী দেখলেন বলুন।', 'आपकी बारी। बताइए क्या देखा।'); s.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } } } });
-    };
-    slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); try { pl.setPlaybackRate(on ? .75 : 1); } catch {} };
-    X.stop = () => { try { pl?.pauseVideo(); } catch {} }; tellBox(el('ph-tell'));
+<div class="ph-row"><button type="button" class="ph-b" id="ph-vs" aria-pressed="false">${L('أبطأ', 'Slower', 'ধীরে', 'धीरे')}</button><button type="button" class="ph-link" data-h="clip">${L('فيديو تاني', 'Another video', 'অন্য ভিডিও', 'दूसरा वीडियो')}</button></div><section id="ph-tell"></section>`);
+    const box = el('ph-vid'), slow = el('ph-vs'); let pl = null; const isSlow = () => slow.getAttribute('aria-pressed') === 'true', speed = () => { try { pl.setPlaybackRate(isSlow() ? .75 : 1); } catch {} };
+    const bad = () => { pl = null; box.innerHTML = `<p>${L('الفيديو مش بيشتغل هنا. اتفرج عليه على يوتيوب وارجع احكيه.', 'The video does not play here. Watch it on YouTube, then come back and tell it.', 'ভিডিওটি এখানে চলছে না। YouTube-এ দেখে ফিরে এসে বলুন।', 'वीडियो यहाँ नहीं चल रहा। YouTube पर देखकर लौटिए और सुनाइए।')} <a href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener">YouTube ↗</a></p>`; box.className = 'ph-err'; slow.hidden = true; };
+    // before and after the film: its picture. When it ends the player goes away, so that no other video starts or is suggested
+    const poster = () => { pl = null; box.innerHTML = `<button type="button" id="ph-vb" aria-label="${L('شغّل الفيديو', 'Play the video', 'ভিডিও চালান', 'वीडियो चलाइए')}"><img src="https://i.ytimg.com/vi/${c[0]}/hqdefault.jpg" alt="" decoding="async" onerror="this.remove()"><span class="ph-play">${PLAY}</span></button>`; el('ph-vb').onclick = run; };
+    const ended = () => { try { YTP?.destroy(); } catch {} YTP = null; if (!box.isConnected) return; poster(); const s = el('ph-s'); if (!X.R.length && s) { s.textContent = L('دورك. احكي شفت إيه.', 'Your turn. Tell what you saw.', 'আপনার পালা। কী দেখলেন বলুন।', 'आपकी बारी। बताइए क्या देखा।'); s.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+    async function run() {
+      const at = location.hash; try { await ytApi(); } catch { if (box.isConnected) bad(); return; } if (!box.isConnected || location.hash !== at) return; halt(); box.innerHTML = '<div id="ph-yt"></div>';
+      pl = YTP = new YT.Player('ph-yt', { videoId: c[0], host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, autoplay: 1, cc_load_policy: 0, hl: LANG }, events: { onReady: (e) => { try { e.target.playVideo(); } catch {} speed(); }, onError: bad, onStateChange: (e) => { if (e.data === 0) ended(); } } });
+    }
+    slow.onclick = () => { slow.setAttribute('aria-pressed', String(!isSlow())); speed(); };
+    poster(); X.stop = () => { try { pl?.pauseVideo(); } catch {} }; tellBox(el('ph-tell'));
   }
 
   function hear() {
