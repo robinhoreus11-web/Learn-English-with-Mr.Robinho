@@ -57,7 +57,10 @@ const fixOf = (x, lang) => {
 };
 // "lost" alone cannot be practised tomorrow: put the correction back into his own sentence
 const whole = (text, f) => { if (f.better.split(/\s+/).length > 3) return f.better; const i = text.toLowerCase().indexOf(f.said.toLowerCase()); if (!f.said || i < 0) return f.better; const all = text.slice(0, i) + f.better + text.slice(i + f.said.length), from = Math.max(all.lastIndexOf('. ', i), all.lastIndexOf('? ', i), all.lastIndexOf('! ', i)) + 1, rest = all.slice(from).trim(), end = rest.slice(Math.max(0, i - from)).search(/[.?!](\s|$)/), out = (end < 0 ? rest : rest.slice(0, Math.max(0, i - from) + end + 1)).trim(); return out.length <= 200 ? out : f.better; };
-const fixes = (x, lang, n) => list(x, n + 3).map(y => fixOf(y, lang)).filter(Boolean).slice(0, n);
+// "this is more natural" is an opinion, not a mistake: such a correction never reaches him
+const STYLE = /طبيعي|أفضل|أجمل|أوضح|أشيع|more natural|more common|sounds? (?:better|nicer)|clearer|more polite|স্বাভাবিক|আরও ভালো শোনা|स्वाभाविक|ज़्यादा अच्छा लग|बेहतर लग/i;
+const real = f => (f && !STYLE.test(f.why) ? f : null);
+const fixes = (x, lang, n) => list(x, n + 3).map(y => real(fixOf(y, lang))).filter(Boolean).slice(0, n);
 
 /* one entry per step: what the AI is told, what it sees, and what the page may receive */
 const STEPS = {
@@ -66,7 +69,7 @@ const STEPS = {
     max: 900, temp: 0.3,
     sys: `${SPOKEN}\nHe answered: "Tell me about yourself and your work." Judge his speaking honestly.\nJSON: {"level":"A1|A2|B1|B2|C1","good":"(${lang}) a full sentence to him: one thing he did well, naming words he used, without a label","fix":{"said":"his wrong words for the ONE most useful mistake, 1 to 7 words","better":"the right words","why":"${why(lang)}"} or null,"tip":"(${lang}) the one thing that will help his speaking most"}`,
     user: `The learner said:\n"""${S(d.said, 2500)}"""`, need: d.said,
-    shape: o => { const r = { level: /^(A1|A2|B1|B2|C1|C2)$/.test(o.level) ? o.level : '', good: S(o.good), fix: fixOf(o.fix, lang), tip: S(o.tip) }; return inLang(r.good, lang) && inLang(r.tip, lang) ? r : null; },
+    shape: o => { const r = { level: /^(A1|A2|B1|B2|C1|C2)$/.test(o.level) ? o.level : '', good: S(o.good), fix: real(fixOf(o.fix, lang)), tip: S(o.tip) }; return inLang(r.good, lang) && inLang(r.tip, lang) ? r : null; },
   }),
   // yesterday's words in one new sentence
   use: (b, d, lang) => ({
@@ -145,7 +148,7 @@ ${words.length ? `- He will try to use these new words himself: ${words.join(', 
 - "help" is two different short sentences he could say back to your question, at his level.
 - If he is in danger or serious distress, leave the role, answer kindly and suggest real help.
 JSON: {"name":"your first name","fix":null or {"said":"his wrong words","better":"the WHOLE sentence that had the mistake, corrected","why":"${why(lang)}"},"reply":"what you say","help":["...","..."]}`,
-      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: fixOf(o.fix, lang), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; else if (r.fix && last) r.fix.better = whole(last.content, r.fix); if (!msgs.length && r.name && isEn(r.name) && !r.reply.toLowerCase().includes(r.name.toLowerCase())) r.reply = `Hi, this is ${r.name}. ${r.reply}`; return isEn(r.reply) && (!own || r.fix) ? r : null; },
+      shape: o => { const r = { name: S(o.name, 40), reply: S(o.reply, 700), fix: own ? fixOf(o.fix, lang) : real(fixOf(o.fix, lang)), help: list(o.help, 2).map(x => S(x, 160)).filter(isEn) }; if (own && r.fix) r.fix.said = ''; else if (r.fix && last) r.fix.better = whole(last.content, r.fix); if (!msgs.length && r.name && isEn(r.name) && !r.reply.toLowerCase().includes(r.name.toLowerCase())) r.reply = `Hi, this is ${r.name}. ${r.reply}`; return isEn(r.reply) && (!own || r.fix) ? r : null; },
     };
   },
   // the story told by the learner: what is missing, three corrections, a model in his own way
