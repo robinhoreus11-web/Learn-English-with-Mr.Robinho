@@ -538,7 +538,7 @@ ${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حا
     }
     async function correct() {
       const o = el('ph-o'); m.disabled = true; wait(o); o.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      try { const j = await teacher('tell', { kind: me.k, title: me.t, turns: R.map((x) => ({ q: x.q, said: x.t })), end: n >= 3 }); if (!live()) return; last.j = j; j.fixes.forEach((f) => { const w = sentenceOf(j.better, f.better); keep('fix', f.said, w && w.split(' ').length <= 16 ? w : f.better, { why: f.why }); }); save(); tellBox(h); if (n < 3) { el('ph-m')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (j.ask) say(j.ask); } }
+      try { const j = await teacher('tell', { kind: me.k, title: me.t, turns: R.map((x) => ({ q: x.q, said: x.t })), end: n >= 3 }); if (!live()) return; last.j = j; j.fixes.forEach((f) => { const w = sentenceOf(j.better, f.better); keep('fix', around(last.t, f.said), w && w.split(' ').length <= 16 ? w : f.better, { why: f.why }); }); save(); tellBox(h); if (n < 3) { el('ph-m')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (j.ask) say(j.ask); } }
       catch (e) { if (!live()) return; m.disabled = false; oops(o, e, correct); s.textContent = ''; m.onclick = null; m.closest('.ph-mid').hidden = true; el('ph-f').hidden = true; }
     }
   }
@@ -599,6 +599,13 @@ ${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حا
   function next() { const R = M.run; halt(); if (R.i + 1 < R.plan.length) { R.i++; save(); draw(); } else finish(); }
   const wait = (host, t) => { host.innerHTML = `<p class="ph-st" role="status">${esc(t || L('المدرّس بيراجع…', 'The teacher is checking…', 'শিক্ষক দেখছেন…', 'शिक्षक देख रहे हैं…'))}</p>`; };
   const hear2 = (t) => `<button type="button" class="ph-ib" data-say="${esc(t)}" aria-label="${L('اسمع', 'Listen', 'শুনুন', 'सुनिए')}">${ic('sound')}</button>`;
+  // a wrong word alone ("is") says nothing tomorrow: his own words around it do
+  function around(text, said) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim(), q = String(said || '').trim(), at = q ? new RegExp("(^|[^A-Za-z'’])" + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "(?![A-Za-z'’])", 'i').exec(t) : null, i = at ? at.index + at[1].length : -1; if (i < 0 || q.split(' ').length > 6) return q;
+    const a = Math.max(t.lastIndexOf('. ', i), t.lastIndexOf('? ', i), t.lastIndexOf('! ', i)) + 1, e = t.slice(i + q.length).search(/[.?!](\s|$)/), s = t.slice(a, e < 0 ? undefined : i + q.length + e + 1).trim(), w = s.split(' ');
+    if (w.length <= 16) return s; const k = t.slice(a, i).trim().split(' ').filter(Boolean).length, n = q.split(' ').length;
+    return (k > 5 ? '… ' : '') + w.slice(Math.max(0, k - 5), k + n + 5).join(' ') + (k + n + 5 < w.length ? ' …' : '');
+  }
   const addFix = (f) => { if (!f || !f.better) return; const R = M.run; if (!R.fixes.some((x) => plain(x.better) === plain(f.better))) R.fixes.push(f); save(); };
   const missed = (u) => { const R = M.run; if (Number.isInteger(u) && u >= 0 && u < E.units.length && !R.miss.includes(u)) { R.miss.push(u); save(); } };
   const targets = () => (M.run.words.length ? M.run.words : E.words.slice(0, 4).map((x) => x[0]));
@@ -653,7 +660,7 @@ ${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حا
           if (!live() || !r || r.err) return; el('ph-next').disabled = false; s.textContent = '';
           const wpm = r.text ? Math.round(r.text.split(/\s+/).length / Math.max(1, r.span / 60000)) : null, firstOne = !(await voices.all()).some((v) => v.id === 'first'); await voices.add(firstOne ? 'first' : 'm-' + day(), r.wav, { wpm, text: r.text }); M.print = day(); save(); if (!live()) return;
           const u = URL.createObjectURL(r.wav); o.innerHTML = `<div class="ph-row"><button type="button" class="ph-b" data-playme="${u}">▶ ${L('اسمع نفسك', 'Hear yourself', 'নিজেকে শুনুন', 'खुद को सुनिए')}</button></div>${r.text ? `<p class="en" dir="ltr" lang="en">${esc(r.text)}</p>` : ''}<div data-t></div>`;
-          if (r.text) { const h = o.querySelector('[data-t]'), ask1 = async () => { wait(h); try { const j = await teacher('start', { said: r.text }); if (!h.isConnected) return; addFix(j.fix); h.innerHTML = `<div class="ph-note"><p class="ph-hand">${esc(j.good)}</p>${fixHtml(j.fix)}<p class="ph-hand">${esc(j.tip)}</p></div>`; } catch (e) { if (h.isConnected) oops(h, e, ask1); } }; ask1(); }
+          if (r.text) { const h = o.querySelector('[data-t]'), ask1 = async () => { wait(h); try { const j = await teacher('start', { said: r.text }); if (!h.isConnected) return; if (j.fix) addFix({ ...j.fix, wr: around(r.text, j.fix.said) }); h.innerHTML = `<div class="ph-note"><p class="ph-hand">${esc(j.good)}</p>${fixHtml(j.fix)}<p class="ph-hand">${esc(j.tip)}</p></div>`; } catch (e) { if (h.isConnected) oops(h, e, ask1); } }; ask1(); }
         };
       }
       function card() {
@@ -661,7 +668,7 @@ ${over ? `<p>${L(`اتكلمت ${mmss(R.reduce((a, x) => a + x.s, 0))} عن حا
         const mine = c.lg === LANG, gap = c.cx ? esc(c.cx).replace(new RegExp(c.a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '<b>_____</b>') : '';
         const Q = {
           word: () => `<p class="mut">${L('قول الكلمة بالإنجليزي', 'Say the word in English', 'শব্দটি ইংরেজিতে বলুন', 'शब्द अंग्रेज़ी में बोलिए')}</p>${mine && c.q ? `<h2>${esc(c.q)}</h2>` : ''}${gap ? `<p class="ph-line1" lang="en">${gap}</p>` : `<p class="ph-line1" lang="en">${esc(c.a[0])}…</p>`}`,
-          fix: () => `<p class="mut">${L('قلت قبل كده كده. قولها صح:', 'You once said this. Say it right:', 'আগে আপনি এভাবে বলেছিলেন। এবার ঠিক করে বলুন:', 'पहले आपने यह कहा था। अब सही बोलिए:')}</p><p class="ph-line1" lang="en">${esc(c.q)}</p>`,
+          fix: () => `<p class="mut">${L('قلت قبل كده كده. قولها صح:', 'You once said this. Say it right:', 'আগে আপনি এভাবে বলেছিলেন। এবার ঠিক করে বলুন:', 'पहले आपने यह कहा था। अब सही बोलिए:')}</p><p class="ph-line1" lang="en">${esc(c.q)}</p>${c.q.split(' ').length < 3 && c.a.split(' ').length > 5 ? `<p class="mut en" dir="ltr" lang="en">${esc(c.a.split(' ').slice(0, 4).join(' '))} …</p>` : ''}`,
           say: () => `<p class="mut">${L('ده موقف كنت محتاج تقول فيه:', 'In this moment you needed to say:', 'এই মুহূর্তে আপনার বলার দরকার ছিল:', 'इस पल में आपको कहना था:')}</p>${mine ? `<h2>${esc(c.q)}</h2>` : `<p class="ph-line1" lang="en">${esc(c.a.split(' ').slice(0, 3).join(' '))} …</p>`}`,
           drill: () => `<p class="mut">${L('جملة المدرّس ليك: اسمعها وقولها زيها', 'Your teacher’s sentence for you: hear it and say it', 'আপনার জন্য শিক্ষকের বাক্য: শুনে বলুন', 'आपके लिए शिक्षक का वाक्य: सुनकर बोलिए')}</p><p class="ph-line1" lang="en">${esc(c.a)}</p><div class="ph-mid"><button type="button" class="ph-play" data-l aria-label="${L('اسمع', 'Listen', 'শুনুন', 'सुनिए')}">${PLAY}</button></div>`,
           line: () => `<p class="mut">${L('الجملة دي فاتتك قبل كده. اسمعها وقولها:', 'You missed this sentence before. Hear it and say it:', 'এই বাক্যটি আগে ধরতে পারেননি। শুনে বলুন:', 'यह वाक्य पहले छूट गया था। सुनकर बोलिए:')}</p><div class="ph-mid"><button type="button" class="ph-play" data-l aria-label="${L('اسمع', 'Listen', 'শুনুন', 'सुनिए')}">${PLAY}</button></div>`,
@@ -846,7 +853,7 @@ ${own ? `<div class="ph-pick" role="group" aria-label="${L('لغة الكلام'
         if (R.wait && !R.err) return; R.wait = 1; R.err = 0; const n = said().length, end = n >= N; status(n ? L('بيفكّر…', 'Thinking…', 'ভাবছে…', 'सोच रहा है…') : L('بيتصل…', 'Calling…', 'কল হচ্ছে…', 'कॉल लग रही है…')); el('ph-m').disabled = true;
         try {
           const j = await teacher('talk', { msgs: R.m.map(({ r, t, own: o }) => ({ r, t, own: o })), words: targets().slice(0, 6), who: R.who, end }, E); R.wait = 0; if (!live()) return;
-          const me = R.m[R.m.length - 1]; if (me?.r === 'me' && j.fix) { me.fix = j.fix; if (me.own) keep('say', me.t, j.fix.better, { why: j.fix.why }); else addFix(j.fix); }
+          const me = R.m[R.m.length - 1]; if (me?.r === 'me' && j.fix) { me.fix = j.fix; if (me.own) keep('say', me.t, j.fix.better, { why: j.fix.why }); else addFix({ ...j.fix, wr: around(me.t, j.fix.said) }); }
           R.who = R.who || j.name; R.help = j.help; R.m.push({ r: 'ai', t: j.reply }); save(); log(); el('ph-m').disabled = false;
           status(L('بيتكلم…', 'Speaking…', 'কথা বলছে…', 'बोल रहा है…')); const ok = await say(j.reply); if (!live() || (ok === false && REC)) return;
           if (end) { R.done = 1; save(); foot(L('نتيجة المكالمة', 'How the call went', 'কল কেমন হলো', 'कॉल कैसी रही'), () => draw(), { skip: false }); status(''); el('ph-m').disabled = true; return; }
@@ -909,7 +916,7 @@ ${own ? `<div class="ph-pick" role="group" aria-label="${L('لغة الكلام'
         box.innerHTML = `<h2>${v > 0 ? L('الأولى قصاد التانية', 'The first time against the second', 'প্রথমবার বনাম দ্বিতীয়বার', 'पहली बार बनाम दूसरी बार') : L('حكايتك', 'Your story', 'আপনার গল্প', 'आपकी कहानी')}</h2>${cmp}<div class="ph-row">${url ? `<button type="button" class="ph-b" data-playme="${url}">▶ ${L('اسمع نفسك', 'Hear yourself', 'নিজেকে শুনুন', 'खुद को सुनिए')}</button>` : ''}</div>${a.t ? `<p class="en" dir="ltr" lang="en">${esc(a.t)}</p>` : `<p class="mut">${micSay.text()}</p>`}<div id="ph-o"></div>${v > 0 ? `<button type="button" class="ph-link" data-more>${L('مرة كمان في 30 ثانية', 'Once more in 30 seconds', 'আরেকবার, ৩০ সেকেন্ডে', 'एक बार और, 30 सेकंड में')}</button>` : ''}`;
         const o = el('ph-o'), mo = box.querySelector('[data-more]'); if (mo) mo.onclick = () => { R.view = null; R.more = 1; save(); draw(); };
         if (v === 0 && a.t) { const show = (j) => { o.innerHTML = `<div class="ph-note"><p class="ph-hand">${esc(j.good)}</p>${j.fixes.map(fixHtml).join('')}</div><p><b>${L('حكايتك بعد التصحيح', 'Your story, corrected', 'সংশোধনের পর আপনার গল্প', 'सुधार के बाद आपकी कहानी')}</b></p><div class="ph-row"><p class="en" dir="ltr" lang="en" style="flex:1">${esc(j.better)}</p>${hear2(j.better)}</div>`; };
-          const ask1 = async () => { wait(o); try { const j = await teacher('retell', { said: a.t }, E); if (!live()) return; R.j = j; j.fixes.forEach((f) => addFix({ ...f, w: 1, cx: sentenceOf(j.better, f.better) })); save(); show(j); } catch (e) { if (live()) oops(o, e, ask1); } }; if (R.j) show(R.j); else ask1(); }
+          const ask1 = async () => { wait(o); try { const j = await teacher('retell', { said: a.t }, E); if (!live()) return; R.j = j; j.fixes.forEach((f) => addFix({ ...f, w: 1, cx: sentenceOf(j.better, f.better), wr: around(a.t, f.said) })); save(); show(j); } catch (e) { if (live()) oops(o, e, ask1); } }; if (R.j) show(R.j); else ask1(); }
         if (v === 0) foot(L(`المرة التانية: ${T[1]} ثانية`, `Second time: ${T[1]} seconds`, `দ্বিতীয়বার: ${T[1]} সেকেন্ড`, `दूसरी बार: ${T[1]} सेकंड`), () => { R.view = null; save(); draw(); }); else foot(NEXT(), next, { skip: false });
       }
       function verdict(b, a) { if (b.wpm == null || a.wpm == null) return ''; const up = Math.round((a.wpm / b.wpm - 1) * 100); return up >= 5 ? L(`اتكلمت أسرع بـ ${up}%.`, `You spoke ${up}% faster.`, `${up}% দ্রুত বলেছেন।`, `आप ${up}% तेज़ बोले।`) + (a.p < b.p ? ' ' + L('ووقفاتك قلّت.', 'And you stopped less.', 'থেমেছেনও কম।', 'और कम रुके।') : '') : up <= -5 ? L('المرة التانية كانت أهدى. عادي: بكرة قصة جديدة وفرصة جديدة.', 'The second time was slower. That is fine: tomorrow brings a new story.', 'দ্বিতীয়বার একটু ধীর ছিল। সমস্যা নেই: কাল নতুন গল্প।', 'दूसरी बार थोड़ी धीमी रही। कोई बात नहीं: कल नई कहानी है।') : L('السرعة قريبة من بعض. ركّز على إنك ما تقفش.', 'About the same speed. Work on not stopping.', 'গতি প্রায় একই। না থামার দিকে মন দিন।', 'गति लगभग वही रही। न रुकने पर ध्यान दीजिए।'); }
@@ -942,7 +949,7 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
       }
       async function fix() {
         const text = t.value.trim().replace(/([^.!?,:;])[ \t]*\n\s*/g, '$1 ').replace(/\s*\n\s*/g, ' '); if (text.split(/\s+/).length < 5) return; const r = el('ph-r'), b = el('ph-next'); b.disabled = true; t.disabled = true; wait(r, L('القلم الأحمر شغّال…', 'The red pen is working…', 'লাল কলম কাজ করছে…', 'लाल कलम चल रही है…')); r.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        try { const j = await teacher('write', { task: TASK[0], text }, E); if (!live()) return; R.text = text; R.res = { score: j.score, good: j.good, marks: j.marks, clean: j.clean, next: j.next }; j.marks.slice(0, 3).forEach((m) => addFix({ said: m.said, better: m.better, why: m.why, w: 1, cx: sentenceOf(j.clean, m.better) })); save(); draw(); }
+        try { const j = await teacher('write', { task: TASK[0], text }, E); if (!live()) return; R.text = text; R.res = { score: j.score, good: j.good, marks: j.marks, clean: j.clean, next: j.next }; j.marks.slice(0, 3).forEach((m) => addFix({ said: m.said, better: m.better, why: m.why, w: 1, cx: sentenceOf(j.clean, m.better), wr: around(text, m.said) })); save(); draw(); }
         catch (e) { if (!live()) return; t.disabled = false; b.disabled = false; oops(r, e, fix); foot(NEXT(), next, { skip: false }); }
       }
       function result() {
@@ -1008,7 +1015,7 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
     const R = M.run, e = build(R.id); if (!e) return; if (R.base === undefined) {
       R.base = M.days[R.d] || null; if (!M.used.includes(R.id)) M.used.push(R.id); if (M.used.length > 300) M.used.splice(0, 100);
       for (const w of R.words.slice(0, 8)) { const u = e.units.find((x) => plain(' ' + x.text + ' ').includes(plain(w))); const x = e.words.find((q) => plain(q[0]) === plain(w)), m = x ? meaning(x) : ''; keep('word', plain(m).split(' ').includes(plain(w)) ? '' : m, w, { cx: u ? u.text : '' }); }
-      for (const f of R.fixes.slice(-5)) { const whole = f.w && f.cx && f.cx.split(' ').length <= 16 ? f.cx : f.better; keep('fix', f.said, whole, { why: f.why }); }
+      for (const f of R.fixes.slice(-5)) { const whole = f.w && f.cx && f.cx.split(' ').length <= 16 ? f.cx : f.better; keep('fix', f.wr || f.said, whole, { why: f.why }); }
       for (const x of (R.s.dict?.r || []).filter((x) => x.sc < 80).slice(0, 2)) keep('line', '', e.units[x.u].text, { ep: R.id, u: x.u });
       for (const x of (R.s.shadow?.r || []).filter((x) => x && x.best < 70).slice(0, 2)) keep('line', '', e.units[x.u].text, { ep: R.id, u: x.u });
     }
@@ -1038,6 +1045,6 @@ ${paper ? `<div id="ph-pp">${R.txt == null ? `<p>${L('اكتب بخط واضح،
   const door = () => { const at = document.querySelector('#main .rb-listen-now'); if (!at || document.querySelector('.ph-home')) return; const r = M.run && M.run.d === day() ? M.run : null; at.insertAdjacentHTML('beforebegin', `<a class="ph-home ph" href="#hour">${dial(r ? r.plan : split(), { small: 1, hand: '#fffaf2', run: r })}<span><strong>${TITLE()}</strong><small>${r ? L('كمّل خطة النهارده من مكانك', 'Continue today’s plan', 'আজকের পরিকল্পনা চালিয়ে যান', 'आज की योजना जारी रखिए') : L('خطة يومك جاهزة: اسمع، واقرا، واتكلم، واكتب مع مدرّس ذكي', 'Your plan for today: listen, read, speak and write with an AI teacher', 'আজকের পরিকল্পনা তৈরি: এআই শিক্ষকের সঙ্গে শুনুন, পড়ুন, বলুন, লিখুন', 'आज की योजना तैयार है: एआई शिक्षक के साथ सुनिए, पढ़िए, बोलिए, लिखिए')}</small></span></a>`); };
   const homeWas = V.home; V.home = (...a) => { const r = homeWas(...a); door(); return r; };
   const worldWas = V.world; if (worldWas) V.world = (...a) => { const r = worldWas(...a); worldDoor(); return r; };
-  window.rbHour = { M, save, build, split, pool, ready, teacher, stats, shrink, redPen, measure, STEP, CLIPS, srcOf, get E() { return E; }, get X() { return X; } };
+  window.rbHour = { M, save, build, split, pool, ready, teacher, stats, shrink, redPen, measure, STEP, CLIPS, srcOf, around, get E() { return E; }, get X() { return X; } };
   worldDoor(); if (onHour()) render(); else if (/^#?(home)?$/.test(location.hash.split('?')[0]) && document.querySelector('#main .rb-listen-now')) door();
 })();
