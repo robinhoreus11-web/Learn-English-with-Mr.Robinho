@@ -69,16 +69,15 @@ async function ui() {
   await T('ui: the teacher’s note', async () => { await until(() => S() === 'report' && ($('#ph-o .ph-note') || $('#ph-o .ph-err')), 90000); if ($('#ph-o .ph-err')) throw new Error($('#ph-o').innerText); return $('#ph-body').innerText; }); await next(); await wait(800);
   await T('ui: the day is saved', async () => JSON.stringify({ days: W.rbHour.M.days, deck: W.rbHour.M.deck.map((c) => [c.k, c.q, c.a]) }, null, 1));
 }
-/* do the short films still play in YouTube's own player, and what do they show? ?only=film&id=a,b&n=6 */
+/* may the short films be shown in YouTube's own player, and what are they about (the four pictures YouTube makes of each)? ?only=film&id=a,b */
 async function film() {
   await new Promise((ok, no) => { window.onYouTubeIframeAPIReady = ok; const x = document.createElement('script'); x.src = 'https://www.youtube.com/iframe_api'; x.onerror = no; document.head.append(x); });
-  const ids = (q.get('id') || '').split(',').filter(Boolean), n = +(q.get('n') || 1), box = document.getElementById('box'); document.body.style.maxWidth = 'none'; box.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;direction:ltr';
-  for (const id of ids) await T('film ' + id, async () => {
-    const one = (at) => new Promise((ok, no) => { const d = document.createElement('div'); box.append(d); let done = 0; const tm = setTimeout(() => no(new Error('timeout')), 25000);
-      const p = new YT.Player(d, { width: n > 1 ? 300 : 260, height: n > 1 ? 169 : 146, videoId: id, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, mute: 1, autoplay: 1, controls: 0, rel: 0, start: Math.round(at) }, events: { onError: (e) => { clearTimeout(tm); no(new Error('error ' + e.data)); }, onReady: (e) => { e.target.mute(); e.target.playVideo(); }, onStateChange: (e) => { if (e.data === 1 && !done) { done = 1; clearTimeout(tm); setTimeout(() => { p.pauseVideo(); ok(p); }, 700); } } } }); });
-    const a = await one(4), v = a.getVideoData(), sec = a.getDuration(); if (n > 1) { const all = await Promise.allSettled(Array.from({ length: n - 1 }, (_, i) => one(4 + (sec - 8) * (i + 1) / n))); return v.title + ' | ' + v.author + ' | ' + Math.round(sec) + 's | frames ' + (1 + all.filter((x) => x.status === 'fulfilled').length); }
-    return v.title + ' | ' + v.author + ' | ' + Math.round(sec) + 's';
-  });
+  const box = document.getElementById('box'); document.body.style.maxWidth = 'none'; box.style.cssText = 'direction:ltr';
+  for (const id of (q.get('id') || '').split(',').filter(Boolean)) await T('film ' + id, () => new Promise((ok, no) => {
+    const row = document.createElement('div'), d = document.createElement('div'); row.style.cssText = 'display:flex;gap:4px;margin-bottom:6px'; for (const k of ['hqdefault', 'hq1', 'hq2', 'hq3']) { const im = new Image(); im.src = 'https://i.ytimg.com/vi/' + id + '/' + k + '.jpg'; im.style.cssText = 'width:290px;max-width:none'; row.append(im); } box.append(row, d);
+    let p, bad = 0; const end = (f) => { try { p.destroy(); } catch {} f(); }; setTimeout(() => end(() => no(new Error('no answer'))), 20000);
+    p = new YT.Player(d, { width: 200, height: 113, videoId: id, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, mute: 1 }, events: { onError: (e) => { bad = 1; end(() => no(new Error('not allowed here: ' + e.data))); }, onReady: () => { p.mute(); p.playVideo(); setTimeout(() => { if (bad) return; const v = p.getVideoData(), t = v.title + ' | ' + v.author + ' | ' + Math.round(p.getDuration()) + ' s'; end(() => ok(t)); }, 3500); } } });
+  }));
 }
 document.getElementById('go').onclick = async (e) => { e.target.disabled = true; if (only.includes('ar')) await lang('Arabic', true); if (only.includes('bn')) await lang('Bengali'); if (only.includes('hi')) await lang('Hindi'); if (only.includes('en')) await lang('English'); if (only.includes('paper')) await paper(); if (only.includes('ui')) await ui(); if (only.includes('film')) await film(); document.getElementById('sum').textContent = 'خلص: ' + good + ' / ' + all; e.target.disabled = false; };
 </script></html>
