@@ -244,9 +244,10 @@ export async function readPaper(image, env, only) {
     try { const o = shapePaper(textIn(await within(env.AI.run(model, { messages, max_tokens: 1300, temperature: 0, ...(model.includes('qwen') ? { chat_template_kwargs: { enable_thinking: false } } : {}) }), ms))); return o && { ...o, model }; }
     catch (e) { const m = String(e && e.message || e); console.log('paper', model, m.slice(0, 200)); if (/4006|neuron|daily free|allocation|quota/i.test(m)) quota = true; return null; }
   };
-  const t0 = Date.now(), second = only === 'first' ? Promise.resolve(null) : cf(SCOUT, 22000), one = only === 'second' ? null : await groq();
-  const a = one || await second || await cf('@cf/' + QWEN, 22000); if (!a) return { failed: true, quota };
-  const b = one ? await Promise.race([second, new Promise(ok => setTimeout(() => ok(null), Math.max(1500, 9000 - (Date.now() - t0))))]) : null;      // the second reader never keeps him waiting for long
+  // the first reader (Qwen) misreads less but repairs spelling; the second (Scout) keeps the spelling. Both answer in 3 to 9 seconds
+  const t0 = Date.now(), second = only === 'first' ? Promise.resolve(null) : cf(SCOUT, 22000), one = only === 'second' ? null : await groq() || await cf('@cf/' + QWEN, 16000);
+  const a = one || await second; if (!a) return { failed: true, quota };
+  const b = one ? await Promise.race([second, new Promise(ok => setTimeout(() => ok(null), Math.max(1500, 11000 - (Date.now() - t0))))]) : null;      // it never keeps him waiting for long
   return { lines: a.lines, unsure: a.unsure, doubt: doubts(a, b), model: a.model + (b ? ' + ' + b.model : '') };
 }
 
