@@ -209,6 +209,78 @@
     return { text, wav, talk: m.talk, pauses: m.pauses, span: m.span, lat: o.since && m.first != null ? Math.max(0, live - o.since) + m.first : null };
   }
 
+
+  // The free-form "What I could not say" box needs text, not fluency timing.
+  // Use the browser's recorder directly; keep the timed exercise engine unchanged.
+  async function captureSay(b, o = {}) {
+    if (!navigator.mediaDevices?.getUserMedia || typeof window.MediaRecorder !== 'function' ||
+        !(window.AudioContext || window.webkitAudioContext)) return capture(b, o);
+    if (REC) { REC.stop('user'); return null; }
+    stopSpeech();
+    const say2 = (s) => { if (b.isConnected) o.status.textContent = s; };
+    const state = (s) => { if (!b.isConnected) return; b.dataset.s = s; b.setAttribute('aria-pressed', String(s === 'rec')); o.onState?.(s); };
+    const at = location.hash;
+    let cancelled = false, stream, rec, ctx, timer, stopTimer, complete, stopping = false;
+    const release = () => { stream?.getTracks().forEach(t => { try { t.stop(); } catch {} }); };
+    const here = () => REC === my && !cancelled && location.hash === at && b.isConnected;
+    const my = REC = { stop(reason) {
+      if (reason === 'route' || !rec) cancelled = true;
+      if (stopping) return;
+      if (!rec) return;
+      stopping = true;
+      clearTimeout(timer);
+      if (rec.state !== 'inactive') {
+        stopTimer = setTimeout(() => complete?.(new Error('Recording stop timed out')), 2500);
+        try { rec.stop(); } catch (e) { complete?.(e); }
+      } else complete?.();
+    } };
+    state('wait');
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      if (!here()) return null;
+      rec = new window.MediaRecorder(stream);
+      const chunks = [];
+      const blob = await new Promise((resolve, reject) => {
+        let ended = false;
+        complete = (err) => {
+          if (ended) return; ended = true; clearTimeout(timer); clearTimeout(stopTimer); release();
+          if (err) reject(err); else resolve(new Blob(chunks, {type:rec.mimeType || chunks[0]?.type || 'audio/mp4'}));
+        };
+        rec.ondataavailable = e => { if (!ended && e.data?.size) chunks.push(e.data); };
+        rec.onstop = () => complete();
+        rec.onerror = e => complete(e.error || new Error('Recording failed'));
+        try { rec.start(); } catch(e) { complete(e); return; }
+        state('rec');
+        say2(L('اتكلم، واضغط المايك تاني لما تخلص.', 'Speak, then tap the microphone again to finish.', 'বলুন, শেষ হলে আবার মাইক্রোফোন চাপুন।', 'बोलिए, फिर खत्म करने के लिए माइक्रोफ़ोन दबाइए।'));
+        timer = setTimeout(() => my.stop('max'), (o.max || 40)*1000);
+      });
+      if (!here()) return null;
+      if (!blob.size) { say2(micSay.silent()); return {err:'silent'}; }
+      state('busy');
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+      const c = voxClean(decoded.getChannelData(0), decoded.sampleRate);
+      if (!here()) return null;
+      if (!c || c.speechMs < 250) { say2(micSay.silent()); return {err:'silent'}; }
+      const wav = voxWav(c.pcm, c.sr);
+      const result = await hearText(wav, o.lang || 'en');
+      if (!here()) return null;
+      if (!result) say2(micSay.text());
+      return {text:result,wav};
+    } catch(e) {
+      if (!here()) return null;
+      const denied = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || ''));
+      say2(denied ? micSay.denied() : L('ما قدرتش أشغّل التسجيل. اقفل أي تسجيل تاني وجرّب مرة كمان.', 'Recording could not start. Close any other recording and try again.', 'রেকর্ডিং শুরু করা যায়নি। অন্য রেকর্ডিং বন্ধ করে আবার চেষ্টা করুন।', 'रिकॉर्डिंग शुरू नहीं हो सकी। दूसरी रिकॉर्डिंग बंद करके फिर कोशिश करें।'));
+      return {err:denied ? 'denied' : 'recording'};
+    } finally {
+      clearTimeout(timer); clearTimeout(stopTimer); release();
+      try { if (ctx) await ctx.close(); } catch {}
+      if (REC === my) REC = null;
+      if (location.hash === at && b.isConnected && (REC === null || REC === my)) state('');
+    }
+  }
+
   /* ---------- the AI teacher ---------- */
   class Off extends Error {}
   async function teacher(step, data, E, extra) {
@@ -435,7 +507,7 @@ ${chart(list.map((x) => x.wpm), L('سرعة كلامك: كلمة في الدقي
 <textarea class="ph-in" id="ph-sayt" rows="3" maxlength="700" dir="auto" aria-label="${L('احكي الموقف', 'Tell the moment', 'ঘটনাটি বলুন', 'घटना बताइए')}" placeholder="${L('مثال: ضيف قال إن الأوضة دوشة، وعايز أعتذرله وأغيّرها', 'Example: a guest said the room is noisy, and I wanted to apologise and change it', 'যেমন: অতিথি বললেন ঘরে শব্দ, আমি দুঃখ প্রকাশ করে ঘর বদলাতে চেয়েছিলাম', 'जैसे: मेहमान ने कहा कमरे में शोर है, और मुझे माफ़ी माँगकर कमरा बदलना था')}"></textarea>
 <div class="ph-row">${micHtml('ph-saym', 'sm')}<button type="button" class="ph-b pri" id="ph-sayb">${L('هات الجملة', 'Give me the sentence', 'বাক্যটি দিন', 'वाक्य दीजिए')}</button></div><p class="ph-st" id="ph-says" role="status"></p><div id="ph-sayo"></div>`;
     const t = box.querySelector('#ph-sayt'), m = box.querySelector('#ph-saym'), st = box.querySelector('#ph-says'), out = box.querySelector('#ph-sayo'), go1 = box.querySelector('#ph-sayb');
-    m.onclick = async () => { st.textContent = L('اتكلم…', 'Speak…', 'বলুন…', 'बोलिए…'); const r = await capture(m, { max: 40, silence: 2600, lang: own ? own[0] : 'en', status: st, onState: (s) => { if (s === 'busy') st.textContent = L('بكتب اللي قلته…', 'Writing down your words…', 'আপনার কথা লেখা হচ্ছে…', 'आपकी बात लिखी जा रही है…'); } }); if (r?.text) { t.value = (t.value.trim() + ' ' + r.text).trim(); st.textContent = ''; } };
+    m.onclick = async () => { st.textContent = L('اتكلم…', 'Speak…', 'বলুন…', 'बोलिए…'); const r = await captureSay(m, { max: 40, silence: 2600, lang: own ? own[0] : 'en', status: st, onState: (s) => { if (s === 'busy') st.textContent = L('بكتب اللي قلته…', 'Writing down your words…', 'আপনার কথা লেখা হচ্ছে…', 'आपकी बात लिखी जा रही है…'); } }); if (r?.text) { t.value = (t.value.trim() + ' ' + r.text).trim(); st.textContent = ''; } };
     go1.onclick = async () => {
       const said = t.value.trim(); if (said.length < 5) { st.textContent = L('احكي الموقف الأول، ولو بكلمتين.', 'Tell the moment first, even in a few words.', 'আগে ঘটনাটি বলুন, কয়েক কথায় হলেও।', 'पहले घटना बताइए, चाहे कुछ शब्दों में।'); t.focus(); return; }
       go1.disabled = true; out.innerHTML = ''; st.textContent = L('بدوّر على الجملة…', 'Finding the sentence…', 'বাক্যটি খোঁজা হচ্ছে…', 'वाक्य ढूँढा जा रहा है…');
