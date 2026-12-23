@@ -6,3 +6,4 @@
 .demo-bar{color:var(--accent);margin:.35rem 0}.record textarea+button{margin-block-end:.4rem}
 
 .journal-bar{width:min(940px,calc(100% - 28px));margin:12px auto 0;display:flex;justify-content:flex-end}.journal-bar a{display:inline-flex;align-items:center;text-decoration:none}#analyse{font-weight:740;background:var(--accent);color:var(--deep);border-color:var(--accent)}
+.record a.button{display:inline-flex;align-items:center}.on-device{margin-top:2px}.on-device .row{margin-top:6px}

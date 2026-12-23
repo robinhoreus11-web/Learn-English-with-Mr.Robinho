@@ -1,10 +1,11 @@
 import {startWavCapture} from './wav-capture.mjs?v=mic2';
 import {correct,normalize} from './live-feedback.mjs';
 import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startAudioRecorder} from './capture-safety.mjs?v=mic2';
-import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validDate,validFeedback} from './data.mjs?v=audit1';
-import {voiceStrings} from './voice-copy.mjs';
+import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validDate,validFeedback} from './data.mjs?v=hear1';
+import {voiceStrings} from './voice-copy.mjs?v=hear1';
 import {toMono,transcribe,cancelTranscription} from './voice.mjs?v=stt2';
 import {micHelp,helpCode} from './mic-help.mjs?v=1';
+import {hearOnline} from './hear.mjs?v=1';
 import {narrationCopy,narrators,englishParts} from './narration.mjs';
 const $=id=>document.getElementById(id), K='rb-myday-journal-standalone-v1';
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -19,10 +20,10 @@ bn:{tools:'প্রিভিউর নমুনা ও পরের দিন�
 hi:{tools:'नमूने और अगले दिन का अभ्यास',santaNote:'ये आवाज़ें सिर्फ अंग्रेज़ी पढ़ती हैं। रिकॉर्डिंग में आपकी आवाज़ रहेगी।',incomplete:'पाठ जाँचें। कुछ ऑडियो छूट सकता है।',voiceTry:'मैंने जवाब रिकॉर्ड किया, उदाहरण दिखाएँ',voiceDone:'आपने बोलकर कोशिश की। बंद करने पर रिकॉर्डिंग नहीं रहेगी।',busyMic:'पहले रिकॉर्डिंग या पाठ बनाना पूरा करें।',demoExit:'अपनी डायरी पर लौटें',demoOn:'उदाहरण मोड: आपकी निजी डायरी में कुछ नहीं जुड़ेगा।',demoOnly:'पहले एक उदाहरण चुनें।',audioRoot:'अपनी डायरी का अंग्रेज़ी भाग सुनें',audioDraft:'लिखी रिकॉर्डिंग का अंग्रेज़ी भाग सुनें',audioFix:'सुधारा गया वाक्य सुनें'}
 };
 const extras={
- ar:{preview:'مذكرتك اليومية',tools:'أمثلة ومحاكاة بكرة',back:'‹ المكتبة الحرة',old:'المذكرات السابقة والمراجعات المحفوظة',privacy:'التسجيل يفضل على جهازك. النص الحالي بس بيتبعت لما تدوس «صحّح النص».',analyse:'صحّح النص',loadingAI:'براجع كلامك…',failedAI:'التصحيح مش متاح دلوقتي. كلامك لسه موجود.',prompt:'احكي النص بصوتك، وبعدها جرّب استخدام التعبير في موقف جديد من حياتك.',loaded:'التصحيح جاهز.'},
- en:{preview:'Your daily journal',tools:'Examples and next-day practice',back:'‹ Free Library',old:'Previous notes and saved practice',privacy:'Audio stays on your device. Only the current text is sent when you request correction.',analyse:'Correct my text',loadingAI:'Reviewing your text…',failedAI:'Correction is unavailable. Your draft is still here.',prompt:'Retell this in your own voice, then use the phrase in a new situation from your life.',loaded:'Correction ready.'},
- bn:{preview:'তোমার ডায়েরি',tools:'নমুনা ও পরের দিনের অনুশীলন',back:'‹ ফ্রি লাইব্রেরি',old:'পুরোনো লেখা ও সংরক্ষিত অনুশীলন',privacy:'অডিও এই ডিভাইসেই থাকে। সংশোধনের অনুরোধে শুধু বর্তমান লেখাটি পাঠানো হয়।',analyse:'লেখা সংশোধন করুন',loadingAI:'লেখা যাচাই হচ্ছে…',failedAI:'সংশোধন এখন সম্ভব নয়। খসড়া এখানেই আছে।',prompt:'নিজের ভাষায় বলুন, তারপর নতুন পরিস্থিতিতে বাক্যাংশটি ব্যবহার করুন।',loaded:'সংশোধন প্রস্তুত।'},
- hi:{preview:'आपकी डायरी',tools:'उदाहरण और अगले दिन का अभ्यास',back:'‹ फ़्री लाइब्रेरी',old:'पुरानी डायरी और सहेजे गए अभ्यास',privacy:'ऑडियो इसी डिवाइस पर रहता है। सुधार माँगने पर केवल मौजूदा पाठ भेजा जाता है।',analyse:'मेरा पाठ सुधारें',loadingAI:'पाठ की जाँच हो रही है…',failedAI:'सुधार अभी उपलब्ध नहीं है। मसौदा यहीं है।',prompt:'इसे अपने शब्दों में बोलें, फिर नए संदर्भ में वाक्यांश इस्तेमाल करें।',loaded:'सुधार तैयार है।'}
+ ar:{preview:'مذكرتك اليومية',tools:'أمثلة ومحاكاة بكرة',back:'‹ المكتبة الحرة',old:'المذكرات السابقة والمراجعات المحفوظة',privacy:'تسجيلك بيتبعت بس لما تدوس «حوّل التسجيل لنص»، والنص بس لما تدوس «صحّح النص». والمنصة ما بتحفظش التسجيل.',analyse:'صحّح النص',loadingAI:'براجع كلامك…',failedAI:'التصحيح مش متاح دلوقتي. كلامك لسه موجود.',prompt:'احكي النص بصوتك، وبعدها جرّب استخدام التعبير في موقف جديد من حياتك.',loaded:'التصحيح جاهز.'},
+ en:{preview:'Your daily journal',tools:'Examples and next-day practice',back:'‹ Free Library',old:'Previous notes and saved practice',privacy:'Your recording is sent only when you press “Turn recording into text”, and your text only when you request correction. We do not keep the recording.',analyse:'Correct my text',loadingAI:'Reviewing your text…',failedAI:'Correction is unavailable. Your draft is still here.',prompt:'Retell this in your own voice, then use the phrase in a new situation from your life.',loaded:'Correction ready.'},
+ bn:{preview:'তোমার ডায়েরি',tools:'নমুনা ও পরের দিনের অনুশীলন',back:'‹ ফ্রি লাইব্রেরি',old:'পুরোনো লেখা ও সংরক্ষিত অনুশীলন',privacy:'“রেকর্ডকে লেখায় বদলান” চাপলে তবেই রেকর্ড পাঠানো হয়, আর সংশোধন চাইলে তবেই লেখা পাঠানো হয়। রেকর্ড আমরা রাখি না।',analyse:'লেখা সংশোধন করুন',loadingAI:'লেখা যাচাই হচ্ছে…',failedAI:'সংশোধন এখন সম্ভব নয়। খসড়া এখানেই আছে।',prompt:'নিজের ভাষায় বলুন, তারপর নতুন পরিস্থিতিতে বাক্যাংশটি ব্যবহার করুন।',loaded:'সংশোধন প্রস্তুত।'},
+ hi:{preview:'आपकी डायरी',tools:'उदाहरण और अगले दिन का अभ्यास',back:'‹ फ़्री लाइब्रेरी',old:'पुरानी डायरी और सहेजे गए अभ्यास',privacy:'“रिकॉर्डिंग को पाठ में बदलें” दबाने पर ही रिकॉर्डिंग भेजी जाती है, और सुधार माँगने पर ही पाठ। हम रिकॉर्डिंग नहीं रखते।',analyse:'मेरा पाठ सुधारें',loadingAI:'पाठ की जाँच हो रही है…',failedAI:'सुधार अभी उपलब्ध नहीं है। मसौदा यहीं है।',prompt:'इसे अपने शब्दों में बोलें, फिर नए संदर्भ में वाक्यांश इस्तेमाल करें।',loaded:'सुधार तैयार है।'}
 };
 const T=k=>(k==='prompt'&&extras[lang][k])||extras[lang][k]||copy[lang][k]||voiceStrings[lang][k]||plus[lang][k]||copy.en[k]||k;
 let request;
@@ -150,22 +151,24 @@ function recorder(parent,key,voiceAttempt){
  const Ctx=window.AudioContext||window.webkitAudioContext;
  const mobileApple=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
  const extra=({
-  ar:['افتح تسجيل من الملفات','لو المايك ما فتحش، افتح الصفحة في تطبيق Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا. التسجيل ما بيتبعتش.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
-  en:['Open a recording from Files','If the microphone doesn’t open, open this page directly in Safari, or record in Voice Memos and pick the file here. Audio is not uploaded.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
-  bn:['ফাইল থেকে অডিও খুলুন','মাইক্রোফোনে সমস্যা হলে সরাসরি Safari-তে খুলুন বা Voice Memos থেকে অডিও বাছুন। অডিও পাঠানো হয় না।','রেকর্ডিং থেমে গেছে। আবার চেষ্টা করুন বা একটি অডিও ফাইল বাছুন।','লেখা তৈরির সময় পাতা আবার খুলেছে। ছোট অডিও চেষ্টা করুন।','মাইক্রোফোনের অনুমতির অপেক্ষায়…','২০ এমবির কম অডিও ফাইল বাছুন।'],
-  hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें। ऑडियो अपलोड नहीं होता।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
+  ar:['افتح تسجيل من الملفات','لو المايك ما فتحش، افتح الصفحة في تطبيق Safari مباشرة أو سجّل في «المذكرات الصوتية» واختار الملف هنا.','التسجيل اتقطع قبل ما يخلص. جرّب المايك تاني أو اختار ملف صوت.','الصفحة اتفتحت من جديد وقت التحويل. جرّب تسجيل أقصر أو اختار نفس الملف تاني.','مستني إذن المايك…','اختار ملف صوت أصغر من ٢٠ ميجا.'],
+  en:['Open a recording from Files','If the microphone doesn’t open, open this page directly in Safari, or record in Voice Memos and pick the file here.','Recording was interrupted. Try the microphone again or choose an audio file.','The page reopened during transcription. Try a shorter recording or choose the same file again.','Waiting for microphone permission…','Choose an audio file under 20 MB.'],
+  bn:['ফাইল থেকে অডিও খুলুন','মাইক্রোফোনে সমস্যা হলে সরাসরি Safari-তে খুলুন বা Voice Memos থেকে অডিও বাছুন।','রেকর্ডিং থেমে গেছে। আবার চেষ্টা করুন বা একটি অডিও ফাইল বাছুন।','লেখা তৈরির সময় পাতা আবার খুলেছে। ছোট অডিও চেষ্টা করুন।','মাইক্রোফোনের অনুমতির অপেক্ষায়…','২০ এমবির কম অডিও ফাইল বাছুন।'],
+  hi:['फ़ाइलों से रिकॉर्डिंग खोलें','माइक में दिक्कत हो तो सीधे Safari में खोलें या Voice Memos से रिकॉर्डिंग चुनें।','रिकॉर्डिंग रुक गई। फिर कोशिश करें या ऑडियो फ़ाइल चुनें।','लिखते समय पेज फिर खुला। छोटी रिकॉर्डिंग आज़माएँ।','माइक्रोफ़ोन की अनुमति का इंतज़ार…','20 एमबी से कम की ऑडियो फ़ाइल चुनें।']
  })[lang];
  const testLabel={ar:'جرّب التسجيل المختلط الجاهز',en:'Try the mixed-language audio sample',bn:'মিশ্র ভাষার অডিও নমুনাটি চেষ্টা করুন',hi:'मिश्र भाषा वाला ऑडियो नमूना आज़माएँ'}[lang];
  const copySTT=({
-  ar:{decode:'بيفتح ملف الصوت…',loading:'بيجهّز نموذج التحويل. أول مرة بتحتاج تنزيل…',detect:'بيميّز العربي من الإنجليزي…',writing:'بيكتب الكلام دلوقتي…',cancel:'أوقف التحويل',fast:'حوّل بطريقة أسرع',timeout:'التحويل وقف لأن مفيش تقدّم. التسجيل لسه موجود، وتقدر تجرّب الطريقة الأسرع.',badAudio:'الصفحة ما قدرتش تفتح الصوت للتحويل. التسجيل الأصلي لسه موجود.',cancelled:'التحويل اتوقف. التسجيل لسه موجود.'},
-  en:{decode:'Opening the audio…',loading:'Preparing speech recognition. First use needs a download…',detect:'Detecting Arabic and English…',writing:'Transcribing speech…',cancel:'Cancel transcription',fast:'Try faster transcription',timeout:'Transcription stopped after a stall. Your recording is still here; try the faster mode.',badAudio:'This audio could not be decoded for transcription. The recording remains available.',cancelled:'Transcription stopped. Your recording is still here.'},
-  bn:{decode:'অডিও খোলা হচ্ছে…',loading:'কথা শনাক্ত করার মডেল প্রস্তুত হচ্ছে…',detect:'আরবি ও ইংরেজি শনাক্ত করা হচ্ছে…',writing:'কথা লেখা হচ্ছে…',cancel:'লেখা তৈরি বন্ধ করুন',fast:'দ্রুত লেখা তৈরি করুন',timeout:'লেখা তৈরি থেমেছে। রেকর্ড রাখা আছে।',badAudio:'লেখা তৈরির জন্য অডিও খোলা যায়নি।',cancelled:'বন্ধ হয়েছে। রেকর্ড রাখা আছে।'},
-  hi:{decode:'ऑडियो खोला जा रहा है…',loading:'बोल पहचानने का मॉडल तैयार हो रहा है…',detect:'अरबी और अंग्रेज़ी पहचानी जा रही हैं…',writing:'बोली लिखी जा रही है…',cancel:'लिखना रोकें',fast:'तेज़ तरीके से लिखें',timeout:'लिखना रुक गया। रिकॉर्डिंग अभी भी है।',badAudio:'लिखने के लिए ऑडियो नहीं खुला।',cancelled:'रोक दिया गया। रिकॉर्डिंग अभी भी है।'}
+  ar:{decode:'بيفتح ملف الصوت…',loading:'بيجهّز نموذج التحويل. أول مرة بتحتاج تنزيل…',detect:'بيميّز العربي من الإنجليزي…',writing:'بيكتب الكلام دلوقتي…',cancel:'أوقف التحويل',sent:'التسجيل بيتبعت لخادم المنصة عشان يتكتب، والمنصة ما بتحفظوش.',keep:'عايز التسجيل يفضل على جهازك؟',slow:'التحويل على جهازك بياخد وقت أطول بكتير، وأول مرة بينزّل حوالي ٩٠ ميجا.',device:'حوّل على جهازي',fast:'على جهازي: أسرع، ودقته أقل',server:'ما قدرتش أوصل لخادم التحويل. اتأكد من النت وجرّب تاني. تسجيلك لسه موجود.',busy:'خدمة التحويل عليها ضغط دلوقتي. استنى شوية وجرّب تاني. تسجيلك لسه موجود.',timeout:'التحويل على جهازك وقف لأن مفيش تقدّم. تسجيلك لسه موجود، وزرار «حوّل التسجيل لنص» أسرع.',badAudio:'الصفحة ما قدرتش تفتح الصوت للتحويل. التسجيل الأصلي لسه موجود.',cancelled:'التحويل اتوقف. التسجيل لسه موجود.'},
+  en:{decode:'Opening the audio…',loading:'Preparing speech recognition. First use needs a download…',detect:'Detecting Arabic and English…',writing:'Transcribing speech…',cancel:'Cancel transcription',sent:'The recording is sent to the site’s server to be written down. We do not keep it.',keep:'Want the recording to stay on your device?',slow:'On your device this takes much longer, and the first time downloads about 90 MB.',device:'Convert on my device',fast:'On my device: faster, less exact',server:'Could not reach the server. Check your connection and try again. Your recording is still here.',busy:'The service is busy now. Wait a little and try again. Your recording is still here.',timeout:'Conversion on your device stopped after a stall. Your recording is still here, and “Turn recording into text” is faster.',badAudio:'This audio could not be decoded for transcription. The recording remains available.',cancelled:'Transcription stopped. Your recording is still here.'},
+  bn:{decode:'অডিও খোলা হচ্ছে…',loading:'কথা শনাক্ত করার মডেল প্রস্তুত হচ্ছে…',detect:'আরবি ও ইংরেজি শনাক্ত করা হচ্ছে…',writing:'কথা লেখা হচ্ছে…',cancel:'লেখা তৈরি বন্ধ করুন',sent:'লেখা তৈরির জন্য রেকর্ডটি সাইটের সার্ভারে পাঠানো হয়। আমরা এটি রাখি না।',keep:'রেকর্ড নিজের ডিভাইসেই রাখতে চান?',slow:'ডিভাইসে অনেক বেশি সময় লাগে, আর প্রথমবার প্রায় ৯০ এমবি ডাউনলোড হয়। এভাবে শুধু ইংরেজি কথা লেখা যায়।',device:'শুধু ইংরেজি, আমার ডিভাইসে',fast:'',server:'সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন। আপনার রেকর্ডটি আছে।',busy:'এখন অনেক চাপ আছে। একটু পরে আবার চেষ্টা করুন। আপনার রেকর্ডটি আছে।',timeout:'ডিভাইসে লেখা তৈরি থেমে গেছে। রেকর্ডটি আছে, আর “রেকর্ডকে লেখায় বদলান” বোতামটি বেশি দ্রুত।',badAudio:'লেখা তৈরির জন্য অডিও খোলা যায়নি।',cancelled:'বন্ধ হয়েছে। রেকর্ড রাখা আছে।'},
+  hi:{decode:'ऑडियो खोला जा रहा है…',loading:'बोल पहचानने का मॉडल तैयार हो रहा है…',detect:'अरबी और अंग्रेज़ी पहचानी जा रही हैं…',writing:'बोली लिखी जा रही है…',cancel:'लिखना रोकें',sent:'लिखने के लिए रिकॉर्डिंग साइट के सर्वर पर भेजी जाती है। हम इसे नहीं रखते।',keep:'रिकॉर्डिंग अपने डिवाइस पर ही रखनी है?',slow:'डिवाइस पर बहुत ज़्यादा समय लगता है, और पहली बार करीब 90 एमबी डाउनलोड होता है। इस तरह सिर्फ़ अंग्रेज़ी लिखी जा सकती है।',device:'सिर्फ़ अंग्रेज़ी, मेरे डिवाइस पर',fast:'',server:'सर्वर तक नहीं पहुँच पाए। इंटरनेट जाँचकर फिर कोशिश करें। आपकी रिकॉर्डिंग अभी भी है।',busy:'अभी सेवा पर बहुत दबाव है। थोड़ी देर बाद फिर कोशिश करें। आपकी रिकॉर्डिंग अभी भी है।',timeout:'डिवाइस पर लिखना रुक गया। रिकॉर्डिंग अभी भी है, और “रिकॉर्डिंग को पाठ में बदलें” बटन ज़्यादा तेज़ है।',badAudio:'लिखने के लिए ऑडियो नहीं खुला।',cancelled:'रोक दिया गया। रिकॉर्डिंग अभी भी है।'}
  })[lang];
  const status=el('div');box.append(status);
  let progressNode;
  function paintProgress(){if(progressNode)progressNode.textContent=o.progress||'';}
- function processBlob(blob,mode){
+ // The server is the normal way: a few seconds. On the device the model runs again for every short piece, which takes minutes.
+ const own={bn:'bn',hi:'hi'}[lang]||'ar';
+ function processBlob(blob,mode,onDevice=false){
   if(voiceBusy||o.converting||o.busy||o.rec||!blob)return;
   let ctx;
   try{ctx=new Ctx();ctx.resume().catch(()=>{});}catch{o.sttNotice='badAudio';refresh();return;}
@@ -176,7 +179,9 @@ function recorder(parent,key,voiceAttempt){
   void (async()=>{
    try {
     const pcm=await toMono(blob,ctx,ctrl.signal);decoded=true;
-    const result=await transcribe(pcm,mode||o.language||'mixed',d=>{
+    const wanted=mode||o.language||'mixed';
+    if(!onDevice){o.progress=copySTT.writing;o.paintSTT?.();}
+    const result=!onDevice?await hearOnline(pcm,{own,mode:wanted==='arabic'?'own':wanted,signal:ctrl.signal}):await transcribe(pcm,wanted,d=>{
       const phase=d.status==='download'||d.status==='loading'?'loading':d.status==='detecting'?'detect':'writing';
       const detail=phase==='loading'&&d.file?.endsWith('.onnx')?' '+d.percent+'%':phase==='detect'?' · '+d.count:'';
       o.progress=copySTT[phase]+detail;
@@ -188,6 +193,8 @@ function recorder(parent,key,voiceAttempt){
     o.message=result.text?'update':'noWords';o.incomplete=result.incomplete;
    }catch(err){
     if(ctrl.signal.aborted)o.sttNotice='cancelled';
+    else if(err?.message==='No audible speech')o.message='noWords';
+    else if(!onDevice&&decoded){o.sttNotice=err?.message==='Server busy'?'busy':'server';o.localOpen=true;}
     else if(!decoded)o.sttNotice='badAudio';
     else if(/No progress|Took too long/.test(err?.message||''))o.sttNotice='timeout';
     else {console.warn('Local transcription:',err?.message);o.message='failed';}
@@ -325,7 +332,7 @@ function recorder(parent,key,voiceAttempt){
   for(const [id,msg] of [['mixed','mix'],['arabic','ar'],['english','en']]){
    const op=el('option',T(msg));op.value=id;modes.append(op);
   }
-  let fastButton;
+  let fastButton,choice=[];
   modes.value=o.language||'mixed';modes.onchange=()=>{o.language=modes.value;if(fastButton)fastButton.hidden=modes.value!=='mixed'};label.append(modes);
   const convert=button('convert',()=>processBlob(o.blob),true);convert.disabled=!o.blob||o.converting||o.rec?.state==='recording';
   status.append(label,convert);
@@ -334,11 +341,18 @@ function recorder(parent,key,voiceAttempt){
    const cancel=el('button',copySTT.cancel,'btn');cancel.type='button';cancel.onclick=()=>o.conversion?.abort();
    status.append(progressNode,cancel);
   }else if(!o.rec&&!o.busy){
-   fastButton=el('button',copySTT.fast,'btn');fastButton.type='button';fastButton.hidden=modes.value!=='mixed';
-   fastButton.onclick=()=>{if((o.language||'mixed')==='mixed')processBlob(o.blob,'mixed-fast')};status.append(fastButton);
+   const local=el('details',undefined,'on-device'),row=el('div',undefined,'row'),slow=el('button',copySTT.device,'btn');
+   local.open=o.localOpen===true;local.ontoggle=()=>{o.localOpen=local.open};
+   slow.type='button';slow.onclick=()=>processBlob(o.blob,own==='ar'?o.language||'mixed':'english',true);row.append(slow);
+   if(copySTT.fast){
+    fastButton=el('button',copySTT.fast,'btn');fastButton.type='button';fastButton.hidden=modes.value!=='mixed';
+    fastButton.onclick=()=>{if((o.language||'mixed')==='mixed')processBlob(o.blob,'mixed-fast',true)};row.append(fastButton);
+   }
+   local.append(el('summary',copySTT.keep),el('p',copySTT.slow,'note'),row);
+   choice=[el('p',copySTT.sent,'note'),local]; // under the button before the first text, under the text after it
   }
   if(o.sttNotice)status.append(el('p',copySTT[o.sttNotice]));
-  if(o.message)status.append(el('p',T(o.message)+(o.progress?' '+o.progress:'')));if(o.incomplete)status.append(el('p',T('incomplete'),'note'));
+  if(o.message&&(o.message!=='update'||!o.transcript))status.append(el('p',T(o.message)+(o.progress?' '+o.progress:'')));   // the text box says it itselfif(o.incomplete)status.append(el('p',T('incomplete'),'note'));
   if(o.transcript){
    if(o.transcriptStale&&!o.converting)status.append(el('p',({
     ar:'ده آخر نص من محاولة سابقة، وممكن تعدّله أو تنسخه. مفيش نتيجة جديدة من آخر محاولة، فالإضافة لليوميات متوقفة لحد ما ينجح تحويل جديد.',
@@ -355,6 +369,7 @@ function recorder(parent,key,voiceAttempt){
    });use.disabled=o.converting||o.transcriptStale||o.lastInserted===o.transcript.trim();status.append(editLabel,edit,use);
    narrateControl(status,()=>edit.value,false,'audioDraft');
   }
+  status.append(...choice);
  }
 
  };o.mounted=()=>box.isConnected;o.paintSTT=()=>{if(box.isConnected)paintProgress()};o.refreshSTT=()=>{if(box.isConnected)refresh()};refresh();parent.append(box);

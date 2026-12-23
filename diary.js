@@ -678,7 +678,7 @@ function render(day=dateKey()){
    }
  };
  const field=el('source');field.value=found.text;
- const mountMixed=()=>{if(past||document.hidden||releaseMixedMic)return;import(new URL('myday-voice/bridge.mjs?v=flow1',document.baseURI).href).then(({attachDiaryMic})=>{
+ const mountMixed=()=>{if(past||document.hidden||releaseMixedMic)return;import(new URL('myday-voice/bridge.mjs?v=hear1',document.baseURI).href).then(({attachDiaryMic})=>{
    if(!isDiary()||document.hidden||releaseMixedMic||!field.isConnected||field!==el('source')||viewDay!==day)return;
    releaseMixedMic?.();releaseMixedMic=attachDiaryMic({field,locale:LANG,beforeRecord(){pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);},
    addLocal(text){
@@ -695,7 +695,7 @@ function render(day=dateKey()){
  mountCurrentMixed=past?null:mountMixed;mountCurrentMixed?.();
  wirePractice();display(found.feedback);
  const rehearsal=el('rehearsal');
- if(rehearsal)import(new URL('myday-voice/rehearsal.mjs?v=flow1',document.baseURI).href).then(({attachRehearsal})=>{
+ if(rehearsal)import(new URL('myday-voice/rehearsal.mjs?v=hear1',document.baseURI).href).then(({attachRehearsal})=>{
    if(!isDiary()||!rehearsal.isConnected||rehearsal!==el('rehearsal'))return;
    releaseRehearsal=attachRehearsal(rehearsal,LANG);
  }).catch(()=>{const notice=el('review-status');if(notice&&rehearsal.isConnected)notice.textContent=ui[12];});
