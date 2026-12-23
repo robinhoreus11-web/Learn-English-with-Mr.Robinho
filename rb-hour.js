@@ -196,10 +196,11 @@
     let gone = false; const my = REC = { stop: () => { gone = true; } }, at = location.hash, here = () => REC === my && !gone && location.hash === at && b.isConnected;
     const state = (s) => { b.dataset.s = s; b.setAttribute('aria-pressed', String(s === 'rec')); o.onState?.(s); };
     state('wait'); let r;
+    const releaseAudio = window.rbRecordingAudioSession?.() || (() => {});
     try { r = await voxStart({ auto: o.auto !== false, max: o.max || 30, silence: o.silence, wait: o.wait || 9000, active: here, onLevel: (v) => b.style.setProperty('--lv', v.toFixed(2)), onTick: (ms) => { touch(); o.onTick?.(ms); } }); }
-    catch (e) { if (REC === my) REC = null; state(''); if (gone) return null; const no = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || '')); say2(no ? micSay.denied() : micSay.none()); return { err: no ? 'denied' : 'none' }; }
-    const live = Date.now(); if (!here()) { r.stop('route'); if (REC === my) REC = null; return null; }
-    my.stop = (w) => { if (w === 'route') gone = true; r.stop(w); }; state('rec'); const res = await r.done; if (REC === my) REC = null; b.style.removeProperty('--lv');
+    catch (e) { releaseAudio(); if (REC === my) REC = null; state(''); if (gone) return null; const no = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || '')); say2(no ? micSay.denied() : micSay.none()); return { err: no ? 'denied' : 'none' }; }
+    const live = Date.now(); if (!here()) { try { r.stop('route'); } finally { releaseAudio(); } if (REC === my) REC = null; return null; }
+    my.stop = (w) => { if (w === 'route') gone = true; r.stop(w); }; state('rec'); let res; try { res = await r.done; } finally { releaseAudio(); } if (REC === my) REC = null; b.style.removeProperty('--lv');
     if (gone || location.hash !== at || !b.isConnected) return null;
     const c = res.started || res.reason === 'user' || res.reason === 'max' ? voxClean(res.pcm, res.sr) : null, m = measure(res.pcm, res.sr);
     if (!c || c.speechMs < 250) { state(''); say2(micSay.silent()); return { err: 'silent' }; }
@@ -220,13 +221,14 @@
     const say2 = (s) => { if (b.isConnected) o.status.textContent = s; };
     const state = (s) => { if (!b.isConnected) return; b.dataset.s = s; b.setAttribute('aria-pressed', String(s === 'rec')); o.onState?.(s); };
     const at = location.hash;
-    let cancelled = false, stream, rec, ctx, timer, stopTimer, complete, stopping = false;
-    const release = () => { stream?.getTracks().forEach(t => { try { t.stop(); } catch {} }); };
+    let cancelled = false, stream, rec, ctx, timer, stopTimer, complete, stopping = false, phase = 'MIC';
+    const releaseAudio = window.rbRecordingAudioSession?.() || (() => {});
+    const release = () => { try { stream?.getTracks().forEach(t => { try { t.stop(); } catch {} }); } finally { releaseAudio(); } };
     const here = () => REC === my && !cancelled && location.hash === at && b.isConnected;
     const my = REC = { stop(reason) {
       if (reason === 'route' || !rec) cancelled = true;
       if (stopping) return;
-      if (!rec) return;
+      if (!rec) { releaseAudio(); return; }
       stopping = true;
       clearTimeout(timer);
       if (rec.state !== 'inactive') {
@@ -238,6 +240,7 @@
     try {
       stream = await navigator.mediaDevices.getUserMedia({audio:true});
       if (!here()) return null;
+      phase = 'REC';
       rec = new window.MediaRecorder(stream);
       const chunks = [];
       const blob = await new Promise((resolve, reject) => {
@@ -257,6 +260,7 @@
       if (!here()) return null;
       if (!blob.size) { say2(micSay.silent()); return {err:'silent'}; }
       state('busy');
+      phase = 'DECODE';
       const AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
       const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
@@ -264,6 +268,7 @@
       if (!here()) return null;
       if (!c || c.speechMs < 250) { say2(micSay.silent()); return {err:'silent'}; }
       const wav = voxWav(c.pcm, c.sr);
+      phase = 'TEXT';
       const result = await hearText(wav, o.lang || 'en');
       if (!here()) return null;
       if (!result) say2(micSay.text());
@@ -271,7 +276,9 @@
     } catch(e) {
       if (!here()) return null;
       const denied = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || ''));
-      say2(denied ? micSay.denied() : L('ما قدرتش أشغّل التسجيل. اقفل أي تسجيل تاني وجرّب مرة كمان.', 'Recording could not start. Close any other recording and try again.', 'রেকর্ডিং শুরু করা যায়নি। অন্য রেকর্ডিং বন্ধ করে আবার চেষ্টা করুন।', 'रिकॉर्डिंग शुरू नहीं हो सकी। दूसरी रिकॉर्डिंग बंद करके फिर कोशिश करें।'));
+      const kind = /^[A-Za-z]+Error$/.test(e?.name || '') ? e.name : 'Error';
+      const msg = denied ? micSay.denied() : L('التسجيل ما كملش. جرّب تاني.', 'Recording could not finish. Try again.', 'রেকর্ডিং শেষ হয়নি। আবার চেষ্টা করুন।', 'रिकॉर्डिंग पूरी नहीं हुई। फिर कोशिश करें।');
+      say2(msg + ' (' + phase + '-' + kind + ')');
       return {err:denied ? 'denied' : 'recording'};
     } finally {
       clearTimeout(timer); clearTimeout(stopTimer); release();
