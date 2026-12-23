@@ -1,0 +1,45 @@
+// My Day (my-day/): a recording becomes words with their times. When no language is asked for, the model finds it, and
+// speech in another language comes back as a gap that the page sends again on its own. Nothing is stored here.
+import { resting } from './partner.js';
+const MODEL = '@cf/openai/whisper-large-v3-turbo', GROQ = ['whisper-large-v3-turbo', 'whisper-large-v3'];
+const LANGS = ['ar', 'en', 'bn', 'hi'], CODES = { arabic: 'ar', english: 'en', bengali: 'bn', hindi: 'hi' };
+const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms));
+const tidy = t => String(t || '').replace(/\s+/g, ' ').trim();
+
+async function cloudflare(audio, lang, env) {
+  const r = await Promise.race([env.AI.run(MODEL, { audio, task: 'transcribe', ...(lang ? { language: lang } : {}) }), late(9000)]);
+  const words = [];
+  for (const s of (r && r.segments) || []) for (const w of s.words || []) words.push([String(w.word || ''), +w.start || 0, +w.end || 0]);   // a word keeps its leading space
+  return { text: tidy(r && r.text), words: words.slice(0, 400), lang: String((r && r.transcription_info && r.transcription_info.language) || lang), model: 'cloudflare/whisper' };
+}
+async function groq(audio, lang, env, models = GROQ) {
+  if (!env.GROQ_API_KEY) return null;
+  for (const model of models) {
+    if ((resting.get(model) || 0) > Date.now()) continue;
+    try {
+      const f = new FormData();
+      f.append('file', new Blob([Uint8Array.from(atob(audio), c => c.charCodeAt(0))], { type: 'audio/wav' }), 'a.wav');
+      f.append('model', model); if (lang) f.append('language', lang);
+      f.append('response_format', 'verbose_json'); f.append('timestamp_granularities[]', 'word');
+      const r = await Promise.race([fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: f }), late(9000)]);
+      if (r.status === 429) resting.set(model, Date.now() + Math.min(Math.max(+r.headers.get('retry-after') || 60, 5), 3600) * 1000);
+      if (!r.ok) continue;
+      const j = await r.json(), l = String(j.language || '').toLowerCase();
+      return { text: tidy(j.text), words: (j.words || []).slice(0, 400).map(w => [' ' + tidy(w.word), +w.start || 0, +w.end || 0]), lang: CODES[l] || l || lang, model: 'groq/whisper' };
+    } catch (e) { /* the next one */ }
+  }
+  return null;
+}
+/* returns { status, body } */
+export async function hear(raw, env, secsLeft) {
+  let b; try { b = JSON.parse(raw); } catch (e) { return { status: 400, body: { error: 'bad' } }; }
+  const audio = b && typeof b.audio === 'string' ? b.audio : '', lang = LANGS.includes(b && b.lang) ? b.lang : '';
+  if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return { status: 400, body: { error: 'bad' } };
+  // the full model writes Bengali better than the light one
+  if (lang === 'bn') { const g = await groq(audio, lang, env, ['whisper-large-v3']); if (g && g.text) return { status: 200, body: g }; }
+  let why = 'off';
+  if (env.AI) try { return { status: 200, body: await cloudflare(audio, lang, env) }; } catch (e) { why = String(e && e.message || e); }
+  const g = await groq(audio, lang, env); if (g) return { status: 200, body: g };
+  if (/4006|neuron|daily free|allocation|quota/i.test(why)) return { status: 429, body: { error: 'quota', retry: secsLeft() } };
+  return { status: /limit|exceed|capacity/i.test(why) ? 429 : 502, body: { error: 'down' } };
+}

@@ -11,6 +11,7 @@
 
 import { partner, groqStt } from './partner.js';
 import { plan } from './plan.js';
+import { hear } from './hear.js';
 
 const ALLOWED_ORIGINS = [
   'https://robinhoreus11-web.github.io',
@@ -38,6 +39,8 @@ const hits = new Map();             // best-effort limit per Cloudflare server
 const ttsHits = new Map();
 const sttHits = new Map();
 const partnerHits = new Map(), partnerDay = new Map(), paperHits = new Map();
+const hearHits = new Map();
+const HEAR_LIMIT = 60;              // My Day: one recording is one request, plus one for every change of language
 const PAPER_LIMIT = 10;             // photos of handwriting per visitor every 10 minutes
 const PARTNER_DAY = 200;            // and per day from one address (a whole hotel may share one); the page itself allows 30 per device
 const PARTNER_LIMIT = 60;           // Mr. Robinho AI messages per visitor every 10 minutes
@@ -227,6 +230,14 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method === 'POST' && url.pathname === '/tts') return tts(request, env, origin, ctx);
     if (request.method === 'POST' && url.pathname === '/stt') return stt(request, env, origin, ctx);
+    if (request.method === 'POST' && url.pathname === '/hear') {   // My Day: words with their times, see hear.js
+      if (globalBusy() || limited(request.headers.get('CF-Connecting-IP') || 'x', hearHits, HEAR_LIMIT)) return json({ error: 'slow' }, 429, origin);
+      const rawH = await readLimited(request, STT_MAX_B64 + 2000);
+      if (rawH === null) return json({ error: 'big' }, 413, origin);
+      const r = await hear(rawH, env, secsToUtcMidnight);
+      track(ctx, r.status === 200 ? (/^groq/.test(r.body.model) ? 'stt_groq' : 'stt') : r.body.error === 'quota' ? 'quota' : '');
+      return json(r.body, r.status, origin);
+    }
     if (request.method === 'POST' && url.pathname === '/partner') {   // Mr. Robinho AI (/ai/ page), see partner.js
       if (globalBusy() || limited(request.headers.get('CF-Connecting-IP') || 'x', partnerHits, PARTNER_LIMIT)) return json({ error: 'slow' }, 429, origin);
       const dayKey = new Date().toISOString().slice(0, 10) + '|' + (request.headers.get('CF-Connecting-IP') || 'x'), dayN = (partnerDay.get(dayKey) || 0) + 1;
