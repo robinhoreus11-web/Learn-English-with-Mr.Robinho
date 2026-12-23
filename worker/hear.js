@@ -35,6 +35,8 @@ export async function hear(raw, env, secsLeft) {
   let b; try { b = JSON.parse(raw); } catch (e) { return { status: 400, body: { error: 'bad' } }; }
   const audio = b && typeof b.audio === 'string' ? b.audio : '', lang = LANGS.includes(b && b.lang) ? b.lang : '';
   if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return { status: 400, body: { error: 'bad' } };
+  // Groq answers in half a second, but only about 100 recordings a day for each of its models; Cloudflare takes 1 to 3 seconds
+  if (b.fast && lang !== 'bn') { const g = await groq(audio, lang, env); if (g) return { status: 200, body: g }; }
   // the full model writes Bengali better than the light one
   if (lang === 'bn') { const g = await groq(audio, lang, env, ['whisper-large-v3']); if (g && g.text) return { status: 200, body: g }; }
   let why = 'off';
