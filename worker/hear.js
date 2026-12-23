@@ -6,7 +6,7 @@ const LANGS = ['ar', 'en', 'bn', 'hi'], CODES = { arabic: 'ar', english: 'en', b
 const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms));
 // a line of the text: where it starts and ends, and how sure the model is of it (0 is best, below -0.5 is a guess)
 const lines = list => (list || []).slice(0, 60).map(s => [+s.start || 0, +s.end || 0, Math.round(100 * (+s.avg_logprob || 0)) / 100, Math.round(100 * (+s.no_speech_prob || 0)) / 100, String(s.text || '').trim().slice(0, 40)]);
-const sure = g => g.lines.length > 0 && g.lines.every(l => l[2] >= -0.2);
+const sure = (g, least) => g.lines.length > 0 && g.lines.every(l => l[2] >= least);
 const tidy = t => String(t || '').replace(/\s+/g, ' ').trim();
 
 async function cloudflare(audio, lang, env) {
@@ -39,9 +39,10 @@ export async function hear(raw, env, secsLeft) {
   const audio = b && typeof b.audio === 'string' ? b.audio : '', lang = LANGS.includes(b && b.lang) ? b.lang : '';
   if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return { status: 400, body: { error: 'bad' } };
   // Groq answers in half a second, Cloudflare in 2 to 5. When a recording mixes languages Groq sometimes translates a part
-  // instead of writing it, and then it is less sure of its lines (-0.4 to -1; a good answer is -0.03 to -0.2): Cloudflare hears those again
+  // instead of writing it, and then it is less sure of its lines (-0.4 to -1; a good answer is -0.03 to -0.2): Cloudflare hears those again.
+  // fast 2 is a short piece in one language, where a lower number only means a difficult word
   let guess = null;
-  if (b.fast && lang !== 'bn') { guess = await groq(audio, lang, env); if (guess && (lang || sure(guess))) return { status: 200, body: guess }; }
+  if (b.fast && lang !== 'bn') { guess = await groq(audio, lang, env); if (guess && (lang || sure(guess, b.fast === 2 ? -0.6 : -0.2))) return { status: 200, body: guess }; }
   // the full model writes Bengali better than the light one
   if (lang === 'bn') { const g = await groq(audio, lang, env, ['whisper-large-v3']); if (g && g.text) return { status: 200, body: g }; }
   let why = 'off';
