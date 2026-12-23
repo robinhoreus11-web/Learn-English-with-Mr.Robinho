@@ -6,6 +6,7 @@ const LANGS = ['ar', 'en', 'bn', 'hi'], CODES = { arabic: 'ar', english: 'en', b
 const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms));
 // a line of the text: where it starts and ends, and how sure the model is of it (0 is best, below -0.5 is a guess)
 const lines = list => (list || []).slice(0, 60).map(s => [+s.start || 0, +s.end || 0, Math.round(100 * (+s.avg_logprob || 0)) / 100, Math.round(100 * (+s.no_speech_prob || 0)) / 100, String(s.text || '').trim().slice(0, 40)]);
+const sure = g => g.lines.length > 0 && g.lines.every(l => l[2] >= -0.2);
 const tidy = t => String(t || '').replace(/\s+/g, ' ').trim();
 
 async function cloudflare(audio, lang, env) {
@@ -23,7 +24,7 @@ async function groq(audio, lang, env, models = GROQ) {
       f.append('file', new Blob([Uint8Array.from(atob(audio), c => c.charCodeAt(0))], { type: 'audio/wav' }), 'a.wav');
       f.append('model', model); if (lang) f.append('language', lang);
       f.append('response_format', 'verbose_json'); f.append('timestamp_granularities[]', 'word'); f.append('timestamp_granularities[]', 'segment');
-      const r = await Promise.race([fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: f }), late(9000)]);
+      const r = await Promise.race([fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: f }), late(6000)]);
       if (r.status === 429) resting.set(model, Date.now() + Math.min(Math.max(+r.headers.get('retry-after') || 60, 5), 3600) * 1000);
       if (!r.ok) continue;
       const j = await r.json(), l = String(j.language || '').toLowerCase();
@@ -37,13 +38,15 @@ export async function hear(raw, env, secsLeft) {
   let b; try { b = JSON.parse(raw); } catch (e) { return { status: 400, body: { error: 'bad' } }; }
   const audio = b && typeof b.audio === 'string' ? b.audio : '', lang = LANGS.includes(b && b.lang) ? b.lang : '';
   if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return { status: 400, body: { error: 'bad' } };
-  // Groq answers in half a second, but only about 100 recordings a day for each of its models; Cloudflare takes 1 to 3 seconds
-  if (b.fast && lang !== 'bn') { const g = await groq(audio, lang, env); if (g) return { status: 200, body: g }; }
+  // Groq answers in half a second, Cloudflare in 2 to 5. When a recording mixes languages Groq sometimes translates a part
+  // instead of writing it, and then it is less sure of its lines (-0.4 to -1; a good answer is -0.03 to -0.2): Cloudflare hears those again
+  let guess = null;
+  if (b.fast && lang !== 'bn') { guess = await groq(audio, lang, env); if (guess && (lang || sure(guess))) return { status: 200, body: guess }; }
   // the full model writes Bengali better than the light one
   if (lang === 'bn') { const g = await groq(audio, lang, env, ['whisper-large-v3']); if (g && g.text) return { status: 200, body: g }; }
   let why = 'off';
   if (env.AI) try { return { status: 200, body: await cloudflare(audio, lang, env) }; } catch (e) { why = String(e && e.message || e); }
-  const g = await groq(audio, lang, env); if (g) return { status: 200, body: g };
+  const g = guess || await groq(audio, lang, env); if (g) return { status: 200, body: g };
   if (/4006|neuron|daily free|allocation|quota/i.test(why)) return { status: 429, body: { error: 'quota', retry: secsLeft() } };
   return { status: /limit|exceed|capacity/i.test(why) ? 429 : 502, body: { error: 'down' } };
 }
