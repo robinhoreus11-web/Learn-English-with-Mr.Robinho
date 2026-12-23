@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-macbeth-1", "en": "Macbeth 1: The Witches' Prophecy", "ar": "ماكبث ١: نبوءة الساحرات", "img": "covers/s/c-macbeth-1.webp?v=addecdef"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-macbeth-1');
 })();
 </script>

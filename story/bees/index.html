@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "i-bees", "en": "The Return of the Urban Bee", "ar": "عودة النحل إلى المدن", "img": "covers/s/i-bees.webp?v=c1299f68"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/i-bees');
 })();
 </script>

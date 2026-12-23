@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-ali-baba-3", "en": "Ali Baba 3: Clever Morgiana", "ar": "علي بابا ٣: مرجانة الذكية", "img": "covers/s/o-ali-baba-3.webp?v=dd07c7ff"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-ali-baba-3');
 })();
 </script>

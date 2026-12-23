@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-leaf", "en": "The Last Leaf", "ar": "الورقة الأخيرة", "img": "covers/s/c-leaf.webp?v=ad6a7143"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-leaf');
 })();
 </script>

@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-speckled-band", "en": "The Speckled Band", "ar": "الشريط المرقّط", "img": "covers/s/o-speckled-band.webp?v=9dd85500"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-speckled-band');
 })();
 </script>

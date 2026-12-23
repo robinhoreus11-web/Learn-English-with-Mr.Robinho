@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-macbeth-2", "en": "Macbeth 2: A Dagger in the Night", "ar": "ماكبث ٢: خنجر في الليل", "img": "covers/s/c-macbeth-2.webp?v=1b7e3ba1"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-macbeth-2');
 })();
 </script>

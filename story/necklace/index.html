@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-necklace", "en": "The Necklace", "ar": "العقد", "img": "covers/s/c-necklace.webp?v=8313663c"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-necklace');
 })();
 </script>

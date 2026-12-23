@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-goha-pot", "en": "Goha and the Cooking Pot", "ar": "جحا والقِدر التي وَلدت", "img": "covers/s/o-goha-pot.webp?v=ac10433b"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-goha-pot');
 })();
 </script>

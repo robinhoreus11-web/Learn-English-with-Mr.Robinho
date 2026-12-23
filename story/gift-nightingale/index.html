@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-gift-nightingale", "en": "The Nightingale and the Rose", "ar": "العندليب والوردة", "img": "covers/s/o-gift-nightingale.webp?v=ff1bf3da"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-gift-nightingale');
 })();
 </script>

@@ -114,7 +114,7 @@
     if (typeof shItem === 'function') {
       const novel = {
         href: 'novels/',
-        img: 'novels/treasure.webp',
+        img: 'novels/treasure-800.webp',
         badge: 'B1–B2',
         title: words('روايات إنجليزية','English novels','ইংরেজি উপন্যাস','अंग्रेज़ी उपन्यास'),
         sub: words('٣٠ رواية للقراءة والاستماع','30 novels to read and listen to','পড়া ও শোনার জন্য ৩০টি উপন্যাস','पढ़ने और सुनने के लिए 30 उपन्यास'),
@@ -132,7 +132,7 @@
     }
     const booksCard=link('learn-through-books/','',false,'rbpl-course-feature rbpl-books-feature');
     const booksArt=node('div','rbpl-course-art'), booksCover=node('img','');
-    booksCover.src='learn-through-books/book-art/20975.webp'; booksCover.alt='';
+    booksCover.src='learn-through-books/book-art/20975-s.webp'; booksCover.alt='';
     booksCover.width=600; booksCover.height=600; booksCover.loading='lazy'; booksCover.decoding='async';
     const booksLevel=node('span','rbpl-course-level','B1–B2'); booksLevel.dir='ltr';
     booksArt.append(booksCover,booksLevel);
@@ -146,7 +146,7 @@
     const courseCard=link('story-listening/#stories','',false,'rbpl-course-feature');
     const art=node('div','rbpl-course-art');
     const cover=node('img','');
-    cover.src='story-listening/student-listening.webp'; cover.alt='';
+    cover.src='story-listening/student-listening-800.webp'; cover.alt='';
     cover.width=1200; cover.height=675; cover.loading='lazy'; cover.decoding='async';
     const level=node('span','rbpl-course-level','A2–B2'); level.dir='ltr';
     art.append(cover,level);
@@ -172,7 +172,7 @@
     // World podcasts sits right under Shadowing: Shadowing trains the mouth line by line, World podcasts trains the ear on real episodes
     const worldCard=link('#world','',false,'rbpl-course-feature rbpl-world-feature');
     const worldArt=node('div','rbpl-course-art'), worldCover=node('img','');
-    worldCover.src='rb-world-listening.webp'; worldCover.alt=words('متعلّمة لابسة سماعات وبتسمع، وحواليها كرة أرضية وراديو وميكروفون وموبايل','A learner with headphones listening, with a globe, a radio, a microphone and a phone around her','হেডফোন পরে শুনছে এক শিক্ষার্থী, চারপাশে গ্লোব, রেডিও, মাইক্রোফোন ও ফোন','हेडफ़ोन लगाकर सुनती एक विद्यार्थी, चारों ओर ग्लोब, रेडियो, माइक्रोफ़ोन और फ़ोन');
+    worldCover.src='rb-world-listening-800.webp'; worldCover.alt=words('متعلّمة لابسة سماعات وبتسمع، وحواليها كرة أرضية وراديو وميكروفون وموبايل','A learner with headphones listening, with a globe, a radio, a microphone and a phone around her','হেডফোন পরে শুনছে এক শিক্ষার্থী, চারপাশে গ্লোব, রেডিও, মাইক্রোফোন ও ফোন','हेडफ़ोन लगाकर सुनती एक विद्यार्थी, चारों ओर ग्लोब, रेडियो, माइक्रोफ़ोन और फ़ोन');
     worldCover.width=1200; worldCover.height=675; worldCover.loading='lazy'; worldCover.decoding='async';
     const worldLevel=node('span','rbpl-course-level','A1–C1'); worldLevel.dir='ltr';
     worldArt.append(worldCover,worldLevel);
@@ -183,7 +183,7 @@
     launch.append(worldCard);
     const diaryCard=link('#myday','',false,'rbpl-course-feature rbpl-journal-feature');
     const diaryArt=node('div','rbpl-course-art'), diaryCover=node('img','');
-    diaryCover.src='rb-myday-journal.webp'; diaryCover.alt='';
+    diaryCover.src='rb-myday-journal-800.webp'; diaryCover.alt='';
     diaryCover.width=1200; diaryCover.height=675; diaryCover.loading='lazy'; diaryCover.decoding='async';
     diaryArt.append(diaryCover);
     const diaryDetails=node('div','rbpl-course-details');

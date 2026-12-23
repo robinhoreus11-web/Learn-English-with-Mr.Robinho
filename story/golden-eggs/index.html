@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-golden-eggs", "en": "The Goose That Laid the Golden Eggs", "ar": "الإوزّة التي تبيض ذهبًا", "img": "covers/s/o-golden-eggs.webp?v=70588783"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-golden-eggs');
 })();
 </script>

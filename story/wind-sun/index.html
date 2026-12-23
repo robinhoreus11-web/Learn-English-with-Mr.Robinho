@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-wind-sun", "en": "The Wind and the Sun", "ar": "الريح والشمس", "img": "covers/s/o-wind-sun.webp?v=1a49125c"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-wind-sun');
 })();
 </script>

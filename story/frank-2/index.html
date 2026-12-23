@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-frank-2", "en": "Frankenstein 2: The Creature's Story", "ar": "فرانكنشتاين ٢: قصة المخلوق", "img": "covers/s/c-frank-2.webp?v=4877c524"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-frank-2');
 })();
 </script>

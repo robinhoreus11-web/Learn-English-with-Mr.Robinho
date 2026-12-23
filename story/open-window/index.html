@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-open-window", "en": "The Open Window", "ar": "النافذة المفتوحة", "img": "covers/s/o-open-window.webp?v=f1df96b0"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-open-window');
 })();
 </script>

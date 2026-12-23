@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-frank-3", "en": "Frankenstein 3: The Chase", "ar": "فرانكنشتاين ٣: المطاردة", "img": "covers/s/c-frank-3.webp?v=740b8292"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-frank-3');
 })();
 </script>

@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "s-suitcase", "en": "The Wrong Suitcase", "ar": "الحقيبة الخطأ", "img": "covers/s/s-suitcase.webp?v=397c5ec1"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/s-suitcase');
 })();
 </script>

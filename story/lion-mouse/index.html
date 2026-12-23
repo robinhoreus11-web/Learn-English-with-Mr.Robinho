@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-lion-mouse", "en": "The Lion and the Mouse", "ar": "الأسد والفأر", "img": "covers/s/o-lion-mouse.webp?v=94c494c5"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-lion-mouse');
 })();
 </script>

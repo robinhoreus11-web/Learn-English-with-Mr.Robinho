@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-macbeth-3", "en": "Macbeth 3: The Price of Power", "ar": "ماكبث ٣: ثمن السلطة", "img": "covers/s/c-macbeth-3.webp?v=dbfe6b79"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-macbeth-3');
 })();
 </script>

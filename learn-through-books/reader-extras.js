@@ -9,7 +9,7 @@
  const minutes=list=>Math.max(1,Math.round((list||[]).reduce((a,p)=>a+(p.length||0),0)/60));
  const books=[{id:'harbor',title:'A Light at the Harbor',level:'A2–B1',art:'cover.svg',min:minutes(window.bookNarrators?.santa),pages:(window.bookNarrators?.santa||[]).length}]
   .concat((window.FreeBookCatalog||[]).filter(x=>Object.hasOwn(ready,String(x.id))).map(x=>{const b=ready[String(x.id)];
-   return {id:String(x.id),title:b.title,level:b.level,art:'book-art/'+x.id+'.webp',min:minutes(b.narrators?.santa),pages:b.pages.length}}));
+   return {id:String(x.id),title:b.title,level:b.level,art:'book-art/'+x.id+'-s.webp',min:minutes(b.narrators?.santa),pages:b.pages.length}}));
 
  /* Save the last page and the furthest page separately. */
  let progress={};

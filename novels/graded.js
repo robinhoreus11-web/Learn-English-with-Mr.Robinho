@@ -15,12 +15,15 @@ const coverPattern=/^(?:covers\/)?[a-z0-9][a-z0-9-]*\.(?:webp|png|jpe?g|avif)$/;
 const legacy=['treasure-island','baskervilles','anne-of-green-gables','little-women','robinson-crusoe',
  'secret-garden','black-beauty','railway-children','little-princess','around-the-world'];
 const palette=['#604840','#43604b','#425674','#754d47','#5c5a3e','#3c6a50','#575673','#6b4a3d','#4f685c','#655339'];
-function decorateCover(n,book,index){
+/* on the shelf the covers are small copies (thumbs/), and each one is downloaded when it is about to be seen */
+const nearShelf='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){nearShelf.unobserve(e.target);e.target.drawCover()}},{rootMargin:'500px'}):null;
+function shelfCover(n,book,index){n.drawCover=()=>decorateCover(n,book,index,true);n.style.setProperty('--book-fallback',palette[index%palette.length]);if(nearShelf)nearShelf.observe(n);else n.drawCover()}
+function decorateCover(n,book,index,small=false){
  const old=legacy.indexOf(book.id),explicit=typeof book.coverAsset==='string'&&coverPattern.test(book.coverAsset);
  const file=explicit?book.coverAsset:old===0?'treasure.webp':old>0?'covers.webp':null;
  const cell=explicit?book.coverIndex:old>0?old:null;
  if(file){
-  const local=flatAssets?file.replace(/^covers\//,'cover-'):file;
+  const local=flatAssets?(small?'thumbs/':'')+file.replace(/^covers\//,'cover-'):file;
   if(Number.isInteger(cell)&&cell>=0&&cell<=9){
    n.classList.add('sprite-art');
    n.style.setProperty('--x',String(cell%5*25)+'%');n.style.setProperty('--y',String(Math.floor(cell/5)*100)+'%');
@@ -41,14 +44,14 @@ function shelfListing(catalog){
  const first=catalog[0];
  if(first){
   const f=$('shelf-feature'),cover=make('span',null,'graded-cover'),content=make('div'),h=langEn(make('h2',first.title)),by=langEn(make('p',first.author+' · '+first.level)),cta=bookLink(first.id,'افتح الرواية الأولى');
-  cta.className='button gold';decorateCover(cover,first,0);content.append(h,by,cta);f.append(cover,content);f.hidden=false;
+  cta.className='button gold';shelfCover(cover,first,0);content.append(h,by,cta);f.append(cover,content);f.hidden=false;
  }
  const groups=$('shelf-groups');
  for(const level of ['B2','B1']){
   const section=make('section',null,'shelf-group'),heading=make('h2','روايات '+level),list=make('ul',null,'cards');
   for(const [i,book] of catalog.entries())if(book.level===level){
    const li=make('li',null,'graded-card'),cover=make('span',null,'graded-cover'),meta=make('div'),a=bookLink(book.id,'ابدأ القراءة');
-   a.setAttribute('aria-label','ابدأ القراءة: '+book.title);decorateCover(cover,book,i);
+   a.setAttribute('aria-label','ابدأ القراءة: '+book.title);shelfCover(cover,book,i);
    meta.append(langEn(make('h3',book.title)),langEn(make('p',book.author)),make('bdi',book.level,'level'));li.append(cover,meta,a);list.append(li);
   }
   section.append(heading,list);groups.append(section);

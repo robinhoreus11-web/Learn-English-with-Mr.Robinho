@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-boy-wolf", "en": "The Boy Who Cried Wolf", "ar": "الراعي الكذّاب", "img": "covers/s/o-boy-wolf.webp?v=8dfb6138"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-boy-wolf');
 })();
 </script>

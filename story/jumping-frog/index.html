@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-jumping-frog", "en": "The Celebrated Jumping Frog", "ar": "الضفدع القافز", "img": "covers/s/o-jumping-frog.webp?v=0f8f2206"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-jumping-frog');
 })();
 </script>
