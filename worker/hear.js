@@ -7,7 +7,7 @@ const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('timeout
 const tidy = t => String(t || '').replace(/\s+/g, ' ').trim();
 
 async function cloudflare(audio, lang, env) {
-  const r = await Promise.race([env.AI.run(MODEL, { audio, task: 'transcribe', ...(lang ? { language: lang } : {}) }), late(12000)]);   // the first call after a quiet hour takes 8 seconds
+  const r = await Promise.race([env.AI.run(MODEL, { audio, task: 'transcribe', condition_on_previous_text: false, ...(lang ? { language: lang } : {}) }), late(12000)]);   // the first call after a quiet hour takes 8 seconds; an invented first line must not lead the rest astray
   const words = [];
   for (const s of (r && r.segments) || []) for (const w of s.words || []) words.push([String(w.word || ''), +w.start || 0, +w.end || 0, Math.round(100 * (w.probability ?? 1)) / 100]);   // a word keeps its leading space; the last number is how sure the model is
   return { text: tidy(r && r.text), words: words.slice(0, 400), lang: String((r && r.transcription_info && r.transcription_info.language) || lang), model: 'cloudflare/whisper' };
