@@ -184,10 +184,28 @@
   }
   const micSay = {
     none: () => L('المتصفح ده ما بيفتحش الميكروفون. جرّب Safari أو Chrome، أو اكتب بإيدك.', 'This browser cannot use the microphone. Try Safari or Chrome, or type instead.', 'এই ব্রাউজারে মাইক্রোফোন চলে না। Safari বা Chrome ব্যবহার করুন, বা লিখুন।', 'यह ब्राउज़र माइक्रोफ़ोन नहीं खोल पाता। Safari या Chrome आज़माएँ, या लिखिए।'),
-    denied: () => L('الميكروفون مقفول. اسمح بيه من إعدادات المتصفح للموقع ده، أو اكتب بإيدك.', 'The microphone is blocked. Allow it for this site in your browser settings, or type instead.', 'মাইক্রোফোন বন্ধ আছে। ব্রাউজারের সেটিংসে এই সাইটের জন্য অনুমতি দিন, বা লিখুন।', 'माइक्रोफ़ोन बंद है। ब्राउज़र सेटिंग में इस साइट को अनुमति दीजिए, या लिखिए।'),
+    open: () => L('الميكروفون اتفتح. دوس عليه وابدأ.', 'The microphone is on. Press it and start.', 'মাইক্রোফোন চালু হয়েছে। চেপে শুরু করুন।', 'माइक्रोफ़ोन चालू हो गया। दबाइए और शुरू कीजिए।'),
     silent: () => L('ما سمعتش صوتك. قرّب الموبايل واتكلم.', 'I did not hear you. Hold the phone closer and speak.', 'আপনার কথা শোনা যায়নি। ফোনটা কাছে ধরে বলুন।', 'आपकी आवाज़ नहीं सुनाई दी। फ़ोन पास रखकर बोलिए।'),
     text: () => L('ما قدرتش أكتب كلامك المرة دي. جرّب تاني، أو اكتبه بإيدك.', 'I could not write down your words this time. Try again, or type them.', 'এবার আপনার কথা লেখা গেল না। আবার চেষ্টা করুন, বা লিখে দিন।', 'इस बार आपकी बात लिखी नहीं जा सकी। फिर कोशिश कीजिए, या लिख दीजिए।'),
   };
+  /* The microphone's switch is in another place on every device, so the message says where it is (the owner himself could not find it). */
+  const micNo = (e) => /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || ''));
+  function micFail(e, say) {
+    const n = (e?.name || '') + ' ' + (e?.message || ''), ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!micNo(e)) {
+      if (/NotFound|Overconstrained/i.test(n)) return L('مفيش ميكروفون متوصل بالجهاز. وصّل سماعة بمايك وجرّب تاني، أو اكتب بإيدك.', 'No microphone is connected. Connect a headset with a microphone and try again, or type instead.', 'কোনো মাইক্রোফোন যুক্ত নেই। মাইকসহ হেডসেট লাগিয়ে আবার চেষ্টা করুন, বা লিখুন।', 'कोई माइक्रोफ़ोन जुड़ा नहीं है। माइक वाला हेडसेट लगाकर फिर कोशिश कीजिए, या लिखिए।');
+      if (/NotReadable|TrackStart|Abort/i.test(n)) return L('الميكروفون مش بيفتح. غالبًا برنامج تاني بيستخدمه: اقفله وجرّب تاني.', 'The microphone did not open. Another app is probably using it: close it and try again.', 'মাইক্রোফোন খুলছে না। সম্ভবত অন্য অ্যাপ সেটি ব্যবহার করছে: বন্ধ করে আবার চেষ্টা করুন।', 'माइक्रोफ़ोन नहीं खुला। शायद कोई दूसरा ऐप उसे इस्तेमाल कर रहा है: उसे बंद करके फिर कोशिश कीजिए।');
+      return micSay.none();
+    }
+    // the moment the learner allows it, the page says so
+    try { navigator.permissions.query({ name: 'microphone' }).then((p) => { p.onchange = () => { if (p.state === 'granted') { p.onchange = null; say?.(micSay.open()); } }; }, () => {}); } catch {}
+    if (/FBAN|FBAV|FB_IAB|Instagram/.test(ua)) return L('المتصفح اللي جوه فيسبوك بيقفل الميكروفون. من القايمة فوق اختار «فتح في المتصفح»، وجرّب تاني.', 'The browser inside Facebook blocks the microphone. From the menu at the top choose “Open in browser”, and try again.', 'ফেসবুকের ভেতরের ব্রাউজার মাইক্রোফোন বন্ধ রাখে। উপরের মেনু থেকে “ব্রাউজারে খুলুন” বেছে নিয়ে আবার চেষ্টা করুন।', 'फ़ेसबुक के अंदर का ब्राउज़र माइक्रोफ़ोन बंद रखता है। ऊपर के मेन्यू से “ब्राउज़र में खोलें” चुनकर फिर कोशिश कीजिए।');
+    if (/by system/i.test(n)) return L('الجهاز نفسه قافل الميكروفون على المتصفح. افتح إعدادات الجهاز، وبعدها الخصوصية، وبعدها الميكروفون، واسمح للمتصفح.', 'The device itself blocks the microphone for this browser. Open the device settings, then Privacy, then Microphone, and allow the browser.', 'ডিভাইস নিজেই এই ব্রাউজারের জন্য মাইক্রোফোন বন্ধ রেখেছে। ডিভাইসের সেটিংস, তারপর প্রাইভেসি, তারপর মাইক্রোফোনে গিয়ে ব্রাউজারকে অনুমতি দিন।', 'डिवाइस ने खुद इस ब्राउज़र के लिए माइक्रोफ़ोन बंद रखा है। डिवाइस की सेटिंग, फिर प्राइवेसी, फिर माइक्रोफ़ोन में जाकर ब्राउज़र को अनुमति दीजिए।');
+    if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) return L('الميكروفون مقفول على المتصفح ده. افتح إعدادات الموبايل، واختار المتصفح، وافتح الميكروفون. وارجع دوس المايك هنا.', 'The microphone is off for this browser. Open the phone settings, choose the browser, and turn the microphone on. Then tap the microphone here again.', 'এই ব্রাউজারের জন্য মাইক্রোফোন বন্ধ আছে। ফোনের সেটিংসে ব্রাউজারটি বেছে মাইক্রোফোন চালু করুন। তারপর এখানে আবার মাইক চাপুন।', 'इस ब्राउज़र के लिए माइक्रोफ़ोन बंद है। फ़ोन की सेटिंग में ब्राउज़र चुनकर माइक्रोफ़ोन चालू कीजिए। फिर यहाँ माइक दोबारा दबाइए।');
+    if (ios) return L('الميكروفون مقفول للموقع ده. في Safari: دوس على العلامة اللي جنب عنوان الموقع، وبعدها «إعدادات موقع الويب»، وخلي الميكروفون «سماح». وارجع دوس المايك هنا.', 'The microphone is off for this site. In Safari, tap the icon next to the address, then Website Settings, and set Microphone to Allow. Then tap the microphone here again.', 'এই সাইটের জন্য মাইক্রোফোন বন্ধ আছে। Safari-তে ঠিকানার পাশের চিহ্নে চাপুন, তারপর Website Settings, আর Microphone-এ Allow দিন। তারপর এখানে আবার মাইক চাপুন।', 'इस साइट के लिए माइक्रोफ़ोन बंद है। Safari में पते के पास वाले निशान को दबाइए, फिर Website Settings में Microphone को Allow कीजिए। फिर यहाँ माइक दोबारा दबाइए।');
+    if (/Android/.test(ua)) return L('الميكروفون مقفول للموقع ده. دوس على العلامة اللي جنب عنوان الموقع، وبعدها «الأذونات»، وافتح الميكروفون. وارجع دوس المايك هنا.', 'The microphone is off for this site. Tap the icon next to the address, then Permissions, and turn the microphone on. Then tap the microphone here again.', 'এই সাইটের জন্য মাইক্রোফোন বন্ধ আছে। ঠিকানার পাশের চিহ্নে চাপুন, তারপর “অনুমতি”, আর মাইক্রোফোন চালু করুন। তারপর এখানে আবার মাইক চাপুন।', 'इस साइट के लिए माइक्रोफ़ोन बंद है। पते के पास वाले निशान को दबाइए, फिर “अनुमतियाँ” में माइक्रोफ़ोन चालू कीजिए। फिर यहाँ माइक दोबारा दबाइए।');
+    return L('الميكروفون مقفول للموقع ده. فوق في المتصفح، جنب عنوان الموقع، فيه علامة مايك أو قفل: دوس عليها واختار «سماح». وارجع دوس المايك هنا.', 'The microphone is off for this site. At the top of the browser, next to the address, click the microphone or lock icon and choose Allow. Then press the microphone here again.', 'এই সাইটের জন্য মাইক্রোফোন বন্ধ আছে। ব্রাউজারের উপরে, ঠিকানার পাশে, মাইক বা তালার চিহ্নে ক্লিক করে “অনুমতি দিন” বেছে নিন। তারপর এখানে আবার মাইক চাপুন।', 'इस साइट के लिए माइक्रोफ़ोन बंद है। ब्राउज़र में ऊपर, पते के पास, माइक या ताले के निशान पर क्लिक करके “अनुमति दें” चुनिए। फिर यहाँ माइक दोबारा दबाइए।');
+  }
   /* resolves to {text, wav, talk, lat, pauses, span} or {err}; null when the learner left */
   async function capture(b, o = {}) {
     if (REC) { REC.stop('user'); return null; }
@@ -198,7 +216,7 @@
     state('wait'); let r;
     const releaseAudio = window.rbRecordingAudioSession?.() || (() => {});
     try { r = await voxStart({ auto: o.auto !== false, max: o.max || 30, silence: o.silence, wait: o.wait || 9000, active: here, onLevel: (v) => b.style.setProperty('--lv', v.toFixed(2)), onTick: (ms) => { touch(); o.onTick?.(ms); } }); }
-    catch (e) { releaseAudio(); if (REC === my) REC = null; state(''); if (gone) return null; const no = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || '')); say2(no ? micSay.denied() : micSay.none()); return { err: no ? 'denied' : 'none' }; }
+    catch (e) { releaseAudio(); if (REC === my) REC = null; state(''); if (gone) return null; say2(micFail(e, (t) => { if (b.isConnected) say2(t); })); return { err: micNo(e) ? 'denied' : 'none' }; }
     const live = Date.now(); if (!here()) { try { r.stop('route'); } finally { releaseAudio(); } if (REC === my) REC = null; return null; }
     my.stop = (w) => { if (w === 'route') gone = true; r.stop(w); }; state('rec'); let res; try { res = await r.done; } finally { releaseAudio(); } if (REC === my) REC = null; b.style.removeProperty('--lv');
     if (gone || location.hash !== at || !b.isConnected) return null;
@@ -275,9 +293,10 @@
       return {text:result,wav};
     } catch(e) {
       if (!here()) return null;
-      const denied = /NotAllowed|Permission|Security/i.test((e?.name || '') + (e?.message || ''));
+      const denied = micNo(e);
       const kind = /^[A-Za-z]+Error$/.test(e?.name || '') ? e.name : 'Error';
-      const msg = denied ? micSay.denied() : L('التسجيل ما كملش. جرّب تاني.', 'Recording could not finish. Try again.', 'রেকর্ডিং শেষ হয়নি। আবার চেষ্টা করুন।', 'रिकॉर्डिंग पूरी नहीं हुई। फिर कोशिश करें।');
+      if (phase === 'MIC') { say2(micFail(e, say2) + (denied ? '' : ' (MIC-' + kind + ')')); return {err:denied ? 'denied' : 'recording'}; }
+      const msg = L('التسجيل ما كملش. جرّب تاني.', 'Recording could not finish. Try again.', 'রেকর্ডিং শেষ হয়নি। আবার চেষ্টা করুন।', 'रिकॉर्डिंग पूरी नहीं हुई। फिर कोशिश करें।');
       say2(msg + ' (' + phase + '-' + kind + ')');
       return {err:denied ? 'denied' : 'recording'};
     } finally {
