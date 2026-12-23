@@ -4,6 +4,7 @@ import {captureUsable,audioFileAllowed,waitCaptureVisible,microphoneIssue,startA
 import {copy,samples,reviews,dayKey,dayAfter,empty,merge,validDate,validFeedback} from './data.mjs?v=audit1';
 import {voiceStrings} from './voice-copy.mjs';
 import {toMono,transcribe,cancelTranscription} from './voice.mjs?v=stt2';
+import {micHelp,helpCode} from './mic-help.mjs?v=1';
 import {narrationCopy,narrators,englishParts} from './narration.mjs';
 const $=id=>document.getElementById(id), K='rb-myday-journal-standalone-v1';
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -199,21 +200,19 @@ function recorder(parent,key,voiceAttempt){
  const refresh=()=>{
  status.replaceChildren();progressNode=null;
  if(o.error){
-  const help={
-   ar:{browser:'المتصفح ده ما فتحش المايك. افتح الصفحة في تطبيق Safari نفسه وجرب تاني.',permission:'المايك ماخدش إذن. في Safari: قائمة الصفحة ← إعدادات الموقع ← الميكروفون ← سماح، وحدّث الصفحة.',busy:'المايك ما قدرش يفتح دلوقتي. اقفل أي مكالمة أو تسجيل شغّال وجرب تاني.',device:'المتصفح مش لاقي مايك. جرّب تاني من Safari.',record:'التسجيل ما بدأش أو ما حفظش صوت. جرّب تاني من Safari.',timeout:'طلب إذن المايك ما اكتملش. ارجع للصفحة وجرب تاني.'},
-   en:{browser:'This browser did not open the microphone. Open this page in Safari and try again.',permission:'Microphone permission was not granted. In Safari, open the Page Menu → Website Settings → Microphone → Allow, then reload.',busy:'The microphone could not start. End other calls or recordings and try again.',device:'No microphone was found. Try in Safari.',record:'Recording did not start or no audio was captured. Try again in Safari.',timeout:'The microphone request did not finish. Return to the page and try again.'}
-  };
-  status.append(el('p',help[lang]?.[o.error]||T('micfail')));
+  status.append(el('p',micHelp(o.error,lang)));
+  if(o.why)status.append(el('p',helpCode(o.why,lang),'note'));
  }
  if(o.busy&&!o.rec)status.append(el('p',extra[4]));
  if(primary&&interrupted)status.append(el('p',interrupted==='conversion'?extra[3]:extra[2],'note'));
- if(primary&&mobileApple&&!o.rec&&!o.busy&&!o.converting)status.append(el('p',extra[1],'note'));
+ if(primary&&mobileApple&&o.error&&!o.rec&&!o.busy&&!o.converting)status.append(el('p',extra[1],'note'));
  if(o.finishing)status.append(el('p',({ar:'بيحفظ التسجيل…',en:'Saving recording…',bn:'রেকর্ডিং সংরক্ষণ হচ্ছে…',hi:'रिकॉर्डिंग सहेजी जा रही है…'})[lang]));
- const startOrStop=async(useWav=false)=>{
+ const why=(...x)=>[window.RBMic?.trail?.(),...x].filter(Boolean).join(' | ');
+ const startOrStop=async(useWav=!!o.other)=>{
  if(o.finishing||o.busy||o.converting)return;
- if(o.rec?.state==='recording'){if(!useWav)o.stopTake?.();return}
+ if(o.rec?.state==='recording'){o.stopTake?.();return}
  if(o.rec||[...recordings.values()].some(x=>x!==o&&(x.busy||x.rec||x.finishing))||voiceBusy){note(T('busyMic'));return;}
- const ticket=o.ticket=(o.ticket||0)+1;o.error=false;o.busy=true;interrupted='';audioStage('permission');refresh();
+ const ticket=o.ticket=(o.ticket||0)+1;o.error=false;o.why='';o.busy=true;interrupted='';audioStage('permission');refresh();
  const current=()=>ticket===o.ticket;
  const fallback=!!Ctx&&(!globalThis.MediaRecorder||useWav);
  let stage='support';
@@ -259,8 +258,9 @@ function recorder(parent,key,voiceAttempt){
     audioStage('');clearTimeout(o.timer);clearTimeout(o.finishTimer);o.stream=null;o.ctx=null;
     o.rec=null;o.busy=false;o.finishing=false;o.stopTake=null;o.abortTake=null;return true;
    };
-   rec.onerror=()=>{if(clean()&&!o.drop){o.error='record';redraw();}};
-   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.sampleClip=false;o.url=URL.createObjectURL(o.blob);o.transcript='';o.transcriptStale=false;o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else{o.error='record';}redraw();};
+   const lost=what=>{o.error='record';o.why=why(fallback?'wav':'recorder',what);o.other=!fallback;};
+  rec.onerror=()=>{if(clean()&&!o.drop){lost('stopped');redraw();}};
+   rec.onstop=()=>{if(!clean()||o.drop)return;if(parts.length){if(o.url)URL.revokeObjectURL(o.url);o.blob=new Blob(parts,{type:rec.mimeType||parts[0].type});o.sampleClip=false;o.url=URL.createObjectURL(o.blob);o.transcript='';o.transcriptStale=false;o.message='';o.sttNotice='';o.lastInserted='';o.incomplete=false;}else lost('empty');redraw();};
   };
   const r=fallback?startWavCapture(o.ctx,stream,configure):startAudioRecorder(stream,MediaRecorder,mobileApple,configure);
   o.rec=r;audioStage('recording');o.busy=false;
@@ -275,15 +275,15 @@ function recorder(parent,key,voiceAttempt){
   o.timer=setTimeout(o.stopTake,40000);
  }catch(error){
   if(!current())return;
-  clearTimeout(o.permissionTimer);audioStage('');release(o.stream);o.stream=null;o.rec=null;o.busy=false;closeContext();o.error=microphoneIssue(error,stage);
+  clearTimeout(o.permissionTimer);audioStage('');release(o.stream);o.stream=null;o.rec=null;o.busy=false;closeContext();o.error=microphoneIssue(error,stage);o.why=why(stage,error?.name);if(stage==='record')o.other=!fallback;
  }
  redraw();
  };
- const toggle=button(o.rec?.state==='recording'?'stop':'record',()=>startOrStop(false));
+ const toggle=button(o.rec?.state==='recording'?'stop':'record',()=>startOrStop());
  toggle.disabled=o.busy||o.converting||o.finishing;status.append(toggle);
- if(primary&&Ctx&&globalThis.MediaRecorder&&!o.rec&&!o.busy&&!o.converting){
+ if(primary&&o.error&&Ctx&&globalThis.MediaRecorder&&!o.rec&&!o.busy&&!o.converting){
   const alternate=el('button',({ar:'جرّب طريقة تسجيل تانية',en:'Try another way to record',bn:'অন্য পদ্ধতিতে রেকর্ড করুন',hi:'दूसरे तरीके से रिकॉर्ड करें'})[lang],'btn');
-  alternate.type='button';alternate.onclick=()=>startOrStop(true);status.append(alternate);
+  alternate.type='button';alternate.onclick=()=>startOrStop(!o.other);status.append(alternate);
  }
  if(primary&&(!o.blob||o.sampleClip)&&!o.rec&&!o.busy&&!o.converting&&!o.samplePending){
   const sample=el('button',testLabel,'btn');sample.type='button';
