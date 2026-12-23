@@ -40,9 +40,9 @@ export async function hear(raw, env, secsLeft) {
   if (audio.length < 2000 || !/^[A-Za-z0-9+/=]+$/.test(audio.slice(0, 400))) return { status: 400, body: { error: 'bad' } };
   // Groq answers in half a second, Cloudflare in 2 to 5. When a recording mixes languages Groq sometimes translates a part
   // instead of writing it, and then it is less sure of its lines (-0.4 to -1; a good answer is -0.03 to -0.2): Cloudflare hears those again.
-  // fast 2 is a short piece in one language, where a lower number only means a difficult word
+  // fast 2 is a short piece in one language, where a lower number only means a difficult word; with fast 3 the page decides itself
   let guess = null;
-  if (b.fast && lang !== 'bn') { guess = await groq(audio, lang, env); if (guess && (lang || sure(guess, b.fast === 2 ? -0.6 : -0.2))) return { status: 200, body: guess }; }
+  if (b.fast && lang !== 'bn') { guess = await groq(audio, lang, env); if (guess && (lang || b.fast === 3 || sure(guess, b.fast === 2 ? -0.6 : -0.2))) return { status: 200, body: guess }; }
   // the full model writes Bengali better than the light one
   if (lang === 'bn') { const g = await groq(audio, lang, env, ['whisper-large-v3']); if (g && g.text) return { status: 200, body: g }; }
   let why = 'off';
