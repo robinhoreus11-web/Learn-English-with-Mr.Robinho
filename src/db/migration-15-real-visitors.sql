@@ -258,12 +258,12 @@ revoke all on function public.admin_site_report(text, integer) from public, anon
 grant execute on function public.admin_site_report(text, integer) to authenticated;
 
 -- mark what was saved before this migration (kept, reversible: set who back to null).
--- Visitors after 27 Dec 2026, and marks corrected by hand, are never touched by these lines.
+-- Marks corrected by hand and visitors who really touched the page are never changed by these lines.
 update public.site_visitors set who = 'bot', who_by = 'hist'
- where who is null and who_by is null and first_seen < '2026-12-27 06:00+04' and tz = 'America/Los_Angeles';
+ where who is null and who_by is null and not human and tz = 'America/Los_Angeles';
 update public.site_visitors set who = 'bot', who_by = 'hist'      -- the same upload opened twice in one second
- where who is null and who_by is null and first_seen < '2026-12-27 06:00+04' and tz = 'Asia/Muscat' and device = 'd' and ref like 'yt-%' and last_seen - first_seen < interval '1 second';
+ where who is null and who_by is null and not human and tz = 'Asia/Muscat' and device = 'd' and ref like 'yt-%' and last_seen - first_seen < interval '1 second';
 update public.site_visitors set who = 'owner', who_by = 'hist'    -- the owner's devices and our own tests while building
  where who is null and who_by is null and first_seen < '2026-12-27 06:00+04' and tz in ('Asia/Muscat', 'Asia/Dubai', 'UTC');
 update public.site_visitors set who = 'quiet', who_by = 'hist'
- where who is null and who_by is null and first_seen < '2026-12-27 06:00+04' and device = 'd' and last_seen - first_seen < interval '1 second';
+ where who is null and who_by is null and not human and device = 'd' and last_seen - first_seen < interval '1 second';
