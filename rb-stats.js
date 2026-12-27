@@ -1,7 +1,9 @@
 /* Mr. Robinho — private, free visit counter (Supabase, free plan).
-   Sends only: a random number made on this device, the page, what was listened to (8 seconds or more),
+   Sends only: a random number made on this device, the page, what was played (and whether it was heard for 8 seconds or more), whether the visitor really touched the page,
    the interface language, the device type (phone / tablet / computer) and where the visit came from.
-   No names, e-mails, IP addresses or anything typed. The owner's own device is never counted. */
+   No names, e-mails or anything typed, and no address is stored. The owner's own device is never counted.
+   Link checkers (Facebook, Google) and pages opened only in the background are kept out of the numbers: a page is sent
+   only once it is on screen, and the server marks automatic visits (src/db/migration-15-real-visitors.sql). */
 (() => {
   'use strict';
   if (window.rbStats) return;
@@ -85,8 +87,8 @@
 
   let fails = 0;
   const send = (fn, body) => {
-    if (off() || fails >= 3) return;
-    fetch(API + fn, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    if (off() || fails >= 3) return Promise.resolve();
+    return fetch(API + fn, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then((r) => { fails = r.ok ? 0 : fails + 1; })
       .catch(() => { fails++; });
   };
@@ -97,19 +99,43 @@
   };
 
   /* page views: once per page or story, a moment after it opens (skips quick redirects) */
-  let shown = 0, lastView = '', viewTimer = 0;
+  let shown = 0, lastView = '', viewTimer = 0, waiting = false;
   const view = (_, tries = 0) => {
     clearTimeout(viewTimer);
     viewTimer = setTimeout(() => {
+      // opened in the background (Facebook prepares pages nobody has tapped yet): count it when it is really seen
+      if (document.hidden) { waiting = true; return; }
+      waiting = false;
       // a story opened directly on a slow phone: give its title a few seconds to appear
       if (tries < 4 && routeItem() && document.readyState !== 'complete' && !document.querySelector('#main h1, main h1, h1')) { view(_, tries + 1); return; }
       const key = pathKey() + '|' + (routeItem() || '');
       if (key === lastView) return;
       lastView = key; lastPing = Date.now(); pings = 0;
-      send('site_track', { p_vid: vid, p_kind: 'view', p_path: pathKey(), p_item: routeItem(),
+      const sent = send('site_track', { p_vid: vid, p_kind: 'view', p_path: pathKey(), p_item: routeItem(),
         p_title: routeItem() ? titleNow() : null, p_lang: lang(), p_device: device, p_ref: shown++ ? null : landing, p_tz: zone });
+      sent.then(() => { saved = true; tellHuman(); });
     }, 1200);
   };
+
+  /* a real person: the first touch, scroll, key or mouse movement on the page (what was touched is not sent) */
+  let saved = false, human = false, told = false, mouse = null;
+  const tellHuman = () => {
+    if (!human || !saved || told) return;
+    told = true;
+    send('site_ping', { p_vid: vid, p_path: pathKey(), p_human: true });
+  };
+  const HUMAN = ['pointerdown', 'touchmove', 'wheel', 'keydown', 'mousemove'];
+  const onHuman = (e) => {
+    if (!e.isTrusted) return;
+    if (e.type === 'mousemove') {   // a still mouse can send one event when a page opens
+      if (!mouse) { mouse = [e.screenX, e.screenY]; return; }
+      if (Math.abs(e.screenX - mouse[0]) + Math.abs(e.screenY - mouse[1]) < 6) return;
+    }
+    human = true;
+    for (const k of HUMAN) removeEventListener(k, onHuman, true);
+    tellHuman();
+  };
+  for (const k of HUMAN) addEventListener(k, onHuman, { capture: true, passive: true });
   addEventListener('hashchange', view);
   // start as soon as the page is readable, not after every picture and sound has loaded (slow phones were missed)
   if (document.readyState !== 'loading') view(); else document.addEventListener('DOMContentLoaded', () => view(), { once: true });
@@ -128,11 +154,11 @@
   };
   setInterval(ping, 5000);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) leave(); else { visibleAt = Date.now(); ping(); }
+    if (document.hidden) leave(); else { visibleAt = Date.now(); if (waiting) view(); ping(); }
   });
   addEventListener('pagehide', leave);
 
-  /* listening (an expression is short, so 2 seconds is enough there): 8 seconds or more of a story, episode, lesson or podcast counts as one listen (background music never counts) */
+  /* listening: a sound or video that begins is a 'start'; heard long enough, it is a 'play' (an expression is short, so 2 seconds is enough there): 8 seconds or more of a story, episode, lesson or podcast counts as one listen (background music never counts) */
   const MUSIC = /carefree|rb-music-|ambience\//;
   const active = new Set(), watched = new WeakSet();
   const watch = (el) => {
@@ -156,6 +182,16 @@
       };
     }
   } catch {}
+  // YouTube lessons play inside YouTube's own frame, which reports its state to this page
+  let film = false;
+  addEventListener('message', (e) => {
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    try {
+      const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      const st = m && (m.event === 'onStateChange' ? m.info : m.info && m.info.playerState);
+      if (typeof st === 'number') film = st === 1;
+    } catch {}
+  });
   const srcItem = () => {
     for (const el of active) {
       const s = el instanceof HTMLMediaElement ? (el.currentSrc || el.src || '') : '';
@@ -168,9 +204,10 @@
     return null;
   };
   const playItem = () => (phrases() ? (routeItem() || 'say') : spa() ? (routeItem() || seg() || 'home') : books() ? routeItem() : (srcItem() || page().replace(/^\//, '')));
-  const heard = new Map(), counted = new Map();
+  const heard = new Map(), counted = new Map(), started = new Map();
   setInterval(() => {
-    let on = false;
+    if (film && !document.querySelector('iframe[src*="youtube"]')) film = false;   // the video page was left
+    let on = film;
     for (const el of active) {
       if (el instanceof HTMLMediaElement) {
         if (!el.paused && !el.ended && !el.muted) on = true; else active.delete(el);
@@ -179,6 +216,11 @@
     try { if (!on && window.speechSynthesis?.speaking) on = true; } catch {}
     if (!on || off()) return;
     const item = playItem();
+    if (Date.now() - (started.get(item) || 0) > 600000) {
+      started.set(item, Date.now());
+      send('site_track', { p_vid: vid, p_kind: 'start', p_path: pathKey(), p_item: item, p_title: titleNow(),
+        p_lang: lang(), p_device: device, p_ref: null, p_tz: zone });
+    }
     const s = (heard.get(item) || 0) + 1;
     heard.set(item, s);
     if (s >= (phrases() ? 2 : 8) && Date.now() - (counted.get(item) || 0) > 600000) {
