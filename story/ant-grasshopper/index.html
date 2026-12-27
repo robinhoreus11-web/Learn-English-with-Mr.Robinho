@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-ant-grasshopper", "en": "The Ant and the Grasshopper", "ar": "النملة والجندب", "img": "covers/s/o-ant-grasshopper.webp?v=5d127378"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-ant-grasshopper');
 })();
 </script>

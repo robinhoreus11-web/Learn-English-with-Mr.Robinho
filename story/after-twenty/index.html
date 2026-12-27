@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-after-twenty", "en": "After Twenty Years", "ar": "بعد عشرين عامًا", "img": "covers/s/o-after-twenty.webp?v=ff75b595"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-after-twenty');
 })();
 </script>

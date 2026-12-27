@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-dog-reflection", "en": "The Dog and His Reflection", "ar": "الكلب وصورته في الماء", "img": "covers/s/o-dog-reflection.webp?v=6823ef10"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-dog-reflection');
 })();
 </script>

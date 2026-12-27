@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "s-ten", "en": "Stuck", "ar": "عالقان في المصعد", "img": "covers/s/s-ten.webp?v=71979151"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/s-ten');
 })();
 </script>

@@ -506,5 +506,5 @@ ${APPLE && e.page ? `<p class="sm">📱 ${L('على الآيفون: افتح ا�
     return episode(sh, id, at);
   };
   V.worldCard = () => `<a class="card next mb" href="#world" style="display:block;text-decoration:none"><h2 style="margin:4px 0">🌍 ${title()}</h2><div>${L('BBC وSpotlight وCulips وغيرهم: حلقات حقيقية حسب مستواك، مع تدريب على اللي ما فهمتهوش.', 'BBC, Spotlight, Culips and more: real episodes for your level, with practice on what you missed.', 'BBC, Spotlight, Culips ও আরও: আপনার লেভেলের আসল পর্ব, আর যা বোঝেননি তার অনুশীলন।', 'BBC, Spotlight, Culips और अन्य: आपके स्तर के असली एपिसोड, और जो छूटा उसका अभ्यास।')}</div></a>`;
-  if (/^#(world|listen)(\/|$)/.test(location.hash) && S.ready) render();
+  /* the page asks for this file before it opens #world, #listen or #hour (rbNeeds in index.html), so nothing has to be drawn again here */
 })();

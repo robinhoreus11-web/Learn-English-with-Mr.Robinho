@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-magi", "en": "The Gift of the Magi", "ar": "هدية المجوس", "img": "covers/s/c-magi.webp?v=d7425aef"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-magi');
 })();
 </script>

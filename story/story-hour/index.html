@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-story-hour", "en": "The Story of an Hour", "ar": "قصة ساعة", "img": "covers/s/o-story-hour.webp?v=51c62a57"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-story-hour');
 })();
 </script>

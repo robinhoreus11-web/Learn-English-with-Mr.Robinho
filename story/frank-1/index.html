@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-frank-1", "en": "Frankenstein 1: The Creator", "ar": "فرانكنشتاين ١: الخالق", "img": "covers/s/c-frank-1.webp?v=ead77f87"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-frank-1');
 })();
 </script>

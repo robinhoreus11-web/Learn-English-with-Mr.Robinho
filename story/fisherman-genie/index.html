@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-fisherman-genie", "en": "The Fisherman and the Genie", "ar": "الصياد والعفريت", "img": "covers/s/o-fisherman-genie.webp?v=027054fd"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-fisherman-genie');
 })();
 </script>

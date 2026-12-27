@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "s-letter", "en": "The Letter in the Library Book", "ar": "الرسالة في كتاب المكتبة", "img": "covers/s/s-letter.webp?v=494067c4"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/s-letter');
 })();
 </script>

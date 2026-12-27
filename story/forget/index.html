@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "i-forget", "en": "Why We Forget", "ar": "لماذا ننسى؟", "img": "covers/s/i-forget.webp?v=08d7e620"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/i-forget');
 })();
 </script>

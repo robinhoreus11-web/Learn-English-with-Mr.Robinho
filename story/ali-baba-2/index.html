@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-ali-baba-2", "en": "Ali Baba 2: The Greedy Brother", "ar": "علي بابا ٢: الأخ الطمّاع", "img": "covers/s/o-ali-baba-2.webp?v=51476a4c"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-ali-baba-2');
 })();
 </script>

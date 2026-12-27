@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "i-sleep", "en": "Why Teenagers Can't Get Up", "ar": "لماذا لا يستيقظ المراهقون؟", "img": "covers/s/i-sleep.webp?v=8fabda21"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/i-sleep');
 })();
 </script>

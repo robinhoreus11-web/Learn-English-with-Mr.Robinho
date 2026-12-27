@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-gutenberg-jekyll", "en": "Jekyll and Hyde: The Final Statement", "ar": "جيكل وهايد: الاعتراف الأخير", "img": "covers/s/o-gutenberg-jekyll.webp?v=40a4cb0a"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-gutenberg-jekyll');
 })();
 </script>

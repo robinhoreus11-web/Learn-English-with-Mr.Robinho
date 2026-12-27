@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "x-borrowed-song", "en": "The Borrowed Song", "ar": "أغنية مستعارة", "img": "covers/s/x-borrowed-song.webp?v=20261212173049"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/x-borrowed-song');
 })();
 </script>

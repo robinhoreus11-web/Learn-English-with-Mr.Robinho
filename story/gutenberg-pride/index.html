@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-gutenberg-pride", "en": "Pride and Prejudice: The First Proposal", "ar": "كبرياء وتحامل: العرض الأول", "img": "covers/s/o-gutenberg-pride.webp?v=23b1a1fa"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-gutenberg-pride');
 })();
 </script>

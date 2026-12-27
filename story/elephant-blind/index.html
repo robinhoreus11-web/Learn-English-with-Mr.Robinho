@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-elephant-blind", "en": "The Elephant and the Blind Men", "ar": "الفيل والرجال العميان", "img": "covers/s/o-elephant-blind.webp?v=bcce004d"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-elephant-blind');
 })();
 </script>

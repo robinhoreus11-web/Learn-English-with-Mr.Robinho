@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-fox-grapes", "en": "The Fox and the Grapes", "ar": "الثعلب والعنب", "img": "covers/s/o-fox-grapes.webp?v=bdd46db4"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-fox-grapes');
 })();
 </script>

@@ -4,7 +4,8 @@
   const key = 'rb.home.carefree.enabled.v1';
   const audio = new Audio();
   audio.preload = 'none';
-  audio.src = new URL('carefree-soft-quiet.mp3', script.src).href;
+  const SRC = new URL('carefree-soft-quiet.mp3', script.src).href;
+  audio.src = SRC;
   audio.loop = true;
   let enabled = true, pending = false, leaving = false, attempted = false, run = 0;
   let state = '';
@@ -24,12 +25,29 @@
     audio.pause();
     paint();
   }
+  // The file is 2.4 MB. A phone that paused it goes on downloading it, and the next page waits: so leaving the home page lets go of it.
+  let place = 0;
+  function letGo() {
+    if (!audio.getAttribute('src') || (audio.networkState !== 2 && audio.readyState === 0)) return;   // nothing was asked for
+    const b = audio.buffered;
+    if (b.length && b.end(b.length - 1) > audio.duration - 1) return;                                  // all of it is here already
+    place = audio.currentTime;
+    audio.removeAttribute('src');
+    audio.load();
+  }
+  function takeAgain() {
+    if (audio.getAttribute('src')) return;
+    const at = place; place = 0;
+    audio.src = SRC;
+    if (at) audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = at; } catch {} }, { once: true });
+  }
   async function start() {
     if (!enabled || leaving || !isHome() || !toggle() || document.hidden || pending || !audio.paused) return;
     attempted = pending = true;
     state = '';
     const current = ++run;
     paint();
+    takeAgain();
     try { await audio.play(); }
     catch (e) {
       if (current !== run) return;
@@ -59,6 +77,7 @@
       if (u.origin !== location.origin || u.pathname !== location.pathname || !['', '#home'].includes(u.hash)) {
         leaving = true;
         stop();
+        letGo();
       }
     }
     gesture(e);
@@ -68,7 +87,7 @@
   window.addEventListener('hashchange', () => {
     leaving = false;
     attempted = false;
-    if (!isHome()) { state = ''; stop(); }
+    if (!isHome()) { state = ''; stop(); letGo(); }
     else void start();
   });
   window.addEventListener('pagehide', () => { leaving = true; stop(); });

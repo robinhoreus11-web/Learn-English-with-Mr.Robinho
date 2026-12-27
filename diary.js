@@ -793,6 +793,7 @@ window.addEventListener('hashchange',()=>{if(!isDiary()){releaseRehearsal?.();re
 window.addEventListener('pagehide',()=>{releaseRehearsal?.pause?.();releaseMixedMic?.();releaseMixedMic=null;clearWork();automatic=false;pauseHuman(true);stopGuideVoice();stopCapture(true);forgetTake();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseMixedMic?.visibility?.();releaseRehearsal?.visibility?.();clearTimeout(timer);timer=0;pauseHuman();stopGuideVoice();if(practice.capture)stopCapture(!practice.capture.capture);}else if(isDiary())mountCurrentMixed?.();});
 window.addEventListener('pageshow',()=>{if(isDiary())mountCurrentMixed?.();});
-if(isDiary()||location.hash.startsWith('#library'))window.setTimeout(()=>{if(isDiary()||location.hash.startsWith('#library')){const route=isDiary()?V.diary:V.library;route();}},0);
+/* index.html brings this file before it opens #library or #diary (rbNeeds): then there is nothing to draw again */
+if(typeof rbNeeds==='undefined'&&(isDiary()||location.hash.startsWith('#library')))window.setTimeout(()=>{if(isDiary()||location.hash.startsWith('#library')){const route=isDiary()?V.diary:V.library;route();}},0);
 })();
 

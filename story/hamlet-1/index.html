@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "c-hamlet-1", "en": "Hamlet 1: A Ghost on the Walls", "ar": "هاملت ١: شبح على الأسوار", "img": "covers/s/c-hamlet-1.webp?v=a8eb4242"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/c-hamlet-1');
 })();
 </script>

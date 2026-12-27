@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-shoemaker-elves", "en": "The Shoemaker and the Elves", "ar": "الإسكافي والأقزام", "img": "covers/s/o-shoemaker-elves.webp?v=da87cc0f"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-shoemaker-elves');
 })();
 </script>

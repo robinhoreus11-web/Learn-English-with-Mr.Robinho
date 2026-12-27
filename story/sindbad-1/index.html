@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-sindbad-1", "en": "Sindbad: The Island That Moved", "ar": "السندباد: الجزيرة التي تحرّكت", "img": "covers/s/o-sindbad-1.webp?v=06a7d260"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-sindbad-1');
 })();
 </script>

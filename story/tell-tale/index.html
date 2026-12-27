@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "o-tell-tale", "en": "The Tell-Tale Heart", "ar": "القلب الواشي", "img": "covers/s/o-tell-tale.webp?v=50bf65e1"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/o-tell-tale');
 })();
 </script>

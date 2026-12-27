@@ -37,6 +37,7 @@
     q.set('ref', r);
   }
   var qs = q.toString();
+  try { sessionStorage.setItem('rb_open', JSON.stringify({"id": "s-voice", "en": "The Voice Note", "ar": "الرسالة الصوتية", "img": "covers/s/s-voice.webp?v=df85621a"})); } catch (e) {} // the app shows this cover while it opens
   location.replace('../../' + (qs ? '?' + qs : '') + '#read/s-voice');
 })();
 </script>
