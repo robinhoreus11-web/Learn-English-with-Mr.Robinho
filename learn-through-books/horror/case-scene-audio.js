@@ -9,7 +9,7 @@ window.CaseSceneAudio=(audio,select,status,retry,page,book)=>{
   if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;
  }
  function prefix(v){
-  if(book==='third')return v==='cinema'?(page===10?'nicole-cast':'nicole-cinema'):v==='dry'?'nicole-cast':'cast';
+  if(book==='third')return v==='cinema'?(page===10?'nicole-drama-cast':'nicole-drama-cinema'):v==='dry'?'nicole-drama-cast':'cast';
   return v==='cinema'?'cinema':v==='dry'?'recast':v==='original-nicole'?'nicole':'empty-place';
  }
  function load(){

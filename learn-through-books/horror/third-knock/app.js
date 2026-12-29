@@ -68,7 +68,7 @@ const fxRow=$('cinema-level-wrap'),fxLevel=$('cinema-level'),fxNumber=$('cinema-
 const canMixFx=typeof window.CinemaFX==='function'&&!!(window.AudioContext||window.webkitAudioContext);
 let fxBinding=null;
 const failedFx=new Set(), fxKey=(idx,voice)=>idx+':'+voice;
-function fxPath(idx){return 'audio/fx-'+String(idx+1).padStart(2,'0')+'.mp3?v=effects1';}
+function fxPath(idx){return 'audio/drama-fx-'+String(idx+1).padStart(2,'0')+'.mp3?v=drama1';}
 function hasFxStem(idx,voice){
  return canMixFx&&voice==='recast'&&idx!==10&&!failedFx.has(fxKey(idx,voice));
 }
@@ -107,7 +107,7 @@ function fxTrack(info){
  if(!available){showFxUnavailable(info.page,info.voice);return;}
  fxBinding={key:fxKey(info.page,info.voice)};
  updateFxValue();
- fx.setScene(fxPath(info.page),{maxGain:2,expectedSrc:info.url});
+ fx.setScene(fxPath(info.page),{maxGain:1.25,expectedSrc:info.url});
 }
 const recastTransport=window.RecastTransport({
  onTrack:fxTrack,onGesture:()=>{if(hasFxStem(page,$('voice').value))fx?.unlock();},
@@ -115,7 +115,7 @@ const recastTransport=window.RecastTransport({
  audio:n, root:$('recast-controls'), note:$('recast-note'), buttons:[...document.querySelectorAll('[data-recast-track]')],
  key:'third-knock-cinema-v1', isScene:v=>v==='recast', page:()=>page, voice:()=>$('voice').value, noEffects:()=>page===10,
  active:()=>view==='reader', wasPlaying:()=>continuousStarted?.page===page&&continuousStarted?.url===n.src,
- mediaURL:(idx,voice,cinema)=>'audio/'+(voice==='recast'?(cinema&&useBakedFx(idx,voice)?'nicole-cinema':'nicole-cast'):(cinema?'cinema':voice==='geo-cinema'?'cast':voice))+'-'+String(idx+1).padStart(2,'0')+'.mp3'+(voice==='recast'?'?v=nicole-1e20b0dfcaad':cinema?'?v=private-george-cinema-2f77a09932e8':''),
+ mediaURL:(idx,voice,cinema)=>'audio/'+(voice==='recast'?(cinema&&useBakedFx(idx,voice)?'nicole-drama-cinema':'nicole-drama-cast'):(cinema?'cinema':voice==='geo-cinema'?'cast':voice))+'-'+String(idx+1).padStart(2,'0')+'.mp3'+(voice==='recast'?'?v=drama1':cinema?'?v=private-george-cinema-2f77a09932e8':''),
  beforeSwitch:()=>{cancelReadRequest();continuousStarted=null;$('seek').disabled=true;ambient.pause()},
  resume:async()=>{if(!q.paused)return;n.playbackRate=Number($('rate').value);await n.play()},
  playRejected:()=>{$('status').textContent='اضغط «تشغيل» عشان تكمل الاستماع.';}
@@ -206,7 +206,7 @@ function paintWords(){
  const row=$('story').children[i];if(!row)return;
  if(i!==sentence){clearHighlight();sentence=i;row.setAttribute('data-speaking-line','')}
  const parts=row.children;if(!parts.length)return;
- const start=cueList[i][0],end=cueList[i+1]?.[0]??n.duration;
+ const start=cueList[i][0],end=cueList[i][2]??cueList[i+1]?.[0]??n.duration;
  const progress=end>start?Math.max(0,Math.min(.999,(time-start)/(end-start))):0;
  const limit=Number(row.dataset.weight)||parts.length;
  const position=progress*limit;

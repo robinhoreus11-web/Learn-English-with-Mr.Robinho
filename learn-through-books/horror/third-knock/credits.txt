@@ -12,6 +12,15 @@ Publisher: Mr. Robinho (2026). Rights in original contributions are reserved to 
 
 Nicole-led audiobook (synthetic voice performances, not human performers).
 Kokoro-82M v1.0, Apache 2.0 (Nicole and Santa); previous recordings retained separately.
+Current recording (29 December 2026), all voices Kokoro-82M v1.0, Apache 2.0, original synthesized effects:
+Narrator / Nicole
+Salma / Heart
+Mariam / Emma
+Youssef / Fenrir
+Father and Jinn / Michael
+Nabil / George
+
+Previous recording (files kept, not in the player):
 Father / Santa / Kokoro
 Jinn / Javert / Pocket
 Mariam / Fantine / Pocket
